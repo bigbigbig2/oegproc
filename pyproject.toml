@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oegproc"
+version = "4.0.0"
+description = "OEG-PROC v4: 3D/PBR Generative Physical-Field Compression & WebGPU Virtual-Texture Page Synthesis SDK"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "opencv-python-headless>=4.8",
+    "pillow>=10.0",
+    "pygltflib>=1.16",
+    "zstandard>=0.22",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["oegproc*"]
+
+[tool.setuptools.package-data]
+oegproc = ["*.dll", "*.so"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"

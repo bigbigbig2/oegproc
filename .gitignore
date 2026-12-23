@@ -1,3 +1,8 @@
+# Local unified virtual environment, read-only datasets, and build/eval outputs
+.venv/
+datasets/
+artifacts/
+
 # Python & C99 build artifacts
 __pycache__/
 *.py[cod]
@@ -17,15 +22,13 @@ cmake-build-*/
 !src/oegproc/oegproc_kernel.dll
 !src/oegproc/liboegproc_kernel.so
 
-# Zero-copy read-only NTFS fixture junctions (mounted locally, never duplicated in Git)
+# Legacy junction name & ephemeral scratch guards
 data_fixtures/
-
-# Ephemeral GPU probe scratch workspaces
 p1_gpu_*/
 .tmp_probe_*/
 tmp/
 
-# Out-of-tree heavy artifact guard (must be stored under E:\oegproc_v4_artifacts\)
+# Heavy binary guard (must reside under artifacts/ or datasets/, never tracked in Git)
 *.pt
 *.pth
 *.ckpt
