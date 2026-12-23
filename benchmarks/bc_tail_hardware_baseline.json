@@ -1,0 +1,262 @@
+{
+  "schema_version": "4.0.0",
+  "captured_at_utc": "2026-12-23T15:00:23.995452+00:00",
+  "wgsl_file": "runtime_wgsl/bc7_bc5_multimode_tail.wgsl",
+  "wgsl_chars": 14620,
+  "tail_sha256": "557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae",
+  "runner_sha256": "5e69c7f7c7947e037dfa49ea1206619b73a66c71be922b5533abaaa97ec1b0b2",
+  "harness_sha256": "dddb0acbeb350c931d1c7d809b5dcab94ed1cbfb65b36d517bfbdba8b629e15c",
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "turing",
+    "model": "",
+    "description": "",
+    "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Ti (0x00001F95) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "has_timestamp_query": true,
+  "budget_gates": {
+    "p50_ms_max": 0.8,
+    "p95_ms_max": 1.0,
+    "bc7_max_ulp": 0,
+    "bc5_max_ulp": 0
+  },
+  "aggregate": {
+    "median_p50_ms": 0.602832,
+    "worst_p50_ms": 0.60384,
+    "worst_p95_ms": 0.836736
+  },
+  "cases": {
+    "denim_fabric/0/0": {
+      "physical_bytes": 248832,
+      "p50_ms": 0.60384,
+      "p90_ms": 0.818432,
+      "p95_ms": 0.836736,
+      "min_ms": 0.583104,
+      "max_ms": 0.851104,
+      "bc7_max_ulp": 0,
+      "bc5_max_ulp": 0,
+      "plane0_color_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 216,
+          "5": 1240,
+          "6": 3728
+        },
+        "mode4_rotations": {
+          "0": 216,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "mode4_idx_modes": {
+          "0": 216,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 1240,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "plane2_orm_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 5136,
+          "5": 48,
+          "6": 0
+        },
+        "mode4_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 5136,
+          "3": 0
+        },
+        "mode4_idx_modes": {
+          "0": 5136,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 48,
+          "3": 0
+        }
+      }
+    },
+    "mud_cracked_dry_03/0/0": {
+      "physical_bytes": 248832,
+      "p50_ms": 0.602464,
+      "p90_ms": 0.61024,
+      "p95_ms": 0.613888,
+      "min_ms": 0.592544,
+      "max_ms": 0.858176,
+      "bc7_max_ulp": 0,
+      "bc5_max_ulp": 0,
+      "plane0_color_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 175,
+          "5": 1668,
+          "6": 3341
+        },
+        "mode4_rotations": {
+          "0": 175,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "mode4_idx_modes": {
+          "0": 175,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 1668,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "plane2_orm_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 1474,
+          "5": 3701,
+          "6": 9
+        },
+        "mode4_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 1474,
+          "3": 0
+        },
+        "mode4_idx_modes": {
+          "0": 1474,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 3701,
+          "3": 0
+        }
+      }
+    },
+    "WetFloorSign_01_0/0/0": {
+      "physical_bytes": 248832,
+      "p50_ms": 0.523584,
+      "p90_ms": 0.530432,
+      "p95_ms": 0.530432,
+      "min_ms": 0.514528,
+      "max_ms": 0.773824,
+      "bc7_max_ulp": 0,
+      "bc5_max_ulp": 0,
+      "plane0_color_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 0,
+          "5": 5184,
+          "6": 0
+        },
+        "mode4_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "mode4_idx_modes": {
+          "0": 0,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 5184,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "plane2_orm_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 379,
+          "5": 4800,
+          "6": 5
+        },
+        "mode4_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 65,
+          "3": 314
+        },
+        "mode4_idx_modes": {
+          "0": 379,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 1825,
+          "3": 2975
+        }
+      }
+    },
+    "old_drill_press_0/0/0": {
+      "physical_bytes": 248832,
+      "p50_ms": 0.6032,
+      "p90_ms": 0.610304,
+      "p95_ms": 0.6144,
+      "min_ms": 0.588256,
+      "max_ms": 0.615232,
+      "bc7_max_ulp": 0,
+      "bc5_max_ulp": 0,
+      "plane0_color_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 100,
+          "5": 2736,
+          "6": 2348
+        },
+        "mode4_rotations": {
+          "0": 100,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "mode4_idx_modes": {
+          "0": 100,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 2736,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "plane2_orm_hist": {
+        "total_blocks": 5184,
+        "modes": {
+          "4": 1829,
+          "5": 2650,
+          "6": 705
+        },
+        "mode4_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 11,
+          "3": 1818
+        },
+        "mode4_idx_modes": {
+          "0": 1829,
+          "1": 0
+        },
+        "mode5_rotations": {
+          "0": 0,
+          "1": 0,
+          "2": 50,
+          "3": 2600
+        }
+      }
+    }
+  }
+}
