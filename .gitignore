@@ -1,0 +1,39 @@
+# Python & C99 build artifacts
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+cmake-build-*/
+*.obj
+*.exp
+*.lib
+*.pdb
+*.so
+*.dll
+!src/oegproc/oegproc_kernel.dll
+!src/oegproc/liboegproc_kernel.so
+
+# Zero-copy read-only NTFS fixture junctions (mounted locally, never duplicated in Git)
+data_fixtures/
+
+# Ephemeral GPU probe scratch workspaces
+p1_gpu_*/
+.tmp_probe_*/
+tmp/
+
+# Out-of-tree heavy artifact guard (must be stored under E:\oegproc_v4_artifacts\)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.oprc.pak
+*.tar
+*.npz
+
+# Local editor state
+.vscode/
+.idea/
