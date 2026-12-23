@@ -23,8 +23,9 @@ OEGPROC_API void oegproc_encode_strip84(
     int32_t* out_n_tags, int32_t* out_n_esc
 );
 
-OEGPROC_API void oegproc_decode_strip84(
-    int32_t T, const uint8_t* opcodes, const uint8_t* idx_tags, const int32_t* idx_esc,
+OEGPROC_API int32_t oegproc_decode_strip84(
+    int32_t T, int32_t n_tags, int32_t n_esc, int32_t max_vs,
+    const uint8_t* opcodes, const uint8_t* idx_tags, const int32_t* idx_esc,
     int32_t* inout_tp, int32_t* inout_ep, int32_t* out_tris
 );
 

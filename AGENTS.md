@@ -1,6 +1,6 @@
 # AGENTS.md — OEG-PROC v4 AI Agent 最高工程宪章
 
-所有接入本仓库（`E:\oegproc_v4`）的 AI Agent（包括架构审计 Agent 与 Codex 研发会话）在执行任何读写、测试或代码生成前，必须首先完整阅读并无条件遵守本宪章，随后查阅 `docs/ARCHITECTURE_AND_ABI_CONTRACT.md` 与 `docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md`。
+所有接入本仓库（`E:\oegproc_v4`）的 AI Agent（包括架构审计 Agent 与 Codex 研发会话）在执行任何读写、测试或代码生成前，必须首先完整阅读并无条件遵守本宪章，随后查阅 `docs/MASTER_EXECUTION_PLAN.md`、`docs/ARCHITECTURE_AND_ABI_CONTRACT.md` 与 `docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md`。
 
 ## 一、 单一自包含工作区拓扑（All-in-One Single Root）
 

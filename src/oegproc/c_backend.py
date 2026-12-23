@@ -43,8 +43,10 @@ def _bind_signatures(lib: ctypes.CDLL) -> ctypes.CDLL:
         ctypes.c_int32, ctypes.c_int32, P_I32, P_I32, P_I32, P_U8, P_U8, P_I32, P_I32, P_I32
     ]
     lib.oegproc_decode_strip84.argtypes = [
-        ctypes.c_int32, P_U8, P_U8, P_I32, P_I32, P_I32, P_I32
+        ctypes.c_int32, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32,
+        P_U8, P_U8, P_I32, P_I32, P_I32, P_I32
     ]
+    lib.oegproc_decode_strip84.restype = ctypes.c_int32
     lib.oegproc_build_para_schedule.argtypes = [
         ctypes.c_int32, ctypes.c_int32, P_I32, P_U8, P_I32, P_I32, P_I32
     ]
@@ -290,49 +292,84 @@ def decode_strip84_stream(
     tp: int,
     ep: int,
     use_c: bool = True,
+    max_vs: int = 0,
 ) -> Tuple[np.ndarray, int, int]:
+    if T < 0 or tp < 0 or ep < 0:
+        raise ValueError(f"Invalid Strip-84 decode args: T={T}, tp={tp}, ep={ep}")
     out_tris = np.empty((T, 3), dtype=np.int32)
     if T == 0:
         return out_tris, tp, ep
+    if len(opcodes_slice) < T:
+        raise ValueError(f"Truncated Strip-84 opcodes: {len(opcodes_slice)} < {T}")
+    tags_c = np.ascontiguousarray(idx_tags_all, dtype=np.uint8)
+    esc_c = np.ascontiguousarray(idx_esc_all, dtype=np.int32)
     lib = get_c_kernel(use_c=use_c)
     if lib is not None:
-        ops_c = np.ascontiguousarray(opcodes_slice, dtype=np.uint8)
+        ops_c = np.ascontiguousarray(opcodes_slice[:T], dtype=np.uint8)
         c_tp = ctypes.c_int32(tp)
         c_ep = ctypes.c_int32(ep)
-        lib.oegproc_decode_strip84(
-            T,
+        rc = int(lib.oegproc_decode_strip84(
+            int(T),
+            int(len(tags_c)),
+            int(len(esc_c)),
+            int(max_vs),
             ops_c.ctypes.data_as(P_U8),
-            idx_tags_all.ctypes.data_as(P_U8),
-            idx_esc_all.ctypes.data_as(P_I32),
+            tags_c.ctypes.data_as(P_U8) if len(tags_c) > 0 else ctypes.cast(0, P_U8),
+            esc_c.ctypes.data_as(P_I32) if len(esc_c) > 0 else ctypes.cast(0, P_I32),
             ctypes.byref(c_tp),
             ctypes.byref(c_ep),
             out_tris.ctypes.data_as(P_I32),
-        )
+        ))
+        if rc != 0:
+            raise ValueError(f"Malformed Strip-84 topology stream (code {rc})")
         return out_tris, int(c_tp.value), int(c_ep.value)
 
     hwm = 0
+    n_tags = len(tags_c)
+    n_esc = len(esc_c)
     for t in range(T):
         op = int(opcodes_slice[t])
         if op == 0:
             for c in range(3):
-                tag = int(idx_tags_all[tp]); tp += 1
+                if tp >= n_tags:
+                    raise ValueError("Truncated Strip-84 idx_tags")
+                tag = int(tags_c[tp]); tp += 1
                 if tag == 0:
-                    out_tris[t, c] = hwm; hwm += 1
+                    v_val = hwm; hwm += 1
                 elif tag < 254:
-                    out_tris[t, c] = hwm - tag
+                    v_val = hwm - tag
                 else:
-                    out_tris[t, c] = hwm - int(idx_esc_all[ep]); ep += 1
+                    if ep >= n_esc:
+                        raise ValueError("Truncated Strip-84 idx_esc")
+                    esc_d = int(esc_c[ep]); ep += 1
+                    if esc_d <= 0 or esc_d > hwm:
+                        raise ValueError("Invalid Strip-84 escape delta")
+                    v_val = hwm - esc_d
+                if v_val < 0 or v_val >= hwm or (max_vs > 0 and v_val >= max_vs):
+                    raise ValueError("Out-of-bounds Strip-84 vertex reference")
+                out_tris[t, c] = v_val
         else:
             look = (op - 1) // 3
             e = (op - 1) % 3
             pt = t - 1 - look
-            tag = int(idx_tags_all[tp]); tp += 1
+            if pt < 0 or pt >= t:
+                raise ValueError("Out-of-bounds Strip-84 triangle lookback")
+            if tp >= n_tags:
+                raise ValueError("Truncated Strip-84 idx_tags")
+            tag = int(tags_c[tp]); tp += 1
             if tag == 0:
                 tip = hwm; hwm += 1
             elif tag < 254:
                 tip = hwm - tag
             else:
-                tip = hwm - int(idx_esc_all[ep]); ep += 1
+                if ep >= n_esc:
+                    raise ValueError("Truncated Strip-84 idx_esc")
+                esc_d = int(esc_c[ep]); ep += 1
+                if esc_d <= 0 or esc_d > hwm:
+                    raise ValueError("Invalid Strip-84 escape delta")
+                tip = hwm - esc_d
+            if tip < 0 or tip >= hwm or (max_vs > 0 and tip >= max_vs):
+                raise ValueError("Out-of-bounds Strip-84 tip vertex")
             out_tris[t, 0] = out_tris[pt, (e + 1) % 3]
             out_tris[t, 1] = out_tris[pt, e]
             out_tris[t, 2] = tip
@@ -1064,18 +1101,22 @@ def decode_rans_arm(
     """Zero-PyTorch decoder for `RANS_ARM_BLOB` (`C99` fast path + 100% identical pure-Python fallback)."""
     import struct
 
+    if offset < 0 or C <= 0 or H <= 0 or W <= 0:
+        raise ValueError(f"Invalid RANS_ARM arguments: offset={offset}, shape=({C},{H},{W})")
     mv = memoryview(buf)[offset:]
     if len(mv) < 47 or mv[0] != _RANS_MAGIC:
         raise ValueError(f"Invalid RANS_ARM magic at offset {offset}: {mv[0] if len(mv) else None}")
 
     rans_bytes, n_esc = struct.unpack_from("<II", mv, 35)
     blob_len = 43 + int(rans_bytes) + int(n_esc) * 2
-    if blob_len > len(mv):
+    if int(rans_bytes) < 4 or blob_len > len(mv):
         raise ValueError("Truncated RANS_ARM stream")
 
     has_coarse = coarse_chw is not None and coarse_chw.size > 0
     if has_coarse:
         cf_c = np.ascontiguousarray(coarse_chw, dtype=np.int16)
+        if cf_c.ndim != 3 or cf_c.shape[1:] != (H, W):
+            raise ValueError(f"Invalid RANS_ARM coarse shape: {cf_c.shape} vs (*, {H}, {W})")
         c_coarse = int(cf_c.shape[0])
     else:
         cf_c = None
@@ -1095,7 +1136,7 @@ def decode_rans_arm(
             out_q.ctypes.data_as(P_I16),
         ))
         if rc <= 0:
-            raise RuntimeError(f"oegproc_rans_arm_decode failed with code {rc}")
+            raise ValueError(f"oegproc_rans_arm_decode failed with code {rc}")
         return out_q, offset + rc
 
     # 100% Bit-Exact Pure-Python Fallback Decoder
@@ -1110,10 +1151,14 @@ def decode_rans_arm(
     acc_h = 0
     for k in range(8):
         f = freq_h[k]
+        if f == 0 or acc_h + f > 4096:
+            raise ValueError("Corrupted RANS_ARM block-entropy frequency table")
         start_h[k] = acc_h
         for j in range(f):
             lut_h[acc_h + j] = k
         acc_h += f
+    if acc_h != 4096:
+        raise ValueError("RANS_ARM block-entropy frequencies do not sum to 4096")
 
     ptr = 43
     ptr_end = 43 + int(rans_bytes)
@@ -1175,6 +1220,8 @@ def decode_rans_arm(
                     if s < _RANS_ESC:
                         zz = s
                     else:
+                        if esc_idx >= int(n_esc):
+                            raise ValueError("RANS_ARM escape buffer underflow")
                         (zz,) = struct.unpack_from("<H", mv, esc_off + esc_idx * 2)
                         esc_idx += 1
                     r = (zz >> 1) if ((zz & 1) == 0) else -((zz + 1) >> 1)
@@ -1231,9 +1278,13 @@ def unpack_sparse_int_grid_fast(
     use_c: bool = True,
 ) -> Tuple[np.ndarray, int]:
     """Bit-exact C99 fast path (`oegproc_unpack_sparse_int_grid_i16`) + Python fallback for sparse 8x8 bitplanes."""
+    if offset < 0 or len(buf) - offset < 6:
+        raise ValueError("Truncated sparse_int_grid header")
     mv = memoryview(buf)[offset:]
     C, H, W = np.frombuffer(mv, dtype="<u2", count=3, offset=0)
     C, H, W = int(C), int(H), int(W)
+    if C <= 0 or H <= 0 or W <= 0 or (H % 8 != 0) or (W % 8 != 0):
+        raise ValueError(f"Invalid sparse_int_grid shape: ({C}, {H}, {W})")
     lib = get_c_kernel(use_c=use_c)
     if lib is not None and hasattr(lib, "oegproc_unpack_sparse_int_grid_i16"):
         out = np.empty((C, H, W), dtype=np.int16)
@@ -1245,11 +1296,15 @@ def unpack_sparse_int_grid_fast(
             int(pred_mode),
             out.ctypes.data_as(P_I16),
         ))
-        if consumed > 0:
-            return out, offset + consumed
+        if consumed <= 0:
+            raise ValueError(f"oegproc_unpack_sparse_int_grid_i16 failed with code {consumed}")
+        return out, offset + consumed
 
     from .bitstream import unpack_sparse_int_grid
-    dq, end_p = unpack_sparse_int_grid(buf, offset)
+    try:
+        dq, end_p = unpack_sparse_int_grid(buf, offset)
+    except Exception as exc:
+        raise ValueError(f"Malformed sparse_int_grid stream: {exc}") from exc
     if pred_mode == 1:
         q = dq.astype(np.int32)
         np.cumsum(q, axis=2, out=q)
@@ -1269,6 +1324,8 @@ def unpack_coo_delta_fast(
     use_c: bool = True,
 ) -> np.ndarray:
     """Bit-exact C99 fast path (`oegproc_unpack_coo_delta_i16`) + Python fallback for `ARM_GRID_SPARSE_COO_ZSTD`."""
+    if len(raw_coo) < 4 or C <= 0 or H <= 0 or W <= 0:
+        raise ValueError("Invalid COO delta arguments or truncated header")
     lib = get_c_kernel(use_c=use_c)
     if lib is not None and hasattr(lib, "oegproc_unpack_coo_delta_i16"):
         out = np.empty((C, H, W), dtype=np.int16)
@@ -1276,19 +1333,23 @@ def unpack_coo_delta_fast(
         rc = int(lib.oegproc_unpack_coo_delta_i16(
             arr.ctypes.data_as(P_U8), len(raw_coo), int(C), int(H), int(W), out.ctypes.data_as(P_I16)
         ))
-        if rc == 0:
-            return out
+        if rc != 0:
+            raise ValueError(f"oegproc_unpack_coo_delta_i16 failed with code {rc}")
+        return out
 
     import struct
     (n_pts,) = struct.unpack_from("<I", raw_coo, 0)
-    out = np.zeros((C, H * W), dtype=np.int16)
     n_pts = int(n_pts)
+    if 4 + n_pts * (4 + C) > len(raw_coo):
+        raise ValueError("Truncated COO delta payload")
+    out = np.zeros((C, H * W), dtype=np.int16)
     if n_pts > 0:
         b4 = np.frombuffer(raw_coo, dtype=np.uint8, count=4 * n_pts, offset=4).reshape(4, n_pts)
         d_u32 = np.ascontiguousarray(b4.T).view("<u4").ravel()
-        lin_idx = np.cumsum(d_u32, dtype=np.uint64).astype(np.intp)
+        lin_idx = np.cumsum(d_u32, dtype=np.uint64)
+        valid = lin_idx < np.uint64(H * W)
         vals = np.frombuffer(raw_coo, dtype=np.int8, count=C * n_pts, offset=4 + 4 * n_pts).reshape(C, n_pts)
-        out[:, lin_idx] = vals.astype(np.int16)
+        out[:, lin_idx[valid].astype(np.intp)] = vals[:, valid].astype(np.int16)
     return out.reshape(C, H, W)
 
 _BC7_W4_NP = np.array([0, 4, 9, 13, 17, 21, 26, 30, 34, 38, 43, 47, 51, 55, 60, 64], dtype=np.int32)
@@ -1344,15 +1405,20 @@ def encode_bc7_mode6(img_hwc: np.ndarray, use_c: bool = True) -> np.ndarray:
 
 def decode_bc7_mode6(bc7_u8: np.ndarray, W: int, H: int, channels: int = 3, use_c: bool = True) -> np.ndarray:
     """Decodes hardware `BC7 Mode 6` bytes back to `float32 [H, W, 3 or 4]`."""
+    if W <= 0 or H <= 0 or channels not in (3, 4):
+        raise ValueError(f"Invalid BC7 decode shape: W={W}, H={H}, channels={channels}")
+    by_cnt, bx_cnt = (H + 3) // 4, (W + 3) // 4
+    need_bytes = by_cnt * bx_cnt * 16
     raw = np.ascontiguousarray(bc7_u8, dtype=np.uint8)
+    if raw.size < need_bytes:
+        raise ValueError(f"Truncated BC7 buffer: have {raw.size}B, need {need_bytes}B")
     out = np.empty((H, W, channels), dtype=np.float32)
     lib = get_c_kernel(use_c=use_c)
     if lib is not None and hasattr(lib, "oegproc_decode_bc7_mode6_rgba"):
         lib.oegproc_decode_bc7_mode6_rgba(raw.ctypes.data_as(P_U8), int(W), int(H), int(channels), out.ctypes.data_as(P_F32))
         return out
 
-    by_cnt, bx_cnt = (H + 3) // 4, (W + 3) // 4
-    u64 = np.frombuffer(raw.tobytes(), dtype="<u8").reshape(-1, 2)
+    u64 = np.frombuffer(raw.ravel()[:need_bytes].tobytes(), dtype="<u8").reshape(-1, 2)
     lo, hi = u64[:, 0], u64[:, 1]
     p0 = ((lo >> np.uint64(63)) & np.uint64(1)).astype(np.int32)
     p1 = (hi & np.uint64(1)).astype(np.int32)
@@ -1406,15 +1472,20 @@ def encode_bc5_rg(rg_hwc: np.ndarray, use_c: bool = True) -> np.ndarray:
 
 def decode_bc5_rg(bc5_u8: np.ndarray, W: int, H: int, use_c: bool = True) -> np.ndarray:
     """Decodes hardware `BC5 UNORM` bytes back to `float32 [H, W, 2]`."""
+    if W <= 0 or H <= 0:
+        raise ValueError(f"Invalid BC5 decode shape: W={W}, H={H}")
+    by_cnt, bx_cnt = (H + 3) // 4, (W + 3) // 4
+    need_bytes = by_cnt * bx_cnt * 16
     raw = np.ascontiguousarray(bc5_u8, dtype=np.uint8)
+    if raw.size < need_bytes:
+        raise ValueError(f"Truncated BC5 buffer: have {raw.size}B, need {need_bytes}B")
     out = np.empty((H, W, 2), dtype=np.float32)
     lib = get_c_kernel(use_c=use_c)
     if lib is not None and hasattr(lib, "oegproc_decode_bc5_rg"):
         lib.oegproc_decode_bc5_rg(raw.ctypes.data_as(P_U8), int(W), int(H), out.ctypes.data_as(P_F32))
         return out
 
-    by_cnt, bx_cnt = (H + 3) // 4, (W + 3) // 4
-    blks = raw.reshape(-1, 16)
+    blks = raw.ravel()[:need_bytes].reshape(-1, 16)
     rec = np.empty((blks.shape[0], 16, 2), dtype=np.float32)
     for ch in range(2):
         sub = blks[:, ch * 8:(ch + 1) * 8]
@@ -1564,6 +1635,8 @@ def decode_rans_arm_batch(
 
 def bilerp_2d_fast(src_hw: np.ndarray, dst_H: int, dst_W: int, wrap_tiling: bool = False, use_c: bool = True) -> np.ndarray:
     """Multi-threaded C99 `pthread` 2D float32 bilinear upsampler matching pixel-center `cv2.INTER_LINEAR`."""
+    if dst_H <= 0 or dst_W <= 0:
+        raise ValueError(f"Invalid bilerp_2d_fast target shape: ({dst_H}, {dst_W})")
     s_c = np.ascontiguousarray(src_hw, dtype=np.float32)
     sH, sW = s_c.shape
     if (sH, sW) == (dst_H, dst_W):
@@ -1575,7 +1648,32 @@ def bilerp_2d_fast(src_hw: np.ndarray, dst_H: int, dst_W: int, wrap_tiling: bool
             s_c.ctypes.data_as(P_F32), int(sH), int(sW), int(dst_H), int(dst_W), 1 if wrap_tiling else 0, out.ctypes.data_as(P_F32)
         )
         return out
-    return _bilerp_pixel_center_py(s_c[None], dst_H, dst_W, wrap_tiling=wrap_tiling)[..., 0]
+
+    def _coord_lut(full_dim: int, grid_dim: int):
+        scale = np.float32(float(grid_dim) / float(full_dim))
+        c = np.arange(full_dim, dtype=np.float32)
+        s = (c + np.float32(0.5)) * scale - np.float32(0.5)
+        if wrap_tiling:
+            sf = np.floor(s)
+            w = (s - sf).astype(np.float32)
+            i0 = np.mod(sf.astype(np.int32), grid_dim)
+            i1 = np.where(i0 + 1 < grid_dim, i0 + 1, 0)
+        else:
+            s_cl = np.clip(s, np.float32(0.0), np.float32(grid_dim - 1))
+            i0 = np.floor(s_cl).astype(np.int32)
+            i1 = np.minimum(i0 + 1, grid_dim - 1)
+            w = (s_cl - i0.astype(np.float32)).astype(np.float32)
+        return i0, i1, w
+
+    iy0, iy1, wy = _coord_lut(dst_H, sH)
+    ix0, ix1, wx = _coord_lut(dst_W, sW)
+    wy0 = (np.float32(1.0) - wy)[:, None]
+    wy1 = wy[:, None]
+    wx0 = (np.float32(1.0) - wx)[None, :]
+    wx1 = wx[None, :]
+    top = s_c[iy0[:, None], ix0[None, :]] * wx0 + s_c[iy0[:, None], ix1[None, :]] * wx1
+    bot = s_c[iy1[:, None], ix0[None, :]] * wx0 + s_c[iy1[:, None], ix1[None, :]] * wx1
+    return (top * wy0 + bot * wy1).astype(np.float32)
 
 def _py_g554_tokenize(v: int):
     if v == 0:
@@ -1730,9 +1828,13 @@ def encode_geom554_rans(arr_i32: np.ndarray, use_c: bool = True) -> Optional[byt
 
 def decode_geom554_rans(buf: bytes, offset: int = 0, expected_count: int = -1, use_c: bool = True) -> Tuple[np.ndarray, int]:
     import struct
+    if offset < 0 or len(buf) - offset < 16:
+        raise ValueError(f"Truncated GEOM554 rANS header at offset {offset}")
     magic, count, rlen, elen = struct.unpack_from("<IIII", buf, offset)
     if magic != 0x34353547:
         raise ValueError(f"Invalid GEOM554 rANS magic: {magic:#x}")
+    if count > 67108864:
+        raise ValueError(f"GEOM554 rANS count exceeds limit: {count}")
     if expected_count >= 0 and count != expected_count:
         raise ValueError(f"Count mismatch: {count} != {expected_count}")
     if count == 0:
@@ -1750,10 +1852,14 @@ def decode_geom554_rans(buf: bytes, offset: int = 0, expected_count: int = -1, u
         ))
         if rc > 0:
             return out, offset + rc
-        raise RuntimeError(f"oegproc_geom554_rans_decode_i32 failed with code {rc}")
+        raise ValueError(f"oegproc_geom554_rans_decode_i32 failed with code {rc}")
 
     pos = offset + 16
+    if pos >= len(buf):
+        raise ValueError("Truncated GEOM554 rANS active_ctx_mask")
     act_mask = buf[pos]
+    if act_mask == 0:
+        raise ValueError("Empty GEOM554 rANS active_ctx_mask")
     pos += 1
     freq = [[0] * 32 for _ in range(8)]
     cdf = [[0] * 32 for _ in range(8)]
@@ -1761,23 +1867,33 @@ def decode_geom554_rans(buf: bytes, offset: int = 0, expected_count: int = -1, u
     for c in range(8):
         if not (act_mask & (1 << c)):
             continue
+        if pos + 4 > len(buf):
+            raise ValueError("Truncated GEOM554 rANS smask")
         (smask,) = struct.unpack_from("<I", buf, pos)
         pos += 4
         last_s = -1
         for s in range(32):
             if smask & (1 << s):
                 last_s = s
+        if last_s < 0:
+            raise ValueError("Empty GEOM554 rANS symbol mask")
         sum_f = 0
         for s in range(last_s):
             if smask & (1 << s):
+                if pos >= len(buf):
+                    raise ValueError("Truncated GEOM554 rANS frequency varint")
                 b0 = buf[pos]
                 pos += 1
                 fv = b0 & 0x7F
                 if b0 & 0x80:
+                    if pos >= len(buf):
+                        raise ValueError("Truncated GEOM554 rANS frequency varint high byte")
                     fv |= buf[pos] << 7
                     pos += 1
                 freq[c][s] = fv
                 sum_f += fv
+        if sum_f >= 4096:
+            raise ValueError("Corrupted GEOM554 rANS frequency table (>= 4096)")
         freq[c][last_s] = 4096 - sum_f
         acc = 0
         for s in range(32):
@@ -1791,6 +1907,8 @@ def decode_geom554_rans(buf: bytes, offset: int = 0, expected_count: int = -1, u
     r_end = r_start + rlen
     e_ptr = r_end
     e_end = e_ptr + elen
+    if rlen < 16 or e_end > len(buf):
+        raise ValueError("Truncated GEOM554 rANS payload/escape stream")
     st = list(struct.unpack_from("<IIII", buf, r_start))
     r_ptr = r_start + 16
     RANS_L = 1 << 23
@@ -1801,10 +1919,14 @@ def decode_geom554_rans(buf: bytes, offset: int = 0, expected_count: int = -1, u
     for i in range(count):
         lane = i & 3
         c = min(7, (p1 * 2 + p2 + 1) // 3)
+        if not (act_mask & (1 << c)):
+            raise ValueError("Corrupted GEOM554 rANS context transition into inactive context")
         x = st[lane]
         slot = x & 4095
         tok = sym_lut[c][slot]
         f = freq[c][tok]
+        if f == 0:
+            raise ValueError("Corrupted GEOM554 rANS zero-frequency symbol")
         clo = cdf[c][tok]
         x = f * (x >> 12) + slot - clo
         while x < RANS_L and r_ptr < r_end:
@@ -1820,6 +1942,8 @@ def decode_geom554_rans(buf: bytes, offset: int = 0, expected_count: int = -1, u
                 bit_acc |= buf[e_ptr] << bit_cnt
                 e_ptr += 1
                 bit_cnt += 8
+            if bit_cnt < 1:
+                raise ValueError("Truncated GEOM554 rANS sign bit stream")
             sgn = bit_acc & 1
             bit_acc >>= 1
             bit_cnt -= 1
@@ -1831,6 +1955,8 @@ def decode_geom554_rans(buf: bytes, offset: int = 0, expected_count: int = -1, u
                 bit_acc |= buf[e_ptr] << bit_cnt
                 e_ptr += 1
                 bit_cnt += 8
+            if bit_cnt < nb:
+                raise ValueError("Truncated GEOM554 rANS Exp-Golomb escape bit stream")
             eb = bit_acc & ((1 << nb) - 1)
             bit_acc >>= nb
             bit_cnt -= nb
@@ -1999,10 +2125,19 @@ def decode_multipara_masked(dq: np.ndarray, V: int, tris: np.ndarray, same_ref: 
     if dq_c.ndim == 1:
         dq_c = dq_c[:, None]
     D = dq_c.shape[1]
+    if V < 0:
+        raise ValueError(f"Invalid vertex count V={V}")
     if V == 0:
         return np.zeros((0, D), dtype=np.int32)
     t_c = np.ascontiguousarray(tris, dtype=np.int32).reshape(-1, 3)
     sr_c = np.ascontiguousarray(same_ref, dtype=np.int32).ravel()
+    if len(sr_c) < V:
+        raise ValueError(f"Truncated same_ref mask: {len(sr_c)} < {V}")
+    v_idx = np.arange(V, dtype=np.int32)
+    is_masked = (v_idx > 0) & (sr_c[:V] >= 0) & (sr_c[:V] < v_idx)
+    need_rows = int(V - int(is_masked.sum()))
+    if len(dq_c) < need_rows:
+        raise ValueError(f"Truncated multipara_masked dq: {len(dq_c)} < {need_rows}")
     T = len(t_c)
     lib = get_c_kernel(use_c=use_c)
     if lib is not None and hasattr(lib, "oegproc_decode_multipara_masked_nd"):
@@ -2039,6 +2174,8 @@ def encode_para_masked(q: np.ndarray, tris: np.ndarray, same_ref: np.ndarray, us
         return np.zeros((0, D), dtype=np.int32)
     t_c = np.ascontiguousarray(tris, dtype=np.int32).reshape(-1, 3)
     sr_c = np.ascontiguousarray(same_ref, dtype=np.int32).ravel()
+    if len(sr_c) < V:
+        raise ValueError(f"Truncated same_ref mask: {len(sr_c)} < {V}")
     T = len(t_c)
     lib = get_c_kernel(use_c=use_c)
     if lib is not None and hasattr(lib, "oegproc_encode_para_masked_nd"):
@@ -2051,7 +2188,7 @@ def encode_para_masked(q: np.ndarray, tris: np.ndarray, same_ref: np.ndarray, us
             out.ctypes.data_as(P_I32),
         ))
         return out[:n_emit].copy()
-    mode, pa, pb, pc = _py_build_para_schedule(V, t_c)
+    mode, pa, pb, pc = _py_build_schedule(V, t_c)
     rows = [q_c[0].copy()]
     for v in range(1, V):
         rf = int(sr_c[v])
@@ -2073,10 +2210,19 @@ def decode_para_masked(dq: np.ndarray, V: int, tris: np.ndarray, same_ref: np.nd
     if dq_c.ndim == 1:
         dq_c = dq_c[:, None]
     D = dq_c.shape[1]
+    if V < 0:
+        raise ValueError(f"Invalid vertex count V={V}")
     if V == 0:
         return np.zeros((0, D), dtype=np.int32)
     t_c = np.ascontiguousarray(tris, dtype=np.int32).reshape(-1, 3)
     sr_c = np.ascontiguousarray(same_ref, dtype=np.int32).ravel()
+    if len(sr_c) < V:
+        raise ValueError(f"Truncated same_ref mask: {len(sr_c)} < {V}")
+    v_idx = np.arange(V, dtype=np.int32)
+    is_masked = (v_idx > 0) & (sr_c[:V] >= 0) & (sr_c[:V] < v_idx)
+    need_rows = int(V - int(is_masked.sum()))
+    if len(dq_c) < need_rows:
+        raise ValueError(f"Truncated para_masked dq: {len(dq_c)} < {need_rows}")
     T = len(t_c)
     lib = get_c_kernel(use_c=use_c)
     if lib is not None and hasattr(lib, "oegproc_decode_para_masked_nd"):
@@ -2089,7 +2235,7 @@ def decode_para_masked(dq: np.ndarray, V: int, tris: np.ndarray, same_ref: np.nd
             out.ctypes.data_as(P_I32),
         )
         return out
-    mode, pa, pb, pc = _py_build_para_schedule(V, t_c)
+    mode, pa, pb, pc = _py_build_schedule(V, t_c)
     out = np.empty((V, D), dtype=np.int32)
     out[0] = dq_c[0]
     p = 1

@@ -4,10 +4,10 @@
 
 ## 一、 全阶段进度总账本（实时同步）
 
-* `[x]` **Step 1**：单盘全内聚工作区 `E:\oegproc_v4`、唯一自包含 `.venv`、5 类只读锁定数据集 `datasets/` 与输出仓 `artifacts/` 统合落成
+* `[x]` **Step 1**：单盘全内聚工作区 `E:\oegproc_v4`、唯一自包含 `.venv`、5 类只读锁定数据集 `datasets/` 与输出仓 `artifacts/` 统合落成（证书：`artifacts/gate_reports/step1_certificate.json`）
 * `[x]` **Step 2（核心代码）**：提纯重编零警告 C99 `oegproc_kernel.dll`、`GEOM554` 三维几何编解码、`gltf_io` 与 $O(2)$ 跨缝拓扑层迁入
-* `[ ]` **Step 2.5（当前待执行）**：回炉补齐 `Step 1 ~ Step 2` 五维工业级测试套件（含 500 轮 C99 崩溃隔离 Fuzzing、Khronos 多层级三维几何真值误差、$O(2)$ 3D 向量场跨缝传输定理）并签发 `step2_certificate.json`
-* `[ ]` **Step 3**：原字节迁入封存 `judge_v3.py`（`56,861 B`）、补充盲区诊断器 `diagnostics.py` 及三项毒丸反向投毒校准套件，签发 `step3_certificate.json`
+* `[x]` **Step 2.5（五维测试加固与排雷闭环）**：回炉补齐 `Step 1 ~ Step 2` 五维工业级测试套件（修复 6 处 C99 边界/Python 回退与折叠镜像接缝隐患，通过 550+ 轮 C99 崩溃隔离 Fuzzing、5 场景三维几何真值计量与 $O(2)$ 3D 向量场跨缝传输定理，签发 `artifacts/gate_reports/step2_certificate.json`）
+* `[ ]` **Step 3（当前待执行）**：原字节迁入封存 `judge_v3.py`（`56,861 B`）、补充盲区诊断器 `diagnostics.py` 及三项毒丸反向投毒校准套件，签发 `step3_certificate.json`
 * `[ ]` **Step 4**：固化独立 WebGPU `bc7_bc5_multimode_tail.wgsl` 真卡硅片全模式测试与零泄漏 `MatSynth` 数据层（含解析凸半球法线散度与 4,445 切片实扫），签发 `step4_certificate.json`
 * `[ ]` **Step 5**：全量静态防作弊门禁 `verify_guardrails.py`、异地无 `PYTHONPATH` 裸跑隔离验收与 `v4.0-clean-foundation` 基建总封板，签发 `step5_certificate.json`
 * `[ ]` **Step 6（`Gate 0`）**：全新 Codex 会话提交 `docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md` 算子、真实共享先验与 `0.08 ~ 0.25 bpp` 自由度预算契约源码前会审
@@ -18,7 +18,7 @@
 
 Git 追踪树仅允许以下路径（`.venv/`、`datasets/`、`artifacts/` 由 `.gitignore` 本地隔离）：
 
-* 根配置与四层文档：`.editorconfig`, `.gitattributes`, `.gitignore`, `pyproject.toml`, `CMakeLists.txt`, `README.md`, `AGENTS.md`, `docs/ARCHITECTURE_AND_ABI_CONTRACT.md`, `docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md`（以及进入 `Step 6` 后的 `docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md`）
+* 根配置与权威文档：`.editorconfig`, `.gitattributes`, `.gitignore`, `pyproject.toml`, `CMakeLists.txt`, `README.md`, `AGENTS.md`, `docs/MASTER_EXECUTION_PLAN.md`, `docs/ARCHITECTURE_AND_ABI_CONTRACT.md`, `docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md`（以及进入 `Step 6` 后的 `docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md`）
 * C99 与着色器/探针：`csrc/oegproc_kernel.h`, `csrc/oegproc_kernel.c`, `runtime_wgsl/bc7_bc5_multimode_tail.wgsl`, `probes/bc_roundtrip_harness.js`, `probes/run_webgpu_bc_probe.mjs`
 * 冻结基准清单：`benchmarks/v4_sources.json`, `benchmarks/v4_inputs.json`, `benchmarks/bc_tail_hardware_baseline.json`
 * 核心 Python 包：`src/oegproc/{__init__.py, paths.py, bitstream.py, c_backend.py, oegproc_kernel.dll, gltf_io.py}`, `src/oegproc/geometry/{__init__.py, compiler.py, decoder.py}`, `src/oegproc/uv/{__init__.py, partition.py, seam_surface.py}`, `src/oegproc/data/{__init__.py, blacklist.py, matsynth_loader.py, v4_fixtures.py}`, `src/oegproc/bc_tail/{__init__.py, webgpu_bc.py}`, `src/oegproc/judge/{__init__.py, judge_v3.py, diagnostics.py}`, `src/oegproc/prior/*`, `src/oegproc/codec/*`

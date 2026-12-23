@@ -18,6 +18,7 @@ E:\oegproc_v4\
 ├── artifacts\                  # 唯一可写产出区 (gate_reports / prior_checkpoints / static_bundles / scene_paks / tmp_probes)
 ├── AGENTS.md                   # [必读 L0 宪章] 核心目标、8 条工程死线与 AI Agent 十大行为禁令
 ├── docs\
+│   ├── MASTER_EXECUTION_PLAN.md              # [总控蓝图] 单盘全内聚工程架构、AI Agent 治理与五维测试执行总案
 │   ├── ARCHITECTURE_AND_ABI_CONTRACT.md      # [L1 技术契约] 双账本容器、WebGPU 288->12x144 BC 页合成与裁判规格
 │   └── STAGE_EXECUTION_AND_TEST_RUNBOOK.md   # [L2 执行手册] Step 1~8 闯关步骤、白名单与五维测试验收矩阵
 ├── csrc\                       # 纯净零依赖 ANSI C99 高性能几何/熵编解码内核

@@ -711,27 +711,48 @@ def decode_geometry_pak(pak_bytes: bytes, use_c: bool = True) -> dict:
     """
     Standalone Stage 5 decoder: takes raw bytes of an `OP5PAK01` geometry/scene-graph chunk
     (`GEOM551..GEOM553` or `GEOM554`) and reconstructs all scene nodes and all 3D meshes.
+    Raises `ValueError` on any truncated or corrupted container/substream.
     """
     t0 = time.time()
-    if pak_bytes[:8] != b"OP5PAK01":
-        raise ValueError(f"Expected OP5PAK01 magic, got {pak_bytes[:8]!r}")
-    (n_chunks,) = struct.unpack_from("<I", pak_bytes, 8)
+    raw_pak = bytes(pak_bytes)
+    if len(raw_pak) < 12 or raw_pak[:8] != b"OP5PAK01":
+        raise ValueError(f"Expected OP5PAK01 magic, got {raw_pak[:8]!r}")
+    (n_chunks,) = struct.unpack_from("<I", raw_pak, 8)
+    if n_chunks <= 0 or n_chunks > 64:
+        raise ValueError(f"Invalid OP5PAK01 chunk count: {n_chunks}")
     pos = 12
     cmap = {}
     for _ in range(n_chunks):
-        tag = pak_bytes[pos:pos + 4].decode("ascii")
-        (clen,) = struct.unpack_from("<I", pak_bytes, pos + 4)
+        if pos + 8 > len(raw_pak):
+            raise ValueError("Truncated OP5PAK01 chunk header")
+        try:
+            tag = raw_pak[pos:pos + 4].decode("ascii")
+        except UnicodeDecodeError as exc:
+            raise ValueError("Non-ASCII OP5PAK01 chunk tag") from exc
+        (clen,) = struct.unpack_from("<I", raw_pak, pos + 4)
         pos += 8
-        cmap[tag] = pak_bytes[pos:pos + clen]
+        if pos + clen > len(raw_pak):
+            raise ValueError(f"Truncated OP5PAK01 chunk {tag!r}: need {clen}B at {pos}, have {len(raw_pak)}B")
+        cmap[tag] = raw_pak[pos:pos + clen]
         pos += clen
 
-    dctx = zstd.ZstdDecompressor()
-    scene = decode_op5n_scene_graph(cmap["OP5N"])
+    if "OP5N" not in cmap or "META" not in cmap:
+        raise ValueError("Missing mandatory OP5N or META chunk in OP5PAK01")
 
-    b_meta = dctx.decompress(cmap["META"])
-    (first_u32,) = struct.unpack_from("<I", b_meta, 0)
-    if int(first_u32) == GEOM554_META_MAGIC:
-        return _decode_geometry_pak_geom554(cmap, scene, b_meta, use_c=use_c, t0=t0)
+    try:
+        dctx = zstd.ZstdDecompressor()
+        scene = decode_op5n_scene_graph(cmap["OP5N"])
+
+        b_meta = dctx.decompress(cmap["META"], max_output_size=64 * 1024 * 1024)
+        if len(b_meta) < 4:
+            raise ValueError("Truncated META payload")
+        (first_u32,) = struct.unpack_from("<I", b_meta, 0)
+        if int(first_u32) == GEOM554_META_MAGIC:
+            return _decode_geometry_pak_geom554(cmap, scene, b_meta, use_c=use_c, t0=t0)
+    except ValueError:
+        raise
+    except Exception as exc:
+        raise ValueError(f"Malformed OP5PAK01/GEOM554 geometry stream: {exc}") from exc
 
     n_meshes, n_subs = struct.unpack_from("<II", b_meta, 0)
     mp = 8

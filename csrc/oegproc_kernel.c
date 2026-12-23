@@ -203,8 +203,11 @@ OEGPROC_API void oegproc_encode_strip84(
     free(emitted_old);
 }
 
-OEGPROC_API void oegproc_decode_strip84(
+OEGPROC_API int32_t oegproc_decode_strip84(
     int32_t T,
+    int32_t n_tags,
+    int32_t n_esc,
+    int32_t max_vs,
     const uint8_t* opcodes,
     const uint8_t* idx_tags,
     const int32_t* idx_esc,
@@ -212,15 +215,29 @@ OEGPROC_API void oegproc_decode_strip84(
     int32_t* inout_ep,
     int32_t* out_tris
 ) {
+    if (T < 0 || !inout_tp || !inout_ep) return -1;
+    if (T == 0) return 0;
+    if (!opcodes || !idx_tags || !out_tris || n_tags < 0 || n_esc < 0) return -1;
+
     int32_t hwm = 0;
     int32_t tp = *inout_tp;
     int32_t ep = *inout_ep;
+    if (tp < 0 || ep < 0) return -1;
 
     #define OEG_READ_V(dst) do { \
+        if (tp >= n_tags) return -2; \
         uint8_t tag = idx_tags[tp++]; \
-        if (tag == 0) { (dst) = hwm++; } \
-        else if (tag < 254) { (dst) = hwm - (int32_t)tag; } \
-        else { (dst) = hwm - idx_esc[ep++]; } \
+        int32_t v_val; \
+        if (tag == 0) { v_val = hwm++; } \
+        else if (tag < 254) { v_val = hwm - (int32_t)tag; } \
+        else { \
+            if (!idx_esc || ep >= n_esc) return -3; \
+            int32_t esc_d = idx_esc[ep++]; \
+            if (esc_d <= 0 || esc_d > hwm) return -4; \
+            v_val = hwm - esc_d; \
+        } \
+        if (v_val < 0 || v_val >= hwm || (max_vs > 0 && v_val >= max_vs)) return -4; \
+        (dst) = v_val; \
     } while(0)
 
     for (int32_t t = 0; t < T; ++t) {
@@ -237,6 +254,7 @@ OEGPROC_API void oegproc_decode_strip84(
             int32_t look = ((int32_t)op - 1) / 3;
             int32_t e = ((int32_t)op - 1) % 3;
             int32_t pt = t - 1 - look;
+            if (pt < 0 || pt >= t) return -5;
             int32_t tip;
             OEG_READ_V(tip);
             out_tris[t * 3] = out_tris[pt * 3 + ((e + 1) % 3)];
@@ -248,6 +266,7 @@ OEGPROC_API void oegproc_decode_strip84(
 
     *inout_tp = tp;
     *inout_ep = ep;
+    return 0;
 }
 
 OEGPROC_API void oegproc_build_para_schedule(
@@ -285,13 +304,13 @@ OEGPROC_API void oegproc_build_para_schedule(
             if (v >= 0 && v < V && !assigned[v]) {
                 int32_t a = vs[(c + 1) % 3];
                 int32_t b = vs[(c + 2) % 3];
-                if (a < v && b < v && a != b) {
+                if (a >= 0 && a < v && b >= 0 && b < v && a != b) {
                     uint64_t k_rev = ((uint64_t)(uint32_t)b << 32) | (uint32_t)a;
                     uint32_t slot = (uint32_t)((k_rev * 11400714819323198485ULL) >> 32) & mask;
                     int32_t found_opp = -1;
                     while (keys[slot] != ~0ULL) {
                         if (keys[slot] == k_rev) {
-                            if (vals[slot] < v) found_opp = vals[slot];
+                            if (vals[slot] >= 0 && vals[slot] < v) found_opp = vals[slot];
                             break;
                         }
                         slot = (slot + 1) & mask;
@@ -306,10 +325,10 @@ OEGPROC_API void oegproc_build_para_schedule(
                         out_pa[v] = a;
                         out_pb[v] = b;
                     }
-                } else if (a < v) {
+                } else if (a >= 0 && a < v) {
                     out_mode[v] = 1;
                     out_pa[v] = a;
-                } else if (b < v) {
+                } else if (b >= 0 && b < v) {
                     out_mode[v] = 1;
                     out_pa[v] = b;
                 }
@@ -320,7 +339,7 @@ OEGPROC_API void oegproc_build_para_schedule(
         int32_t ew[3] = {i1, i2, i0};
         int32_t eo[3] = {i2, i0, i1};
         for (int e = 0; e < 3; ++e) {
-            if (eu[e] == ew[e]) continue;
+            if (eu[e] == ew[e] || eu[e] < 0 || ew[e] < 0 || eo[e] < 0) continue;
             uint64_t k = ((uint64_t)(uint32_t)eu[e] << 32) | (uint32_t)ew[e];
             uint32_t slot = (uint32_t)((k * 11400714819323198485ULL) >> 32) & mask;
             while (keys[slot] != ~0ULL && keys[slot] != k) slot = (slot + 1) & mask;
@@ -841,14 +860,15 @@ OEGPROC_API int32_t oegproc_rans_arm_decode(
     int32_t expected_W,
     int16_t* out_q_chw
 ) {
-    if (!in_buf || in_len < 47 || in_buf[0] != (uint8_t)OEG_RANS_MAGIC) return -1;
+    if (!in_buf || !out_q_chw || in_len < 47 || in_buf[0] != (uint8_t)OEG_RANS_MAGIC) return -1;
+    if (expected_C <= 0 || expected_H <= 0 || expected_W <= 0) return -1;
     oeg_init_rans_tables();
 
     const int32_t C = (int32_t)in_buf[1];
     const int32_t H = (int32_t)oeg_get_u16_le(in_buf + 2);
     const int32_t W = (int32_t)oeg_get_u16_le(in_buf + 4);
     const uint8_t flags = in_buf[6];
-    if (C != expected_C || H != expected_H || W != expected_W) return -2;
+    if (C <= 0 || H <= 0 || W <= 0 || C != expected_C || H != expected_H || W != expected_W) return -2;
 
     int32_t w_q8[6];
     for (int k = 0; k < 6; ++k) {
@@ -1216,6 +1236,7 @@ OEGPROC_API int32_t oegproc_unpack_sparse_int_grid_i16(
     const int32_t C = (int32_t)oeg_rd_u16(in_buf + 0);
     const int32_t H = (int32_t)oeg_rd_u16(in_buf + 2);
     const int32_t W = (int32_t)oeg_rd_u16(in_buf + 4);
+    if (C <= 0 || H <= 0 || W <= 0 || (H & 7) != 0 || (W & 7) != 0) return -2;
     if ((expected_C > 0 && C != expected_C) || (expected_H > 0 && H != expected_H) || (expected_W > 0 && W != expected_W)) {
         return -2;
     }
@@ -1225,17 +1246,19 @@ OEGPROC_API int32_t oegproc_unpack_sparse_int_grid_i16(
     const int32_t bh = H / 8;
     const int32_t bw = W / 8;
     const int32_t n_blks = bh * bw;
+    const uint32_t min_act_bytes = (uint32_t)((n_blks + 7) / 8);
     int32_t pos = 6;
 
     for (int32_t c = 0; c < C; ++c) {
         if (pos + 4 > in_len) return -3;
         const uint32_t act_len = oeg_rd_u32(in_buf + pos);
         pos += 4;
-        if (pos + (int64_t)act_len + 4 > in_len) return -3;
+        if (act_len < min_act_bytes || pos + (int64_t)act_len + 4 > in_len) return -3;
         const uint8_t* act_bits = in_buf + pos;
         pos += (int32_t)act_len;
         const uint32_t n_act = oeg_rd_u32(in_buf + pos);
         pos += 4;
+        if (n_act > (uint32_t)n_blks) return -3;
         if (n_act == 0) continue;
 
         if (pos + 17 > in_len) return -3;
@@ -1246,6 +1269,9 @@ OEGPROC_API int32_t oegproc_unpack_sparse_int_grid_i16(
         const uint8_t is_u16 = in_buf[pos + 16];
         pos += 17;
 
+        if ((uint64_t)n_act * 8ULL > (uint64_t)l_nz) return -3;
+        if (((uint64_t)n_nz + 7ULL) / 8ULL > (uint64_t)l_sg) return -3;
+        if (((uint64_t)n_nz + 7ULL) / 8ULL > (uint64_t)l_gt) return -3;
         if (pos + (int64_t)l_nz + (int64_t)l_sg + (int64_t)l_gt + 4 > in_len) return -3;
         const uint8_t* nz_bits = in_buf + pos; pos += (int32_t)l_nz;
         const uint8_t* sg_bits = in_buf + pos; pos += (int32_t)l_sg;
@@ -1262,6 +1288,7 @@ OEGPROC_API int32_t oegproc_unpack_sparse_int_grid_i16(
 
         for (int32_t b = 0; b < n_blks; ++b) {
             if (((act_bits[b >> 3] >> (7 - (b & 7))) & 1U) == 0) continue;
+            if (act_idx >= n_act) return -4;
             const int32_t by8 = (b / bw) * 8;
             const int32_t bx8 = (b % bw) * 8;
             const uint32_t nz_base = act_idx * 64U;
@@ -1279,6 +1306,8 @@ OEGPROC_API int32_t oegproc_unpack_sparse_int_grid_i16(
                     nz_cur++;
                     int32_t ab = 1;
                     if (gt) {
+                        const uint64_t rem_step = is_u16 ? 2ULL : 1ULL;
+                        if (((uint64_t)rem_cur + 1ULL) * rem_step > (uint64_t)l_rem) return -5;
                         uint32_t rv = is_u16 ? (uint32_t)oeg_rd_u16(rem_p + rem_cur * 2U) : (uint32_t)rem_p[rem_cur];
                         rem_cur++;
                         ab = (int32_t)rv + 2;
@@ -2488,6 +2517,7 @@ OEGPROC_API int32_t oegproc_geom554_rans_decode_i32(
     memcpy(hdr, in_buf, 16);
     if (hdr[0] != OEG_G554_MAGIC) return -2;
     int32_t count = (int32_t)hdr[1];
+    if (count < 0 || count > 67108864) return -3;
     if (expected_count >= 0 && count != expected_count) return -3;
     if (count == 0) return 16;
 
@@ -2497,11 +2527,13 @@ OEGPROC_API int32_t oegproc_geom554_rans_decode_i32(
     if (pos >= (size_t)in_len) return -4;
 
     uint8_t active_ctx_mask = in_buf[pos++];
+    if (active_ctx_mask == 0) return -6;
     uint16_t freq[OEG_G554_CTX][OEG_G554_SYMS];
     uint16_t cdf[OEG_G554_CTX][OEG_G554_SYMS];
     uint8_t sym_lut[OEG_G554_CTX][OEG_G554_TOT];
     memset(freq, 0, sizeof(freq));
     memset(cdf, 0, sizeof(cdf));
+    memset(sym_lut, 0, sizeof(sym_lut));
 
     for (int c = 0; c < OEG_G554_CTX; ++c) {
         if (!(active_ctx_mask & (1U << c))) continue;
@@ -2560,11 +2592,13 @@ OEGPROC_API int32_t oegproc_geom554_rans_decode_i32(
         int lane = i & 3;
         uint8_t c = (uint8_t)(((int)p1 * 2 + (int)p2 + 1) / 3);
         if (c >= OEG_G554_CTX) c = OEG_G554_CTX - 1;
+        if (!(active_ctx_mask & (1U << c))) return -11;
 
         uint32_t x = st[lane];
         uint32_t slot = x & (OEG_G554_TOT - 1U);
         uint8_t tok = sym_lut[c][slot];
         uint32_t f = (uint32_t)freq[c][tok];
+        if (f == 0U) return -11;
         uint32_t clo = (uint32_t)cdf[c][tok];
         x = f * (x >> OEG_G554_SCALE_BITS) + slot - clo;
         while (x < OEG_G554_RANS_L && rptr < rend) {
@@ -2581,6 +2615,7 @@ OEGPROC_API int32_t oegproc_geom554_rans_decode_i32(
                 bit_acc |= ((uint64_t)(*eptr++)) << bit_cnt;
                 bit_cnt += 8;
             }
+            if (bit_cnt < 1) return -10;
             uint32_t sgn = (uint32_t)(bit_acc & 1ULL);
             bit_acc >>= 1;
             bit_cnt -= 1;
@@ -2592,6 +2627,7 @@ OEGPROC_API int32_t oegproc_geom554_rans_decode_i32(
                 bit_acc |= ((uint64_t)(*eptr++)) << bit_cnt;
                 bit_cnt += 8;
             }
+            if (bit_cnt < nb) return -10;
             uint32_t eb = (uint32_t)(bit_acc & ((1ULL << nb) - 1ULL));
             bit_acc >>= nb;
             bit_cnt -= nb;

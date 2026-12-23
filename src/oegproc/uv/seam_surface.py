@@ -36,7 +36,7 @@ def edge_samples(meshes, materials, shape, origin, side, spacing):
         if len(items) != 2:
             continue
         (fa, a, ha), (fb, b, hb) = items
-        if fa == fb or np.array_equal(a, b):
+        if fa == fb or (ha == hb and np.array_equal(a, b)):
             continue
         da, db = a[1]-a[0], b[1]-b[0]
         la, lb = np.linalg.norm(da), np.linalg.norm(db)
