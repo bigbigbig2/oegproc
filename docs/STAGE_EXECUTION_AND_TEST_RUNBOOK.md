@@ -7,8 +7,8 @@
 * `[x]` **Step 1**：单盘全内聚工作区 `E:\oegproc_v4`、唯一自包含 `.venv`、5 类只读锁定数据集 `datasets/` 与输出仓 `artifacts/` 统合落成（证书：`artifacts/gate_reports/step1_certificate.json`）
 * `[x]` **Step 2（核心代码）**：提纯重编零警告 C99 `oegproc_kernel.dll`、`GEOM554` 三维几何编解码、`gltf_io` 与 $O(2)$ 跨缝拓扑层迁入
 * `[x]` **Step 2.5（五维测试加固与排雷闭环）**：回炉补齐 `Step 1 ~ Step 2` 五维工业级测试套件（修复 6 处 C99 边界/Python 回退与折叠镜像接缝隐患，通过 550+ 轮 C99 崩溃隔离 Fuzzing、5 场景三维几何真值计量与 $O(2)$ 3D 向量场跨缝传输定理，签发 `artifacts/gate_reports/step2_certificate.json`）
-* `[ ]` **Step 3（当前待执行）**：原字节迁入封存 `judge_v3.py`（`56,861 B`）、补充盲区诊断器 `diagnostics.py` 及三项毒丸反向投毒校准套件，签发 `step3_certificate.json`
-* `[ ]` **Step 4**：固化独立 WebGPU `bc7_bc5_multimode_tail.wgsl` 真卡硅片全模式测试与零泄漏 `MatSynth` 数据层（含解析凸半球法线散度与 4,445 切片实扫），签发 `step4_certificate.json`
+* `[x]` **Step 3**：原字节迁入封存 `judge_v3.py`（`56,861 B` + OS 只读锁）、补充盲区诊断器 `diagnostics.py`（异纹素去重 `G5`、Di Zenzo 单位迹多通道 + OpenGL MikkTSpace $O(2)$ 镜像手性传输、`288×288 -> 12× 144×144` `16 px` Halo 零差值审计）及 `P0..P2 / N1..N7` + 三颗反向毒丸校准套件，签发 `artifacts/gate_reports/step3_certificate.json`
+* `[ ]` **Step 4（当前待执行）**：固化独立 WebGPU `bc7_bc5_multimode_tail.wgsl` 真卡硅片全模式测试与零泄漏 `MatSynth` 数据层（含解析凸半球法线散度与 4,445 切片实扫），签发 `step4_certificate.json`
 * `[ ]` **Step 5**：全量静态防作弊门禁 `verify_guardrails.py`、异地无 `PYTHONPATH` 裸跑隔离验收与 `v4.0-clean-foundation` 基建总封板，签发 `step5_certificate.json`
 * `[ ]` **Step 6（`Gate 0`）**：全新 Codex 会话提交 `docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md` 算子、真实共享先验与 `0.08 ~ 0.25 bpp` 自由度预算契约源码前会审
 * `[ ]` **Step 7（`Gate 1 -> Gate 2`）**：`MatSynth` 共享先验训练与高斯替换消融门禁（`Gate 1`）+ 4 张正交试金石窗口双进程黑盒与乱序宏块硬止损门禁（`Gate 2`）

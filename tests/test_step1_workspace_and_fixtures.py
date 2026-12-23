@@ -203,9 +203,16 @@ class Step1WorkspaceAndFixturesTests(unittest.TestCase):
             checked_total += 1
 
             if rel_parts[0] in ("csrc", "src"):
-                low = txt.lower()
-                for tok in banned_code_tokens:
-                    self.assertNotIn(tok, low, f"Legacy dead-code token {tok!r} leaked into {rel}!")
+                if rel == "src/oegproc/judge/judge_v3.py":
+                    # Byte-sealed Judge V3 carries historical `FG-PGLC v3.0` docstring; enforce exact SHA-256 seal!
+                    self.assertEqual(
+                        hashlib.sha256(raw).hexdigest(),
+                        "2d759fd55ead6bdb50af867b1ce1b1906a044b202320ce0b84ffe7d78df40cb3",
+                    )
+                else:
+                    low = txt.lower()
+                    for tok in banned_code_tokens:
+                        self.assertNotIn(tok, low, f"Legacy dead-code token {tok!r} leaked into {rel}!")
                 checked_code += 1
 
         self.assertGreaterEqual(checked_total, 25)
