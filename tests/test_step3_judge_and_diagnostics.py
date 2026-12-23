@@ -195,7 +195,10 @@ class Step3JudgeAndDiagnosticsTest(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls) -> None:
-        out_path = paths.GATE_REPORTS_DIR / "step3_judge_calibration_ledger.json"
+        work = os.environ.get("OEGPROC_STAGE_WORK")
+        if not work:
+            return  # A partial pytest invocation must not overwrite official evidence.
+        out_path = Path(work) / "step3_judge_calibration_ledger.json"
         out_path.write_bytes((json.dumps(cls.ledger, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
     def test_01_pillar1_judge_v3_seal_readonly_ast_and_notorch_isolation(self) -> None:

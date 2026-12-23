@@ -17,12 +17,15 @@ dependencies = [
     "zstandard>=0.22",
 ]
 
+[project.optional-dependencies]
+compressed = ["DracoPy", "meshoptimizer"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["oegproc*"]
 
 [tool.setuptools.package-data]
-oegproc = ["*.dll", "*.so"]
+oegproc = ["*.dll", "*.so", "*.dylib"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

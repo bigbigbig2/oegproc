@@ -1,46 +1,29 @@
-# OEG-PROC v4 (`v4.0.0`)
+# OEG-PROC v4
 
-面向通用三维资产与实时渲染管线的 **3D/PBR 生成式物理场压缩与 WebGPU 虚拟纹理实时页合成 SDK**。
+OEG-PROC 研究面向 WebGPU 虚拟纹理的 3D 资产压缩。离线编译器将 glTF / GLB 的几何和材质分开编码。客户端按缺页请求重建材质，输出可供硬件采样的 BC7 / BC5 物理页。
 
-## 一、 工程单目录全内聚结构（`E:\oegproc_v4`）
+开发状态　已有 GEOM554 几何编解码、UV 与接缝分析、九通道材质评测和 WebGPU 压块尾段。第一阶段已经完成显式资产中间表示、材质绑定、MikkTSpace 切线、UV/采样器语义和 GEOM554 辅助属性流。材质编码器、共享先验和端到端随机流送处于设计阶段。完整性能与场景体积待实测。
 
-本工程所有源码、Python/CUDA 虚拟环境、只读评估/训练数据集及运行产物 `100%` 收拢于单一自包含根目录 `E:\oegproc_v4` 下，无任何跨盘散落依赖：
+## 模块
 
-```text
-E:\oegproc_v4\
-├── .venv\                      # 唯一自包含环境 (Python 3.12.14 + PyTorch 2.14.1+cu126 + C99/几何/图像/测试库)
-├── datasets\                   # 本地只读锁定数据集 (IsReadOnly=True, Git 忽略)
-│   ├── matsynth_train\         # 4 个真实 SVBRDF 训练分片 .tar (800 材质 / 4,000 切片)
-│   ├── matsynth_test\          # 1 个独立留出验证分片 .tar (445 切片)
-│   ├── v4_fixtures\            # 16 个冻结 512x512 跨族考题 (.npz) 与 v4/r0 源网格
-│   ├── khronos5\               # 5 个 Khronos 官方 2K 评估场景 (.glb)
-│   └── bistro\                 # Zeux Bistro 145 材质全场景
-├── artifacts\                  # 唯一可写产出区 (gate_reports / prior_checkpoints / static_bundles / scene_paks / tmp_probes)
-├── AGENTS.md                   # [必读 L0 宪章] 核心目标、8 条工程死线与 AI Agent 十大行为禁令
-├── docs\
-│   ├── MASTER_EXECUTION_PLAN.md              # [总控蓝图] 单盘全内聚工程架构、AI Agent 治理与五维测试执行总案
-│   ├── ARCHITECTURE_AND_ABI_CONTRACT.md      # [L1 技术契约] 双账本容器、WebGPU 288->12x144 BC 页合成与裁判规格
-│   └── STAGE_EXECUTION_AND_TEST_RUNBOOK.md   # [L2 执行手册] Step 1~8 闯关步骤、白名单与五维测试验收矩阵
-├── csrc\                       # 纯净零依赖 ANSI C99 高性能几何/熵编解码内核
-├── runtime_wgsl\ & probes\     # 独立 WebGPU 多模式 BC7/BC5 硬件尾段着色器与真卡测速运行器
-├── benchmarks\                 # 冻结评估窗口拓扑清单与 SHA-256 封条
-├── src\oegproc\                # 核心 Python 包 (geometry / uv / data / bc_tail / judge / prior / codec)
-└── scripts\ & tests\           # 静态防作弊审计、阶段门禁总控与 Step 1~8 五维工程测试套件
-```
+| 模块 | 入口 |
+|---|---|
+| 资产中间表示与导入 | asset IR（src/oegproc/asset.py）、glTF I/O（src/oegproc/gltf_io.py） |
+| 资产解析和几何包 | glTF I/O（src/oegproc/gltf_io.py）、geometry（src/oegproc/geometry/__init__.py）、C99（csrc/oegproc_kernel.h） |
+| UV 分区与镜像接缝 | partition（src/oegproc/uv/partition.py）、seam_surface（src/oegproc/uv/seam_surface.py） |
+| 数据与评测 | data（src/oegproc/data/__init__.py）、Judge V3（src/oegproc/judge/judge_v3.py）、补充诊断（src/oegproc/judge/diagnostics.py） |
+| 物理页合成与回读 | bc_tail（src/oegproc/bc_tail/webgpu_bc.py）、WGSL（runtime_wgsl/bc7_bc5_multimode_tail.wgsl）、WebGPU 测量（probes/bc_roundtrip_harness.js） |
 
-## 二、 快速启动与测试校验
+## 本地开发
 
-所有命令统一使用仓内唯一虚拟环境 `.venv\Scripts\python.exe` 执行（无需设置任何 `PYTHONPATH`）：
+当前验证环境为 Windows、Python 3.12、仓内 .venv 和 C99 DLL。硬件测试还需要 Node、支持 WebGPU 的浏览器和目标显卡。datasets 和 artifacts 为本地目录，Git 克隆仅含源码及基准清单。
 
-```powershell
-cd E:\oegproc_v4
+在已配置环境的仓库根目录可以查看基础测试记录和算法来源。
 
-# 运行全量已落地单元测试
-.\.venv\Scripts\python.exe -m pytest -v
-```
+powershell:
+    .venv\Scripts\python.exe -B scripts/run_stage_gates.py --status
+    .venv\Scripts\python.exe -B scripts/check_algorithm_sources.py
 
-## 三、 权威文档阅读顺序
+## 技术资料
 
-1. **`AGENTS.md`**：开发红线与 AI Agent 自治行为准则；
-2. **`docs/ARCHITECTURE_AND_ABI_CONTRACT.md`**：`1.1` 双账本 `.oprc.pak` 容器与 `1.2` WebGPU `248,832 B` 物理页合成 ABI 契约；
-3. **`docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md`**：当前所处阶段、五维测试要求与下一步准入标准。
+目标与路线图（docs/MASTER_EXECUTION_PLAN.md） · 接口与指标（docs/ARCHITECTURE_AND_ABI_CONTRACT.md） · 研究与验证（docs/RESEARCH_PROTOCOL.md） · 历史结果（docs/RESEARCH_HISTORY.md） · 测试与验收（docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md）

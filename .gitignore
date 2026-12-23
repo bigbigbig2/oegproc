@@ -19,6 +19,7 @@ cmake-build-*/
 *.pdb
 *.so
 *.dll
+!src/oegproc/oegproc_asset.dll
 !src/oegproc/oegproc_kernel.dll
 !src/oegproc/liboegproc_kernel.so
 
@@ -40,3 +41,5 @@ tmp/
 # Local editor state
 .vscode/
 .idea/
+
+*.dylib

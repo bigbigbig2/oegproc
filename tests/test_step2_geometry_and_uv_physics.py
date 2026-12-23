@@ -343,7 +343,57 @@ print(json.dumps({"status": "METROLOGY_5SCENES_OK", "scenes": report, "sub_ops":
             self.assertAlmostEqual(float(np.linalg.det(T_mat)), -1.0, places=5)
             np.testing.assert_allclose(T_mat @ v_b_obl, v_a_expected, atol=1e-5)
 
-    def test_03_real_industrial_4k_reflected_seams_3d_frame_consistency(self) -> None:
+    def test_03_world_shear_and_nonuniform_scale_seam_reference(self) -> None:
+        mesh = {
+            "mat_id": 0,
+            "pos": np.array(
+                [
+                    [0.0, 0.0, 0.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0],
+                    [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0],
+                ], dtype=np.float64,
+            ),
+            "uv": np.array(
+                [[0.30, 0.25], [0.30, 0.50], [0.05, 0.25],
+                 [0.80, 0.25], [0.80, 0.50], [0.55, 0.25]], dtype=np.float64,
+            ),
+            "tris": np.array([[0, 1, 2], [3, 4, 5]], dtype=np.int32),
+        }
+        world = np.array(
+            [[1.4, 0.55, 0.10, 0.3], [0.0, 0.7, 0.25, -0.2], [0.0, 0.0, 2.1, 0.4], [0, 0, 0, 1]],
+            dtype=np.float64,
+        )
+        samples = edge_samples(
+            [mesh], {0}, (512, 512), (0, 0), 512, 8.0,
+            world_mats=[np.eye(4, dtype=np.float64), world], node_indices=[1],
+        )
+        self.assertGreater(len(samples), 8)
+
+        position = mesh["pos"] @ world[:3, :3].T + world[:3, 3]
+        uv = mesh["uv"] * 512.0 - 0.5
+
+        def face_basis(tri):
+            p = position[tri]
+            q = uv[tri]
+            dp1, dp2 = p[1] - p[0], p[2] - p[0]
+            dq1, dq2 = q[1] - q[0], q[2] - q[0]
+            det = dq1[0] * dq2[1] - dq1[1] * dq2[0]
+            t_raw = (dp1 * dq2[1] - dp2 * dq1[1]) / det
+            b_raw = (-dp1 * dq2[0] + dp2 * dq1[0]) / det
+            n = np.cross(dp1, dp2)
+            n /= np.linalg.norm(n)
+            t = t_raw - n * np.dot(t_raw, n)
+            t /= np.linalg.norm(t)
+            b = np.cross(n, t) * np.sign(np.dot(np.cross(n, t), b_raw))
+            return np.column_stack((t, b))
+
+        expected = face_basis(mesh["tris"][0]).T @ face_basis(mesh["tris"][1])
+        for row in samples:
+            actual = row[4:8].reshape(2, 2)
+            np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-5)
+            np.testing.assert_allclose(actual.T @ actual, np.eye(2), rtol=0, atol=1e-5)
+            self.assertAlmostEqual(abs(float(np.linalg.det(actual))), 1.0, places=5)
+
+    def test_04_real_industrial_4k_reflected_seams_3d_frame_consistency(self) -> None:
         """Verify runtime `decode_geometry_pak -> edge_samples` recovers all 3 frozen 4K O(2) reflection windows."""
         from scipy.spatial import cKDTree
 

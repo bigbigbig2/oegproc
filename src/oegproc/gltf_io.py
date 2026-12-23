@@ -17,6 +17,7 @@ import base64
 import copy
 import hashlib
 from collections import defaultdict
+from dataclasses import replace
 import io
 import json
 import math
@@ -32,12 +33,13 @@ try:
 except ImportError:
     pass
 
+from .asset import LINEAR_MIP, Material, Primitive, Sampler, TextureBinding, make_primitive, transform_uv
+from .legacy_ddna import ddna_images, is_ddna_material, load_ddna_maps, specgloss_to_metalrough
 from .bitstream import (
     CHF_ALPHA,
     CHF_AO,
     CHF_DDNA,
     CHF_DIFF,
-    CHF_DISPL,
     CHF_EMI,
     CHF_GLOSS_VAR,
     CHF_METAL_VAR,
@@ -46,7 +48,6 @@ from .bitstream import (
     CHF_SPEC,
     CHF_SPEC_COLOR,
     CHF_SPEC_VAR,
-    compute_split_unit_normals,
 )
 
 _COMPONENT_DTYPES = {
@@ -68,8 +69,6 @@ _TYPE_COUNTS = {
     "MAT4": 16,
 }
 
-_BISTRO_SUFFIXES = ("_ddna", "_diff", "_spec", "_displ", "_emmitance", "_emi", "_emt", "_em")
-
 _PASSTHROUGH_KHR_MAT_EXTS = {
     "KHR_materials_transmission",
     "KHR_materials_volume",
@@ -87,23 +86,7 @@ _PASSTHROUGH_KHR_MAT_EXTS = {
 
 def apply_khr_texture_transform(uv: np.ndarray, tf: Optional[dict]) -> np.ndarray:
     """Applies glTF 2.0 `KHR_texture_transform` (`offset`, `rotation`, `scale`) to `[..., 2]` UV array."""
-    if not tf:
-        return uv
-    sx, sy = float(tf.get("scale", [1.0, 1.0])[0]), float(tf.get("scale", [1.0, 1.0])[1])
-    ox, oy = float(tf.get("offset", [0.0, 0.0])[0]), float(tf.get("offset", [0.0, 0.0])[1])
-    rot = float(tf.get("rotation", 0.0))
-    if abs(sx - 1.0) < 1e-7 and abs(sy - 1.0) < 1e-7 and abs(ox) < 1e-7 and abs(oy) < 1e-7 and abs(rot) < 1e-7:
-        return uv
-    su = uv[..., 0] * sx
-    sv = uv[..., 1] * sy
-    if abs(rot) > 1e-7:
-        c, s = math.cos(rot), math.sin(rot)
-        u_out = c * su - s * sv + ox
-        v_out = s * su + c * sv + oy
-    else:
-        u_out = su + ox
-        v_out = sv + oy
-    return np.stack([u_out, v_out], axis=-1).astype(np.float32)
+    return transform_uv(uv, tf)
 
 
 def _extract_tex_transform(tex_info: Optional[dict]) -> Optional[dict]:
@@ -112,19 +95,8 @@ def _extract_tex_transform(tex_info: Optional[dict]) -> Optional[dict]:
     tf = tex_info.get("extensions", {}).get("KHR_texture_transform")
     if not isinstance(tf, dict):
         return None
-    scale = [round(float(x), 6) for x in tf.get("scale", [1.0, 1.0])[:2]]
-    offset = [round(float(x), 6) for x in tf.get("offset", [0.0, 0.0])[:2]]
-    rot = round(float(tf.get("rotation", 0.0)), 6)
-    if scale == [1.0, 1.0] and offset == [0.0, 0.0] and rot == 0.0:
-        return None
-    out: Dict[str, Any] = {}
-    if offset != [0.0, 0.0]:
-        out["offset"] = offset
-    if rot != 0.0:
-        out["rotation"] = rot
-    if scale != [1.0, 1.0]:
-        out["scale"] = scale
-    return out
+    result = {k: copy.deepcopy(tf[k]) for k in ("scale", "rotation", "offset", "texCoord") if k in tf}
+    return result or None
 
 
 def _sanitize_khr_material_extensions(ext_dict: Optional[dict]) -> dict:
@@ -257,7 +229,9 @@ class UniversalGltfScene:
         self.path = Path(path).resolve()
         self.base_dir = self.path.parent
         self._meshopt_bv_cache: Dict[int, bytes] = {}
-        self._draco_prim_cache: Dict[int, Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
+        self._materials: dict[int, Material] = {}
+        self._primitives: dict[int, Primitive] = {}
+        self._sizes: dict[int, tuple[int, int]] = {}
         self._encoded_image_cache: Dict[int, Tuple[bytes, str, str]] = {}
         self.raw_gltf, self.buffers = self._load_gltf_or_glb(self.path)
         self.gltf = self._canonicalize_scene(self.raw_gltf)
@@ -397,6 +371,9 @@ class UniversalGltfScene:
         for nd in src.get("nodes", []):
             nd_c = {k: v for k, v in nd.items() if k != "matrix"}
             t, r, s = decompose_gltf_node_trs(nd)
+            if "matrix" in nd:
+                matrix = np.array(nd["matrix"], dtype=np.float64).reshape(4, 4).T
+                nd_c["_oegproc_matrix"] = matrix.tolist()
             if any(abs(x) > 1e-9 for x in t):
                 nd_c["translation"] = t
             if any(abs(r[k]) > 1e-7 for k in range(3)) or abs(r[3] - 1.0) > 1e-7:
@@ -518,124 +495,118 @@ class UniversalGltfScene:
                 arr = arr.astype(np.float32) / float(info.max)
         return arr
 
-    def _preferred_uv_semantic(self, mat_idx: int, avail_attrs: dict) -> str:
-        if mat_idx >= 0 and mat_idx < len(self.gltf.get("materials", [])):
-            m = self.gltf["materials"][mat_idx]
-            pbr = m.get("pbrMetallicRoughness", {})
-            for obj, k in [(pbr, "baseColorTexture"), (m, "normalTexture"), (pbr, "metallicRoughnessTexture")]:
-                if isinstance(obj, dict) and isinstance(obj.get(k), dict):
-                    tc = int(obj[k].get("texCoord", 0))
-                    cand = f"TEXCOORD_{tc}"
-                    if cand in avail_attrs:
-                        return cand
-        return "TEXCOORD_0" if "TEXCOORD_0" in avail_attrs else ("TEXCOORD_1" if "TEXCOORD_1" in avail_attrs else "TEXCOORD_0")
+    def _image_size(self, index: int) -> tuple[int, int]:
+        if index not in self._sizes:
+            uri = self.gltf["images"][index].get("uri", "")
+            if uri and not uri.startswith("data:"):
+                source = self.base_dir / uri
+            else:
+                source = io.BytesIO(self.load_image_encoded(index)[0])
+            with Image.open(source) as image:
+                self._sizes[index] = image.size
+        return self._sizes[index]
 
-    def _decode_draco_primitive(self, mesh_idx: int, p: dict) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        if mesh_idx in self._draco_prim_cache:
-            return self._draco_prim_cache[mesh_idx]
-        try:
-            import DracoPy
-        except ImportError as exc:
-            raise RuntimeError(
-                "GLB uses KHR_draco_mesh_compression; install `DracoPy` (`pip install DracoPy`)."
-            ) from exc
+    def material(self, index: int) -> Material:
+        if index in self._materials:
+            return self._materials[index]
+        m = self.gltf["materials"][index]
+        pbr = m.get("pbrMetallicRoughness", {})
+        ext = m.get("extensions", {})
+        sg = ext.get("KHR_materials_pbrSpecularGlossiness", {})
+        slots = [
+            ("bc", sg.get("diffuseTexture", pbr.get("baseColorTexture")), "RGB:base A:alpha", True),
+            ("mr", sg.get("specularGlossinessTexture", pbr.get("metallicRoughnessTexture")),
+             "RGB:specular A:gloss" if "specularGlossinessTexture" in sg else "G:rough B:metal",
+             "specularGlossinessTexture" in sg),
+            ("nm", m.get("normalTexture"), "RGB:normal", False),
+            ("em", m.get("emissiveTexture"), "RGB:emissive", True),
+            ("oc", m.get("occlusionTexture"), "R:occlusion", False),
+        ]
+        for name, values in ext.items():
+            if name not in _PASSTHROUGH_KHR_MAT_EXTS:
+                continue
+            for key, info in values.items():
+                if key.endswith("Texture") and isinstance(info, dict):
+                    slots.append((f"{name}.{key}", info, key, key in ("sheenColorTexture", "specularColorTexture")))
+        bindings = {}
+        for slot, info, channels, srgb in slots:
+            if info is None:
+                continue
+            tex = int(info["index"])
+            source = self.texture_source_image_index(tex)
+            if source is None or not 0 <= source < len(self.gltf.get("images", [])):
+                raise ValueError(f"Material {index} {slot} has invalid texture {tex}")
+            sampler_id = self.gltf["textures"][tex].get("sampler")
+            sampler = self.gltf["samplers"][sampler_id] if sampler_id is not None else {}
+            bindings[slot] = TextureBinding(
+                slot, tex, source, self._image_size(source), channels, srgb,
+                Sampler.parse(sampler), int(info.get("texCoord", 0)), _extract_tex_transform(info) or {})
+        workflow = "specular_glossiness" if sg else "metallic_roughness"
+        if is_ddna_material(self.gltf, bindings, workflow):
+            workflow = "ddna"
+            bindings["nm"] = replace(bindings["nm"], channels="RG:normal A:gloss")
+        result = Material(
+            index, workflow, bindings,
+            tuple(sg.get("diffuseFactor", pbr.get("baseColorFactor", [1.] * 4))),
+            float(pbr.get("roughnessFactor", 1.)), float(pbr.get("metallicFactor", 1.)),
+            float(m.get("normalTexture", {}).get("scale", 1.)),
+            float(m.get("occlusionTexture", {}).get("strength", 1.)),
+            tuple(m.get("emissiveFactor", [0.] * 3)), m.get("alphaMode", "OPAQUE"))
+        self._materials[index] = result
+        return result
 
-        ext_d = p["extensions"]["KHR_draco_mesh_compression"]
-        bv_idx = int(ext_d["bufferView"])
-        buf, bv_off, _ = self._get_buffer_view_bytes(bv_idx)
-        bv_len = int(self.gltf["bufferViews"][bv_idx]["byteLength"])
-        dm = DracoPy.decode(buf[bv_off:bv_off + bv_len])
-
-        d_attrs = ext_d.get("attributes", {})
-
-        def _get_draco_attr(sem: str, n_c: int) -> Optional[np.ndarray]:
-            if sem not in d_attrs:
-                return None
-            uid = int(d_attrs[sem])
-            if hasattr(dm, "get_attribute_by_unique_id"):
-                ad = dm.get_attribute_by_unique_id(uid)
-                if isinstance(ad, dict) and ad.get("data") is not None:
-                    arr = np.asarray(ad["data"], dtype=np.float32)
-                    return arr.reshape(-1, n_c)
-            return None
-
-        pos = _get_draco_attr("POSITION", 3)
-        if pos is None:
-            pos = np.asarray(dm.points, dtype=np.float32).reshape(-1, 3)
-
-        tris = np.asarray(dm.faces, dtype=np.int32).reshape(-1, 3)
-
-        nrm = _get_draco_attr("NORMAL", 3)
-        if nrm is None and getattr(dm, "normals", None) is not None and len(dm.normals) > 0:
-            nrm = np.asarray(dm.normals, dtype=np.float32).reshape(-1, 3)
-        if nrm is not None and len(nrm) == len(pos):
-            nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-7)
-        else:
-            nrm = compute_split_unit_normals(pos, tris)
-
-        mat_id = int(p.get("material", -1))
-        uv_sem = self._preferred_uv_semantic(mat_id, d_attrs)
-        uv = _get_draco_attr(uv_sem, 2)
-        if uv is None and getattr(dm, "tex_coord", None) is not None and len(dm.tex_coord) > 0:
-            uv = np.asarray(dm.tex_coord, dtype=np.float32).reshape(-1, 2)
-        if uv is None or len(uv) != len(pos):
-            uv = np.zeros((len(pos), 2), dtype=np.float32)
-
-        res = (
-            np.ascontiguousarray(pos, dtype=np.float32),
-            np.ascontiguousarray(nrm, dtype=np.float32),
-            np.ascontiguousarray(uv, dtype=np.float32),
-            np.ascontiguousarray(tris, dtype=np.int32),
-        )
-        self._draco_prim_cache[mesh_idx] = res
-        return res
+    def read_primitive(self, mesh_idx: int, *, tangents: bool = False) -> Primitive:
+        if mesh_idx not in self._primitives:
+            p = self.gltf["meshes"][mesh_idx]["primitives"][0]
+            ext = p.get("extensions", {}).get("KHR_draco_mesh_compression")
+            if ext:
+                import DracoPy
+                view = int(ext["bufferView"])
+                buf, offset, _ = self._get_buffer_view_bytes(view)
+                dm = DracoPy.decode(buf[offset:offset + self.gltf["bufferViews"][view]["byteLength"]])
+                faces = np.asarray(dm.faces, np.int32).reshape(-1, 3)
+            attrs = {}
+            for key, accessor in p["attributes"].items():
+                if key not in ("POSITION", "NORMAL", "TANGENT") and not key.startswith("TEXCOORD_"):
+                    continue
+                if ext and key in ext["attributes"]:
+                    value = dm.get_attribute_by_unique_id(ext["attributes"][key])["data"]
+                    value = np.asarray(value)
+                    if self.gltf["accessors"][accessor].get("normalized") and value.dtype.kind in "iu":
+                        value = np.maximum(value.astype(np.float32) / np.iinfo(value.dtype).max, -1.)
+                else:
+                    value = self.read_acc(accessor)
+                attrs[key] = np.ascontiguousarray(value, dtype=np.float32)
+            if not ext:
+                ids = self.read_acc(p["indices"]) if "indices" in p else np.arange(len(attrs["POSITION"]))
+                faces = _convert_topo_to_triangles(ids, int(p.get("mode", 4)))
+            mat = self.material(p["material"]) if "material" in p else None
+            self._primitives[mesh_idx] = make_primitive(attrs, faces, mat)
+        prim = self._primitives[mesh_idx]
+        if tangents and prim.tangent is None:
+            nm = self.material(prim.material).bindings.get("nm") if prim.material >= 0 else None
+            return prim.with_tangents(nm.sampled_uv(prim.uv_sets) if nm else prim.uv)
+        return prim
 
     def read_primitive_arrays(self, mesh_idx: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        p = self.gltf["meshes"][mesh_idx]["primitives"][0]
-        if "KHR_draco_mesh_compression" in p.get("extensions", {}):
-            return self._decode_draco_primitive(mesh_idx, p)
-
-        attrs = p["attributes"]
-        mode = int(p.get("mode", 4))
-        pos = self.read_acc(attrs["POSITION"]).astype(np.float32)
-        if "indices" in p:
-            raw_idx = self.read_acc(p["indices"])
-            tris = _convert_topo_to_triangles(raw_idx, mode)
-        else:
-            tris = _convert_topo_to_triangles(np.arange(len(pos), dtype=np.int32), mode)
-
-        if "NORMAL" in attrs:
-            nrm = self.read_acc(attrs["NORMAL"]).astype(np.float32)
-            if nrm.shape[1] > 3:
-                nrm = nrm[:, :3]
-            nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-7)
-        else:
-            nrm = compute_split_unit_normals(pos, tris)
-
-        mat_id = int(p.get("material", -1))
-        uv_sem = self._preferred_uv_semantic(mat_id, attrs)
-        if uv_sem in attrs:
-            uv = self.read_acc(attrs[uv_sem]).astype(np.float32)
-        else:
-            uv = np.zeros((len(pos), 2), dtype=np.float32)
-        return pos, nrm, uv, tris
+        prim = self.read_primitive(mesh_idx)
+        return prim.position, prim.normal, prim.uv, prim.triangles
 
     def read_primitive_tangents(self, mesh_idx: int) -> Tuple[np.ndarray, bool]:
-        p = self.gltf["meshes"][mesh_idx]["primitives"][0]
-        pos, nrm, uv, tris = self.read_primitive_arrays(mesh_idx)
-        attrs = p.get("attributes", {})
-        if "KHR_draco_mesh_compression" not in p.get("extensions", {}) and "TANGENT" in attrs:
-            tang = self.read_acc(attrs["TANGENT"]).astype(np.float32)
-            if tang.ndim == 2 and tang.shape[1] == 4 and len(tang) == len(pos):
-                return tang, True
-        return compute_vertex_tangents(pos, nrm, uv, tris), False
+        prim = self.read_primitive(mesh_idx, tangents=True)
+        if not np.array_equal(prim.triangles, self.read_primitive(mesh_idx).triangles):
+            raise ValueError("Corner conflict: use read_primitive(tangents=True) for the remapped mesh")
+        return prim.tangent, prim.authored
 
     def world_mat(self, node_idx: int) -> np.ndarray:
         if node_idx in self._world_cache:
             return self._world_cache[node_idx]
         nd = self.gltf["nodes"][node_idx]
-        t, r, s = decompose_gltf_node_trs(nd)
-        loc = trs_to_mat4(t, r, s)
+        if "_oegproc_matrix" in nd:
+            loc = np.asarray(nd["_oegproc_matrix"], dtype=np.float64).reshape(4, 4)
+        else:
+            t, r, s = decompose_gltf_node_trs(nd)
+            loc = trs_to_mat4(t, r, s)
         par = int(self._parent_map[node_idx])
         w = loc if par < 0 else (self.world_mat(par) @ loc)
         self._world_cache[node_idx] = w
@@ -702,6 +673,14 @@ class UniversalGltfScene:
                 })
         return payloads
 
+    def image_byte_length(self, index: int) -> int:
+        image = self.gltf["images"][index]
+        if "bufferView" in image:
+            return int(self.gltf["bufferViews"][image["bufferView"]]["byteLength"])
+        if image["uri"].startswith("data:"):
+            return len(self.load_image_encoded(index)[0])
+        return (self.base_dir / image["uri"]).stat().st_size
+
     def load_image_rgba(self, img_idx: int) -> Tuple[np.ndarray, int]:
         im_info = self.gltf["images"][img_idx]
         mime = im_info.get("mimeType", "").lower()
@@ -750,9 +729,6 @@ class UniversalGltfScene:
             low = uri.replace("\\", "/")
             dot = low.rfind(".")
             no_ext = low[:dot].lower() if dot > 0 else low.lower()
-            for sfx in _BISTRO_SUFFIXES:
-                if no_ext.endswith(sfx):
-                    return no_ext[:-len(sfx)], sfx[1:]
             return no_ext, "std"
         name = im_info.get("name", f"embedded_img_{img_idx}").lower()
         return f"textures/embedded/{img_idx:03d}_{name}", "std"
@@ -762,45 +738,15 @@ class UniversalGltfScene:
     ) -> dict:
         m = self.gltf["materials"][mat_idx]
         ext_sg = m.get("extensions", {}).get("KHR_materials_pbrSpecularGlossiness", {})
-        pbr_mr = m.get("pbrMetallicRoughness", {})
-
-        stem = None
-        all_stems = []
-        slot_sources: Dict[str, int] = {}
-        tex_transforms: Dict[str, dict] = {}
-        for slot_name, cand_obj, key in [
-            ("bc", ext_sg if "diffuseTexture" in ext_sg else pbr_mr, "diffuseTexture" if "diffuseTexture" in ext_sg else "baseColorTexture"),
-            ("mr", ext_sg if "specularGlossinessTexture" in ext_sg else pbr_mr, "specularGlossinessTexture" if "specularGlossinessTexture" in ext_sg else "metallicRoughnessTexture"),
-            ("nm", m, "normalTexture"),
-            ("em", m, "emissiveTexture"),
-            ("oc", m, "occlusionTexture"),
-        ]:
-            if isinstance(cand_obj, dict) and key in cand_obj and "index" in cand_obj[key]:
-                tinfo = cand_obj[key]
-                src_i = self.texture_source_image_index(tinfo["index"])
-                if src_i is not None:
-                    slot_sources[slot_name] = src_i
-                    tf = _extract_tex_transform(tinfo)
-                    if tf is not None:
-                        tex_transforms[slot_name] = tf
-                    st_cand, _ = self.image_canonical_stem(src_i)
-                    if stem is None:
-                        stem = st_cand
-                    if st_cand not in all_stems:
-                        all_stems.append(st_cand)
-
-        if stem and not self._is_bistro_stem_family(stem):
-            # Give every distinct glTF PBR material with multiple maps or distinct factors its own clean material stem
-            # so shared sub-maps (like shared white marble metallicRoughness across Pawn_Top_White & Pawn_Top_Black)
-            # never collide across materials with different normal maps!
-            mat_clean = m.get("name", f"mat_{mat_idx}").lower().replace(" ", "_").replace("/", "_")
-            if len(all_stems) > 1 or stem.startswith("textures/embedded/"):
-                stem = f"textures/materials/{mat_idx:03d}_{mat_clean}"
-                all_stems = [stem]
-
-        base_fac = list(ext_sg.get("diffuseFactor", pbr_mr.get("baseColorFactor", [1.0, 1.0, 1.0, 1.0])))
-        while len(base_fac) < 4:
-            base_fac.append(1.0)
+        mat = self.material(mat_idx)
+        slot_sources = {name: b.image for name, b in mat.bindings.items()}
+        tex_transforms = {name: b.transform for name, b in mat.bindings.items() if b.transform}
+        stem = ""
+        if slot_sources:
+            label = m.get("name", f"mat_{mat_idx}").lower().replace(" ", "_").replace("/", "_")
+            stem = f"textures/materials/{mat_idx:03d}_{label}"
+        all_stems = [stem] if stem else []
+        base_fac = mat.base_factor
 
         has_mr_tex = "mr" in slot_sources
         has_bc_tex = "bc" in slot_sources
@@ -808,17 +754,15 @@ class UniversalGltfScene:
         has_oc_tex = "oc" in slot_sources
         has_em_tex = "em" in slot_sources
 
-        met_f = float(pbr_mr.get("metallicFactor", 1.0 if has_mr_tex else 0.0))
-        rough_f = float(pbr_mr.get("roughnessFactor", 1.0 if has_mr_tex else 0.5))
-        nrm_scale = float(m.get("normalTexture", {}).get("scale", 1.0)) if isinstance(m.get("normalTexture"), dict) else 1.0
-        occ_strength = float(m.get("occlusionTexture", {}).get("strength", 1.0)) if isinstance(m.get("occlusionTexture"), dict) else 1.0
+        met_f, rough_f = mat.metallic, mat.roughness
+        nrm_scale, occ_strength = mat.normal_scale, mat.occlusion_strength
 
         if "specularFactor" in ext_sg:
             spec_fac = ext_sg["specularFactor"]
             gloss_fac = float(ext_sg.get("glossinessFactor", 1.0))
         else:
             bc_rgb = [float(x) for x in base_fac[:3]]
-            eff_m = 0.0 if (not has_mr_tex and "metallicFactor" not in pbr_mr) else met_f
+            eff_m = met_f
             spec_fac = [(1.0 - eff_m) * 0.04 + eff_m * bc_rgb[c] for c in range(3)]
             gloss_fac = 1.0 - rough_f
 
@@ -829,13 +773,7 @@ class UniversalGltfScene:
         khr_exts = _sanitize_khr_material_extensions(m.get("extensions"))
         khr_ext_textures = self._capture_khr_extension_textures(m.get("extensions")) if include_ext_payloads else []
 
-        is_tiling = bool(
-            stem and (
-                stem.startswith("textures/shared/tiling/")
-                or "/tiling/" in stem
-                or (tiling_stems is not None and stem in tiling_stems)
-            )
-        )
+        is_tiling = bool(tiling_stems and stem in tiling_stems and mat.can_shift_islands)
         desc = {
             "name": m.get("name", f"mat_{mat_idx}"),
             "stem": stem or "",
@@ -860,106 +798,55 @@ class UniversalGltfScene:
             "tex_transforms": tex_transforms,
             "khr_extensions": khr_exts,
         }
+        overrides = {}
+        for slot, binding in mat.bindings.items():
+            sampler = binding.sampler.serialize()
+            if binding.texcoord or sampler != LINEAR_MIP:
+                overrides[slot] = {"texCoord": binding.texcoord, "sampler": sampler}
+        if overrides:
+            desc["bindings"] = overrides
+        if mat.workflow != "metallic_roughness":
+            desc["workflow"] = mat.workflow
         if khr_ext_textures:
             desc["khr_extension_textures"] = khr_ext_textures
         return desc
 
-    def _is_bistro_stem_family(self, stem: str) -> bool:
-        for im_i in range(len(self.gltf.get("images", []))):
-            st, sfx = self.image_canonical_stem(im_i)
-            if st == stem and sfx != "std":
-                return True
-        return False
-
     def inventory_material_sets(self, max_tex_res: int = 0) -> Tuple[dict, dict, set]:
-        """
-        Builds inventory of all tiling material sets and non-tiling prop material sets across the scene.
-        Works identically on Lumberyard Bistro (`_diff`/`_ddna`/`_spec` DDS) AND arbitrary standard glTF 2.0 / GLB scenes!
-        """
-        bistro_groups: Dict[str, Dict[str, int]] = defaultdict(dict)
-        has_bistro_dds = False
-        for im_i, im in enumerate(self.gltf.get("images", [])):
-            st, sfx = self.image_canonical_stem(im_i)
-            if sfx != "std" or im.get("uri", "").lower().endswith(".dds"):
-                has_bistro_dds = True
-                bistro_groups[st][sfx] = im_i
-
-        mat_meshes: Dict[int, List[int]] = defaultdict(list)
-        mat_max_uv_span: Dict[int, float] = defaultdict(float)
-        for mi, m in enumerate(self.gltf["meshes"]):
-            mat_id = int(m["primitives"][0].get("material", -1))
-            if mat_id >= 0:
-                mat_meshes[mat_id].append(mi)
-                _, _, uv, _ = self.read_primitive_arrays(mi)
-                if len(uv) > 0:
-                    sp = float((uv.max(axis=0) - uv.min(axis=0)).max())
-                    mat_max_uv_span[mat_id] = max(mat_max_uv_span[mat_id], sp)
-
-        tiling_stems = set()
-        if not has_bistro_dds:
-            for mat_idx in range(len(self.gltf.get("materials", []))):
-                desc0 = self.extract_material_descriptor(mat_idx, include_ext_payloads=False)
-                st = desc0["stem"]
-                if not st:
-                    continue
-                if "/tiling/" in st or (
-                    desc0["alpha_mode"] == "OPAQUE" and mat_max_uv_span.get(mat_idx, 0.0) > 2.25
-                ):
-                    tiling_stems.add(st)
-
-        tiling_sets = {}
-        prop_sets = {}
-
-        if has_bistro_dds:
-            stem_meshes = defaultdict(list)
-            stem_alphas = defaultdict(set)
-            for mat_idx in range(len(self.gltf.get("materials", []))):
-                desc = self.extract_material_descriptor(mat_idx, include_ext_payloads=False)
-                for st in desc["all_stems"]:
-                    stem_meshes[st].extend(mat_meshes.get(mat_idx, []))
-                    stem_alphas[st].add(desc["alpha_mode"])
-            for st, sfx_map in sorted(bistro_groups.items()):
-                is_til = st.startswith("textures/shared/tiling/") or "/tiling/" in st
-                entry = {
-                    "mode": "bistro_dds",
-                    "sfx_images": dict(sfx_map),
-                    "mesh_indices": sorted(set(stem_meshes.get(st, []))),
-                    "alpha_modes": stem_alphas.get(st, {"OPAQUE"}),
-                    "max_tex_res": max_tex_res,
-                }
-                if is_til:
-                    tiling_stems.add(st)
-                    tiling_sets[st] = entry
-                else:
-                    prop_sets[st] = entry
-            return tiling_sets, prop_sets, tiling_stems
-
-        seen_image_indices: set = set()
-        for mat_idx in range(len(self.gltf.get("materials", []))):
-            desc = self.extract_material_descriptor(mat_idx, tiling_stems=tiling_stems, include_ext_payloads=False)
-            st = desc["stem"]
-            if not st:
+        by_material = defaultdict(list)
+        for mi, mesh in enumerate(self.gltf["meshes"]):
+            by_material[mesh["primitives"][0].get("material", -1)].append(mi)
+        tiling, props = {}, {}
+        charged = set()
+        for i in range(len(self.gltf["materials"])):
+            mat = self.material(i)
+            desc = self.extract_material_descriptor(i, include_ext_payloads=False)
+            stem = desc["stem"]
+            if not stem:
                 continue
-            entry = prop_sets.get(st) or tiling_sets.get(st)
-            if entry is None:
-                entry = {
-                    "mode": "gltf_pbr",
-                    "mat_indices": [mat_idx],
-                    "mesh_indices": list(mat_meshes.get(mat_idx, [])),
-                    "alpha_modes": {desc["alpha_mode"]},
-                    "max_tex_res": max_tex_res,
-                    "seen_image_indices": seen_image_indices,
-                }
-                if st in tiling_stems:
-                    tiling_sets[st] = entry
-                else:
-                    prop_sets[st] = entry
-            else:
-                entry["mat_indices"].append(mat_idx)
-                entry["mesh_indices"] = sorted(set(entry["mesh_indices"] + mat_meshes.get(mat_idx, [])))
-                entry["alpha_modes"].add(desc["alpha_mode"])
+            meshes = by_material[i]
+            # The span threshold only classifies repeated content. Never infer a
+            # sampling mode from the filename or the size of an out-of-range UV.
+            repeat = mat.can_shift_islands and mat.alpha_mode == "OPAQUE" and any(
+                len(uv) and np.ptp(uv, axis=0).max() > 2.25
+                for uv in (self.read_primitive(mi).uv for mi in meshes))
+            images = {b.image for b in mat.bindings.values()}
+            entry = dict(mode="gltf_pbr", mat_indices=[i], mesh_indices=meshes,
+                         alpha_modes={mat.alpha_mode}, max_tex_res=max_tex_res,
+                         billed_images=images - charged, material=mat)
+            if mat.workflow == "ddna":
+                entry.update(mode="bistro_dds", sfx_images=ddna_images(mat))
+            charged.update(images)
+            (tiling if repeat else props)[stem] = entry
+        return tiling, props, set(tiling)
 
-        return tiling_sets, prop_sets, tiling_stems
+    def native_material_maps(self, index: int) -> dict[str, np.ndarray]:
+        """Original RGBA8 arrays by slot. A shared image is decoded once per call."""
+        result, cache = {}, {}
+        for slot, binding in self.material(index).bindings.items():
+            if binding.image not in cache:
+                cache[binding.image] = self.load_image_rgba(binding.image)[0]
+            result[slot] = cache[binding.image]
+        return result
 
     def load_canonical_material_maps(self, entry: dict) -> dict:
         """
@@ -970,6 +857,10 @@ class UniversalGltfScene:
           `gloss` [He, We], `spec` [He, We, 3] (legacy SpecGloss views for FastPropJudge & OP2*),
           `emi` [He, We, 3], `displ` [He, We], `ddna_rgba` [He, We, 4], `ch_flags`, `orig_bytes`.
         """
+        mat = self.material(entry["mat_indices"][0]) if entry.get("mat_indices") else None
+        billed = entry.get("billed_images")
+        if billed is None:
+            billed = {b.image for b in mat.bindings.values()} if mat else set(entry["sfx_images"].values())
         max_cap = int(entry.get("max_tex_res", 0))
         alpha_modes = entry.get("alpha_modes", {"OPAQUE"})
         is_alpha_mode = any(m in ("MASK", "BLEND") for m in alpha_modes)
@@ -994,139 +885,41 @@ class UniversalGltfScene:
 
         def _resolve_native_or_capped_hw(mh: int, mw: int) -> Tuple[int, int]:
             if max_cap <= 0:
-                # 100% Native 1:1 source resolution (align up to 8 only if non-8-multiple ever occurs; never shrink!)
-                he = mh if (mh % 8 == 0) else max(8, ((mh + 7) // 8) * 8)
-                we = mw if (mw % 8 == 0) else max(8, ((mw + 7) // 8) * 8)
-                return max(8, he), max(8, we)
+                return mh, mw
             sc = min(1.0, float(max_cap) / max(mh, mw, 1))
-            he = max(16, int(round(mh * sc / 16.0)) * 16)
-            we = max(16, int(round(mw * sc / 16.0)) * 16)
-            return he, we
+            return max(1, round(mh * sc)), max(1, round(mw * sc))
 
         def _resize_f32_255(im_arr: np.ndarray, he: int, we: int) -> np.ndarray:
             if im_arr.shape[0] == he and im_arr.shape[1] == we:
                 return im_arr.astype(np.float32) * np.float32(1.0 / 255.0)
-            return cv2.resize(im_arr, (we, he), interpolation=cv2.INTER_AREA).astype(np.float32) * np.float32(1.0 / 255.0)
+            # This is only a common display grid. Nearest-exact expansion
+            # preserves every source sample when projected back to native size.
+            method = cv2.INTER_NEAREST_EXACT if max_cap <= 0 else cv2.INTER_AREA
+            return cv2.resize(im_arr, (we, he), interpolation=method).astype(np.float32) * np.float32(1.0 / 255.0)
         if entry["mode"] == "bistro_dds":
-            raw_imgs = {}
-            max_h = max_w = 0
-            orig_bytes = 0
-            for sfx, im_idx in entry["sfx_images"].items():
-                rgba, nb = self.load_image_rgba(im_idx)
-                raw_imgs[sfx] = rgba
-                h_im = hashlib.md5(rgba.tobytes()).hexdigest()[:16]
-                if sfx == "diff":
-                    slot_hashes["bc"] = h_im
-                elif sfx == "ddna":
-                    slot_hashes["nm"] = h_im
-                elif sfx == "spec":
-                    slot_hashes["mr"] = h_im
-                orig_bytes += nb
-                max_h = max(max_h, rgba.shape[0])
-                max_w = max(max_w, rgba.shape[1])
-
-            He, We = _resolve_native_or_capped_hw(max_h, max_w)
-            ch_flags = 0
-
-            if "diff" in raw_imgs:
-                ch_flags |= CHF_DIFF
-                d_rgba = cv2.resize(raw_imgs.pop("diff"), (We, He), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-                diff_f = d_rgba[..., :3]
-                if is_alpha_mode and float(d_rgba[..., 3].min()) < 0.96:
-                    ch_flags |= CHF_ALPHA
-                    alpha_f = d_rgba[..., 3]
-                else:
-                    alpha_f = np.ones((He, We), dtype=np.float32)
-            else:
-                has_em = any(k in raw_imgs for k in ("emi", "em", "emt", "emmitance"))
-                diff_f = np.full((He, We, 3), 0.12 if has_em else 0.56, dtype=np.float32)
-                alpha_f = np.ones((He, We), dtype=np.float32)
-
-            if "ddna" in raw_imgs:
-                ch_flags |= CHF_DDNA
-                dn = cv2.resize(raw_imgs.pop("ddna"), (We, He), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-                nx_f = dn[..., 0] * 2.0 - 1.0
-                ny_f = dn[..., 1] * 2.0 - 1.0
-                gloss_f = dn[..., 3]
-                if float(gloss_f.std()) > 0.008:
-                    ch_flags |= CHF_GLOSS_VAR | CHF_ROUGH_VAR
-            else:
-                nx_f = np.zeros((He, We), dtype=np.float32)
-                ny_f = np.zeros((He, We), dtype=np.float32)
-                gloss_f = np.full((He, We), 0.52, dtype=np.float32)
-
-            if "spec" in raw_imgs:
-                ch_flags |= CHF_SPEC
-                spec_f = cv2.resize(raw_imgs.pop("spec")[..., :3], (We, He), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-                if float(spec_f.std()) > 0.012:
-                    ch_flags |= CHF_SPEC_VAR
-                if float(np.abs(spec_f[..., 0] - spec_f[..., 2]).mean()) > 0.025:
-                    ch_flags |= CHF_SPEC_COLOR
-            else:
-                spec_f = np.full((He, We, 3), 56.0 / 255.0, dtype=np.float32)
-
-            rough_f = np.clip(1.0 - gloss_f, 0.04, 1.0)
-            spec_l = spec_f.mean(axis=-1)
-            diff_l = np.maximum(diff_f.mean(axis=-1), 0.25)
-            metal_f = np.clip((spec_l - 0.22) / np.maximum(diff_l - 0.22, 0.15), 0.0, 1.0)
-            ao_f = np.ones((He, We), dtype=np.float32)
-
-            emi_src = None
-            for ek in ("emi", "em", "emt", "emmitance"):
-                if ek in raw_imgs:
-                    emi_src = raw_imgs.pop(ek)
-                    break
-            if emi_src is not None:
-                emi_f = cv2.resize(emi_src[..., :3], (We, He), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-                del emi_src
-                if float(emi_f.max()) > 0.015:
-                    ch_flags |= CHF_EMI
-            else:
-                emi_f = np.zeros((He, We, 3), dtype=np.float32)
-
-            if "displ" in raw_imgs:
-                displ_f = cv2.resize(raw_imgs.pop("displ")[..., 0], (We, He), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-                if float(displ_f.std()) > 0.008:
-                    ch_flags |= CHF_DISPL
-            else:
-                displ_f = np.zeros((He, We), dtype=np.float32)
-            raw_imgs.clear()
-
+            (He, We, max_h, max_w, ch_flags, orig_bytes, diff_f, alpha_f, nx_f, ny_f,
+             rough_f, metal_f, ao_f, gloss_f, spec_f, emi_f, displ_f) = load_ddna_maps(
+                self, entry, billed, slot_hashes, is_alpha_mode, _resolve_native_or_capped_hw)
+            base_factor = list(mat.base_factor) if mat else [1.] * 4
+            tex_transforms = {k: b.transform for k, b in mat.bindings.items() if b.transform} if mat else {}
+            diffuse_effective = diff_f * np.asarray(base_factor[:3], dtype=np.float32)[None, None, :]
+            diff_f, rough_f, metal_f = specgloss_to_metalrough(diffuse_effective, spec_f, gloss_f)
+            alpha_f = np.clip(alpha_f * np.float32(base_factor[3]), 0.0, 1.0)
             base_factor = [1.0, 1.0, 1.0, 1.0]
-            tex_transforms = {}
-
+            canonical_workflow = "specgloss_to_metalrough"
         else:
             # Standard glTF 2.0 Metallic-Roughness + Occlusion (or Specular-Glossiness)
             mat_idx0 = entry["mat_indices"][0]
             m = self.gltf["materials"][mat_idx0]
             desc = self.extract_material_descriptor(mat_idx0, include_ext_payloads=False)
-            pbr_mr = m.get("pbrMetallicRoughness", {})
             ext_sg = m.get("extensions", {}).get("KHR_materials_pbrSpecularGlossiness", {})
-            seen_imgs = entry.get("seen_image_indices")
-
-            def _get_im(obj: dict, k: str, slot_tag: str):
-                if isinstance(obj, dict) and k in obj and "index" in obj[k]:
-                    si = self.texture_source_image_index(obj[k]["index"])
-                    if si is not None:
-                        rgba, nb = self.load_image_rgba(si)
-                        slot_hashes[slot_tag] = f"{si}_{hashlib.md5(rgba.tobytes()).hexdigest()[:14]}"
-                        slot_is_jpeg[slot_tag] = _is_img_jpeg(si)
-                        if seen_imgs is not None:
-                            if si in seen_imgs:
-                                nb = 0
-                            else:
-                                seen_imgs.add(si)
-                        return rgba, nb
-                slot_hashes[slot_tag] = None
-                slot_is_jpeg[slot_tag] = False
-                return None, 0
-
-            bc_im, nb1 = _get_im(ext_sg, "diffuseTexture", "bc") if "diffuseTexture" in ext_sg else _get_im(pbr_mr, "baseColorTexture", "bc")
-            mr_im, nb2 = _get_im(ext_sg, "specularGlossinessTexture", "mr") if "specularGlossinessTexture" in ext_sg else _get_im(pbr_mr, "metallicRoughnessTexture", "mr")
-            nm_im, nb3 = _get_im(m, "normalTexture", "nm")
-            em_im, nb4 = _get_im(m, "emissiveTexture", "em")
-            oc_im, nb5 = _get_im(m, "occlusionTexture", "oc")
-            orig_bytes = nb1 + nb2 + nb3 + nb4 + nb5
+            native = self.native_material_maps(mat_idx0)
+            for slot, image in native.items():
+                si = mat.bindings[slot].image
+                slot_hashes[slot] = f"{si}_{hashlib.md5(image.tobytes()).hexdigest()[:14]}"
+                slot_is_jpeg[slot] = _is_img_jpeg(si)
+            bc_im, mr_im, nm_im, em_im, oc_im = (native.get(k) for k in ("bc", "mr", "nm", "em", "oc"))
+            orig_bytes = sum(self.image_byte_length(i) for i in billed)
 
             dims = [im.shape[:2] for im in (bc_im, mr_im, nm_im, em_im, oc_im) if im is not None]
             max_h = max((d[0] for d in dims), default=64)
@@ -1146,7 +939,7 @@ class UniversalGltfScene:
                 diff_f = np.ascontiguousarray(np.clip(bc_r[..., :3], 0.0, 1.0))
                 alpha_raw = np.clip(bc_r[..., 3], 0.0, 1.0)
                 del bc_r
-                if is_alpha_mode and float(alpha_raw.min() * float(bf[3])) < 0.96:
+                if is_alpha_mode and float(alpha_raw.min()) < 1.0:
                     ch_flags |= CHF_ALPHA
                     alpha_f = np.ascontiguousarray(alpha_raw)
                 else:
@@ -1161,27 +954,31 @@ class UniversalGltfScene:
                 ch_flags |= CHF_DDNA
                 nm_r = _resize_f32_255(nm_im, He, We)
                 del nm_im
-                nx_f = np.ascontiguousarray(np.clip(nm_r[..., 0] * 2.0 - 1.0, -0.98, 0.98))
-                ny_f = np.ascontiguousarray(np.clip(nm_r[..., 1] * 2.0 - 1.0, -0.98, 0.98))
+                nx_f = np.ascontiguousarray(np.clip(nm_r[..., 0] * 2.0 - 1.0, -1.0, 1.0))
+                ny_f = np.ascontiguousarray(np.clip(nm_r[..., 1] * 2.0 - 1.0, -1.0, 1.0))
                 del nm_r
             else:
                 nx_f = np.zeros((He, We), dtype=np.float32)
                 ny_f = np.zeros((He, We), dtype=np.float32)
 
-            if "specularGlossinessTexture" in ext_sg and mr_im is not None:
+            if ext_sg:
                 ch_flags |= CHF_SPEC
-                sg_r = _resize_f32_255(mr_im, He, We)
-                del mr_im
                 sf = np.array(ext_sg.get("specularFactor", [1.0, 1.0, 1.0]), dtype=np.float32)
                 gf = float(ext_sg.get("glossinessFactor", 1.0))
-                spec_f = np.ascontiguousarray(np.clip(sg_r[..., :3] * sf[None, None, :], 0.0, 1.0))
-                gloss_f = np.ascontiguousarray(np.clip(sg_r[..., 3] * gf, 0.0, 1.0))
-                del sg_r
-                rough_f = np.clip(1.0 - gloss_f, 0.04, 1.0)
-                spec_l = spec_f.mean(axis=-1)
-                eff_diff_l = np.maximum((diff_f * bf[:3][None, None, :]).mean(axis=-1), 0.25)
-                metal_f = np.clip((spec_l - 0.22) / np.maximum(eff_diff_l - 0.22, 0.15), 0.0, 1.0)
-                del spec_l, eff_diff_l
+                if mr_im is not None:
+                    sg_r = _resize_f32_255(mr_im, He, We)
+                    del mr_im
+                    spec_f = np.ascontiguousarray(np.clip(sg_r[..., :3] * sf[None, None, :], 0.0, 1.0))
+                    gloss_f = np.ascontiguousarray(np.clip(sg_r[..., 3] * gf, 0.0, 1.0))
+                    del sg_r
+                else:
+                    spec_f = np.broadcast_to(sf, (He, We, 3)).copy()
+                    gloss_f = np.full((He, We), np.clip(gf, 0.0, 1.0), dtype=np.float32)
+                diffuse_effective = diff_f * bf[:3][None, None, :]
+                diff_f, rough_f, metal_f = specgloss_to_metalrough(diffuse_effective, spec_f, gloss_f)
+                alpha_f = np.clip(alpha_f * bf[3], 0.0, 1.0)
+                base_factor = [1.0, 1.0, 1.0, 1.0]
+                canonical_workflow = "specgloss_to_metalrough"
             else:
                 rf = float(desc["roughness_factor"])
                 mf = float(desc["metallic_factor"])
@@ -1206,7 +1003,7 @@ class UniversalGltfScene:
                 del oc_im
                 ao_f = np.ascontiguousarray(np.clip(oc_r[..., 0], 0.0, 1.0))
                 del oc_r
-                if float(ao_f.min()) < 0.985:
+                if float(ao_f.min()) < 1.0:
                     ch_flags |= CHF_AO
             else:
                 ao_f = np.ones((He, We), dtype=np.float32)
@@ -1227,11 +1024,12 @@ class UniversalGltfScene:
                 del em_im
                 emi_f = np.ascontiguousarray(np.clip(em_r[..., :3], 0.0, 1.0))
                 del em_r
-                if float(emi_f.max()) > 0.012:
+                if float(emi_f.max()) > 0:
                     ch_flags |= CHF_EMI
             else:
                 emi_f = np.zeros((He, We, 3), dtype=np.float32)
             displ_f = np.zeros((He, We), dtype=np.float32)
+            canonical_workflow = "metallic_roughness"
 
         ddna_rgba = np.empty((He, We, 4), dtype=np.float32)
         ddna_rgba[..., 0] = nx_f * np.float32(0.5) + np.float32(0.5)
@@ -1239,6 +1037,9 @@ class UniversalGltfScene:
         ddna_rgba[..., 2] = np.float32(1.0)
         ddna_rgba[..., 3] = gloss_f
         return {
+            "native_sizes": {slot: b.size for slot, b in mat.bindings.items()} if mat else {},
+            "aux_semantics": "opacity" if is_alpha_mode else "unused",
+            "storage_size": ((We + 7) // 8 * 8, (He + 7) // 8 * 8),
             "He": He,
             "We": We,
             "max_orig_h": max_h,
@@ -1247,6 +1048,7 @@ class UniversalGltfScene:
             "is_alpha_mode": is_alpha_mode,
             "is_mask_cutout": ("MASK" in alpha_modes),
             "base_factor": base_factor,
+            "canonical_workflow": canonical_workflow,
             "tex_transforms": tex_transforms,
             "diff": diff_f,
             "alpha": alpha_f,
@@ -1270,53 +1072,11 @@ class UniversalGltfScene:
 # Zero-PyTorch Standard glTF 2.0 & Single-File Binary `.glb` Scene Exporters
 # ==============================================================================
 def compute_vertex_tangents(pos: np.ndarray, nrm: np.ndarray, uv: np.ndarray, tris: np.ndarray) -> np.ndarray:
-    """
-    Computes smooth MikkTSpace-compatible glTF 2.0 `TANGENT` (`VEC4`, `[tx, ty, tz, w]`) attributes
-    with verified glTF `+V`-down / `+Y`-up normal-map handedness (`w in {-1.0, +1.0}`).
-    """
-    n_verts = len(pos)
-    if n_verts == 0:
-        return np.zeros((0, 4), dtype=np.float32)
-
-    tan1 = np.zeros((n_verts, 3), dtype=np.float64)
-    tan2 = np.zeros((n_verts, 3), dtype=np.float64)
-    if len(tris) > 0:
-        i0, i1, i2 = tris[:, 0], tris[:, 1], tris[:, 2]
-        dp1 = pos[i1].astype(np.float64) - pos[i0].astype(np.float64)
-        dp2 = pos[i2].astype(np.float64) - pos[i0].astype(np.float64)
-        du1 = uv[i1, 0].astype(np.float64) - uv[i0, 0].astype(np.float64)
-        dv1 = uv[i1, 1].astype(np.float64) - uv[i0, 1].astype(np.float64)
-        du2 = uv[i2, 0].astype(np.float64) - uv[i0, 0].astype(np.float64)
-        dv2 = uv[i2, 1].astype(np.float64) - uv[i0, 1].astype(np.float64)
-        det = du1 * dv2 - du2 * dv1
-        valid = np.abs(det) > 1e-10
-        inv_det = np.where(valid, 1.0 / np.where(valid, det, 1.0), 0.0)[:, None]
-        sdir = (dp1 * dv2[:, None] - dp2 * dv1[:, None]) * inv_det
-        tdir = (dp2 * du1[:, None] - dp1 * du2[:, None]) * inv_det
-        np.add.at(tan1, i0, sdir)
-        np.add.at(tan1, i1, sdir)
-        np.add.at(tan1, i2, sdir)
-        np.add.at(tan2, i0, tdir)
-        np.add.at(tan2, i1, tdir)
-        np.add.at(tan2, i2, tdir)
-
-    n64 = nrm.astype(np.float64)
-    n_len = np.linalg.norm(n64, axis=1, keepdims=True)
-    n64 = np.where(n_len > 1e-8, n64 / np.maximum(n_len, 1e-8), np.array([[0.0, 1.0, 0.0]], dtype=np.float64))
-
-    t_ortho = tan1 - n64 * (n64 * tan1).sum(axis=1, keepdims=True)
-    tnorm = np.linalg.norm(t_ortho, axis=1, keepdims=True)
-
-    # Fallback orthogonal tangent for degenerate-UV vertices
-    up_ref = np.where(np.abs(n64[:, 1:2]) < 0.92, np.array([[0.0, 1.0, 0.0]]), np.array([[1.0, 0.0, 0.0]]))
-    fb_t = np.cross(up_ref, n64)
-    fb_t /= np.maximum(np.linalg.norm(fb_t, axis=1, keepdims=True), 1e-8)
-
-    t_unit = np.where(tnorm > 1e-8, t_ortho / np.maximum(tnorm, 1e-8), fb_t)
-    dot_b = (np.cross(n64, t_unit) * tan2).sum(axis=1, keepdims=True)
-    # glTF 2.0 MikkTSpace handedness: `B = cross(N, T) * w` points along `-tdir` (`+Y` normal map = `-V`)
-    w_sign = np.where(tnorm > 1e-8, np.where(dot_b < 0.0, 1.0, -1.0), 1.0)
-    return np.hstack([t_unit, w_sign]).astype(np.float32)
+    """Legacy vertex-only API. Use Primitive.with_tangents for discontinuities."""
+    prim = Primitive(pos, nrm, {0: uv}, tris, -1, 0).with_tangents(uv)
+    if not np.array_equal(prim.triangles, tris):
+        raise ValueError("Tangent discontinuity requires remapped vertices")
+    return prim.tangent
 
 
 def _encode_image_bytes(
@@ -1376,8 +1136,15 @@ def _build_gltf_export_document(
     encoded_tex_dedup: Dict[str, int] = {}
     raw_tex_dedup: Dict[str, int] = {}
     sampler_dedup: Dict[str, int] = {}
+    image_bytes_total = 0
 
     def _add_texture_image(stem_safe: str, suffix: str, arr_u8: np.ndarray, lossless_data: bool = False) -> int:
+        nonlocal image_bytes_total
+        source_slot = {"baseColor": "bc", "normal": "nm", "orm": "mr",
+                       "occlusion": "oc", "emissive": "em"}[suffix]
+        size = maps.get("native_sizes", {}).get(source_slot)
+        if size and tuple(size) != arr_u8.shape[1::-1]:
+            arr_u8 = cv2.resize(arr_u8, tuple(size), interpolation=cv2.INTER_NEAREST_EXACT)
         img_bytes, mime, ext = _encode_image_bytes(
             arr_u8, tex_format=tex_format, webp_quality=webp_quality, lossless_data=lossless_data
         )
@@ -1400,6 +1167,7 @@ def _build_gltf_export_document(
         else:
             textures.append({"source": img_id})
         encoded_tex_dedup[dedup_hash] = tex_id
+        image_bytes_total += len(img_bytes)
         return tex_id
 
     def _register_sampler(sampler: Optional[dict]) -> Optional[int]:
@@ -1420,6 +1188,7 @@ def _build_gltf_export_document(
         mime: str,
         sampler: Optional[dict] = None,
     ) -> int:
+        nonlocal image_bytes_total
         sampler_idx = _register_sampler(sampler)
         dedup_key = hashlib.md5(img_bytes).hexdigest() + ":" + str(sampler_idx)
         if dedup_key in raw_tex_dedup:
@@ -1445,6 +1214,7 @@ def _build_gltf_export_document(
             tex_doc["sampler"] = sampler_idx
         textures.append(tex_doc)
         raw_tex_dedup[dedup_key] = tex_id
+        image_bytes_total += len(img_bytes)
         return tex_id
 
     # Map each stem -> primary material descriptor for texture-slot flags & transforms
@@ -1462,7 +1232,7 @@ def _build_gltf_export_document(
 
         diff_f = maps["diff"]
         alpha_f = maps.get("alpha")
-        has_alpha = alpha_f is not None and float(alpha_f.min()) < 0.99
+        has_alpha = alpha_f is not None and float(alpha_f.min()) < 1.0
         # Emit baseColorTexture when source had one, or when alpha < 0.99, or when diff is non-white
         emit_bc = bool(
             md0.get("has_base_tex", True)
@@ -1504,7 +1274,8 @@ def _build_gltf_export_document(
 
         ao = np.clip(maps.get("ao", np.ones_like(rough)), 0.0, 1.0)
         has_ao = bool(md0.get("has_oc_tex", False) or float(ao.min()) < 0.985)
-        split_oc = has_ao and (tfs.get("oc") != tfs.get("mr"))
+        sizes = maps.get("native_sizes", {})
+        split_oc = has_ao and (tfs.get("oc") != tfs.get("mr") or sizes.get("oc") != sizes.get("mr"))
 
         orm_r = np.ones_like(rough) if split_oc else ao
         orm_u8 = np.clip(np.round(np.stack([orm_r, rough, metal], axis=-1) * 255.0), 0, 255).astype(np.uint8)
@@ -1520,7 +1291,7 @@ def _build_gltf_export_document(
 
         emi_tid = None
         emi_f = maps.get("emi")
-        if emi_f is not None and float(emi_f.max()) > 0.012:
+        if emi_f is not None and (md0.get("has_em_tex") or float(emi_f.max()) > 0.0):
             emi_u8 = np.clip(np.round(emi_f * 255.0), 0, 255).astype(np.uint8)
             emi_tid = _add_texture_image(safe, "emissive", emi_u8)
 
@@ -1530,10 +1301,23 @@ def _build_gltf_export_document(
             "mr": mr_tid,
             "oc": oc_tid,
             "em": emi_tid,
+            "base_factor": maps.get("base_factor"),
         }
 
-    def _tex_ref(tid: int, tf: Optional[dict], extra: Optional[dict] = None) -> dict:
+    sampled_textures = {}
+
+    def _tex_ref(slot: str, tid: int, tf: Optional[dict], extra: Optional[dict] = None) -> dict:
+        settings = md.get("bindings", {}).get(slot, {})
+        sampler = _register_sampler(settings.get("sampler", LINEAR_MIP))
+        if sampler is not None:
+            key = tid, sampler
+            if key not in sampled_textures:
+                sampled_textures[key] = len(textures)
+                textures.append(dict(textures[tid], sampler=sampler))
+            tid = sampled_textures[key]
         ref: Dict[str, Any] = {"index": tid}
+        if settings.get("texCoord"):
+            ref["texCoord"] = settings["texCoord"]
         if extra:
             ref.update(extra)
         if tf:
@@ -1545,8 +1329,9 @@ def _build_gltf_export_document(
     for md in scene_dec["materials"]:
         st = md.get("stem", "").lower()
         tfs = md.get("tex_transforms", {})
+        tc = stem_tex_cache.get(st)
         pbr: Dict[str, Any] = {
-            "baseColorFactor": md.get("base_factor", [1.0, 1.0, 1.0, 1.0]),
+            "baseColorFactor": (tc or {}).get("base_factor") or md.get("base_factor", [1.0, 1.0, 1.0, 1.0]),
             "roughnessFactor": 1.0,
             "metallicFactor": 1.0,
         }
@@ -1562,21 +1347,21 @@ def _build_gltf_export_document(
         if st in stem_tex_cache:
             tc = stem_tex_cache[st]
             if tc["bc"] is not None:
-                pbr["baseColorTexture"] = _tex_ref(tc["bc"], tfs.get("bc"))
+                pbr["baseColorTexture"] = _tex_ref("bc", tc["bc"], tfs.get("bc"))
             if tc["mr"] is not None:
-                pbr["metallicRoughnessTexture"] = _tex_ref(tc["mr"], tfs.get("mr"))
+                pbr["metallicRoughnessTexture"] = _tex_ref("mr", tc["mr"], tfs.get("mr"))
             if tc["nm"] is not None:
                 ns = float(md.get("normal_scale", 1.0))
                 nm_extra = {"scale": ns} if abs(ns - 1.0) > 1e-4 else None
-                gm["normalTexture"] = _tex_ref(tc["nm"], tfs.get("nm"), extra=nm_extra)
+                gm["normalTexture"] = _tex_ref("nm", tc["nm"], tfs.get("nm"), extra=nm_extra)
             if tc["oc"] is not None:
                 os_val = float(md.get("occlusion_strength", 1.0))
                 oc_extra = {"strength": os_val} if abs(os_val - 1.0) > 1e-4 else None
-                gm["occlusionTexture"] = _tex_ref(tc["oc"], tfs.get("oc"), extra=oc_extra)
+                gm["occlusionTexture"] = _tex_ref("oc", tc["oc"], tfs.get("oc"), extra=oc_extra)
             if tc["em"] is not None:
-                gm["emissiveTexture"] = _tex_ref(tc["em"], tfs.get("em"))
+                gm["emissiveTexture"] = _tex_ref("em", tc["em"], tfs.get("em"))
                 ef = md.get("emi_factor", [0.0, 0.0, 0.0])
-                gm["emissiveFactor"] = ef if max(ef) > 0 else [1.0, 1.0, 1.0]
+                gm["emissiveFactor"] = ef
             else:
                 ef = md.get("emi_factor", [0.0, 0.0, 0.0])
                 if max(ef) > 0:
@@ -1622,10 +1407,19 @@ def _build_gltf_export_document(
     gltf_meshes = []
     mesh_names = scene_dec.get("mesh_names", [])
     for mi, dm in enumerate(scene_dec["meshes"]):
-        pos = np.ascontiguousarray(dm["pos"], dtype=np.float32)
-        nrm = np.ascontiguousarray(dm["nrm"], dtype=np.float32)
-        uv = np.ascontiguousarray(dm["uv"], dtype=np.float32)
-        tris = np.ascontiguousarray(dm["tris"], dtype=np.uint32)
+        material_id = int(dm["mat_id"])
+        md = scene_dec["materials"][material_id] if material_id >= 0 else {}
+        coords = dm.get("uv_sets", {0: dm["uv"]})
+        base = Primitive(dm["pos"], dm["nrm"], coords, dm["tris"], material_id,
+                         dm.get("primary_uv", 0), dm.get("tangent"), "tangent" in dm)
+        tf = md.get("tex_transforms", {}).get("nm", {})
+        normal_set = tf.get("texCoord", md.get("bindings", {}).get("nm", {}).get("texCoord", 0))
+        if md.get("has_nm_tex") and normal_set not in coords:
+            raise ValueError("Missing normal texture UV set")
+        surface = base.with_tangents(transform_uv(coords.get(normal_set, base.uv), tf))
+        pos = np.ascontiguousarray(surface.position, np.float32)
+        nrm = np.ascontiguousarray(surface.normal, np.float32)
+        tris = np.ascontiguousarray(surface.triangles, np.uint32)
 
         bv_p = _append_bv(pos.tobytes(), 34962)
         acc_p = len(accessors)
@@ -1642,11 +1436,13 @@ def _build_gltf_export_document(
         acc_n = len(accessors)
         accessors.append({"bufferView": bv_n, "componentType": 5126, "count": len(nrm), "type": "VEC3"})
 
-        bv_u = _append_bv(uv.tobytes(), 34962)
-        acc_u = len(accessors)
-        accessors.append({"bufferView": bv_u, "componentType": 5126, "count": len(uv), "type": "VEC2"})
+        uv_attributes = {}
+        for key, uv in sorted(surface.uv_sets.items()):
+            bv_u = _append_bv(np.ascontiguousarray(uv, np.float32).tobytes(), 34962)
+            uv_attributes[f"TEXCOORD_{key}"] = len(accessors)
+            accessors.append({"bufferView": bv_u, "componentType": 5126, "count": len(uv), "type": "VEC2"})
 
-        tang = np.ascontiguousarray(compute_vertex_tangents(pos, nrm, uv, dm["tris"]), dtype=np.float32)
+        tang = np.ascontiguousarray(surface.tangent, dtype=np.float32)
         bv_t = _append_bv(tang.tobytes(), 34962)
         acc_t = len(accessors)
         accessors.append({"bufferView": bv_t, "componentType": 5126, "count": len(tang), "type": "VEC4"})
@@ -1656,7 +1452,7 @@ def _build_gltf_export_document(
         accessors.append({"bufferView": bv_i, "componentType": 5125, "count": int(tris.size), "type": "SCALAR"})
 
         prim: Dict[str, Any] = {
-            "attributes": {"POSITION": acc_p, "NORMAL": acc_n, "TEXCOORD_0": acc_u, "TANGENT": acc_t},
+            "attributes": {"POSITION": acc_p, "NORMAL": acc_n, **uv_attributes, "TANGENT": acc_t},
             "indices": acc_i,
             "mode": 4,
         }
@@ -1691,15 +1487,18 @@ def _build_gltf_export_document(
             gnd["camera"] = int(nd["camera"])
         if "light" in nd and has_lights:
             gnd["extensions"] = {"KHR_lights_punctual": {"light": int(nd["light"])}}
-        t = nd["translation"]
-        if any(abs(v) > 1e-9 for v in t):
-            gnd["translation"] = t
-        r = nd["rotation"]
-        if any(abs(r[k]) > 1e-7 for k in range(3)) or abs(r[3] - 1.0) > 1e-7:
-            gnd["rotation"] = r
-        s = nd["scale"]
-        if any(abs(v - 1.0) > 1e-6 for v in s):
-            gnd["scale"] = s
+        if "matrix" in nd:
+            gnd["matrix"] = np.asarray(nd["matrix"], dtype=np.float64).reshape(4, 4).T.reshape(-1).tolist()
+        else:
+            t = nd["translation"]
+            if any(abs(v) > 1e-9 for v in t):
+                gnd["translation"] = t
+            r = nd["rotation"]
+            if any(abs(r[k]) > 1e-7 for k in range(3)) or abs(r[3] - 1.0) > 1e-7:
+                gnd["rotation"] = r
+            s = nd["scale"]
+            if any(abs(v - 1.0) > 1e-6 for v in s):
+                gnd["scale"] = s
         if children_of[ni]:
             gnd["children"] = children_of[ni]
         gltf_nodes.append(gnd)
@@ -1709,7 +1508,7 @@ def _build_gltf_export_document(
         bin_blob.extend(b"\x00" * pad_end)
 
     gltf_doc: Dict[str, Any] = {
-        "asset": {"version": "2.0", "generator": "OEG-PROC v1.3.0 Neural & Zero-Weight Runtime Decoder"},
+        "asset": {"version": "2.0", "generator": "OEG-PROC v4"},
         "scene": 0,
         "scenes": [{"nodes": roots}],
         "nodes": gltf_nodes,
@@ -1730,7 +1529,7 @@ def _build_gltf_export_document(
     if extensions_used:
         gltf_doc["extensionsUsed"] = sorted(extensions_used)
 
-    return gltf_doc, bytes(bin_blob), len(images)
+    return gltf_doc, bytes(bin_blob), len(images), image_bytes_total
 
 
 def export_decoded_scene_to_glb(
@@ -1747,7 +1546,7 @@ def export_decoded_scene_to_glb(
     out_p = Path(out_glb_path).resolve()
     out_p.parent.mkdir(parents=True, exist_ok=True)
 
-    gltf_doc, bin_bytes, n_imgs = _build_gltf_export_document(
+    gltf_doc, bin_bytes, n_imgs, texture_bytes = _build_gltf_export_document(
         scene_dec,
         decoded_material_maps,
         embed_into_bin=True,
@@ -1784,6 +1583,14 @@ def export_decoded_scene_to_glb(
         "exported_nodes": len(gltf_doc["nodes"]),
         "exported_materials": len(gltf_doc["materials"]),
         "exported_embedded_textures": n_imgs,
+        "export_ledger": {
+            "container_header_bytes": 12,
+            "json_chunk_bytes": 8 + len(json_bytes),
+            "bin_chunk_bytes": 8 + len(bin_bytes),
+            "embedded_texture_bytes": texture_bytes,
+            "total_bytes": len(glb_raw),
+            "closed": 12 + 8 + len(json_bytes) + 8 + len(bin_bytes) == len(glb_raw),
+        },
     }
 
 
@@ -1803,7 +1610,7 @@ def export_decoded_scene_to_gltf(
     tex_dir = out_p / "textures"
     tex_dir.mkdir(parents=True, exist_ok=True)
 
-    gltf_doc, bin_bytes, n_imgs = _build_gltf_export_document(
+    gltf_doc, bin_bytes, n_imgs, texture_bytes = _build_gltf_export_document(
         scene_dec,
         decoded_material_maps,
         embed_into_bin=False,
@@ -1817,6 +1624,9 @@ def export_decoded_scene_to_gltf(
 
     gltf_path = out_p / f"{scene_name}.gltf"
     gltf_path.write_text(json.dumps(gltf_doc, indent=2), encoding="utf-8")
+    gltf_bytes = gltf_path.stat().st_size
+    texture_file_bytes = sum(p.stat().st_size for p in tex_dir.iterdir() if p.is_file())
+    total_bytes = gltf_bytes + len(bin_bytes) + texture_file_bytes
     return {
         "format": "gltf",
         "gltf_path": str(gltf_path),
@@ -1825,4 +1635,12 @@ def export_decoded_scene_to_gltf(
         "exported_meshes": len(gltf_doc["meshes"]),
         "exported_nodes": len(gltf_doc["nodes"]),
         "exported_png_textures": n_imgs,
+        "export_ledger": {
+            "gltf_bytes": gltf_bytes,
+            "bin_bytes": len(bin_bytes),
+            "texture_file_bytes": texture_file_bytes,
+            "encoded_texture_payload_bytes": texture_bytes,
+            "total_bytes": total_bytes,
+            "closed": total_bytes == gltf_bytes + len(bin_bytes) + texture_file_bytes,
+        },
     }

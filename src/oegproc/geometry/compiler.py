@@ -15,6 +15,7 @@ Operators & `GEOM554` Upgrades (`1.1` Universal + `1.2` Virtual-Geometry LOD2 Ro
 """
 from __future__ import annotations
 
+import base64
 import json
 import math
 import struct
@@ -42,6 +43,7 @@ from ..c_backend import (
     encode_uv_jacobian3d,
 )
 from ..gltf_io import UniversalGltfScene, decompose_gltf_node_trs
+from .attributes import TEXEL_RADIUS, decode_attributes, encode_attributes, texel_error, uv_shift as choose_uv_shift
 from .decoder import (
     G554_FLAG_CAUSAL_Q63_NRM,
     G554_FLAG_JACOBIAN3D_UV,
@@ -71,16 +73,16 @@ def _wrap_tiling_uv_islands(uv_arr: np.ndarray, tris_sched: np.ndarray, do_wrap:
     uv_work = uv_arr.astype(np.float32).copy()
     Vs_loc = len(uv_work)
     T_loc = len(tris_sched)
-    if Vs_loc > 0 and T_loc > 0 and (do_wrap or float(np.abs(uv_work).max()) > 2.05):
+    if Vs_loc > 0 and T_loc > 0 and do_wrap:
         rows = np.concatenate([tris_sched[:, 0], tris_sched[:, 1], tris_sched[:, 2]])
         cols = np.concatenate([tris_sched[:, 1], tris_sched[:, 2], tris_sched[:, 0]])
         nc_u, lbl_u = connected_components(
             csr_matrix((np.ones(len(rows), dtype=np.int8), (rows, cols)), shape=(Vs_loc, Vs_loc)),
             directed=False,
         )
-        for cu in range(nc_u):
-            mu = lbl_u == cu
-            uv_work[mu] -= np.floor(uv_work[mu].min(axis=0))
+        minima = np.full((nc_u, 2), np.inf, dtype=np.float32)
+        np.minimum.at(minima, lbl_u, uv_work)
+        uv_work -= np.floor(minima[lbl_u])
     return uv_work
 
 
@@ -101,7 +103,8 @@ def _morton3d_codes(centroids: np.ndarray) -> np.ndarray:
     return _part1by2(q[:, 0]) | (_part1by2(q[:, 1]) << 1) | (_part1by2(q[:, 2]) << 2)
 
 
-def encode_op5n_scene_graph(scene: UniversalGltfScene, tiling_stems: Optional[set] = None) -> bytes:
+def encode_op5n_scene_graph(scene: UniversalGltfScene, tiling_stems: Optional[set] = None,
+                            texture_payloads: dict[bytes, int] | None = None) -> bytes:
     gltf = scene.gltf
     nodes = gltf["nodes"]
     n_nodes = len(nodes)
@@ -118,6 +121,7 @@ def encode_op5n_scene_graph(scene: UniversalGltfScene, tiling_stems: Optional[se
     T_list, R_list, S_list = [], [], []
     node_names = [nd.get("name", "") for nd in nodes]
     mesh_names = [m.get("name", f"mesh_{mi}") for mi, m in enumerate(gltf["meshes"])]
+    node_matrices = [nd.get("_oegproc_matrix") for nd in nodes]
 
     for i, nd in enumerate(nodes):
         fl = 0
@@ -147,6 +151,11 @@ def encode_op5n_scene_graph(scene: UniversalGltfScene, tiling_stems: Optional[se
         dtype=np.int16,
     )
     mats_desc = [scene.extract_material_descriptor(mi, tiling_stems=tiling_stems) for mi in range(n_mats)]
+    if texture_payloads is not None:
+        for desc in mats_desc:
+            for info in desc.get("khr_extension_textures", []):
+                raw = base64.b64decode(info.pop("data_b64"))
+                info["image_payload"] = texture_payloads.setdefault(raw, len(texture_payloads))
     lights_raw = gltf.get("extensions", {}).get("KHR_lights_punctual", {}).get("lights", [])
     cams_raw = gltf.get("cameras", [])
     meta_payload = {
@@ -156,6 +165,13 @@ def encode_op5n_scene_graph(scene: UniversalGltfScene, tiling_stems: Optional[se
         "node_names": node_names,
         "mesh_names": mesh_names,
     }
+    original_mesh = {id(p): mi for mi, m in enumerate(scene.raw_gltf.get("meshes", []))
+                     for p in m["primitives"]}
+    owners = [original_mesh[id(m["primitives"][0])] for m in gltf["meshes"]]
+    if owners != list(range(n_meshes)):
+        meta_payload["source_meshes"] = owners
+    if any(matrix is not None for matrix in node_matrices):
+        meta_payload["node_matrices"] = node_matrices
     meta_json = json.dumps(meta_payload, separators=(",", ":")).encode("utf-8")
 
     hdr = struct.pack(
@@ -502,6 +518,7 @@ def try_fit_op5d_direct_fast(
         if res is not None:
             res["proto_id"] = p["sub_id"]
             res["proto_ref"] = p
+            res["source_order"] = vo
             return res
     return None
 
@@ -628,6 +645,7 @@ def try_fit_op5d_perm_invariant(
         if res is not None:
             res["proto_id"] = p["sub_id"]
             res["proto_ref"] = p
+            res["source_order"] = c_for_p
             return res
     return None
 
@@ -924,29 +942,28 @@ def compile_geometry_pak(
     scene: UniversalGltfScene,
     tiling_stems: Optional[set] = None,
     use_c: bool = True,
+    tangent_policy: str = "mikk_canonical",
 ) -> Tuple[bytes, dict, dict]:
     """
     Compiles all 3D meshes and scene-graph nodes of `scene` into an `OP5PAK01` (`GEOM554`) binary blob.
     Returns `(pak_bytes, compile_info, decoded_scene_dict)`.
     """
+    if tangent_policy not in {"mikk_canonical", "authored_vat1"}:
+        raise ValueError(f"Unknown tangent policy: {tangent_policy}")
+    preserve_authored_tangent = tangent_policy == "authored_vat1"
     t0 = time.time()
     gltf = scene.gltf
-    op5n_zst = encode_op5n_scene_graph(scene, tiling_stems=tiling_stems)
+    texture_payloads = {}
+    op5n_zst = encode_op5n_scene_graph(scene, tiling_stems, texture_payloads)
 
     n_meshes = len(gltf["meshes"])
     n_mats = len(gltf.get("materials", []))
-    mats_desc = [scene.extract_material_descriptor(mi, tiling_stems=tiling_stems) for mi in range(n_mats)]
+    mats_desc = [scene.extract_material_descriptor(mi, tiling_stems, include_ext_payloads=False) for mi in range(n_mats)]
     mesh_is_tiling = np.zeros(max(1, n_meshes), dtype=bool)
-    mesh_is_foliage = np.zeros(max(1, n_meshes), dtype=bool)
-    raw_mats = gltf.get("materials", [])
-    for mi, m in enumerate(gltf["meshes"]):
-        mat_i = int(m["primitives"][0].get("material", -1))
-        if 0 <= mat_i < n_mats:
-            if mats_desc[mat_i].get("is_tiling", False):
-                mesh_is_tiling[mi] = True
-            mname_low = (mats_desc[mat_i].get("name", "") + " " + str(raw_mats[mat_i].get("name", ""))).lower()
-            if raw_mats[mat_i].get("alphaMode", "OPAQUE") == "MASK" or any(k in mname_low for k in ("leaf", "leaves", "branch", "foliage", "flower", "ivy", "grass", "tree")):
-                mesh_is_foliage[mi] = True
+    for mi, mesh in enumerate(gltf["meshes"]):
+        mat_i = mesh["primitives"][0].get("material", -1)
+        if mat_i >= 0:
+            mesh_is_tiling[mi] = mats_desc[mat_i]["is_tiling"]
 
     mesh_scale = np.ones(max(1, n_meshes), dtype=np.float64)
     mesh_inst_cnt = np.zeros(max(1, n_meshes), dtype=np.int32)
@@ -1011,13 +1028,13 @@ def compile_geometry_pak(
         uv_work = _wrap_tiling_uv_islands(uv_arr, tris_sched, is_tiling_mat)
 
         uv_min = uv_work.min(axis=0).astype(np.float32) if Vs_loc > 0 else np.zeros(2, dtype=np.float32)
-        if total_scene_verts < 500_000:
-            uv_shift = 14
-        else:
-            uv_shift = 10 if is_tiling_mat else 11
+        uv_shift = mesh_uv_shift
         q_scale = float(1 << uv_shift)
         inv_scale = np.float32(1.0 / q_scale)
-        uvq = np.round((uv_work - uv_min) * q_scale).astype(np.int32)
+        quantized = np.round((uv_work - uv_min) * q_scale)
+        if not np.isfinite(quantized).all() or np.any(quantized >= 2**31):
+            raise ValueError("UV range exceeds GEOM554 signed coordinate representation")
+        uvq = quantized.astype(np.int32)
 
         n_dup = int((~is_new_w).sum())
         same_ref = np.full(Vs_loc, -1, dtype=np.int32)
@@ -1111,18 +1128,27 @@ def compile_geometry_pak(
     t_qstep_local = float(np.float32((0.20e-3 * scene_meter) / max(max_scene_sc, 1e-4))) if total_scene_verts >= 500_000 else float(np.float32(1e-6))
     base_dedup_tol_mm = 1.35 if total_scene_verts >= 500_000 else 0.52
 
+    source_orders = [[] for _ in range(n_meshes)]
+    mesh_shifts = []
     for mi in range(n_meshes):
+        prim = scene.read_primitive(mi)
+        bindings = scene.material(prim.material).bindings.values() if prim.material >= 0 else ()
         pos_f32, gt_nrm, uv, idx = scene.read_primitive_arrays(mi)
         pos = pos_f32.astype(np.float64)
         sc = float(mesh_scale[mi])
-        is_fol = bool(mesh_is_foliage[mi])
-        is_til = bool(mesh_is_tiling[mi] or is_fol)
-        nrm_q_m = 127 if total_scene_verts < 500_000 else (15 if (is_til or is_fol) else 31)
-        nrm_fl_bits = 0 if nrm_q_m == 127 else (G554_FLAG_CAUSAL_Q63_NRM if nrm_q_m == 63 else ((G554_FLAG_CAUSAL_Q63_NRM | G554_FLAG_NRM_Q31) if nrm_q_m == 31 else G554_FLAG_NRM_Q31))
+        is_til = bool(mesh_is_tiling[mi])
+        baseline_shift = 14 if total_scene_verts < 500_000 else (10 if is_til else 11)
+        mesh_uv_shift = choose_uv_shift(bindings, prim.primary, baseline_shift)
+        mesh_shifts.append(mesh_uv_shift)
+        nrm_q_m = 127 if total_scene_verts < 500_000 else 31
+        nrm_fl_bits = 0 if nrm_q_m == 127 else G554_FLAG_CAUSAL_Q63_NRM | G554_FLAG_NRM_Q31
 
-        min_dt = 8 if is_fol else 14
-        mesh_tol_mm = (2.05 if is_fol else base_dedup_tol_mm) if total_scene_verts >= 500_000 else 0.52
-        raw_units = split_mesh_into_semantic_units(pos, uv, gt_nrm, idx, min_dedup_tris=min_dt, micro_cluster_max_tris=2048)
+        min_dt = 14
+        mesh_tol_mm = base_dedup_tol_mm
+        # Carry integer source IDs through every split and deferred cluster.
+        # Applying the strip or OP5D permutation once also aligns auxiliary UVs.
+        vertex_ids = np.arange(len(pos), dtype=np.intp)[:, None]
+        raw_units = split_mesh_into_semantic_units(pos, vertex_ids, gt_nrm, idx, min_dedup_tris=min_dt, micro_cluster_max_tris=2048)
 
         # Queue allows deferring unmatched <96-tri shells to end of mesh so they coalesce in Morton order (after registering 1 prototype per shape!)
         seen_small_proto_in_mesh = {}
@@ -1149,7 +1175,8 @@ def compile_geometry_pak(
                     unit_queue.append((np.vstack(cp_l), np.vstack(cu_l), np.vstack(cn_l), np.vstack(ct_l), False, True))
                 deferred_unmatched = []
 
-            u_pos, u_uv, u_nrm, u_idx, is_macro, is_coalesced = unit_queue[qi]
+            u_pos, u_ids, u_nrm, u_idx, is_macro, is_coalesced = unit_queue[qi]
+            u_uv = uv[u_ids[:, 0]]
             qi += 1
             Vs_u, T_u = len(u_pos), len(u_idx)
             u_pos_f32 = np.ascontiguousarray(u_pos, dtype=np.float32)
@@ -1169,7 +1196,7 @@ def compile_geometry_pak(
 
             Z_c = std_c = frames_c = rad_q8_c = None
             r0 = r1 = 0
-            if dedup_hit is None and not is_coalesced and T_u >= (8 if is_fol else 16) and 6 <= Vw_u < (1 << 20):
+            if dedup_hit is None and not is_coalesced and T_u >= 16 and 6 <= Vw_u < (1 << 20):
                 Xw_raw = u_pos[wf_raw]
                 _, Z_c, std_c, frames_c, rad_q8_c = canonical_pca_frames_and_radial_sig(Xw_raw)
                 r0 = int(round(std_c[0] / max(std_c[2], 1e-12) * 20.0))
@@ -1185,18 +1212,26 @@ def compile_geometry_pak(
                         is_tiling_mat=is_til, base_tol_mm=mesh_tol_mm, t_qstep_local=t_qstep_local,
                     )
 
+            if dedup_hit is not None and dedup_hit["op"] == OP_DEDUP_FULL:
+                src = u_uv[dedup_hit["source_order"]]
+                ref = _wrap_tiling_uv_islands(src, dedup_hit["tris_sched"], is_til)
+                if any(texel_error(b, ref, dedup_hit["rec_uv"]) > TEXEL_RADIUS
+                       for b in bindings if b.uv_set == prim.primary):
+                    dedup_hit = None
+
             # If small shell (<96 tris) missed OP5D, keep up to 3 exemplars per (Vw,T,r0,r1) as prototypes and defer the rest to Morton coalescing!
             if dedup_hit is None and not is_coalesced and T_u < 96 and total_scene_verts >= 500_000:
                 skey = (Vw_u, T_u, r0, r1)
                 c_seen = seen_small_proto_in_mesh.get(skey, 0)
                 if c_seen >= 3:
-                    deferred_unmatched.append((u_pos, u_uv, u_nrm, u_idx, u_pos.mean(axis=0)))
+                    deferred_unmatched.append((u_pos, u_ids, u_nrm, u_idx, u_pos.mean(axis=0)))
                     continue
                 seen_small_proto_in_mesh[skey] = c_seen + 1
 
             emitted_in_mesh += 1
 
             if dedup_hit is not None:
+                source_orders[mi].append(u_ids[dedup_hit["source_order"], 0])
                 op = dedup_hit["op"]
                 sub_ops.append(op)
                 op_stats[op]["subs"] += 1
@@ -1264,6 +1299,7 @@ def compile_geometry_pak(
             all_idx_tags.append(idx_tags)
             all_idx_esc.append(idx_esc)
 
+            source_orders[mi].append(u_ids[v_order, 0])
             pos_o = u_pos[v_order]
             uv_o = u_uv[v_order]
             nrm_o = u_nrm[v_order]
@@ -1278,7 +1314,7 @@ def compile_geometry_pak(
                 max_step_world = 0.45e-3 * scene_meter
                 step_local = float(np.float32(max(min(step_from_span, max_step_world / max(sc, 1e-6)), local_span / 65535.0, 1e-8)))
             else:
-                if is_til or is_fol:
+                if is_til:
                     min_world_step = 0.85e-3 * scene_meter
                     max_world_step = 2.40e-3 * scene_meter
                     target_world_step = min(max(world_span / 2047.0, min_world_step), max_world_step)
@@ -1560,11 +1596,58 @@ def compile_geometry_pak(
         (b"NRM3", z_nrm),
         (b"VGCL", z_vgcl),
     ]
+    texture_bytes = 0
+    if texture_payloads:
+        aux = b"".join(struct.pack("<I", len(img)) + img for img in texture_payloads)
+        base_chunks.append((b"TEX1", aux))
+        texture_bytes = len(aux) + 8  # chunk tag and length belong to the texture ledger
     tmp_pak = bytearray(b"OP5PAK01" + struct.pack("<I", len(base_chunks)))
     for tag4, payload in base_chunks:
         tmp_pak.extend(tag4 + struct.pack("<I", len(payload)) + payload)
     tmp_dec = decode_geometry_pak(bytes(tmp_pak), use_c=use_c)
 
+    attribute_data = bytearray()
+    uv_metrics = []
+    for mi, mesh in enumerate(tmp_dec["meshes"]):
+        prim = scene.read_primitive(mi)
+        if len(prim.uv_sets) > 32:
+            raise ValueError("VAT1 supports up to 32 UV sets")
+        order = np.concatenate(source_orders[mi]) if source_orders[mi] else np.empty(0, np.intp)
+        if len(order) != len(mesh["pos"]):
+            raise ValueError("GEOM554 vertex order mismatch")
+        source_orders[mi] = order
+        reference = prim.uv[order]
+        if mesh_is_tiling[mi]:
+            reference = _wrap_tiling_uv_islands(reference, mesh["tris"], True)
+        bindings = scene.material(prim.material).bindings if prim.material >= 0 else {}
+        errors = {key: texel_error(b, reference, mesh["uv"]) for key, b in bindings.items()
+                  if b.uv_set == prim.primary}
+        exact = max(errors.values(), default=0.) > TEXEL_RADIUS
+        attribute_data.extend(
+            encode_attributes(
+                mi,
+                prim,
+                order,
+                exact_primary=exact,
+                preserve_authored_tangent=preserve_authored_tangent,
+            )
+        )
+        uv_metrics.append(dict(mesh=mi, shift=mesh_shifts[mi], exact_primary=exact,
+                               primary_before_escape=errors))
+    if attribute_data:
+        base_chunks.append((b"VAT1", c22.compress(attribute_data)))
+        decode_attributes(tmp_dec["meshes"], base_chunks[-1][1])
+
+    for mi, mesh in enumerate(tmp_dec["meshes"]):
+        prim = scene.read_primitive(mi)
+        slots = {}
+        if prim.material >= 0:
+            for name, b in scene.material(prim.material).bindings.items():
+                ref = prim.uv_sets[b.uv_set][source_orders[mi]]
+                if mesh_is_tiling[mi] and b.uv_set == prim.primary and not uv_metrics[mi]["exact_primary"]:
+                    ref = _wrap_tiling_uv_islands(ref, mesh["tris"], True)
+                slots[name] = texel_error(b, ref, mesh["uv_sets"][b.uv_set])
+        uv_metrics[mi]["max_texel_error_by_slot"] = slots
     uvis_entries = []
     for mi_u, dm_u in enumerate(tmp_dec["meshes"]):
         mat_id_u = int(dm_u["mat_id"])
@@ -1597,12 +1680,38 @@ def compile_geometry_pak(
     chunks = base_chunks + [(b"UVIS", z_uvis)]
     pak = bytearray(b"OP5PAK01" + struct.pack("<I", len(chunks)))
     stream_breakdown = {}
+    chunk_bytes = {}
     for tag4, payload in chunks:
         pak.extend(tag4 + struct.pack("<I", len(payload)) + payload)
         stream_breakdown[tag4.decode("ascii")] = len(payload)
+        chunk_bytes[tag4.decode("ascii")] = len(payload) + 8
+
+    core_tags = [tag for tag in chunk_bytes if tag not in {"VAT1", "TEX1"}]
+    geom554_bytes = sum(chunk_bytes[tag] for tag in core_tags)
+    vat1_bytes = chunk_bytes.get("VAT1", 0)
+    tex1_bytes = chunk_bytes.get("TEX1", 0)
+    container_header_bytes = 12
+    byte_ledger = {
+        "geom554_bytes": geom554_bytes,
+        "geom554_payload_bytes": sum(stream_breakdown[tag] for tag in core_tags),
+        "vat1_bytes": vat1_bytes,
+        "vat1_payload_bytes": stream_breakdown.get("VAT1", 0),
+        "tex1_bytes": tex1_bytes,
+        "tex1_payload_bytes": stream_breakdown.get("TEX1", 0),
+        "container_overhead_bytes": container_header_bytes,
+        "total_bytes": len(pak),
+    }
+    byte_ledger["closed"] = (
+        byte_ledger["geom554_bytes"]
+        + byte_ledger["vat1_bytes"]
+        + byte_ledger["tex1_bytes"]
+        + byte_ledger["container_overhead_bytes"]
+        == byte_ledger["total_bytes"]
+    )
 
     compile_info = {
         "geom_format": "GEOM554",
+        "tangent_policy": tangent_policy,
         "compile_sec": round(time.time() - t0, 2),
         "total_sub_units": sub_global_id,
         "op_stats": {
@@ -1615,6 +1724,13 @@ def compile_geometry_pak(
         },
         "vg_lod_manifest": vgcl_info,
         "stream_bytes": stream_breakdown,
-        "geom_pak_bytes": len(pak),
+        "chunk_bytes": chunk_bytes,
+        "byte_ledger": byte_ledger,
+        "repaired_tangent_faces": sum(scene.read_primitive(mi).repaired_faces for mi in range(n_meshes)),
+        "uv_precision": uv_metrics,
+        "geom_pak_bytes": len(pak) - texture_bytes,
+        "extension_texture_bytes": texture_bytes,
+        "vertex_attribute_bytes": vat1_bytes,
+        "container_bytes": len(pak),
     }
     return bytes(pak), compile_info, tmp_dec

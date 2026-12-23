@@ -1,0 +1,45 @@
+# Existing code is inventoried for review. No imported source or parity is implied.
+# New entries need paths, entrypoint, runtime, priority, status, upstream, revision,
+# license, differences, parity_test and evidence. P4 also needs alternatives and rationale.
+# See docs/RESEARCH_PROTOCOL.md for the evidence required before approval.
+schema = 1
+
+[[algorithm]]
+name = "MikkTSpace tangent generation"
+paths = ["third_party/src/mikktspace/mikktspace.c", "third_party/src/mikktspace/mikktspace.h",
+         "csrc/asset.h", "csrc/asset.cpp", "src/oegproc/asset.py", "src/oegproc/gltf_io.py"]
+entrypoint = "genTangSpaceDefault via oeg_mikk_v1 and corner_tangents"
+runtime = "offline + CPU geometry reconstruction"
+priority = "P1"
+status = "reviewed"
+upstream = "https://github.com/mmikk/MikkTSpace"
+revision = "3e895b49d05ea07e4c2133156cfa94369e19e409"
+upstream_files = "mikktspace.c, mikktspace.h"
+license = "Zlib, Morten S. Mikkelsen 2011. Notices retained in both files."
+differences = "Unmodified C sources. Indexed triangle callbacks, per-corner output, no W flip. Python splits conflicting corners."
+parity_test = "tests/native/mikk_parity.cpp"
+evidence = "docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md"
+
+[[algorithm]]
+name = "Legacy specular/gloss to metallic conversion"
+paths = ["src/oegproc/gltf_io.py", "src/oegproc/legacy_ddna.py"]
+entrypoint = "load_canonical_material_maps, load_ddna_maps"
+runtime = "offline compatibility view"
+status = "pending"
+differences = "Legacy photometric heuristic. Raw native channels remain available. Reference conversion and render parity outstanding."
+
+[[algorithm]]
+name = "UV chart partition and tangent transport"
+paths = ["src/oegproc/uv/partition.py", "src/oegproc/uv/seam_surface.py"]
+entrypoint = "partition, decoded_partition, edge_samples"
+runtime = "offline + client"
+status = "pending"
+differences = "Per-slot transport uses triangle frames. Independent renderer validation, non-manifold coverage and runtime cost outstanding. edge_samples remains a UV diagnostic."
+
+[[algorithm]]
+name = "BC7 and BC5 page synthesis"
+paths = ["runtime_wgsl/bc7_bc5_multimode_tail.wgsl", "src/oegproc/bc_tail/webgpu_bc.py"]
+entrypoint = "run_webgpu_bc_tail_batch"
+runtime = "client"
+status = "pending"
+differences = "Hardware decode parity is recorded. Encoder choice and independent reference review remain open."

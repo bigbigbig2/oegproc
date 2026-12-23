@@ -18,7 +18,7 @@ Covers (`docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md` §4 Step 4):
               `old_drill_press_0`) independently encoded in forward & shuffled order on
               real `GTX 1650 Ti` -> `12x 144x144` (`248,832 B`) BC physical pages achieve
               **`0 Bytes` difference** across all horizontal, vertical, and diagonal `16 px`
-              Halo overlaps, `100%` order-invariant SHA-256, and `0` post-BC `Judge V3` vetoes.
+              Halo overlaps, `100%` order-invariant SHA-256, and explicit open-loop Judge V3 controls.
   - Pillar 4: Multi-process `gpu_lock` (`~/.eengine/gpu-lock.json`) concurrent contention
               stress test (`4` child processes x `6` lock cycles = `24` exclusive critical
               sections, `0` overlapping intervals, `0` lost counter increments) + dead-PID
@@ -84,6 +84,17 @@ from oegproc.judge import (
 )
 
 
+# Step 4 only: fixed open-loop negative control from the e058f57 ledger.
+# Any change, including disappearance of a veto, requires an attribution review.
+# Product gates require zero vetoes on every window.
+OPEN_LOOP_NEGATIVE_CONTROLS = {
+    "WetFloorSign_01_0": [
+        "G1_LOCK_BOUNDARY_IOU(0.7013<0.880)",
+        "G3_LEAN_SLOPE_COV_FROB(0.2059>0.160)",
+    ],
+}
+
+
 def _encode_png_bytes(arr_u8: np.ndarray) -> bytes:
     buf = io.BytesIO()
     Image.fromarray(arr_u8).save(buf, format="PNG")
@@ -118,7 +129,10 @@ class Step4WebGpuBcAndDataTest(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls) -> None:
-        out_path = paths.GATE_REPORTS_DIR / "step4_webgpu_and_data_ledger.json"
+        work = os.environ.get("OEGPROC_STAGE_WORK")
+        if not work:
+            return  # A partial pytest invocation must not overwrite official evidence.
+        out_path = Path(work) / "step4_webgpu_and_data_ledger.json"
         out_path.write_bytes((json.dumps(cls.ledger, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
     def test_01_pillar1_wgsl_seal_readonly_hygiene_and_notorch_isolation(self) -> None:
@@ -406,6 +420,7 @@ print(json.dumps({"notorch_bc_and_data_ok": True}))
         cut_dielectric_u8 = int(0.02 * 255)  # Exact Judge V3 dielectric cutoff (5 / 255)
         target_windows = (*LITMUS_4_FIXTURES, "old_drill_press_0_reflection")
 
+        self.assertTrue(OPEN_LOOP_NEGATIVE_CONTROLS.keys() <= set(target_windows))
         for fx_name in target_windows:
             fx = load_v4_fixture(fx_name)
             dz_raw = fx["raw_u8"].copy()
@@ -496,12 +511,6 @@ print(json.dumps({"notorch_bc_and_data_ok": True}))
             self.assertLessEqual(j_rep["G1_semantic_lock"]["lock_csf_flip_mean"], 0.025)
             self.assertGreaterEqual(j_rep["G1_semantic_lock"]["lock_grad_cos_sim"], 0.990)
 
-            if fx_name != "WetFloorSign_01_0":
-                self.assertTrue(
-                    j_rep["all_gates_passed"],
-                    f"Open-loop post-BC ceiling failed Judge V3 on {fx_name}: {j_rep['veto_reasons']}",
-                )
-
             self.ledger["halo_0byte_and_post_bc_judge_v3"][fx_name] = {
                 "shuffle_sha256_identical": True,
                 "halo_max_abs_byte_diff": 0,
@@ -513,6 +522,9 @@ print(json.dumps({"notorch_bc_and_data_ok": True}))
                 "post_bc_openloop_vetoes": j_rep["veto_reasons"],
                 "post_bc_diagnostics_passed": d_rep["all_diagnostics_passed"],
             }
+            expected = OPEN_LOOP_NEGATIVE_CONTROLS.get(fx_name, [])
+            self.assertCountEqual(j_rep["veto_reasons"], expected, fx_name)
+            self.assertEqual(j_rep["all_gates_passed"], not expected, fx_name)
 
     def test_04_pillar4_gpu_lock_multiprocess_contention_and_stale_dead_pid_recovery(self) -> None:
         """Stress-test cross-process `gpu_lock` mutual exclusion (4 workers x 6 rounds) and crashed-PID recovery."""

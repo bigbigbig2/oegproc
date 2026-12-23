@@ -1,6 +1,6 @@
-# OEG-PROC v4 总体架构、双账本容器与 WebGPU 页合成 ABI 契约
+# OEG-PROC v4 数据与运行时接口
 
-**文档等级**：`L1` 唯一技术与二进制接口规格书（管辖 `1.1` 通用 3D/PBR 压缩内核与 `1.2` 下游客户端 WebGPU 虚拟纹理流送接口）
+物理页按现有 WGSL 和软件回读约定。场景材质段与静态先验头为设计契约，尚待完整编解码与互操作验收。
 
 ## 一、 系统边界划分（`1.1` 离线编译/计量 vs `1.2` 客户端实时合成）
 
@@ -24,7 +24,7 @@
 ### 2. 场景压缩包（`.oprc.pak`）双独立账本布局
 * **账本 A — `GEOM554` 三维几何段**：
   * 保持 `GEOM554` 格式（`Strip-84` 拓扑流、量化顶点/分裂法线/单 UV 图集、CAD 子算子 `OP5D/OP5L/OP5X`、`Order-1 Exp-Golomb rANS` 熵流与 `vg_lod_manifest`）。
-  * 客户端由零 PyTorch 解包器（`oegproc.geometry.decode_geometry_pak` + C99 `oegproc_kernel`）直接恢复网格与运行时 3D 接缝对应关系。
+  * 客户端由零 PyTorch 解包器（`oegproc.geometry.decode_geometry_pak` + C99 `oegproc_kernel`）恢复网格。uv.seam_surface.edge_samples 由解码几何估算对应关系，切架在 UV 剪切下为近似，镜像与多套 UV 须单独复核。
 * **账本 B — 材质物理场段（强制支持宏块 `O(1)` 随机寻址）**：
   * 每个材质段头部必须包含显式宏块偏移索引表（Macro-Tile Offset Table），使得客户端请求任意单个 `288×288` 宏块时，只需按字节区间读取该材质全局轻量头与目标宏块局部切片，**严禁要求 CPU 预先解压整张 `2K / 4K` 图像**。
   * **硬性零字节禁区**：单材质段内神经网络权重 `== 0 B`，像素域 `8×8` 分块余弦残差 `== 0 B`。
@@ -38,16 +38,20 @@
   * `q = 1`（右上）：宏块内偏移 `(8..152, 136..280)`（有效核 `16..144, 144..272`，与 `q = 0` 共享 `136..152` 共 `16 px` Halo）
   * `q = 2`（左下）：宏块内偏移 `(136..280, 8..152)`（有效核 `144..272, 16..144`，与 `q = 0` 共享 `136..152` 共 `16 px` Halo）
   * `q = 3`（右下）：宏块内偏移 `(136..280, 136..280)`（有效核 `144..272, 144..272`，与 `q = 1, 2` 各共享 `16 px` Halo）
-* **跨宏块一致性铁律**：相邻两个 `288×288` 宏块（步长 `256 px`）各自独立随机解码并经 `bc7_bc5_multimode_tail.wgsl` 编码后，在共享的 `32 px` 合成交集（对应相邻物理页各自的 `8 px + 8 px = 16 px` Halo 边界块）上产出的 `4×4` BC 物理块字节必须 **`0 Bytes` 差异**。因此运行时合成算子严禁使用整图 FFT、跨宏块因果状态传递或非全局锚定的局部随机数。
+* **跨宏块一致性**：相邻两个 `288×288` 宏块（步长 `256 px`）各自独立随机解码并经 `bc7_bc5_multimode_tail.wgsl` 编码后，在 32 px 合成交集内实际共同输出的 16 px 页边带上， `4×4` BC 物理块字节必须 **`0 Bytes` 差异**。因此运行时合成算子严禁使用整图 FFT、跨宏块因果状态传递或非全局锚定的局部随机数。
+
+两侧外缘各留 8 px。仅使用已展开的本地输入时，多级滤波在原生尺度的累计支撑不可超过这一余量。额外条件、跨块记录以及几何查询必须逐项计量。常数时间查偏移不保证读取量或解熵时间有界。
 
 ### 2. 三平面 `BC7 + BC5` 通道映射（共 `248,832 Bytes`）
 每个象限子页包含 `3` 个连续的 `144×144` 硬件压缩平面（每平面 `36 × 36 × 16 B = 20,736 Bytes`，单象限 `62,208 Bytes`，四象限合计 `12 × 20,736 = 248,832 Bytes`）：
 * **Plane 0（`bc7-rgba-unorm`，`20,736 B`）**：`R, G, B` = 线性/sRGB 规范对齐的 BaseColor 反照率，`A` = 第 9 通道 Aux（Opacity / 辅助掩码）；由多模式 `BC7 Mode 4 / 5 / 6 + LSQ 端点重拟合` 编码。
-* **Plane 1（`bc7-rgba-unorm`，`20,736 B`）**：粗糙度 `Roughness`、金属度 `Metallic`、环境光遮蔽 `AO`（及死区保护通道）；支持反相关双索引通道旋转，确保纯电介质区金属度解码精确锁 `0.000` 同时保留连续氧化弱金属过渡。
-* **Plane 2（`bc5-rg-unorm`，`20,736 B`）**：OpenGL 右手标准切线空间单位法线 `(Nx, Ny)` 无符号映射（`Nz = sqrt(max(1 - Nx^2 - Ny^2, 0))`）。
+* **Plane 1（bc5-rg-unorm，偏移 20,736 B）** 编码切线空间 Nx、Ny，UNORM 解回后映射到有符号 XY，再恢复 Nz。
+* **Plane 2（bc7-rgba-unorm，偏移 41,472 B）** 依次编码 AO、Roughness、Metallic、常数 1。硬件多模式端点拟合后仍需实测电介质与强金属区域。
+
+平面顺序依据 runtime_wgsl/bc7_bc5_multimode_tail.wgsl 的 read_pixel、fit_normal 与 src/oegproc/bc_tail/webgpu_bc.py 的 decode_macro288_bc_pages_software。每个 4×4 块 16 B，象限内块偏移为 plane×20736 + (block_y×36 + block_x)×16。
 
 ### 3. 硬件性能与显存红线（基准卡：`NVIDIA GeForce GTX 1650 Ti 4 GB`）
-* 已固化多模式硬件编码尾段 `runtime_wgsl/bc7_bc5_multimode_tail.wgsl`（`14,620` 字符，SHA-256 前缀 `557eaab53ed5fc0c`）：真卡 `timestamp-query` 实测中位数 **`~0.602 ms`**（门禁上限 `P50 <= 0.80 ms, P95 <= 1.00 ms`），软件解码与 GPU 硬件纹理采样 `0 LSB / 0 ULP` 对齐。
+* 已固化多模式硬件编码尾段 `runtime_wgsl/bc7_bc5_multimode_tail.wgsl`（`14,620` 字符，SHA-256 前缀 `557eaab53ed5fc0c`）：本机 GTX 1650 Ti 4 GB 的 `timestamp-query` 门禁为 **`P50 <= 0.80 ms, P95 <= 1.00 ms`**，软件解码与 GPU 硬件纹理采样 `0 LSB / 0 ULP` 对齐。
 * 全链路单宏块冷合成总耗时的硬件 `timestamp-query` 中位数必须 **`<= 10.0 ms`**，瞬态 Scratch 显存峰值 **`<= 24.0 MiB`**，`.vtcache` 磁盘/显存页缓存命中时帧内 Shader 计算耗时 **`0.00 ms`**。
 
 ## 四、 封存物理裁判 `Judge V3` 与补充盲区审计契约

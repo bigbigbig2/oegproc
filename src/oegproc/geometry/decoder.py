@@ -6,13 +6,17 @@ at C99 speed (or bit-exact pure-Python fallback) with zero PyTorch dependency.
 """
 from __future__ import annotations
 
+import base64
 import json
 import math
 import struct
 import time
 from typing import Tuple
 import numpy as np
+
 import zstandard as zstd
+
+from .attributes import decode_attributes
 
 from ..bitstream import (
     compute_split_unit_normals,
@@ -177,6 +181,7 @@ def decode_op5n_scene_graph(zst_bytes: bytes) -> dict:
 
     node_names = meta.get("node_names", [])
     mesh_names = meta.get("mesh_names", [])
+    node_matrices = meta.get("node_matrices", [])
 
     nodes_rec = []
     im = it = ir = is_ = il = ic = 0
@@ -207,17 +212,21 @@ def decode_op5n_scene_graph(zst_bytes: bytes) -> dict:
         nd["scale"] = s
         nodes_rec.append(nd)
 
-        Sm = np.diag([s[0], s[1], s[2], 1.0])
-        Rm = np.eye(4, dtype=np.float64)
-        x, y, z, w = r
-        Rm[:3, :3] = [
-            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
-            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
-            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
-        ]
-        Tm = np.eye(4, dtype=np.float64)
-        Tm[:3, 3] = t
-        local_mats[i] = Tm @ Rm @ Sm
+        if i < len(node_matrices) and node_matrices[i] is not None:
+            local_mats[i] = np.asarray(node_matrices[i], dtype=np.float64).reshape(4, 4)
+            nd["matrix"] = local_mats[i].tolist()
+        else:
+            Sm = np.diag([s[0], s[1], s[2], 1.0])
+            Rm = np.eye(4, dtype=np.float64)
+            x, y, z, w = r
+            Rm[:3, :3] = [
+                [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+            ]
+            Tm = np.eye(4, dtype=np.float64)
+            Tm[:3, 3] = t
+            local_mats[i] = Tm @ Rm @ Sm
 
     world_mats = [None] * n_nodes
 
@@ -237,6 +246,7 @@ def decode_op5n_scene_graph(zst_bytes: bytes) -> dict:
         "mesh_names": mesh_names,
         "world_mats": np.stack(world_mats, axis=0) if n_nodes > 0 else np.zeros((0, 4, 4), dtype=np.float64),
         "mesh_mat": mesh_mat,
+        "source_meshes": meta.get("source_meshes", list(range(n_meshes))),
         "materials": meta["materials"],
         "lights": meta["lights"],
         "cameras": meta["cameras"],
@@ -692,6 +702,9 @@ def _decode_geometry_pak_geom554(cmap: dict, scene: dict, b_meta: bytes, use_c: 
         scene["vg_lod_manifest"] = _decode_vgcl_manifest(cmap["VGCL"])
 
     scene["geom_format"] = "GEOM554"
+    for mesh, owner in zip(meshes_dec, scene["source_meshes"], strict=True):
+        mesh["source_mesh"] = owner
+    decode_attributes(meshes_dec, cmap.get("VAT1"))
     scene["meshes"] = meshes_dec
     scene["total_sub_units"] = int(n_subs)
     scene["sub_op_counts"] = {
@@ -703,8 +716,48 @@ def _decode_geometry_pak_geom554(cmap: dict, scene: dict, b_meta: bytes, use_c: 
         "GEOM552_Jacobian3DUV": int(jac3d_sub_cnt),
     }
     scene["chunk_sizes"] = {k: len(v) for k, v in cmap.items()}
+    chunk_bytes = {k: len(v) + 8 for k, v in cmap.items()}
+    core_tags = [tag for tag in chunk_bytes if tag not in {"VAT1", "TEX1"}]
+    byte_ledger = {
+        "geom554_bytes": sum(chunk_bytes[tag] for tag in core_tags),
+        "geom554_payload_bytes": sum(len(cmap[tag]) for tag in core_tags),
+        "vat1_bytes": chunk_bytes.get("VAT1", 0),
+        "vat1_payload_bytes": len(cmap.get("VAT1", b"")),
+        "tex1_bytes": chunk_bytes.get("TEX1", 0),
+        "tex1_payload_bytes": len(cmap.get("TEX1", b"")),
+        "container_overhead_bytes": 12,
+        "total_bytes": 12 + sum(chunk_bytes.values()),
+    }
+    byte_ledger["closed"] = (
+        byte_ledger["geom554_bytes"]
+        + byte_ledger["vat1_bytes"]
+        + byte_ledger["tex1_bytes"]
+        + byte_ledger["container_overhead_bytes"]
+        == byte_ledger["total_bytes"]
+    )
+    scene["chunk_bytes"] = chunk_bytes
+    scene["byte_ledger"] = byte_ledger
     scene["decode_sec"] = round(time.time() - t0, 3)
     return scene
+
+
+def _restore_extension_images(materials, payload):
+    images = []
+    offset = 0
+    while offset < len(payload):
+        length, = struct.unpack_from("<I", payload, offset)
+        offset += 4
+        if not length or offset + length > len(payload):
+            raise ValueError("Invalid TEX1 image length")
+        images.append(base64.b64encode(payload[offset:offset + length]).decode("ascii"))
+        offset += length
+    for material in materials:
+        for info in material.get("khr_extension_textures", []):
+            if "image_payload" in info:
+                index = info.pop("image_payload")
+                if not 0 <= index < len(images):
+                    raise ValueError("Missing TEX1 image")
+                info["data_b64"] = images[index]
 
 
 def decode_geometry_pak(pak_bytes: bytes, use_c: bool = True) -> dict:
@@ -733,6 +786,8 @@ def decode_geometry_pak(pak_bytes: bytes, use_c: bool = True) -> dict:
         pos += 8
         if pos + clen > len(raw_pak):
             raise ValueError(f"Truncated OP5PAK01 chunk {tag!r}: need {clen}B at {pos}, have {len(raw_pak)}B")
+        if tag in cmap:
+            raise ValueError(f"Duplicate OP5PAK01 chunk {tag!r}")
         cmap[tag] = raw_pak[pos:pos + clen]
         pos += clen
 
@@ -742,6 +797,7 @@ def decode_geometry_pak(pak_bytes: bytes, use_c: bool = True) -> dict:
     try:
         dctx = zstd.ZstdDecompressor()
         scene = decode_op5n_scene_graph(cmap["OP5N"])
+        _restore_extension_images(scene["materials"], cmap.get("TEX1", b""))
 
         b_meta = dctx.decompress(cmap["META"], max_output_size=64 * 1024 * 1024)
         if len(b_meta) < 4:
