@@ -791,6 +791,8 @@ def decode_geometry_pak(pak_bytes: bytes, use_c: bool = True) -> dict:
         cmap[tag] = raw_pak[pos:pos + clen]
         pos += clen
 
+    if pos != len(raw_pak):
+        raise ValueError("Trailing bytes after OP5PAK01 chunks")
     if "OP5N" not in cmap or "META" not in cmap:
         raise ValueError("Missing mandatory OP5N or META chunk in OP5PAK01")
 

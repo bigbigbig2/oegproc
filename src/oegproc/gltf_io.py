@@ -84,6 +84,20 @@ _PASSTHROUGH_KHR_MAT_EXTS = {
 }
 
 
+def _srgb_to_linear(rgb: np.ndarray) -> np.ndarray:
+    return np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+
+
+def _linear_to_srgb(rgb: np.ndarray) -> np.ndarray:
+    return np.where(rgb <= 0.0031308, 12.92 * rgb, 1.055 * rgb ** (1.0 / 2.4) - 0.055)
+
+
+def _convert_specgloss_maps(diffuse_rgb, diffuse_factor, specular_linear, gloss):
+    diffuse_linear = _srgb_to_linear(diffuse_rgb) * diffuse_factor
+    base, rough, metal = specgloss_to_metalrough(diffuse_linear, specular_linear, gloss)
+    return _linear_to_srgb(base), rough, metal
+
+
 def apply_khr_texture_transform(uv: np.ndarray, tf: Optional[dict]) -> np.ndarray:
     """Applies glTF 2.0 `KHR_texture_transform` (`offset`, `rotation`, `scale`) to `[..., 2]` UV array."""
     return transform_uv(uv, tf)
@@ -851,7 +865,7 @@ class UniversalGltfScene:
     def load_canonical_material_maps(self, entry: dict) -> dict:
         """
         Loads a material set entry into canonical OEG-PROC float32 maps:
-          `diff` [He, We, 3] (UN-premultiplied raw baseColorTexture so `baseColorFactor` never applies twice!),
+          `diff` [He, We, 3] (unpremultiplied base color in sRGB; SpecGloss bakes the linear factor),
           `alpha` [He, We], `nx` [He, We], `ny` [He, We],
           `rough` [He, We], `metal` [He, We], `ao` [He, We] (native glTF 2.0 ORM + Occlusion!),
           `gloss` [He, We], `spec` [He, We, 3] (legacy SpecGloss views for FastPropJudge & OP2*),
@@ -898,13 +912,19 @@ class UniversalGltfScene:
             return cv2.resize(im_arr, (we, he), interpolation=method).astype(np.float32) * np.float32(1.0 / 255.0)
         if entry["mode"] == "bistro_dds":
             (He, We, max_h, max_w, ch_flags, orig_bytes, diff_f, alpha_f, nx_f, ny_f,
-             rough_f, metal_f, ao_f, gloss_f, spec_f, emi_f, displ_f) = load_ddna_maps(
+             ao_f, gloss_f, spec_f, emi_f, displ_f) = load_ddna_maps(
                 self, entry, billed, slot_hashes, is_alpha_mode, _resolve_native_or_capped_hw)
-            base_factor = list(mat.base_factor) if mat else [1.] * 4
+            df = np.asarray(mat.base_factor if mat else [1.] * 4, dtype=np.float32)
             tex_transforms = {k: b.transform for k, b in mat.bindings.items() if b.transform} if mat else {}
-            diffuse_effective = diff_f * np.asarray(base_factor[:3], dtype=np.float32)[None, None, :]
-            diff_f, rough_f, metal_f = specgloss_to_metalrough(diffuse_effective, spec_f, gloss_f)
-            alpha_f = np.clip(alpha_f * np.float32(base_factor[3]), 0.0, 1.0)
+            specular_linear = _srgb_to_linear(spec_f)
+            if mat:
+                sg = self.gltf["materials"][mat.index]["extensions"]["KHR_materials_pbrSpecularGlossiness"]
+                # DDNA supplies linear gloss in the normal texture alpha.
+                # The authored scalar still multiplies that sample.
+                gloss_f *= np.float32(sg.get("glossinessFactor", 1.0))
+                specular_linear *= np.asarray(sg.get("specularFactor", [1.0] * 3), dtype=np.float32)
+            diff_f, rough_f, metal_f = _convert_specgloss_maps(diff_f, df[:3], specular_linear, gloss_f)
+            spec_f = _linear_to_srgb(specular_linear)
             base_factor = [1.0, 1.0, 1.0, 1.0]
             canonical_workflow = "specgloss_to_metalrough"
         else:
@@ -963,23 +983,26 @@ class UniversalGltfScene:
 
             if ext_sg:
                 ch_flags |= CHF_SPEC
+                # KHR_materials_pbrSpecularGlossiness defines linear factors,
+                # sRGB diffuse/specular RGB and linear opacity/gloss alpha.
+                df = np.asarray(mat.base_factor, dtype=np.float32)
                 sf = np.array(ext_sg.get("specularFactor", [1.0, 1.0, 1.0]), dtype=np.float32)
                 gf = float(ext_sg.get("glossinessFactor", 1.0))
                 if mr_im is not None:
                     sg_r = _resize_f32_255(mr_im, He, We)
                     del mr_im
-                    spec_f = np.ascontiguousarray(np.clip(sg_r[..., :3] * sf[None, None, :], 0.0, 1.0))
+                    specular_linear = np.clip(_srgb_to_linear(sg_r[..., :3]) * sf, 0.0, 1.0)
                     gloss_f = np.ascontiguousarray(np.clip(sg_r[..., 3] * gf, 0.0, 1.0))
                     del sg_r
                 else:
-                    spec_f = np.broadcast_to(sf, (He, We, 3)).copy()
+                    specular_linear = np.broadcast_to(sf, (He, We, 3))
                     gloss_f = np.full((He, We), np.clip(gf, 0.0, 1.0), dtype=np.float32)
-                diffuse_effective = diff_f * bf[:3][None, None, :]
-                diff_f, rough_f, metal_f = specgloss_to_metalrough(diffuse_effective, spec_f, gloss_f)
-                alpha_f = np.clip(alpha_f * bf[3], 0.0, 1.0)
+                diff_f, rough_f, metal_f = _convert_specgloss_maps(diff_f, df[:3], specular_linear, gloss_f)
+                spec_f = _linear_to_srgb(specular_linear)
                 base_factor = [1.0, 1.0, 1.0, 1.0]
                 canonical_workflow = "specgloss_to_metalrough"
             else:
+                canonical_workflow = "metallic_roughness"
                 rf = float(desc["roughness_factor"])
                 mf = float(desc["metallic_factor"])
                 if mr_im is not None:
@@ -1029,8 +1052,11 @@ class UniversalGltfScene:
             else:
                 emi_f = np.zeros((He, We, 3), dtype=np.float32)
             displ_f = np.zeros((He, We), dtype=np.float32)
-            canonical_workflow = "metallic_roughness"
 
+        if canonical_workflow == "specgloss_to_metalrough" and is_alpha_mode:
+            alpha_f = np.clip(alpha_f * df[3], 0.0, 1.0)
+            if float(alpha_f.min()) < 1.0:
+                ch_flags |= CHF_ALPHA
         ddna_rgba = np.empty((He, We, 4), dtype=np.float32)
         ddna_rgba[..., 0] = nx_f * np.float32(0.5) + np.float32(0.5)
         ddna_rgba[..., 1] = ny_f * np.float32(0.5) + np.float32(0.5)

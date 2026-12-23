@@ -26,7 +26,13 @@ paths = ["src/oegproc/gltf_io.py", "src/oegproc/legacy_ddna.py"]
 entrypoint = "load_canonical_material_maps, load_ddna_maps"
 runtime = "offline compatibility view"
 status = "pending"
-differences = "Legacy photometric heuristic. Raw native channels remain available. Reference conversion and render parity outstanding."
+differences = "sRGB diffuse/specular RGB decoded before linear factors and an approximate fixed-F0 MR solve; linear opacity and gloss. DDNA uses normal RG and the gloss payload in alpha. Raw native channels remain available."
+upstream = "Khronos KHR_materials_pbrSpecularGlossiness (physical input contract); Microsoft glTF-SDK SGToMR (numeric reference candidate); Microsoft DirectXTex (independent DDS code-value reference)"
+reference_revisions = "glTF-SDK r1.9.6.0: 382dea2c80737f9f3ae2b93e97263a593c2ea832; DirectXTex oct2024: 9260384a375e0b39e7b22c8c67fd0d060f0c948a"
+license = "Microsoft glTF-SDK and DirectXTex: MIT; external references, no source imported"
+parity_test = "tests/test_asset_pipeline.py"
+evidence = "docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md"
+remaining_review = "Native SGToMR comparison over colored F0, nonlinear fitting across different sample domains, and renderer parity remain open."
 
 [[algorithm]]
 name = "UV chart partition and tangent transport"
@@ -34,7 +40,9 @@ paths = ["src/oegproc/uv/partition.py", "src/oegproc/uv/seam_surface.py"]
 entrypoint = "partition, decoded_partition, edge_samples"
 runtime = "offline + client"
 status = "pending"
-differences = "Per-slot transport uses triangle frames. Independent renderer validation, non-manifold coverage and runtime cost outstanding. edge_samples remains a UV diagnostic."
+differences = "Per-slot transport uses interpolated shading frames and an oriented physical edge. Legacy edge_samples uses image-space UV directions; its world-aware branch uses supplied shading frames or the geometric face fallback. Analytic direction probes cover shear and reflection. Independent renderer validation, real-asset world shading frames, non-manifold coverage and runtime cost remain open."
+parity_test = "tests/test_step2_geometry_and_uv_physics.py"
+evidence = "docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md"
 
 [[algorithm]]
 name = "BC7 and BC5 page synthesis"

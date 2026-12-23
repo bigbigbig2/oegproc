@@ -61,7 +61,7 @@ GATE_REPORTS_DIR: Final[Path] = ARTIFACTS_ROOT / "gate_reports"
 SCENE_PAKS_DIR: Final[Path] = ARTIFACTS_ROOT / "scene_paks"
 TMP_GPU_PROBES_DIR: Final[Path] = ARTIFACTS_ROOT / "tmp_probes"
 
-GPU_LOCK_PATH: Final[Path] = Path.home() / ".eengine" / "gpu-lock.json"
+GPU_LOCK_PATH: Final[Path] = TMP_GPU_PROBES_DIR / "gpu-lock.json"
 
 
 def ensure_artifacts_dirs() -> Tuple[Path, ...]:

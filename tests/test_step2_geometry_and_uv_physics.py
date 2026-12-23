@@ -393,6 +393,43 @@ print(json.dumps({"status": "METROLOGY_5SCENES_OK", "scenes": report, "sub_ops":
             np.testing.assert_allclose(actual.T @ actual, np.eye(2), rtol=0, atol=1e-5)
             self.assertAlmostEqual(abs(float(np.linalg.det(actual))), 1.0, places=5)
 
+    def test_world_seam_transports_interpolated_shading_frame(self) -> None:
+        # Edge normals match while face interiors have different shading normals.
+        # A world-space probe in the shared edge tangent plane must have the
+        # same physical direction after conversion between the two frames.
+        mesh = {
+            "mat_id": 0,
+            "pos": np.array([[0, 0, 0], [0, 1, 0], [-1, 0, 0],
+                             [0, 0, 0], [1, 0, 1], [0, 1, 0]], dtype=float),
+            "uv": np.array([[.25, .25], [.25, .75], [.05, .25],
+                            [.75, .25], [.55, .25], [.75, .75]]),
+            "tris": np.array([[0, 1, 2], [3, 4, 5]]),
+            "nrm": np.array([[0, 0, 1]] * 4 + [[-.6, 0, .8], [0, 0, 1]]),
+            "tangent": np.array([[1, 0, 0, 1], [.6, .8, 0, 1], [1, 0, 0, 1],
+                                 [0, 1, 0, -1], [0, 1, 0, -1], [0, 1, 0, -1]]),
+        }
+        matrix = np.eye(4)
+        matrix[:3, :3] = [[-2, .5, .2], [0, .75, .1], [0, 0, 1.25]]
+        samples = edge_samples([mesh], {0}, (64, 64), (0, 0), 64, 4,
+                               world_mats=[np.eye(4), np.eye(4), matrix], node_indices=[2])
+        self.assertEqual(len(samples), 8)
+        linear = matrix[:3, :3]
+        normal = np.array([0, 0, 1.0])
+        edge_tangents = (linear @ mesh["tangent"][[0, 1, 3, 5], :3].T).T
+        edge_tangents /= np.linalg.norm(edge_tangents, axis=1, keepdims=True)
+        probe = np.array([.6, .8, 0])
+        for row in samples:
+            fraction = (row[0] + .5 - .25 * 64) / (.5 * 64)
+            a = (1 - fraction) * edge_tangents[0] + fraction * edge_tangents[1]
+            a /= np.linalg.norm(a)
+            b = edge_tangents[2]
+            a_coords = np.array([a @ probe, -np.cross(normal, a) @ probe])
+            b_coords = np.array([b @ probe, np.cross(normal, b) @ probe])
+            transform = row[4:].reshape(2, 2)
+            np.testing.assert_allclose(transform @ b_coords, a_coords, rtol=0, atol=1e-5)
+            np.testing.assert_allclose(transform.T @ transform, np.eye(2), rtol=0, atol=1e-5)
+            self.assertAlmostEqual(float(np.linalg.det(transform)), -1.0, places=5)
+
     def test_04_real_industrial_4k_reflected_seams_3d_frame_consistency(self) -> None:
         """Verify runtime `decode_geometry_pak -> edge_samples` recovers all 3 frozen 4K O(2) reflection windows."""
         from scipy.spatial import cKDTree

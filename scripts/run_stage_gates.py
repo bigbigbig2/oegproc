@@ -84,7 +84,7 @@ def _inputs(stage: str) -> dict[str, str]:
     root = paths.REPO_ROOT
     files = {root / name for name in STAGE_SUITES[stage]}
     files.update(root / name for name in (
-        "pyproject.toml", "scripts/run_stage_gates.py", "scripts/check_algorithm_sources.py",
+        "pyproject.toml", "setup.py", "scripts/run_stage_gates.py", "scripts/check_algorithm_sources.py",
         "third_party/algorithms.toml", "CMakeLists.txt",
     ))
     for folder in ("src", "csrc", "benchmarks", "runtime_wgsl", "probes", "third_party/src"):

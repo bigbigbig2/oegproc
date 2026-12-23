@@ -2,7 +2,7 @@
 
 OEG-PROC 研究面向 WebGPU 虚拟纹理的 3D 资产压缩。离线编译器将 glTF / GLB 的几何和材质分开编码。客户端按缺页请求重建材质，输出可供硬件采样的 BC7 / BC5 物理页。
 
-开发状态　已有 GEOM554 几何编解码、UV 与接缝分析、九通道材质评测和 WebGPU 压块尾段。第一阶段已经完成显式资产中间表示、材质绑定、MikkTSpace 切线、UV/采样器语义和 GEOM554 辅助属性流。材质编码器、共享先验和端到端随机流送处于设计阶段。完整性能与场景体积待实测。
+开发状态　已有 GEOM554 几何编解码、显式材质绑定、MikkTSpace 切架、UV 接缝分析、九通道材质评测和 WebGPU 压块尾段。由[工程路线图](docs/MASTER_EXECUTION_PLAN.md)记录阶段放行条件和来源审查状态。
 
 ## 模块
 
@@ -18,11 +18,14 @@ OEG-PROC 研究面向 WebGPU 虚拟纹理的 3D 资产压缩。离线编译器�
 
 当前验证环境为 Windows、Python 3.12、仓内 .venv 和 C99 DLL。硬件测试还需要 Node、支持 WebGPU 的浏览器和目标显卡。datasets 和 artifacts 为本地目录，Git 克隆仅含源码及基准清单。
 
-在已配置环境的仓库根目录可以查看基础测试记录和算法来源。
+在已配置环境的仓库根目录查看基础测试记录和算法来源。
 
-powershell:
-    .venv\Scripts\python.exe -B scripts/run_stage_gates.py --status
-    .venv\Scripts\python.exe -B scripts/check_algorithm_sources.py
+```powershell
+.\.venv\Scripts\python.exe -B scripts/run_stage_gates.py --status
+.\.venv\Scripts\python.exe -B scripts/check_algorithm_sources.py --strict
+```
+
+Windows x64 原生库使用 CMake 统一构建，包内 DLL 需通过安装复核后更新。构建、安装和证据口径见[测试与验收](docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md)。
 
 ## 技术资料
 

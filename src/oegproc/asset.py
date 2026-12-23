@@ -9,8 +9,6 @@ import sys
 
 import numpy as np
 
-from . import paths
-
 REPEAT, MIRROR, CLAMP = 10497, 33648, 33071
 # GEOM554's implicit filtering convention for assets without sampler overrides.
 LINEAR_MIP = {"magFilter": 9729, "minFilter": 9987}
@@ -107,9 +105,7 @@ def transform_uv(uv: np.ndarray, tf: dict | None) -> np.ndarray:
 
 def asset_library_path() -> Path:
     suffix = {"win32": ".dll", "darwin": ".dylib"}.get(sys.platform, ".so")
-    name = "oegproc_asset" + suffix
-    locations = (Path(__file__).with_name(name), paths.STATIC_BUNDLES_DIR / "asset" / name)
-    return next((p for p in locations if p.is_file()), locations[0])
+    return Path(__file__).with_name("oegproc_asset" + suffix)
 
 
 @lru_cache(maxsize=1)

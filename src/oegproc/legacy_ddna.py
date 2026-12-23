@@ -94,8 +94,7 @@ def load_ddna_maps(scene, entry, billed, slot_hashes, is_alpha_mode, _resolve_na
         else:
             alpha_f = np.ones((He, We), dtype=np.float32)
     else:
-        has_em = any(k in raw_imgs for k in ("emi", "em", "emt", "emmitance"))
-        diff_f = np.full((He, We, 3), 0.12 if has_em else 0.56, dtype=np.float32)
+        diff_f = np.ones((He, We, 3), dtype=np.float32)
         alpha_f = np.ones((He, We), dtype=np.float32)
 
     if "ddna" in raw_imgs:
@@ -119,12 +118,7 @@ def load_ddna_maps(scene, entry, billed, slot_hashes, is_alpha_mode, _resolve_na
         if float(np.abs(spec_f[..., 0] - spec_f[..., 2]).mean()) > 0.025:
             ch_flags |= CHF_SPEC_COLOR
     else:
-        spec_f = np.full((He, We, 3), 56.0 / 255.0, dtype=np.float32)
-
-    rough_f = np.clip(1.0 - gloss_f, 0.04, 1.0)
-    spec_l = spec_f.mean(axis=-1)
-    diff_l = np.maximum(diff_f.mean(axis=-1), 0.25)
-    metal_f = np.clip((spec_l - 0.22) / np.maximum(diff_l - 0.22, 0.15), 0.0, 1.0)
+        spec_f = np.ones((He, We, 3), dtype=np.float32)
     ao_f = np.ones((He, We), dtype=np.float32)
     if "oc" in raw_imgs:
         ao_f = cv2.resize(raw_imgs["oc"][..., 0], (We, He), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
@@ -151,4 +145,4 @@ def load_ddna_maps(scene, entry, billed, slot_hashes, is_alpha_mode, _resolve_na
         displ_f = np.zeros((He, We), dtype=np.float32)
     raw_imgs.clear()
     return (He, We, max_h, max_w, ch_flags, orig_bytes, diff_f, alpha_f, nx_f, ny_f,
-            rough_f, metal_f, ao_f, gloss_f, spec_f, emi_f, displ_f)
+            ao_f, gloss_f, spec_f, emi_f, displ_f)

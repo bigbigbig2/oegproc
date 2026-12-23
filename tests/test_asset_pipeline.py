@@ -145,6 +145,18 @@ def test_native_resolution_slot_bindings_and_roundtrip(folder):
     )
 
 
+def test_geometry_ledger_counts_the_file_and_rejects_trailing_bytes(folder):
+    scene = load(folder, model(folder))
+    pak, info, _ = compile_geometry_pak(scene)
+    path = folder / "geometry.oprc.pak"
+    path.write_bytes(pak)
+    decoded = decode_geometry_pak(path.read_bytes())
+    assert decoded["byte_ledger"] == info["byte_ledger"]
+    assert decoded["byte_ledger"]["total_bytes"] == path.stat().st_size
+    with pytest.raises(ValueError, match="Trailing bytes"):
+        decode_geometry_pak(pak + b"\x00")
+
+
 def test_mikk_split_mirror_frames_and_world_scale(folder):
     scene = load(folder, model(folder, mirror=True))
     p = scene.read_primitive(0, tangents=True)
@@ -216,7 +228,7 @@ def test_ddna_is_per_binding_and_shared_images_are_billed_once(folder):
     np.testing.assert_allclose(results[0]["metal"], 1)
 
 
-def test_specgloss_conversion_matches_independent_reference():
+def test_specgloss_conversion_matches_formula_regression():
     diffuse = np.array([[[0.62, 0.31, 0.12], [0.18, 0.27, 0.46]]], dtype=np.float32)
     specular = np.array([[[0.04, 0.04, 0.04], [0.71, 0.43, 0.22]]], dtype=np.float32)
     gloss = np.array([[0.25, 0.9]], dtype=np.float32)
@@ -239,6 +251,56 @@ def test_specgloss_conversion_matches_independent_reference():
     np.testing.assert_allclose(metal, m, rtol=0, atol=1e-6)
     assert float(metal[0, 0]) == 0.0
     assert float(metal[0, 1]) > 0.0
+
+
+@pytest.mark.parametrize("ddna", [False, True], ids=["standard", "ddna"])
+def test_specgloss_texture_uses_linear_factors_and_exports_srgb(folder, ddna):
+    # Khronos SpecGloss BRDF inputs: a gray F0 of 0.04 is a dielectric.
+    # For that case MR preserves the effective diffuse and has metallic=0.
+    def srgb8_to_linear(code):
+        return ((code / 255.0 + 0.055) / 1.055) ** 2.4
+
+    doc = model(folder)
+    Image.new("RGBA", (13, 7), (128, 96, 160, 140)).save(folder / "paint_diff.png")
+    Image.new("RGBA", (13, 7), (64, 64, 64, 255 if ddna else 102)).save(folder / "packed.png")
+    doc["materials"][0] = {
+        "alphaMode": "BLEND",
+        "extensions": {"KHR_materials_pbrSpecularGlossiness": {
+            "diffuseTexture": {"index": 0}, "diffuseFactor": [0.5, 0.5, 0.5, 0.5],
+            "specularGlossinessTexture": {"index": 1},
+            "specularFactor": [0.04 / srgb8_to_linear(64)] * 3, "glossinessFactor": 0.5,
+        }},
+    }
+    if ddna:
+        Image.new("RGBA", (13, 7), (128, 128, 255, 102)).save(folder / "surface_ddna.dds")
+        doc["images"].append({"uri": "surface_ddna.dds"})
+        doc["textures"].append({"extensions": {"MSFT_texture_dds": {"source": 4}}})
+        doc["materials"][0]["normalTexture"] = {"index": 4}
+    scene = load(folder, doc)
+    stem, entry = next(iter(scene.inventory_material_sets()[1].items()))
+    maps = scene.load_canonical_material_maps(entry)
+    np.testing.assert_allclose(maps["metal"], 0, rtol=0, atol=1e-6)
+    np.testing.assert_allclose(maps["rough"], 0.8, rtol=0, atol=1e-6)
+    np.testing.assert_allclose(maps["alpha"], 70 / 255, rtol=0, atol=1e-6)
+    expected_linear = np.array([srgb8_to_linear(c) * 0.5 for c in (128, 96, 160)])
+    expected_srgb = 1.055 * expected_linear ** (1 / 2.4) - 0.055
+    np.testing.assert_allclose(maps["diff"][0, 0], expected_srgb, rtol=0, atol=1e-6)
+    assert maps["canonical_workflow"] == "specgloss_to_metalrough"
+    if ddna:
+        np.testing.assert_allclose(maps["nx"], 2 * (128 / 255) - 1, rtol=0, atol=1e-6)
+        np.testing.assert_allclose(maps["ny"], maps["nx"], rtol=0, atol=1e-6)
+        assert maps["orig_bytes"] == sum((folder / n).stat().st_size for n in
+                                         ("paint_diff.png", "packed.png", "surface_ddna.dds"))
+
+    pak, _, _ = compile_geometry_pak(scene)
+    output = folder / "specular.glb"
+    export_decoded_scene_to_glb(decode_geometry_pak(pak), {stem: maps}, output)
+    restored = UniversalGltfScene(output)
+    assert restored.material(0).base_factor == (1.0, 1.0, 1.0, 1.0)
+    native = restored.native_material_maps(0)
+    np.testing.assert_array_equal(native["bc"][0, 0, :3], np.rint(expected_srgb * 255))
+    assert native["bc"][0, 0, 3] == 70
+    assert tuple(native["mr"][0, 0, 1:3]) == (204, 0)
 
 
 def test_precision_escape_and_invalid_indices(folder):
