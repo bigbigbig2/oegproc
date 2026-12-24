@@ -15,6 +15,7 @@ _RANS_MAX_BYTES = 2048
 _RANS_MAX_SYMBOLS = 8 * (_RANS_MAX_BYTES - _RANS_STATE_BYTES) + 32
 _BAND_BYTES = 32
 _BAND_LIMIT = 4
+_SUPPORT_S0_MAX_BYTES = 320
 
 
 class Phasor16(ct.Structure):
@@ -33,13 +34,25 @@ def _material_library() -> ct.CDLL:
         raise RuntimeError(f"Build and install {path.name} with CMake as described in README.md")
     library = ct.CDLL(str(path))
 
+    byte_ptr = ct.POINTER(ct.c_uint8)
+    float_ptr = ct.POINTER(ct.c_float)
+
+    library.oegproc_eval_support_s0.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        ct.c_float,
+        ct.c_float,
+        float_ptr,
+    ]
+    library.oegproc_eval_support_s0.restype = ct.c_int32
+
     library.oegproc_material_noise2d.argtypes = [
         ct.c_int32,
         ct.c_int32,
         ct.c_float,
         ct.c_float,
         ct.c_float,
-        ct.POINTER(ct.c_float),
+        float_ptr,
     ]
     library.oegproc_material_noise2d.restype = ct.c_int32
 
@@ -47,14 +60,13 @@ def _material_library() -> ct.CDLL:
         ct.POINTER(Phasor16),
         ct.c_float,
         ct.c_float,
-        ct.POINTER(ct.c_float),
+        float_ptr,
     ]
     library.oegproc_eval_phasor16.restype = ct.c_int32
 
-    byte_ptr = ct.POINTER(ct.c_uint8)
-    library.oegproc_eval_bands32.argtypes = [byte_ptr, *([ct.c_int32] * 6), ct.POINTER(ct.c_float)]
+    library.oegproc_eval_bands32.argtypes = [byte_ptr, *([ct.c_int32] * 6), float_ptr]
     library.oegproc_eval_bands32.restype = ct.c_int32
-    float_ptr = ct.POINTER(ct.c_float)
+
     library.oegproc_sample_micro_prior.argtypes = [
         byte_ptr, ct.c_int32, ct.c_int32, ct.c_float, float_ptr, float_ptr
     ]
@@ -64,6 +76,23 @@ def _material_library() -> ct.CDLL:
     library.oegproc_rans4_decode_u2.argtypes = [byte_ptr, ct.c_int32, ct.c_int32, byte_ptr]
     library.oegproc_rans4_decode_u2.restype = ct.c_int32
     return library
+
+
+def eval_support_s0(stream: bytes, x: float, y: float) -> tuple[float, float, float]:
+    """Evaluate zero-OpenCV client S0 chained quadratic curve signed distance and gradient."""
+    raw = bytes(stream)
+    if len(raw) > _SUPPORT_S0_MAX_BYTES:
+        raise ValueError(f"S0 support stream exceeds {_SUPPORT_S0_MAX_BYTES} bytes")
+    if not math.isfinite(x) or not math.isfinite(y):
+        raise ValueError("coordinates must be finite")
+    source = (ct.c_uint8 * len(raw)).from_buffer_copy(raw) if raw else None
+    output = (ct.c_float * 3)()
+    status = _material_library().oegproc_eval_support_s0(
+        source, len(raw), float(x), float(y), output
+    )
+    if status:
+        raise ValueError(f"S0 support evaluation failed with status {status}")
+    return (float(output[0]), float(output[1]), float(output[2]))
 
 
 def material_noise2d(mode: int, seed: int, frequency: float, x: float, y: float) -> float:
@@ -168,5 +197,13 @@ class MicroPrior:
         return tuple(output)
 
 
-__all__ = ["MicroPrior", "Phasor16", "eval_bands32", "eval_phasor16", "material_noise2d",
-           "rans4_decode_u2", "rans4_encode_u2"]
+__all__ = [
+    "MicroPrior",
+    "Phasor16",
+    "eval_bands32",
+    "eval_phasor16",
+    "eval_support_s0",
+    "material_noise2d",
+    "rans4_decode_u2",
+    "rans4_encode_u2",
+]

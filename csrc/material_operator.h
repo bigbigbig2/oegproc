@@ -22,8 +22,28 @@ extern "C" {
 enum {
     OEGPROC_BAND32_BYTES = 32,
     OEGPROC_BAND32_MAX_GROUPS = 4,
-    OEGPROC_MATERIAL_CHANNELS = 9
+    OEGPROC_MATERIAL_CHANNELS = 9,
+    OEGPROC_SUPPORT_S0_MAX_BYTES = 320,
+    OEGPROC_SUPPORT_S0_MAX_RINGS = 12,
+    OEGPROC_SUPPORT_S0_MAX_SEGS = 38
 };
+
+/* Zero-OpenCV client S0 chained quadratic curve support evaluator.
+ * Empty stream (stream_bytes == 0) outputs (-8, 0, 0) and returns 0.
+ * Non-empty stream layout (little-endian, 4-byte aligned, <= 320 bytes):
+ *   Header (4 B): u8 ring_count (1..12), u8 total_segs (2..38), u8 flags (0), u8 reserved (0)
+ *   Rings (8 B * ring_count): i16 start_x_q6, i16 start_y_q6, u8 first_seg, u8 seg_count (>=2), u8 flags (0), u8 reserved (0)
+ *   Segs  (8 B * total_segs): i16 ctrl_x_q6, i16 ctrl_y_q6, i16 end_x_q6, i16 end_y_q6 (unit 1/64 px)
+ * Positive distance inside (even-odd fill), clipped to [-8, 8].
+ * out_distance_gradient = {signed_distance, grad_x, grad_y}; gradient is zero when clipped or on boundary.
+ */
+OEGPROC_MATERIAL_API int32_t oegproc_eval_support_s0(
+    const uint8_t* stream,
+    int32_t stream_bytes,
+    float x,
+    float y,
+    float out_distance_gradient[3]
+);
 
 /* Packed LE band records, exact count in 0..4. The origin is the global
  * integer texel address of the macro core. Local addresses include its Halo.

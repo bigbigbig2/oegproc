@@ -121,15 +121,15 @@ evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
 [[algorithm]]
 name = "OpenCV offline material support contour initialization"
 paths = ["csrc/material_support.cpp", "csrc/material_support.h", "tests/native/gate1_support_parity.cpp"]
-entrypoint = "oegproc_fit_support20 via cv::connectedComponents, cv::findContours, cv::approxPolyDP"
+entrypoint = "oegproc_fit_support_s0 via cv::findContours (RETR_TREE) and cv::approxPolyDP"
 runtime = "offline C++20"
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/opencv/opencv"
 revision = "8a185195fd3b092d8b48859b5656f3b207a9e99f"
-upstream_files = "modules/imgproc/src/connectedcomponents.cpp, contours.cpp, approx.cpp"
+upstream_files = "modules/imgproc/src/contours.cpp, approx.cpp"
 license = "Apache-2.0, external build."
-differences = "Linear source threshold, closed rings, fixed-budget constrained least-squares quadratic initializer, signed 1/64 px coordinates. This path has no client OpenCV dependency."
+differences = "Hierarchical RETR_TREE contour extraction, micro-speckle area pruning, boundary-contrast-weighted area priority ranking with parent-before-hole topological ordering, and chained signed 1/64 px quadratic Bezier packing (<= 320 B). No client OpenCV dependency."
 parity_test = "tests/native/gate1_support_parity.cpp"
 evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
 
@@ -140,17 +140,20 @@ paths = ["third_party/src/msdfgen/LICENSE.txt", "third_party/src/msdfgen/edge-se
          "third_party/src/msdfgen/equation-solver.h", "third_party/src/msdfgen/base.h",
          "third_party/src/msdfgen/Vector2.hpp", "third_party/src/msdfgen/SignedDistance.hpp",
          "third_party/src/msdfgen/EdgeColor.h", "third_party/src/msdfgen/arithmetics.hpp",
-         "csrc/material_support.cpp", "csrc/material_support.h", "tests/native/gate1_support_parity.cpp"]
-entrypoint = "oegproc_support_distance20 via QuadraticSegment::signedDistance and scanlineIntersections"
-runtime = "offline C++20 reference"
-priority = "P1"
+         "csrc/material_support.cpp", "csrc/material_support.h",
+         "csrc/material_support_eval.cpp", "csrc/material_operator.h",
+         "runtime_wgsl/material_support.wgsl",
+         "tests/native/gate1_support_parity.cpp", "tests/test_gate1_material_support.py"]
+entrypoint = "oegproc_support_s0_eval_msdfgen (offline f64); oegproc_eval_support_s0 (client C++20 f32); material_support_s0 (WGSL)"
+runtime = "offline C++20 f64 reference and zero-OpenCV client C++20/WGSL f32"
+priority = "P2"
 status = "pending"
 upstream = "https://github.com/Chlumsky/msdfgen"
 revision = "1874bcf7d9624ccc85b4bc9a85d78116f690f35b"
 upstream_files = "core edge-segments and equation-solver, their headers and dependencies, LICENSE.txt"
 license = "MIT, retained in third_party/src/msdfgen/LICENSE.txt."
-differences = "Unmodified edge computation sources. Local wrapper adds even-odd fill, explicit endpoint selection and clipped distance with normal output."
-parity_test = "tests/native/gate1_support_parity.cpp"
+differences = "Offline oracle calls unmodified upstream f64 QuadraticSegment::signedDistance and scanlineIntersections. Zero-OpenCV C++20 client (oegproc_asset) and WGSL ports add exact convex-hull AABB culling, Citardauq quadratic root extraction, and 2-step Newton-Raphson closest-point polishing over chained Q6 segments with [-8, 8] clipped signed distance and gradient."
+parity_test = "tests/test_gate1_material_support.py"
 evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
 
 [[algorithm]]

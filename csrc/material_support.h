@@ -17,24 +17,39 @@
 extern "C" {
 #endif
 
-enum { OEGPROC_CURVE20_BYTES = 20, OEGPROC_CURVE20_LIMIT = 16 };
+enum {
+    OEGPROC_SUPPORT_OFFLINE_MAX_BYTES = 320,
+    OEGPROC_SUPPORT_OFFLINE_MAX_RINGS = 12,
+    OEGPROC_SUPPORT_OFFLINE_MAX_SEGS = 38
+};
 
-/* Offline initializer for one source-derived support field. Input is row-major
- * linear [0,1], with texel centers at integer coordinates. Return record count,
- * -1 for invalid input, -2 for capacity/topology failure, or -3 on library error.
- * records_cap is in bytes. No output is published on failure.
+/* Offline OpenCV 4.6.0 + msdfgen v1.13 chained quadratic support initializer.
+ * Input values are row-major linear [0, 1] on up to 288x288 texels.
+ * Micro-noise contours with area < max(min_ring_area, 1.0) are pruned cleanly;
+ * surviving macro contours are ranked by boundary-contrast-weighted area in
+ * topological parent-before-hole order and packed up to min(out_cap, 320) bytes.
+ * Returns encoded byte length (0 for empty/pure-speckle fields),
+ * -1 for invalid input, -2 if out_cap < 28 when a valid ring exists, -3 on exception.
  */
-OEGPROC_OFFLINE_API int32_t oegproc_fit_support20(
-    const float* values, int32_t width, int32_t height,
-    float iso, float max_fit_error, uint8_t* records, int32_t records_cap
+OEGPROC_OFFLINE_API int32_t oegproc_fit_support_s0(
+    const float* values,
+    int32_t width,
+    int32_t height,
+    float iso,
+    float max_fit_error,
+    float min_ring_area,
+    uint8_t* out_stream,
+    int32_t out_cap
 );
 
-/* Offline double-precision reference. Positive distance inside (even-odd fill).
- * A zero record count is empty. Distance is clipped to [-8,8]. Saturated
- * gradients are zero; at a boundary or feature tie the normal is undefined.
+/* Unmodified upstream msdfgen v1.13 double-precision oracle on the S0 stream.
+ * Used by Gate 1 native parity tests to verify client oegproc_eval_support_s0.
  */
-OEGPROC_OFFLINE_API int32_t oegproc_support_distance20(
-    const uint8_t* records, int32_t records_bytes, float x, float y,
+OEGPROC_OFFLINE_API int32_t oegproc_support_s0_eval_msdfgen(
+    const uint8_t* stream,
+    int32_t stream_bytes,
+    float x,
+    float y,
     float out_distance_gradient[3]
 );
 
@@ -42,4 +57,4 @@ OEGPROC_OFFLINE_API int32_t oegproc_support_distance20(
 }
 #endif
 
-#endif
+#endif /* OEGPROC_MATERIAL_SUPPORT_H */
