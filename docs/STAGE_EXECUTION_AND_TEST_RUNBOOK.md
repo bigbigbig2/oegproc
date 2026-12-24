@@ -10,7 +10,7 @@
 | Step 2 | C99 与 Python 对拍、截断与翻转、RSS、五景几何、解析及镜像接缝、第一阶段资产管线 | 当次用例数以证书为准 |
 | Step 3 | Judge 哈希与校准 P0–P2、N1–N7，去重 G5、镜像手性和页边带反向校准 | 7 项通过 |
 | Step 4 | WebGPU 纹理回读、物理页重叠、GPU 互斥、MatSynth 数据层 | 5 项通过，含下述负控 |
-| Step 5 | 环境隔离、ABI 与静态防作弊 | 7 项通过，算法来源 pending 单独列出 |
+| Step 5 | 环境隔离、双原生库无 Torch 往返、容器篡改拒绝与全目录递归防作弊投毒校准 | 当次用例数以证书为准，算法来源 pending 单独列出 |
 
 原始记录在 artifacts/gate_reports，文件名为 stepN_certificate.json、step3_judge_calibration_ledger.json、step4_webgpu_and_data_ledger.json。旧证书保留原值。HISTORICAL PASS 表示缺少新版输入指纹，不能用于当前阶段签发。MISSING 表示本机缺记录，STALE 表示指纹不符。--status 仅供查看，严格复核用 --verify-up-to。
 

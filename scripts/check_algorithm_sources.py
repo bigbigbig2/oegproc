@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "third_party/algorithms.toml"
-IMPLEMENTATIONS = ("src/oegproc/prior", "src/oegproc/codec", "runtime_wgsl", "third_party/src")
+IMPLEMENTATIONS = ("csrc", "src/oegproc/prior", "src/oegproc/codec", "runtime_wgsl", "third_party/src")
+HISTORICAL_EXEMPTIONS = frozenset({"csrc/oegproc_kernel.c", "csrc/oegproc_kernel.h"})
 
 
 def local_file(root: Path, relative: str) -> bool:
@@ -34,7 +35,10 @@ def implementation_paths(root: Path) -> set[str]:
                                 and isinstance(body[0].value, ast.Constant)
                                 and isinstance(body[0].value.value, str)):
                     continue
-            sources.add(path.relative_to(root).as_posix())
+            rel = path.relative_to(root).as_posix()
+            if rel in HISTORICAL_EXEMPTIONS:
+                continue
+            sources.add(rel)
     return sources
 
 
