@@ -16,6 +16,8 @@ _RANS_MAX_SYMBOLS = 8 * (_RANS_MAX_BYTES - _RANS_STATE_BYTES) + 32
 _BAND_BYTES = 32
 _BAND_LIMIT = 4
 _SUPPORT_S0_MAX_BYTES = 320
+_MICRO_PRIOR_V2_BYTES = 429248
+_MICRO_PRIOR_V2_LATENT_BYTES = 64
 
 
 class Phasor16(ct.Structure):
@@ -35,6 +37,7 @@ def _material_library() -> ct.CDLL:
     library = ct.CDLL(str(path))
 
     byte_ptr = ct.POINTER(ct.c_uint8)
+    int8_ptr = ct.POINTER(ct.c_int8)
     float_ptr = ct.POINTER(ct.c_float)
 
     library.oegproc_eval_support_s0.argtypes = [
@@ -71,6 +74,24 @@ def _material_library() -> ct.CDLL:
         byte_ptr, ct.c_int32, ct.c_int32, ct.c_float, float_ptr, float_ptr
     ]
     library.oegproc_sample_micro_prior.restype = ct.c_int32
+
+    library.oegproc_validate_micro_prior_v2.argtypes = [byte_ptr, ct.c_int32]
+    library.oegproc_validate_micro_prior_v2.restype = ct.c_int32
+
+    library.oegproc_eval_micro_prior_v2.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        int8_ptr,
+        ct.c_uint32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        float_ptr,
+    ]
+    library.oegproc_eval_micro_prior_v2.restype = ct.c_int32
+
     library.oegproc_rans4_encode_u2.argtypes = [byte_ptr, ct.c_int32, byte_ptr, ct.c_int32]
     library.oegproc_rans4_encode_u2.restype = ct.c_int32
     library.oegproc_rans4_decode_u2.argtypes = [byte_ptr, ct.c_int32, ct.c_int32, byte_ptr]
@@ -173,7 +194,7 @@ def eval_bands32(
 
 
 class MicroPrior:
-    """Verified shared MatSynth microstructure coefficient prior."""
+    """Verified shared MatSynth v1 (1,432 B) microstructure coefficient prior baseline."""
 
     def __init__(self, bundle: bytes):
         payload = bytes(bundle)
@@ -197,8 +218,72 @@ class MicroPrior:
         return tuple(output)
 
 
+class MicroPriorV2:
+    """Verified shared MatSynth v2 (429,248 B) directional multi-scale S2 prior coupled to 64 B latent."""
+
+    def __init__(self, bundle: bytes):
+        payload = bytes(bundle)
+        if (
+            len(payload) != _MICRO_PRIOR_V2_BYTES
+            or struct.unpack_from("<8sIIIIII", payload) != (b"OEGPRIOR", 0x00040000, _MICRO_PRIOR_V2_BYTES, 2, 32, 3, 21)
+            or hashlib.sha256(payload[64:]).digest() != payload[32:64]
+        ):
+            raise ValueError("invalid micro prior v2 bundle or payload SHA-256")
+        self._raw = payload
+        self._bundle = (ct.c_uint8 * len(payload)).from_buffer_copy(payload)
+        status = _material_library().oegproc_validate_micro_prior_v2(self._bundle, len(payload))
+        if status:
+            raise ValueError(f"micro prior v2 native structural validation failed with status {status}")
+
+    @property
+    def payload_bytes(self) -> bytes:
+        return self._raw[64:]
+
+    def eval(
+        self,
+        latent_i8: bytes | tuple[int, ...] | list[int],
+        seed: int,
+        rough_bin: int,
+        origin: tuple[int, int],
+        local: tuple[int, int],
+    ) -> tuple[float, ...]:
+        if isinstance(latent_i8, (bytes, bytearray, memoryview)):
+            raw_lat = bytes(latent_i8)
+            if len(raw_lat) != _MICRO_PRIOR_V2_LATENT_BYTES:
+                raise ValueError("latent_i8 bytes must have length 64")
+            lat_vals = struct.unpack("<64b", raw_lat)
+        else:
+            if len(latent_i8) != _MICRO_PRIOR_V2_LATENT_BYTES or any(not -128 <= int(v) <= 127 for v in latent_i8):
+                raise ValueError("latent_i8 sequence must contain 64 signed 8-bit integers")
+            lat_vals = tuple(int(v) for v in latent_i8)
+
+        if rough_bin not in (0, 1) or not 0 <= int(seed) <= 0xFFFFFFFF:
+            raise ValueError("rough_bin must be 0 or 1 and seed must be uint32")
+        if len(origin) != 2 or len(local) != 2:
+            raise ValueError("origin and local must be 2-tuples of signed integers")
+
+        lat_buf = (ct.c_int8 * _MICRO_PRIOR_V2_LATENT_BYTES)(*lat_vals)
+        output = (ct.c_float * 9)()
+        status = _material_library().oegproc_eval_micro_prior_v2(
+            self._bundle,
+            len(self._bundle),
+            lat_buf,
+            int(seed),
+            int(rough_bin),
+            int(origin[0]),
+            int(origin[1]),
+            int(local[0]),
+            int(local[1]),
+            output,
+        )
+        if status:
+            raise ValueError(f"micro prior v2 evaluation failed with status {status}")
+        return tuple(float(v) for v in output)
+
+
 __all__ = [
     "MicroPrior",
+    "MicroPriorV2",
     "Phasor16",
     "eval_bands32",
     "eval_phasor16",

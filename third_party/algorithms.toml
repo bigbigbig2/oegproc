@@ -158,15 +158,16 @@ evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
 
 [[algorithm]]
 name = "MatSynth conditional Haar covariance mixture"
-paths = ["src/oegproc/prior/fit_micro.py", "csrc/material_prior.cpp", "csrc/material_operator.h",
-         "src/oegproc/material.py"]
-entrypoint = "python -m oegproc.prior.fit_micro; oegproc_sample_micro_prior"
-runtime = "offline NumPy/PyTorch CUDA training and zero-PyTorch native sampling"
+paths = ["src/oegproc/prior/fit_micro.py", "src/oegproc/prior/fit_micro_v2.py",
+         "csrc/material_prior.cpp", "csrc/material_operator.h",
+         "runtime_wgsl/material_prior.wgsl", "src/oegproc/material.py"]
+entrypoint = "python -m oegproc.prior.fit_micro (v1 baseline); python -m oegproc.prior.fit_micro_v2 (v2); oegproc_eval_micro_prior_v2; material_prior_v2_eval"
+runtime = "offline NumPy/PyTorch CUDA training and zero-PyTorch C++20/WGSL client evaluation"
 priority = "P4"
 status = "pending"
 license = "Local implementation using repository dependencies."
-differences = "Zero-centered two-component Gaussian mixture with analytic EM updates on seven joint Haar coefficients. Outputs shared component weights and Cholesky factors; renderer integration is pending."
-alternatives = "Single Gaussian and matched-second-moment Gaussian are implemented as frozen controls. Patch dictionaries and learned neural decoders require additional bounded-runtime operator contracts."
-rationale = "Freeze a compact explicit conditional density and expose higher-order cross-channel structure under equal covariance before selecting or shipping a renderer."
+differences = "Preserves v1 (1,432 B two-component isotropic 7-D GSM) as frozen baseline and upgrades v2 (429,248 B, K=32 archetypes) to joint 21-D directional (HL/LH/HH x 7 physical channels) 3-scale (8px->4px->2px) parity-conditioned wavelet GSM trees coupled to the 64-byte int8 macroblock latent with 4-lattice L2-normalized cycle-spun local C++20/WGSL synthesis (support <= 8 px)."
+alternatives = "Single-Gaussian 21-D tree, frozen v1 1,432 B pooled isotropic mixture, and zero-cross-scale ablation are evaluated as paired controls on all 89 holdout materials. Heavy per-pixel neural CNN decoders were rejected due to 10 ms budget and edge-blurring artifacts."
+rationale = "Capture directional anisotropy, physical normal-slope to luma/AO orientation locking, cross-scale parent-child phase/volatility coupling, and 64-byte material latent conditioning within <= 8 px deterministic WebGPU evaluation."
 parity_test = "tests/test_gate1_micro_prior.py"
 evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
