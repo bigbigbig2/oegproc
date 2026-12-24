@@ -76,6 +76,39 @@ extern "C" int32_t oegproc_material_noise2d(
     return 0;
 }
 
+extern "C" int32_t oegproc_material_noise2d_grid(
+    int32_t mode,
+    int32_t seed,
+    float frequency,
+    const float* xy_pairs,
+    int32_t count,
+    float* out_values
+) {
+    if (xy_pairs == nullptr || out_values == nullptr || count <= 0 || count > 1048576 ||
+        (mode != 0 && mode != 1) || !std::isfinite(frequency) || frequency <= 0.0f) {
+        return -1;
+    }
+    constexpr float lattice_limit = 0x1p29f;
+    FastNoiseLite noise(seed);
+    noise.SetFrequency(frequency);
+    noise.SetNoiseType(mode == 0 ? FastNoiseLite::NoiseType_OpenSimplex2S
+                                 : FastNoiseLite::NoiseType_Cellular);
+    noise.SetFractalType(FastNoiseLite::FractalType_None);
+    noise.SetCellularDistanceFunction(FastNoiseLite::CellularDistanceFunction_EuclideanSq);
+    noise.SetCellularReturnType(FastNoiseLite::CellularReturnType_Distance);
+
+    for (int32_t i = 0; i < count; ++i) {
+        const float x = xy_pairs[2 * i];
+        const float y = xy_pairs[2 * i + 1];
+        if (!std::isfinite(x) || !std::isfinite(y) ||
+            !(std::abs(x * frequency) < lattice_limit && std::abs(y * frequency) < lattice_limit)) {
+            return -1;
+        }
+        out_values[i] = noise.GetNoise(x, y);
+    }
+    return 0;
+}
+
 extern "C" int32_t oegproc_eval_phasor16(
     const oegproc_phasor16* record,
     float x,

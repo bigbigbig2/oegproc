@@ -232,23 +232,11 @@ void update_closest_quadratic_f32(
     }
 }
 
-}  // namespace
-
-extern "C" int32_t oegproc_eval_support_s0(
-    const uint8_t* stream,
-    int32_t stream_bytes,
-    float x,
-    float y,
-    float out_distance_gradient[3]
-) {
-    if (!out_distance_gradient || stream_bytes < 0 || stream_bytes > OEGPROC_SUPPORT_S0_MAX_BYTES ||
-        !std::isfinite(x) || !std::isfinite(y)) {
+int32_t validate_support_s0_stream(const uint8_t* stream, int32_t stream_bytes) {
+    if (stream_bytes < 0 || stream_bytes > OEGPROC_SUPPORT_S0_MAX_BYTES) {
         return -1;
     }
     if (stream_bytes == 0) {
-        out_distance_gradient[0] = -kClipDistance;
-        out_distance_gradient[1] = 0.0f;
-        out_distance_gradient[2] = 0.0f;
         return 0;
     }
     if (!stream || stream_bytes < 28 || (stream_bytes & 3) != 0) {
@@ -298,9 +286,26 @@ extern "C" int32_t oegproc_eval_support_s0(
         }
         expected_seg += seg_count;
     }
-    if (expected_seg != total_segs) {
-        return -2;
+    return expected_seg == total_segs ? 0 : -2;
+}
+
+void eval_validated_support_s0_point(
+    const uint8_t* stream,
+    int32_t stream_bytes,
+    float x,
+    float y,
+    float out_distance_gradient[3]
+) {
+    if (stream_bytes == 0) {
+        out_distance_gradient[0] = -kClipDistance;
+        out_distance_gradient[1] = 0.0f;
+        out_distance_gradient[2] = 0.0f;
+        return;
     }
+
+    const int32_t ring_count = stream[0];
+    const uint8_t* const rings_base = stream + 4;
+    const uint8_t* const segs_base = rings_base + 8 * ring_count;
 
     const Vec2 query{x, y};
     float best_dist_sq = kClipDistanceSq;
@@ -341,18 +346,80 @@ extern "C" int32_t oegproc_eval_support_s0(
         out_distance_gradient[0] = sign * kClipDistance;
         out_distance_gradient[1] = 0.0f;
         out_distance_gradient[2] = 0.0f;
-        return 0;
+        return;
     }
     const float dist = std::sqrt(best_dist_sq);
     if (dist <= 1e-12f) {
         out_distance_gradient[0] = 0.0f;
         out_distance_gradient[1] = 0.0f;
         out_distance_gradient[2] = 0.0f;
-        return 0;
+        return;
     }
     const float inv = sign / dist;
     out_distance_gradient[0] = sign * dist;
     out_distance_gradient[1] = (x - best_point.x) * inv;
     out_distance_gradient[2] = (y - best_point.y) * inv;
+}
+
+}  // namespace
+
+extern "C" int32_t oegproc_eval_support_s0(
+    const uint8_t* stream,
+    int32_t stream_bytes,
+    float x,
+    float y,
+    float out_distance_gradient[3]
+) {
+    if (!out_distance_gradient || !std::isfinite(x) || !std::isfinite(y)) {
+        return -1;
+    }
+    const int32_t st = validate_support_s0_stream(stream, stream_bytes);
+    if (st != 0) {
+        return st;
+    }
+    eval_validated_support_s0_point(stream, stream_bytes, x, y, out_distance_gradient);
+    return 0;
+}
+
+extern "C" int32_t oegproc_eval_support_s0_grid(
+    const uint8_t* stream,
+    int32_t stream_bytes,
+    float x0,
+    float y0,
+    float step_x,
+    float step_y,
+    int32_t width,
+    int32_t height,
+    float* out_d_gx_gy
+) {
+    if (!out_d_gx_gy || width <= 0 || height <= 0 || width > 1024 || height > 1024 ||
+        !std::isfinite(x0) || !std::isfinite(y0) ||
+        !std::isfinite(step_x) || !std::isfinite(step_y)) {
+        return -1;
+    }
+    const int32_t st = validate_support_s0_stream(stream, stream_bytes);
+    if (st != 0) {
+        return st;
+    }
+    for (int32_t iy = 0; iy < height; ++iy) {
+        const float y = y0 + static_cast<float>(iy) * step_y;
+        if (!std::isfinite(y)) {
+            return -1;
+        }
+        for (int32_t ix = 0; ix < width; ++ix) {
+            const float x = x0 + static_cast<float>(ix) * step_x;
+            if (!std::isfinite(x)) {
+                return -1;
+            }
+            eval_validated_support_s0_point(
+                stream,
+                stream_bytes,
+                x,
+                y,
+                out_d_gx_gy + (static_cast<std::size_t>(iy) * static_cast<std::size_t>(width) +
+                                static_cast<std::size_t>(ix)) * 3u
+            );
+        }
+    }
     return 0;
 }

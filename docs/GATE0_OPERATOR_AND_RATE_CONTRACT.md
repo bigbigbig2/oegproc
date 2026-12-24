@@ -294,3 +294,13 @@ Gate 1 按以下顺序执行，每一步只引入一个独立假设。
 - **S3 `8×16 B` 斜率二阶原始矩对拍**：正反对称倒角斜率记录混合后准确保留宏观斜率方差（$\Sigma_{xx} \ge 0.285$）；在含镜像反射（$\det \mathbf{Q} = -1$）与任意旋转的 `O(2)` 切架变换下，目标切架协方差与 $\mathbf{Q}\boldsymbol{\Sigma}\mathbf{Q}^T$ 误差 `≤ 2e-6`；硬件 WebGPU 对拍最大绝对误差 **`2.9802322e-8`**。
 - **S3 `4×32 B` canonical edge 与四宏块 `BC7/BC5` 硬件零字节接缝合龙**：硬件 WebGPU `72×9` 边角 Halo 求值最大绝对误差 **`2.6822090e-7`**。在 `2×2` 相邻 `288×288` 宏块阵列（四块内部纹理与外边界各异、仅共享规范边角记录）上：滤波前 `32 px`（`[-16, +16)`）共享条带与 `32×32` 四块交叉角区达到 `0.0` `float32` 逐比特一致；各自独立施加半径 `r = 8 px`（17 抽头 Hann）空间滤波并送入封存的 WebGPU `bc7_bc5_multimode_tail.wgsl` 硬件编码后，全部四条 `16 px`（`[-8, +8)`，宽 4 个 BC 块）共享页边带与 `16×16`（`4×4` BC 块 × 3 平面 = `768 B`）四块交叉角区均实现 **`0` 字节硬件 `BC7/BC5` 差异**，并通过 `audit_macro288_halo_consistency` 全 5 组邻接对零误差审查。
 
+### Gate 2 第一步（A/B 组）双对拍与四窗实测账本
+
+验证入口为 `csrc/material_macroblock_b.cpp`、`src/oegproc/codec/gate2_ab_fitter.py` 与 `tests/test_gate2_ab_capacity.py`（完整落盘账本见 `artifacts/gate_reports/gate2_ab_litmus4_ledger.json`）：
+
+- **零 PyTorch C++20 整块参考合成器对拍**：`oegproc_eval_macroblock_b_f32_grid` 以严格局部/无状态逐纹素方式复合 `S0 + S1 + S2 + S3`（剔除整块 `mean`/`std` 归一化与棋盘斜率抖动）。四试金石窗口共 `11,943,936` 个浮点数在初始化态与全参数随机扰动态下的 PyTorch ↔ C++20 最大绝对误差为 **`6.560e-7 ~ 1.431e-6`**（均 `< 2.0e-6`），所有候选宏块均直接由 C++20 参考合成器生成并控制在 `≤ 2,044 B`（`≤ 2,048 B = 0.25 bpp`）名义预算内。
+- **封存 `bc7_bc5_multimode_tail.wgsl` 1:1 前向移植与真卡对拍**：`ExactSealedBc7Bc5Surrogate` 在四窗 `64` 张 `144×144×9` 页（`221,184` 个硬件 `4×4` 块）上相对真实 WebGPU `bc7_bc5_multimode_tail.wgsl` + `textureLoad` 的总平均绝对误差为 **`4.9535e-6`**（`nx/ny/ao/aux` `100.0000%`、`rough/metal` `99.994%`、`albedo RGB` `99.795%` 逐纹素 `≤ 2.0e-5` 精确匹配）；在四窗候选检查点上代理损失与真实硬件 BC 损失的排序相关系数均为 **`Spearman ρ = 1.0`**（平均绝对偏差 `6.0e-6 ~ 5.0e-5`）。
+- **A 组误差归属与 B 组表达能力证伪结论**：
+  - **A 组（封存 BC 尾段物理上限）**：`A3_prep_bc`（`metal ≤ 5 -> 0` + 真实 WebGPU BC7/BC5）在 `denim_fabric`、`mud_cracked_dry_03`、`old_drill_press_0` 三窗 `Judge V3` 全通过，而在 `WetFloorSign_01_0` 上仅经封存 BC 尾段即触发 `G1_LOCK_BOUNDARY_IOU(0.7013<0.880)` 与 `G3_LEAN_SLOPE_COV_FROB(0.2059>0.160)`。
+  - **B 组（`float32` 连续参数 + 固定离散配额 + `Adam` / `Strong-Wolfe L-BFGS` / `STE` 闭环）**：四窗全部实现跨宏块 **`0` 字节硬件 `BC7/BC5` Halo 接缝差异**；在 `WetFloorSign_01_0` 上，`B_postbc` 相比开环 `B_open` 将物理损失由 `12.285` 压至 `11.278`、彻底消除了 `B_open` 的 `G3_DIELECTRIC_METAL_LEAK(0.0078>0.0050)` 否决（post-BC 漏金属降至 `0.0`），并将 `lean_eff_cov_rel_err` 由 `3.6083` 降至 `3.0970`。但在冻结 `≤ 2,048 B`（`0.25 bpp`）记录与支撑配额下，四窗 `B_open` 与 `B_postbc`（pre-BC 及 post-BC）均为 `0/4` 通过 `Judge V3`（主要受限于复杂裂纹/金属边缘 `G1_LOCK_BOUNDARY_IOU` `0.010~0.064`、高频微结构 `G2_RADIAL_PSD_HF_ROLLOFF` `5.53~20.65 dB` / `G2_MACRO_LAB_W1` `6.09~18.06` 及微表面斜率方差 `G3_LEAN_SLOPE_COV_FROB` `0.336~3.097`）。按协议停止准则，未通过 B 组前严格禁止进入 C 组量化与 rANS 码率扫描。
+

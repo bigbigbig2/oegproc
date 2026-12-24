@@ -204,10 +204,10 @@ extern "C" int32_t oegproc_validate_micro_prior_v2(
     return 0;
 }
 
-extern "C" int32_t oegproc_eval_micro_prior_v2(
+extern "C" int32_t oegproc_eval_micro_prior_v2_f32(
     const uint8_t* bundle,
     int32_t bundle_bytes,
-    const int8_t latent_i8[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES],
+    const float latent_f32[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES],
     uint32_t seed,
     int32_t rough_bin,
     int32_t origin_x,
@@ -216,7 +216,7 @@ extern "C" int32_t oegproc_eval_micro_prior_v2(
     int32_t local_y,
     float out_channels[OEGPROC_MATERIAL_CHANNELS]
 ) {
-    if (!latent_i8 || !out_channels || (rough_bin != 0 && rough_bin != 1) ||
+    if (!latent_f32 || !out_channels || (rough_bin != 0 && rough_bin != 1) ||
         local_x < -16 || local_x >= 272 || local_y < -16 || local_y >= 272) {
         return -1;
     }
@@ -234,10 +234,12 @@ extern "C" int32_t oegproc_eval_micro_prior_v2(
     const int32_t gy = static_cast<int32_t>(gy64);
     const uint8_t* const payload = bundle + kHeaderBytes;
 
-    // 1. Decode 64-byte int8 latent into normalized modulators.
     float z[64]{};
     for (int i = 0; i < 64; ++i) {
-        z[i] = std::clamp(static_cast<float>(latent_i8[i]) * (1.0f / 127.0f), -1.0f, 1.0f);
+        if (!std::isfinite(latent_f32[i])) {
+            return -1;
+        }
+        z[i] = std::clamp(latent_f32[i], -1.0f, 1.0f);
     }
 
     float cdf[kV2Archetypes]{};
@@ -445,5 +447,70 @@ extern "C" int32_t oegproc_eval_micro_prior_v2(
     const float gate_signal = 0.5f * luma_micro - 0.5f * f7[6];
     out_channels[7] = (0.25f * z[61]) * gate_signal;
     out_channels[8] = (0.25f * z[62]) * luma_micro;
+    return 0;
+}
+
+extern "C" int32_t oegproc_eval_micro_prior_v2(
+    const uint8_t* bundle,
+    int32_t bundle_bytes,
+    const int8_t latent_i8[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES],
+    uint32_t seed,
+    int32_t rough_bin,
+    int32_t origin_x,
+    int32_t origin_y,
+    int32_t local_x,
+    int32_t local_y,
+    float out_channels[OEGPROC_MATERIAL_CHANNELS]
+) {
+    if (!latent_i8) {
+        return -1;
+    }
+    float z[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES]{};
+    for (int i = 0; i < OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES; ++i) {
+        z[i] = std::clamp(static_cast<float>(latent_i8[i]) * (1.0f / 127.0f), -1.0f, 1.0f);
+    }
+    return oegproc_eval_micro_prior_v2_f32(
+        bundle, bundle_bytes, z, seed, rough_bin, origin_x, origin_y, local_x, local_y, out_channels
+    );
+}
+
+extern "C" int32_t oegproc_eval_micro_prior_v2_grid(
+    const uint8_t* bundle,
+    int32_t bundle_bytes,
+    const int8_t latent_i8[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES],
+    uint32_t seed,
+    int32_t rough_bin,
+    int32_t origin_x,
+    int32_t origin_y,
+    int32_t local_x0,
+    int32_t local_y0,
+    int32_t width,
+    int32_t height,
+    float* out_channels
+) {
+    if (!latent_i8 || !out_channels || (rough_bin != 0 && rough_bin != 1) ||
+        width <= 0 || height <= 0 || width > 288 || height > 288 ||
+        local_x0 < -16 || local_x0 + width > 272 ||
+        local_y0 < -16 || local_y0 + height > 272) {
+        return -1;
+    }
+    if (!valid_v2_header(bundle, bundle_bytes)) {
+        return -2;
+    }
+    for (int32_t iy = 0; iy < height; ++iy) {
+        const int32_t ly = local_y0 + iy;
+        for (int32_t ix = 0; ix < width; ++ix) {
+            const int32_t lx = local_x0 + ix;
+            float* dst = out_channels + (static_cast<std::size_t>(iy) * static_cast<std::size_t>(width) +
+                                         static_cast<std::size_t>(ix)) *
+                                            static_cast<std::size_t>(OEGPROC_MATERIAL_CHANNELS);
+            const int32_t st = oegproc_eval_micro_prior_v2(
+                bundle, bundle_bytes, latent_i8, seed, rough_bin, origin_x, origin_y, lx, ly, dst
+            );
+            if (st != 0) {
+                return st;
+            }
+        }
+    }
     return 0;
 }

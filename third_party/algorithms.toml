@@ -191,3 +191,20 @@ alternatives = "Central-covariance interpolation without raw second moments drop
 rationale = "Satisfy LEAN specular second-moment conservation across mirror/rotated UV charts and enforce zero-byte BC7/BC5 block consistency across 2-way edges and 4-way corners within the 320 B S3 macroblock budget."
 parity_test = "tests/test_gate1c_phasor_and_s3.py"
 evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "Gate 2 Group A/B post-BC analysis-by-synthesis fitter"
+family = "material-codec"
+paths = ["csrc/material_macroblock_b.cpp", "csrc/material_operator.h",
+         "src/oegproc/material.py", "src/oegproc/codec/__init__.py",
+         "src/oegproc/codec/gate2_ab_fitter.py", "tests/test_gate2_ab_capacity.py"]
+entrypoint = "oegproc_eval_macroblock_b_f32_grid; fit_window512_gate2_group_b; ExactSealedBc7Bc5Surrogate"
+runtime = "zero-PyTorch C++20 reference macroblock synthesizer + offline PyTorch CUDA L-BFGS/STE optimization + sealed WebGPU BC7/BC5 tail verification"
+priority = "P4"
+status = "pending"
+license = "Local composition of registered repository C++20/WGSL operators and FastNoiseLite MIT basis."
+differences = "Implements a zero-PyTorch C++20 golden reference macroblock synthesizer (oegproc_eval_macroblock_b_f32_grid) composing exact Gate 1A/1B/1C operators (S0 <= 320 B curves + 16 metadata floats, S1 4xBand32 + 16xPhasor16 r<=8 px, S2 64-dim MicroPriorV2 latent + 16 stateless global FastNoiseLite bands + 8x9 mixer, S3 8xSlopeMoment16 raw 2nd moments + 4xCanonicalEdge32 32 px Coons Halo), paired with a bit-verified (<= 2e-6) PyTorch CUDA differentiable counterpart and a 1:1 line-by-line port of sealed bc7_bc5_multimode_tail.wgsl (BC5 unit 1-LSB mode, BC7 shared-index Mode 4/5 + refit_color + Mode 6 even/odd p-bit & dielectric guard) optimized via Adam + Strong-Wolfe L-BFGS + STE."
+alternatives = "Open-loop float32 fitting ignores 4x4 BC7/BC5 endpoint coupling on weak metallic bevels and steep normals; unconstrained per-pixel optimization violates the 2,048 B (0.25 bpp) local operator contract."
+rationale = "Falsifiably test Gate 0 representation capacity and post-BC closed-loop error compensation on the 4 litmus windows prior to Group C quantization and rANS serialization."
+parity_test = "tests/test_gate2_ab_capacity.py"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"

@@ -39,6 +39,7 @@ add_library(oegproc_asset SHARED
     csrc/material_support_eval.cpp
     csrc/material_phasor.cpp
     csrc/material_halo_s3.cpp
+    csrc/material_macroblock_b.cpp
 )
 target_link_libraries(oegproc_asset PRIVATE mikktspace)
 target_include_directories(oegproc_asset SYSTEM PRIVATE
@@ -52,9 +53,13 @@ if(MSVC)
 else()
     target_compile_options(oegproc_asset PRIVATE -Wall -Wextra -Werror)
     # Upstream FastNoiseLite intentionally wraps signed lattice hash products.
-    set_source_files_properties(csrc/material_operator.cpp PROPERTIES COMPILE_OPTIONS -fwrapv)
+    set_source_files_properties(
+        csrc/material_operator.cpp
+        csrc/material_macroblock_b.cpp
+        PROPERTIES COMPILE_OPTIONS -fwrapv
+    )
     if(MINGW)
-        target_link_options(oegproc_asset PRIVATE -static-libgcc -static-libstdc++)
+        target_link_options(oegproc_asset PRIVATE -static -static-libgcc -static-libstdc++)
     endif()
 endif()
 install(TARGETS oegproc_asset oegproc_kernel RUNTIME DESTINATION . LIBRARY DESTINATION .)

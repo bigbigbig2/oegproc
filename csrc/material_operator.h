@@ -47,6 +47,18 @@ OEGPROC_MATERIAL_API int32_t oegproc_eval_support_s0(
     float out_distance_gradient[3]
 );
 
+OEGPROC_MATERIAL_API int32_t oegproc_eval_support_s0_grid(
+    const uint8_t* stream,
+    int32_t stream_bytes,
+    float x0,
+    float y0,
+    float step_x,
+    float step_y,
+    int32_t width,
+    int32_t height,
+    float* out_d_gx_gy
+);
+
 /* Packed LE band records, exact count in 0..4. */
 OEGPROC_MATERIAL_API int32_t oegproc_eval_bands32(
     const uint8_t* records, int32_t records_bytes, int32_t count,
@@ -82,6 +94,34 @@ OEGPROC_MATERIAL_API int32_t oegproc_eval_micro_prior_v2(
     float out_channels[OEGPROC_MATERIAL_CHANNELS]
 );
 
+OEGPROC_MATERIAL_API int32_t oegproc_eval_micro_prior_v2_f32(
+    const uint8_t* bundle,
+    int32_t bundle_bytes,
+    const float latent_f32[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES],
+    uint32_t seed,
+    int32_t rough_bin,
+    int32_t origin_x,
+    int32_t origin_y,
+    int32_t local_x,
+    int32_t local_y,
+    float out_channels[OEGPROC_MATERIAL_CHANNELS]
+);
+
+OEGPROC_MATERIAL_API int32_t oegproc_eval_micro_prior_v2_grid(
+    const uint8_t* bundle,
+    int32_t bundle_bytes,
+    const int8_t latent_i8[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES],
+    uint32_t seed,
+    int32_t rough_bin,
+    int32_t origin_x,
+    int32_t origin_y,
+    int32_t local_x0,
+    int32_t local_y0,
+    int32_t width,
+    int32_t height,
+    float* out_channels
+);
+
 /* Fixed client subset of the shared FastNoiseLite basis. */
 OEGPROC_MATERIAL_API int32_t oegproc_material_noise2d(
     int32_t mode,
@@ -90,6 +130,15 @@ OEGPROC_MATERIAL_API int32_t oegproc_material_noise2d(
     float x,
     float y,
     float* out_value
+);
+
+OEGPROC_MATERIAL_API int32_t oegproc_material_noise2d_grid(
+    int32_t mode,
+    int32_t seed,
+    float frequency,
+    const float* xy_pairs,
+    int32_t count,
+    float* out_values
 );
 
 /* Packed 16-byte phasor record used by the local coherent basis. */
@@ -216,6 +265,99 @@ OEGPROC_MATERIAL_API int32_t oegproc_rans4_decode_u2(
     int32_t in_len,
     int32_t expected_count,
     uint8_t* out_symbols
+);
+
+/* Gate 2 Group B zero-PyTorch continuous float32 macroblock parameter descriptor.
+ * Strictly locks all discrete Gate 0 quotas (R<=12, S<=38, <=320 B S0 stream + 16 metadata
+ * scalars; 4 Band32 + 16 Phasor16 with radius in [1, 8] px; 64 MicroPriorV2 latents +
+ * 16 stateless global FastNoiseLite bands + 8x9 cross-channel mixer; 8 SlopeMoment16 raw
+ * 2nd-moment lobes + 4 CanonicalEdge32/Corner8 32 px Coons Halo records).
+ */
+typedef struct oegproc_macroblock_b_param_f32 {
+    int32_t origin_x;
+    int32_t origin_y;
+    uint32_t seed;
+    int32_t rough_bin;
+    int32_t is_dielectric;
+    int32_t enable_s3_halo;
+    float material_base[OEGPROC_MATERIAL_CHANNELS];
+    float header_dc[OEGPROC_MATERIAL_CHANNELS];
+    float header_bilinear[8][4];
+
+    float s0_meta[16];
+
+    uint32_t band_seed[OEGPROC_BAND32_MAX_GROUPS];
+    int32_t band_log_cell[OEGPROC_BAND32_MAX_GROUPS];
+    float band_kx_turns[OEGPROC_BAND32_MAX_GROUPS];
+    float band_ky_turns[OEGPROC_BAND32_MAX_GROUPS];
+    float band_phase_turns[OEGPROC_BAND32_MAX_GROUPS];
+    float band_warp_turns[OEGPROC_BAND32_MAX_GROUPS];
+    float band_gain[OEGPROC_BAND32_MAX_GROUPS][OEGPROC_MATERIAL_CHANNELS];
+
+    int32_t phasor_oct_shift[OEGPROC_PHASOR16_MAX_RECORDS];
+    int32_t phasor_chroma_code[OEGPROC_PHASOR16_MAX_RECORDS];
+    int32_t phasor_quad_normal[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_cx_pos[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_cy_pos[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_dir_turns[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_freq0[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_phase_turns[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_radius[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_beta_perp[OEGPROC_PHASOR16_MAX_RECORDS];
+    float phasor_amp[OEGPROC_PHASOR16_MAX_RECORDS][6];
+
+    float s2_latent[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES];
+
+    int32_t cond_mode[16];
+    int32_t cond_seed[16];
+    float cond_freq[16];
+    float cond_angle_turns[16];
+    float cond_aspect[16];
+    float cond_bias[16];
+    float cond_gain[16];
+    float cond_ridge_mix[16];
+    float cond_s0_gate[16];
+    float cond_proj[16][8];
+    float s2_cross_mix[8][OEGPROC_MATERIAL_CHANNELS];
+
+    int32_t mom_cx_q8[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    int32_t mom_cy_q8[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    int32_t mom_region_spec[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    int32_t mom_weight_q8[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    float mom_ex[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    float mom_ey[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    float mom_exx[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    float mom_exy[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    float mom_eyy[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+    float mom_k_rough[OEGPROC_SLOPE_MOMENT16_MAX_RECORDS];
+
+    uint32_t edge_seed[OEGPROC_CANONICAL_EDGE_COUNT];
+    int32_t edge_log_cell[OEGPROC_CANONICAL_EDGE_COUNT];
+    float edge_kx_turns[OEGPROC_CANONICAL_EDGE_COUNT];
+    float edge_ky_turns[OEGPROC_CANONICAL_EDGE_COUNT];
+    float edge_phase_turns[OEGPROC_CANONICAL_EDGE_COUNT];
+    float edge_warp_turns[OEGPROC_CANONICAL_EDGE_COUNT];
+    float edge_amp[OEGPROC_CANONICAL_EDGE_COUNT][6];
+
+    uint32_t corner_seed[4];
+    int32_t corner_dir_idx[4];
+    int32_t corner_freq_idx[4];
+    float corner_phase_turns[4];
+    float corner_warp_turns[4];
+    float corner_amp[4][3];
+} oegproc_macroblock_b_param_f32;
+
+OEGPROC_MATERIAL_API int32_t oegproc_eval_macroblock_b_f32_grid(
+    const oegproc_macroblock_b_param_f32* param,
+    const uint8_t* s0_stream,
+    int32_t s0_stream_bytes,
+    const uint8_t* prior_v2_bundle,
+    int32_t prior_v2_bytes,
+    int32_t local_x0,
+    int32_t local_y0,
+    int32_t width,
+    int32_t height,
+    float* out_channels
 );
 
 #ifdef __cplusplus

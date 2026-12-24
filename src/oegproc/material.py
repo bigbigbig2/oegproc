@@ -8,6 +8,8 @@ import math
 import struct
 from functools import lru_cache
 
+import numpy as np
+
 from oegproc.asset import asset_library_path
 
 _RANS_STATE_BYTES = 4 * 4
@@ -34,6 +36,74 @@ class Phasor16(ct.Structure):
     ]
 
 
+class MacroblockBParamF32(ct.Structure):
+    _fields_ = [
+        ("origin_x", ct.c_int32),
+        ("origin_y", ct.c_int32),
+        ("seed", ct.c_uint32),
+        ("rough_bin", ct.c_int32),
+        ("is_dielectric", ct.c_int32),
+        ("enable_s3_halo", ct.c_int32),
+        ("material_base", ct.c_float * 9),
+        ("header_dc", ct.c_float * 9),
+        ("header_bilinear", (ct.c_float * 4) * 8),
+        ("s0_meta", ct.c_float * 16),
+        ("band_seed", ct.c_uint32 * 4),
+        ("band_log_cell", ct.c_int32 * 4),
+        ("band_kx_turns", ct.c_float * 4),
+        ("band_ky_turns", ct.c_float * 4),
+        ("band_phase_turns", ct.c_float * 4),
+        ("band_warp_turns", ct.c_float * 4),
+        ("band_gain", (ct.c_float * 9) * 4),
+        ("phasor_oct_shift", ct.c_int32 * 16),
+        ("phasor_chroma_code", ct.c_int32 * 16),
+        ("phasor_quad_normal", ct.c_int32 * 16),
+        ("phasor_cx_pos", ct.c_float * 16),
+        ("phasor_cy_pos", ct.c_float * 16),
+        ("phasor_dir_turns", ct.c_float * 16),
+        ("phasor_freq0", ct.c_float * 16),
+        ("phasor_phase_turns", ct.c_float * 16),
+        ("phasor_radius", ct.c_float * 16),
+        ("phasor_beta_perp", ct.c_float * 16),
+        ("phasor_amp", (ct.c_float * 6) * 16),
+        ("s2_latent", ct.c_float * 64),
+        ("cond_mode", ct.c_int32 * 16),
+        ("cond_seed", ct.c_int32 * 16),
+        ("cond_freq", ct.c_float * 16),
+        ("cond_angle_turns", ct.c_float * 16),
+        ("cond_aspect", ct.c_float * 16),
+        ("cond_bias", ct.c_float * 16),
+        ("cond_gain", ct.c_float * 16),
+        ("cond_ridge_mix", ct.c_float * 16),
+        ("cond_s0_gate", ct.c_float * 16),
+        ("cond_proj", (ct.c_float * 8) * 16),
+        ("s2_cross_mix", (ct.c_float * 9) * 8),
+        ("mom_cx_q8", ct.c_int32 * 8),
+        ("mom_cy_q8", ct.c_int32 * 8),
+        ("mom_region_spec", ct.c_int32 * 8),
+        ("mom_weight_q8", ct.c_int32 * 8),
+        ("mom_ex", ct.c_float * 8),
+        ("mom_ey", ct.c_float * 8),
+        ("mom_exx", ct.c_float * 8),
+        ("mom_exy", ct.c_float * 8),
+        ("mom_eyy", ct.c_float * 8),
+        ("mom_k_rough", ct.c_float * 8),
+        ("edge_seed", ct.c_uint32 * 4),
+        ("edge_log_cell", ct.c_int32 * 4),
+        ("edge_kx_turns", ct.c_float * 4),
+        ("edge_ky_turns", ct.c_float * 4),
+        ("edge_phase_turns", ct.c_float * 4),
+        ("edge_warp_turns", ct.c_float * 4),
+        ("edge_amp", (ct.c_float * 6) * 4),
+        ("corner_seed", ct.c_uint32 * 4),
+        ("corner_dir_idx", ct.c_int32 * 4),
+        ("corner_freq_idx", ct.c_int32 * 4),
+        ("corner_phase_turns", ct.c_float * 4),
+        ("corner_warp_turns", ct.c_float * 4),
+        ("corner_amp", (ct.c_float * 3) * 4),
+    ]
+
+
 @lru_cache(maxsize=1)
 def _material_library() -> ct.CDLL:
     path = asset_library_path()
@@ -54,6 +124,19 @@ def _material_library() -> ct.CDLL:
     ]
     library.oegproc_eval_support_s0.restype = ct.c_int32
 
+    library.oegproc_eval_support_s0_grid.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        ct.c_int32,
+        ct.c_int32,
+        float_ptr,
+    ]
+    library.oegproc_eval_support_s0_grid.restype = ct.c_int32
+
     library.oegproc_material_noise2d.argtypes = [
         ct.c_int32,
         ct.c_int32,
@@ -63,6 +146,16 @@ def _material_library() -> ct.CDLL:
         float_ptr,
     ]
     library.oegproc_material_noise2d.restype = ct.c_int32
+
+    library.oegproc_material_noise2d_grid.argtypes = [
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_float,
+        float_ptr,
+        ct.c_int32,
+        float_ptr,
+    ]
+    library.oegproc_material_noise2d_grid.restype = ct.c_int32
 
     library.oegproc_eval_phasor16.argtypes = [
         ct.POINTER(Phasor16),
@@ -96,6 +189,22 @@ def _material_library() -> ct.CDLL:
         float_ptr,
     ]
     library.oegproc_eval_micro_prior_v2.restype = ct.c_int32
+
+    library.oegproc_eval_micro_prior_v2_grid.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        int8_ptr,
+        ct.c_uint32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        float_ptr,
+    ]
+    library.oegproc_eval_micro_prior_v2_grid.restype = ct.c_int32
 
     library.oegproc_rans4_encode_u2.argtypes = [byte_ptr, ct.c_int32, byte_ptr, ct.c_int32]
     library.oegproc_rans4_encode_u2.restype = ct.c_int32
@@ -173,6 +282,20 @@ def _material_library() -> ct.CDLL:
         float_ptr,
     ]
     library.oegproc_eval_canonical_halo_s3.restype = ct.c_int32
+
+    library.oegproc_eval_macroblock_b_f32_grid.argtypes = [
+        ct.POINTER(MacroblockBParamF32),
+        byte_ptr,
+        ct.c_int32,
+        byte_ptr,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        float_ptr,
+    ]
+    library.oegproc_eval_macroblock_b_f32_grid.restype = ct.c_int32
     return library
 
 
@@ -193,6 +316,40 @@ def eval_support_s0(stream: bytes, x: float, y: float) -> tuple[float, float, fl
     return (float(output[0]), float(output[1]), float(output[2]))
 
 
+def eval_support_s0_grid(
+    stream: bytes,
+    x0: float,
+    y0: float,
+    width: int,
+    height: int,
+    *,
+    step_x: float = 1.0,
+    step_y: float = 1.0,
+) -> np.ndarray:
+    """Evaluate zero-OpenCV client S0 signed distance and unit gradient on a (height, width, 3) float32 grid."""
+    raw = bytes(stream)
+    if len(raw) > _SUPPORT_S0_MAX_BYTES:
+        raise ValueError(f"S0 support stream exceeds {_SUPPORT_S0_MAX_BYTES} bytes")
+    if width <= 0 or height <= 0 or width > 1024 or height > 1024:
+        raise ValueError("grid dimensions must lie in 1..1024")
+    source = (ct.c_uint8 * len(raw)).from_buffer_copy(raw) if raw else None
+    out = np.empty((int(height), int(width), 3), dtype=np.float32)
+    status = _material_library().oegproc_eval_support_s0_grid(
+        source,
+        len(raw),
+        float(x0),
+        float(y0),
+        float(step_x),
+        float(step_y),
+        int(width),
+        int(height),
+        out.ctypes.data_as(ct.POINTER(ct.c_float)),
+    )
+    if status:
+        raise ValueError(f"S0 support grid evaluation failed with status {status}")
+    return out
+
+
 def material_noise2d(mode: int, seed: int, frequency: float, x: float, y: float) -> float:
     """Evaluate the fixed OpenSimplex2S or Cellular client basis."""
     if mode not in (0, 1) or not math.isfinite(frequency) or frequency <= 0.0:
@@ -206,6 +363,34 @@ def material_noise2d(mode: int, seed: int, frequency: float, x: float, y: float)
     if status:
         raise ValueError(f"material noise failed with status {status}")
     return float(out.value)
+
+
+def material_noise2d_grid(
+    mode: int,
+    seed: int,
+    frequency: float,
+    xy_pairs: np.ndarray,
+) -> np.ndarray:
+    """Evaluate FastNoiseLite OpenSimplex2S (0) or Cellular EuclideanSq (1) over (..., 2) float32 coordinates."""
+    if mode not in (0, 1) or not math.isfinite(frequency) or frequency <= 0.0:
+        raise ValueError("mode must be 0 or 1 and frequency must be finite and positive")
+    xy = np.ascontiguousarray(xy_pairs, dtype=np.float32)
+    if xy.ndim < 1 or xy.shape[-1] != 2:
+        raise ValueError("xy_pairs must have trailing dimension 2")
+    lead_shape = xy.shape[:-1]
+    count = int(xy.size // 2)
+    out = np.empty((count,), dtype=np.float32)
+    status = _material_library().oegproc_material_noise2d_grid(
+        int(mode),
+        int(seed),
+        float(frequency),
+        xy.ctypes.data_as(ct.POINTER(ct.c_float)),
+        count,
+        out.ctypes.data_as(ct.POINTER(ct.c_float)),
+    )
+    if status:
+        raise ValueError(f"material noise grid failed with status {status}")
+    return out.reshape(lead_shape)
 
 
 def eval_phasor16(record: Phasor16, x: float, y: float) -> float:
@@ -356,6 +541,50 @@ class MicroPriorV2:
         if status:
             raise ValueError(f"micro prior v2 evaluation failed with status {status}")
         return tuple(float(v) for v in output)
+
+    def eval_grid(
+        self,
+        latent_i8: bytes | tuple[int, ...] | list[int],
+        seed: int,
+        rough_bin: int,
+        origin: tuple[int, int],
+        *,
+        local0: tuple[int, int] = (-16, -16),
+        width: int = 288,
+        height: int = 288,
+    ) -> np.ndarray:
+        """Evaluate MicroPriorV2 over a (height, width, 9) float32 macroblock sheet."""
+        if isinstance(latent_i8, (bytes, bytearray, memoryview)):
+            raw_lat = bytes(latent_i8)
+            if len(raw_lat) != _MICRO_PRIOR_V2_LATENT_BYTES:
+                raise ValueError("latent_i8 bytes must have length 64")
+            lat_vals = struct.unpack("<64b", raw_lat)
+        else:
+            if len(latent_i8) != _MICRO_PRIOR_V2_LATENT_BYTES or any(not -128 <= int(v) <= 127 for v in latent_i8):
+                raise ValueError("latent_i8 sequence must contain 64 signed 8-bit integers")
+            lat_vals = tuple(int(v) for v in latent_i8)
+
+        if rough_bin not in (0, 1) or not 0 <= int(seed) <= 0xFFFFFFFF:
+            raise ValueError("rough_bin must be 0 or 1 and seed must be uint32")
+        lat_buf = (ct.c_int8 * _MICRO_PRIOR_V2_LATENT_BYTES)(*lat_vals)
+        out = np.empty((int(height), int(width), 9), dtype=np.float32)
+        status = _material_library().oegproc_eval_micro_prior_v2_grid(
+            self._bundle,
+            len(self._bundle),
+            lat_buf,
+            int(seed),
+            int(rough_bin),
+            int(origin[0]),
+            int(origin[1]),
+            int(local0[0]),
+            int(local0[1]),
+            int(width),
+            int(height),
+            out.ctypes.data_as(ct.POINTER(ct.c_float)),
+        )
+        if status:
+            raise ValueError(f"micro prior v2 grid evaluation failed with status {status}")
+        return out
 
 
 def eval_upstream_gabor_impulse(
@@ -685,7 +914,42 @@ def eval_canonical_halo_s3(
     return tuple(float(v) for v in out_buf)
 
 
+def eval_macroblock_b_f32_grid(
+    param: MacroblockBParamF32,
+    s0_stream: bytes,
+    prior_v2: MicroPriorV2,
+    *,
+    local0: tuple[int, int] = (-16, -16),
+    width: int = 288,
+    height: int = 288,
+) -> np.ndarray:
+    """Evaluate zero-PyTorch C++20 golden reference Group B macroblock synthesizer on (height, width, 9)."""
+    if not isinstance(param, MacroblockBParamF32):
+        raise TypeError("param must be a MacroblockBParamF32 instance")
+    raw_s0 = bytes(s0_stream)
+    if len(raw_s0) > _SUPPORT_S0_MAX_BYTES:
+        raise ValueError(f"S0 stream exceeds {_SUPPORT_S0_MAX_BYTES} bytes")
+    s0_buf = (ct.c_uint8 * len(raw_s0)).from_buffer_copy(raw_s0) if raw_s0 else None
+    out = np.empty((int(height), int(width), 9), dtype=np.float32)
+    status = _material_library().oegproc_eval_macroblock_b_f32_grid(
+        ct.byref(param),
+        s0_buf,
+        len(raw_s0),
+        prior_v2._bundle,
+        len(prior_v2._bundle),
+        int(local0[0]),
+        int(local0[1]),
+        int(width),
+        int(height),
+        out.ctypes.data_as(ct.POINTER(ct.c_float)),
+    )
+    if status:
+        raise ValueError(f"C++20 golden Group B macroblock evaluation failed with status {status}")
+    return out
+
+
 __all__ = [
+    "MacroblockBParamF32",
     "MicroPrior",
     "MicroPriorV2",
     "Phasor16",
@@ -693,13 +957,16 @@ __all__ = [
     "canonical_edge_key",
     "eval_bands32",
     "eval_canonical_halo_s3",
+    "eval_macroblock_b_f32_grid",
     "eval_phasor16",
     "eval_phasor16_kernel_grad",
     "eval_phasors16",
     "eval_slope_moments16",
     "eval_support_s0",
+    "eval_support_s0_grid",
     "eval_upstream_gabor_impulse",
     "material_noise2d",
+    "material_noise2d_grid",
     "pack_canonical_corner8",
     "pack_canonical_edge32",
     "pack_phasor16_record",
