@@ -23,6 +23,12 @@ def test_step5_guardrails_pass_and_pending_reviews_are_explicit():
         "Legacy specular/gloss to metallic conversion",
         "UV chart partition and tangent transport",
         "BC7 and BC5 page synthesis",
+        "FastNoiseLite OpenSimplex2S and Cellular basis",
+        "ryg_rans byte-aligned four-lane entropy core",
+        "MIT Gabor noise reference kernel",
+        "OpenCV offline material support contour initialization",
+        "msdfgen quadratic edge distance and scanline reference",
+        "MatSynth conditional Haar covariance mixture",
     ]
 
 

@@ -51,3 +51,119 @@ entrypoint = "run_webgpu_bc_tail_batch"
 runtime = "client"
 status = "pending"
 differences = "Hardware decode parity is recorded. Encoder choice and independent reference review remain open."
+
+[[algorithm]]
+name = "FastNoiseLite OpenSimplex2S and Cellular basis"
+paths = ["third_party/src/fastnoiselite/FastNoiseLite.h", "third_party/src/fastnoiselite/FastNoiseLite_c.h",
+         "third_party/src/fastnoiselite/LICENSE", "csrc/material_operator.cpp", "csrc/material_operator.h",
+         "src/oegproc/material.py", "tests/native/gate1_operator_parity.cpp", "tests/native/gate1_fastnoise_c.cpp"]
+entrypoint = "oegproc_material_noise2d via FastNoiseLite::GetNoise and fnlGetNoise2D"
+runtime = "C++20 Gate 1 reference probe, C-port comparison in host test"
+priority = "P1"
+status = "pending"
+upstream = "https://github.com/Auburn/FastNoiseLite"
+revision = "7ccfbc16eb1c932568f177d63a9ba51d89bbe516"
+upstream_files = "Cpp/FastNoiseLite.h, C/FastNoiseLite.h, LICENSE"
+license = "MIT. Upstream copyright and license text retained in third_party/src/fastnoiselite/LICENSE."
+differences = "Gate 0 selects only OpenSimplex2S and Cellular direct sampling with fixed band counts. Fractal, domain-warp and mutable graph paths are excluded from the client subset."
+parity_test = "tests/native/gate1_operator_parity.cpp"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "ryg_rans byte-aligned four-lane entropy core"
+paths = ["third_party/src/ryg_rans/rans_byte.h", "csrc/material_operator.cpp", "csrc/material_operator.h",
+         "src/oegproc/material.py", "tests/native/gate1_operator_parity.cpp"]
+entrypoint = "oegproc_rans4_encode_u2 and oegproc_rans4_decode_u2 via RansEncPut and RansDecAdvanceStep"
+runtime = "C++20 Gate 1 reference probe"
+priority = "P1"
+status = "pending"
+upstream = "https://github.com/rygorous/ryg_rans"
+revision = "c9d162d996fd600315af9ae8eb89d832576cb32d"
+upstream_files = "rans_byte.h"
+license = "Public domain as stated in the upstream header."
+differences = "Probe with four interleaved states, a fixed four-symbol model and bounded little-endian framing. Material substream models and layout await implementation."
+parity_test = "tests/native/gate1_operator_parity.cpp"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "MIT Gabor noise reference kernel"
+paths = ["third_party/src/webgl_gabor_noise/gnoise.glsl", "third_party/src/webgl_gabor_noise/LICENSE",
+         "csrc/material_operator.cpp", "csrc/material_operator.h", "src/oegproc/material.py"]
+entrypoint = "Upstream eval_cell and gnoise; local oegproc_eval_phasor16"
+runtime = "Vendored GLSL reference and local CPU support probe"
+priority = "P2"
+status = "pending"
+upstream = "https://github.com/victor-shepardson/webgl-gabor-noise"
+revision = "7a9d90d02d854473b76075e073eb47b86500dcf2"
+upstream_files = "gnoise.glsl, LICENSE"
+license = "MIT. Upstream license text retained in third_party/src/webgl_gabor_noise/LICENSE."
+differences = "The CPU probe only evaluates one scalar, windowed impulse from a packed record. Source parity, global anchoring, band parameters and the WGSL port remain to be verified."
+parity_test = "tests/native/gate1_operator_parity.cpp"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "FastNoiseLite Value phase modulation for S1 bands"
+paths = ["csrc/material_band.cpp", "csrc/material_operator.h", "runtime_wgsl/material_band.wgsl",
+         "src/oegproc/material.py", "tests/native/gate1_operator_parity.cpp",
+         "tests/test_gate1_material_band.py", "probes/material_band_harness.js"]
+entrypoint = "oegproc_eval_bands32 and material_band32; FastNoiseLite::SingleValue"
+runtime = "C++20 reference and WGSL compute function"
+priority = "P2"
+status = "reviewed"
+upstream = "https://github.com/Auburn/FastNoiseLite"
+revision = "7ccfbc16eb1c932568f177d63a9ba51d89bbe516"
+upstream_files = "Cpp/FastNoiseLite.h (Hash, ValCoord, SingleValue, InterpHermite, Lerp)"
+license = "MIT, retained in third_party/src/fastnoiselite/LICENSE."
+differences = "Integer power-of-two lattice cells and explicit wrapping u32 hash. The local contract uses the noise as an offset to a modular plane-wave phase; it does not import an upstream phase-warped carrier."
+parity_test = "tests/native/gate1_operator_parity.cpp"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "OpenCV offline material support contour initialization"
+paths = ["csrc/material_support.cpp", "csrc/material_support.h", "tests/native/gate1_support_parity.cpp"]
+entrypoint = "oegproc_fit_support20 via cv::connectedComponents, cv::findContours, cv::approxPolyDP"
+runtime = "offline C++20"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/opencv/opencv"
+revision = "8a185195fd3b092d8b48859b5656f3b207a9e99f"
+upstream_files = "modules/imgproc/src/connectedcomponents.cpp, contours.cpp, approx.cpp"
+license = "Apache-2.0, external build."
+differences = "Linear source threshold, closed rings, fixed-budget constrained least-squares quadratic initializer, signed 1/64 px coordinates. This path has no client OpenCV dependency."
+parity_test = "tests/native/gate1_support_parity.cpp"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "msdfgen quadratic edge distance and scanline reference"
+paths = ["third_party/src/msdfgen/LICENSE.txt", "third_party/src/msdfgen/edge-segments.cpp",
+         "third_party/src/msdfgen/edge-segments.h", "third_party/src/msdfgen/equation-solver.cpp",
+         "third_party/src/msdfgen/equation-solver.h", "third_party/src/msdfgen/base.h",
+         "third_party/src/msdfgen/Vector2.hpp", "third_party/src/msdfgen/SignedDistance.hpp",
+         "third_party/src/msdfgen/EdgeColor.h", "third_party/src/msdfgen/arithmetics.hpp",
+         "csrc/material_support.cpp", "csrc/material_support.h", "tests/native/gate1_support_parity.cpp"]
+entrypoint = "oegproc_support_distance20 via QuadraticSegment::signedDistance and scanlineIntersections"
+runtime = "offline C++20 reference"
+priority = "P1"
+status = "pending"
+upstream = "https://github.com/Chlumsky/msdfgen"
+revision = "1874bcf7d9624ccc85b4bc9a85d78116f690f35b"
+upstream_files = "core edge-segments and equation-solver, their headers and dependencies, LICENSE.txt"
+license = "MIT, retained in third_party/src/msdfgen/LICENSE.txt."
+differences = "Unmodified edge computation sources. Local wrapper adds even-odd fill, explicit endpoint selection and clipped distance with normal output."
+parity_test = "tests/native/gate1_support_parity.cpp"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "MatSynth conditional Haar covariance mixture"
+paths = ["src/oegproc/prior/fit_micro.py", "csrc/material_prior.cpp", "csrc/material_operator.h",
+         "src/oegproc/material.py"]
+entrypoint = "python -m oegproc.prior.fit_micro; oegproc_sample_micro_prior"
+runtime = "offline NumPy/PyTorch CUDA training and zero-PyTorch native sampling"
+priority = "P4"
+status = "pending"
+license = "Local implementation using repository dependencies."
+differences = "Zero-centered two-component Gaussian mixture with analytic EM updates on seven joint Haar coefficients. Outputs shared component weights and Cholesky factors; renderer integration is pending."
+alternatives = "Single Gaussian and matched-second-moment Gaussian are implemented as frozen controls. Patch dictionaries and learned neural decoders require additional bounded-runtime operator contracts."
+rationale = "Freeze a compact explicit conditional density and expose higher-order cross-channel structure under equal covariance before selecting or shipping a renderer."
+parity_test = "tests/test_gate1_micro_prior.py"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"

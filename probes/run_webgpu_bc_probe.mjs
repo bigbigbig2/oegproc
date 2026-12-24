@@ -14,7 +14,10 @@ const relJob = path.relative(repoRoot, jobDir);
 if (!relJob || relJob.startsWith("..") || path.isAbsolute(relJob)) {
   throw new Error("Job directory must reside inside E:\\oegproc_v4: " + jobDir);
 }
-const harnessPath = path.join(__dirname, "bc_roundtrip_harness.js");
+const harnessPath = path.join(
+  __dirname,
+  process.argv[3] === "--material-band" ? "material_band_harness.js" : "bc_roundtrip_harness.js"
+);
 
 function findBrowserExe() {
   const envBrowser = process.env.OEGPROC_WEBGPU_BROWSER;
