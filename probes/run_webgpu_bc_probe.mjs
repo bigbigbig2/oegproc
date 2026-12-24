@@ -18,7 +18,9 @@ const modeArg = process.argv[3] || "";
 const harnessMap = {
   "--material-band": "material_band_harness.js",
   "--material-support": "material_support_harness.js",
-  "--material-prior": "material_prior_harness.js"
+  "--material-prior": "material_prior_harness.js",
+  "--material-phasor": "material_phasor_harness.js",
+  "--material-s3": "material_s3_harness.js"
 };
 const harnessPath = path.join(__dirname, harnessMap[modeArg] || "bc_roundtrip_harness.js");
 

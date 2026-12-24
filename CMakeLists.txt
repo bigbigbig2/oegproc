@@ -31,7 +31,15 @@ endif()
 add_library(mikktspace STATIC third_party/src/mikktspace/mikktspace.c)
 target_include_directories(mikktspace PUBLIC third_party/src/mikktspace)
 set_target_properties(mikktspace PROPERTIES POSITION_INDEPENDENT_CODE ON)
-add_library(oegproc_asset SHARED csrc/asset.cpp csrc/material_operator.cpp csrc/material_band.cpp csrc/material_prior.cpp csrc/material_support_eval.cpp)
+add_library(oegproc_asset SHARED
+    csrc/asset.cpp
+    csrc/material_operator.cpp
+    csrc/material_band.cpp
+    csrc/material_prior.cpp
+    csrc/material_support_eval.cpp
+    csrc/material_phasor.cpp
+    csrc/material_halo_s3.cpp
+)
 target_link_libraries(oegproc_asset PRIVATE mikktspace)
 target_include_directories(oegproc_asset SYSTEM PRIVATE
     third_party/src/fastnoiselite

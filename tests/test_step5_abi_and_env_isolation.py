@@ -29,6 +29,7 @@ def test_step5_guardrails_pass_and_pending_reviews_are_explicit():
         "OpenCV offline material support contour initialization",
         "msdfgen quadratic edge distance and scanline reference",
         "MatSynth conditional Haar covariance mixture",
+        "S3 LEAN raw slope moments and canonical edge 32 px Halo closure",
     ]
 
 

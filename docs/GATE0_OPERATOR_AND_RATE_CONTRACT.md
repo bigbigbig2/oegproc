@@ -129,9 +129,9 @@ S0 几何流上限固定为 `320 B`（4 字节对齐，小端序；空流 `0 B` 
 
 离线初始化器（`oegproc_fit_support_s0`）使用 OpenCV `RETR_TREE` 提取层级轮廓，先滤除面积低于阈值（默认 `4 px²`）的量化微噪点，避免单像素毛刺或散落磨损点触发整块熔断；再按边界局部对比度加权面积降序排列，严格按“外环先于内孔”的拓扑序分配预算，超配额时自适应放宽拟合容差并优雅截断次要碎环。零 OpenCV 客户端求值器（`oegproc_asset.dll` 中的 `oegproc_eval_support_s0`）与 `runtime_wgsl/material_support.wgsl`（`material_support_s0`）同构实现精确凸包 AABB 裁剪、Chlumsky 二次扫描线奇偶拓扑状态机、Citardauq 稳定二次求根及两步 Newton-Raphson 最近点抛光，有向距离截断至 `[-8, +8] px`。初始化后的通道幅值拟合与真实 BC 闭环在 Gate 2 接入。
 
-### 4.2 S1 phasor 记录
+### 4.2 S1 phasor 记录与频带载波（Gate 1C 已合入客户端与 WGSL）
 
-每条 16 B 记录包含压缩后的全局中心坐标、方向、频率、相位、半径、带宽、六个通道幅值和频带标志。客户端使用固定循环和有限支撑核。
+每条 `16 B` 局部 Gabor/phasor 记录（最多 `16` 条，上限 `256 B`，小端序）包含全局锚定相对中心坐标（`2×12 bit`，覆盖 `[-16, +304] px`）、波矢方向（`10 bit`）、基准载波频率（`10 bit`）、相位（`10 bit`）、紧支撑半径（`10 bit`，`1..8 px`，严格 `≤ 8 px`）、六个物理通道组幅值（`6×i8`：`BaseColor, Normal, AO, Roughness, Metallic, Aux`，其中 `Metallic=0` 输出严格 `0.0`）、倍频/横向各向异性带宽/微色度组字节 `group`（`2 bit` 倍频除数、`3 bit` 横向带宽比 $\beta_\perp \in [1.0, 4.5]$、`3 bit` RGB 平衡）以及法线正交导数标志 `flags`（`bit 0` 切换同相余弦或高度一致 $-\sin(\Phi)$ 正交斜率，高 7 位必须置零）。客户端 `oegproc_eval_phasors16`（`csrc/material_phasor.cpp`）与 `runtime_wgsl/material_phasor.wgsl` 统一采用八分圆折叠 IEEE-754 多项式 `sincos_turns` 与二次幂归约 `exp_neg`，彻底消除不同 GPU 厂商硬件超越函数指令漂移，并同步提供解析空间梯度 `oegproc_eval_phasor16_kernel_grad` 及上游 MIT `webgl-gabor-noise`（含完整 `2×2` Jacobian 协方差预滤波）双精度对照入口 `oegproc_eval_upstream_gabor_impulse`。
 
 16 个半径 8 px 的紧支撑圆盘在连续平面上的面积之和最多为 `16π × 8² ≈ 3,217 px²`，约占完整核的 4.9%。这 16 条记录承担局部修正。整核相干载波由以下最多 4 条频带组记录提供，每组 32 B，小端序。
 
@@ -162,9 +162,12 @@ S2 宏块槽上限固定为 `832 B`，最多保存 `64` 个 `int8` latent（`64 
 - **64 B `int8` 宏块潜变量映射**：`z[0..31]` 为 32 个微结构原型后验倾斜对数权重；`z[32..40]` 为 `3×3` 尺度×方向（`HL/LH/HH`）各向异性增益；`z[41..55]` 为 `3×5` 尺度×通道组（`RGB, sx, sy, AO, Rough`）增益；`z[56..57]` 为两级跨尺度父子耦合系数；`z[58..60]` 为三尺度核心/重尾混合偏移；`z[61]` 为独立金属微门控（`z[61]=0` 时通道 7 输出严格 `0.0`，杜绝电介质金属微泄漏）；`z[62]` 为独立 Aux 微门控；`z[63]` 为红蓝微色度偏置。
 - **零超越函数跨端同构合成**：客户端 `oegproc_eval_micro_prior_v2`（`csrc/material_prior.cpp`）与 `runtime_wgsl/material_prior.wgsl`（`material_prior_v2_eval`）均采用六阶 Horner 多项式指数 `poly_exp4`、Wellons `mix_u32` 四阶矩匹配正态采样器及 `{(0,0), (4,1), (1,4), (5,5)}` 四套平移 8×8 Haar 树 L2 归一化融合（`kWin8` 窗，最大支撑严格 `≤ 8 px`，消除 8×8 方格块伪影且保证相邻宏块 32 px Halo 零边界跳变）。
 
-### 4.4 S3 canonical edge 和 slope-moment
+### 4.4 S3 canonical edge 和 slope-moment（Gate 1C 已合入客户端与 WGSL）
 
-S3 保存 8 条斜率原始矩记录，每条带有 `E[sx], E[sy], E[sx²], E[sx sy], E[sy²]`，另含坐标或区域引用和粗糙度耦合。先将均值和原始矩变换到共同切架，再用 `M − μμᵀ` 恢复协方差。四条 32 B canonical edge 记录各给边内部 16 B、两个端点各 8 B。相邻宏块通过共享全局坐标共同生成这些参数。边角参数在固定配额内能否承载真实交界细节是 B 组的独立验证项。
+S3 宏块槽上限固定为 `320 B`（`8×16 B` 斜率原始矩 + `4×32 B` canonical edge + `64 B` 熵描述）：
+
+- **斜率二阶原始矩（`8 × 16 B = 128 B`）**：每条记录含 Q3.12 均值 `E[sx], E[sy]`、Q6.10/Q5.10 二阶原始矩 `E[sx²], E[sx sy], E[sy²]`、空间中心 `cx, cy`、区域模式 `region_spec`（全局背景、S0 SDF 倒角带、S0 内外平滑过渡、径向 Hann 局部核）、粗糙度四次方耦合系数 $k_r$ 与权重。客户端 `oegproc_eval_slope_moments16`（`csrc/material_halo_s3.cpp`）与 `runtime_wgsl/material_halo_s3.wgsl` 先对一阶和二阶原始矩做线性加权，并经 `O(2)` 正交变换 $\mathbf{Q}$（同时支持 `SO(2)` 旋转与镜像 UV 反射 $\det \mathbf{Q} = -1$）变换到共同目标切架，再由 $\mathbf{M}' - \boldsymbol{\mu}'(\boldsymbol{\mu}')^T$ 做对称半正定投影并叠加 $\bar{k}_r r^4 \mathbf{I}_2$ 恢复有效微表面斜率协方差，完整保留倒角宏观斜率方差。
+- **跨宏块规范边角（`4 × 32 B = 128 B`）**：按 `West, East, North, South` 顺序保存四条 `32 B` 记录，每条含 `16 B` 边内部全局相位调制载波（校验确定性 `edge_key`）及两个端点各 `8 B` 规范角区记录（校验确定性 `corner_key` 与块内四处重复角字节一致性）。客户端 `oegproc_eval_canonical_halo_s3` 与 `material_eval_canonical_halo_s3` 以半开共享带 `[-16, +16)` 中心 `-0.5 px` 计算张量积 Coons 分解权重：在 `32 px` 共享输入带内权重恒为 `1.0`（四块交叉角区 `32×32` 仅评估同一角点记录，双块共享边带完全屏蔽非共享邻边与块内参数），内外 $C^1$ Hermite 过渡严格置于共享带外的 `[16, 32)` 环带完成。边角参数在固定配额内能否承载真实资产交界细节由后续 B 组实验独立检验。
 
 ## 5. A/B/C/D 验证口径
 
@@ -235,7 +238,7 @@ Gate 1 按以下顺序执行，每一步只引入一个独立假设。
 |---|---|---|
 | OpenCV 4.6.0 | `8a185195fd3b092d8b48859b5656f3b207a9e99f` | 本机同版本 C++ 构建，用于离线轮廓适配。替代原拟议的 4.13.0 验证版本 |
 | msdfgen v1.13 | `1874bcf7d9624ccc85b4bc9a85d78116f690f35b` | 离线 f64 参考直接调用上游二次边；零 OpenCV 客户端 C++20 与 WGSL 已完成移植对拍 |
-| webgl-gabor-noise | `7a9d90d02d854473b76075e073eb47b86500dcf2` | 已取得 GLSL 参考，待移植对拍 |
+| webgl-gabor-noise | `7a9d90d02d854473b76075e073eb47b86500dcf2` | 上游单 impulse 与 2×2 Jacobian 预滤波核对照完成；零超越函数 C++20 与 WGSL 16×16 B 局部求值已通过真卡对拍 |
 | FastNoiseLite v1.1.1 | `7ccfbc16eb1c932568f177d63a9ba51d89bbe516` | 已取得 C/C++ 源码并加入原生快检 |
 | ryg_rans | `c9d162d996fd600315af9ae8eb89d832576cb32d` | 已取得头文件并加入四符号原生快检 |
 
@@ -282,4 +285,12 @@ Gate 1 按以下顺序执行，每一步只引入一个独立假设。
 - `oegproc_validate_micro_prior_v2` 对单比特 SHA-256 篡改包与非正定 Cholesky 对角元篡改包均确定性拒绝。
 - 相邻 `288×288` 宏块在 `32×35 = 1,120` 个重叠 Halo 纹素上九通道输出 `0.0` 差异；`z[61]=0` 时金属通道严格 `0.0`；`HL` 与 `LH` 方向潜变量切换产生 `> 4×` 梯度各向异性反转。
 - NVIDIA GeForce GTX 1650 Ti WebGPU 硬件对拍覆盖负 Halo（`-16, -9, -8, -1`）、宏块边界（`255, 256, 271`）与 `±2²⁰` 大全局坐标共 `111` 个纹素 × `9` 通道，C++20 与 WGSL 最大绝对误差为 **`1.1920929e-7`**（精确 **1 float32 ULP**）。16 条局部条件频带记录与 post-BC 联合闭环留待后续阶段接入。
+
+### 局部 Gabor 与 S3 边界二阶矩合龙（Gate 1C 已完成）
+
+验证入口为 `tests/native/gate1_operator_parity.cpp` 与 `tests/test_gate1c_phasor_and_s3.py`：
+
+- **S1 局部 `16×16 B` Gabor / phasor 对拍**：单 impulse（含无滤波极限与 `2×2` 各向异性 Jacobian 协方差预滤波）与上游 MIT `webgl-gabor-noise`（`gnoise.glsl`）双精度公式对拍误差 `≤ 1e-6`；加 Hann 紧支撑窗后的局部 `16 B` 记录相对上游核误差 `< 4e-6`，支撑边界 $r \ge R \le 8\text{ px}$ 处值与解析梯度严格归零（$C^1$ 连续），内部解析梯度与中心有限差分误差 `≤ 3e-4`；16 记录合成场的二维功率谱高频滚降比 `< 0.03`、波矢方向频谱各向异性比 `> 8×`。硬件 WebGPU 对拍覆盖全部 16 条记录（含 4 档倍频、8 档横向各向异性、8 档微色度、同相与正交法线标志及 `±2²⁰` 大全局锚点）：`56×9` 通道值最大绝对误差 **`3.7252903e-9`**，`30×3` 解析梯度最大绝对误差 **`2.2351742e-8`**。
+- **S3 `8×16 B` 斜率二阶原始矩对拍**：正反对称倒角斜率记录混合后准确保留宏观斜率方差（$\Sigma_{xx} \ge 0.285$）；在含镜像反射（$\det \mathbf{Q} = -1$）与任意旋转的 `O(2)` 切架变换下，目标切架协方差与 $\mathbf{Q}\boldsymbol{\Sigma}\mathbf{Q}^T$ 误差 `≤ 2e-6`；硬件 WebGPU 对拍最大绝对误差 **`2.9802322e-8`**。
+- **S3 `4×32 B` canonical edge 与四宏块 `BC7/BC5` 硬件零字节接缝合龙**：硬件 WebGPU `72×9` 边角 Halo 求值最大绝对误差 **`2.6822090e-7`**。在 `2×2` 相邻 `288×288` 宏块阵列（四块内部纹理与外边界各异、仅共享规范边角记录）上：滤波前 `32 px`（`[-16, +16)`）共享条带与 `32×32` 四块交叉角区达到 `0.0` `float32` 逐比特一致；各自独立施加半径 `r = 8 px`（17 抽头 Hann）空间滤波并送入封存的 WebGPU `bc7_bc5_multimode_tail.wgsl` 硬件编码后，全部四条 `16 px`（`[-8, +8)`，宽 4 个 BC 块）共享页边带与 `16×16`（`4×4` BC 块 × 3 平面 = `768 B`）四块交叉角区均实现 **`0` 字节硬件 `BC7/BC5` 差异**，并通过 `audit_macro288_halo_consistency` 全 5 组邻接对零误差审查。
 

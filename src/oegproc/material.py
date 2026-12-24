@@ -18,6 +18,11 @@ _BAND_LIMIT = 4
 _SUPPORT_S0_MAX_BYTES = 320
 _MICRO_PRIOR_V2_BYTES = 429248
 _MICRO_PRIOR_V2_LATENT_BYTES = 64
+_PHASOR16_BYTES = 16
+_PHASOR16_LIMIT = 16
+_SLOPE_MOMENT16_BYTES = 16
+_SLOPE_MOMENT16_LIMIT = 8
+_CANONICAL_EDGES_S3_BYTES = 128
 
 
 class Phasor16(ct.Structure):
@@ -96,6 +101,78 @@ def _material_library() -> ct.CDLL:
     library.oegproc_rans4_encode_u2.restype = ct.c_int32
     library.oegproc_rans4_decode_u2.argtypes = [byte_ptr, ct.c_int32, ct.c_int32, byte_ptr]
     library.oegproc_rans4_decode_u2.restype = ct.c_int32
+
+    library.oegproc_eval_upstream_gabor_impulse.argtypes = [
+        ct.c_float,
+        ct.c_float,
+        float_ptr,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        float_ptr,
+    ]
+    library.oegproc_eval_upstream_gabor_impulse.restype = ct.c_int32
+
+    library.oegproc_eval_phasor16_kernel_grad.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_float,
+        ct.c_float,
+        float_ptr,
+    ]
+    library.oegproc_eval_phasor16_kernel_grad.restype = ct.c_int32
+
+    library.oegproc_eval_phasors16.argtypes = [
+        byte_ptr,
+        *([ct.c_int32] * 8),
+        float_ptr,
+    ]
+    library.oegproc_eval_phasors16.restype = ct.c_int32
+
+    library.oegproc_eval_slope_moments16.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        ct.c_float,
+        float_ptr,
+        float_ptr,
+    ]
+    library.oegproc_eval_slope_moments16.restype = ct.c_int32
+
+    library.oegproc_canonical_edge_key.argtypes = [ct.c_int32, ct.c_int32, ct.c_int32]
+    library.oegproc_canonical_edge_key.restype = ct.c_uint32
+
+    library.oegproc_canonical_corner_key.argtypes = [ct.c_int32, ct.c_int32]
+    library.oegproc_canonical_corner_key.restype = ct.c_uint32
+
+    library.oegproc_validate_canonical_edges_s3.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+    ]
+    library.oegproc_validate_canonical_edges_s3.restype = ct.c_int32
+
+    library.oegproc_eval_canonical_halo_s3.argtypes = [
+        byte_ptr,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        ct.c_int32,
+        float_ptr,
+        float_ptr,
+    ]
+    library.oegproc_eval_canonical_halo_s3.restype = ct.c_int32
     return library
 
 
@@ -281,14 +358,353 @@ class MicroPriorV2:
         return tuple(float(v) for v in output)
 
 
+def eval_upstream_gabor_impulse(
+    a_bandwidth: float,
+    filter_sigma: float,
+    jacob_col_major: tuple[float, float, float, float] | None,
+    base_freq: float,
+    mfreq: float,
+    orientation_rad: float,
+    phase_turns: float,
+    delta_x: float,
+    delta_y: float,
+) -> float:
+    """Evaluate upstream MIT webgl-gabor-noise single-impulse kernel (with optional 2x2 Jacobian prefiltering)."""
+    j_buf = None
+    if jacob_col_major is not None:
+        if len(jacob_col_major) != 4:
+            raise ValueError("jacob_col_major must have 4 floats in column-major order")
+        j_buf = (ct.c_float * 4)(*(float(v) for v in jacob_col_major))
+    out = ct.c_float()
+    status = _material_library().oegproc_eval_upstream_gabor_impulse(
+        float(a_bandwidth),
+        float(filter_sigma),
+        j_buf,
+        float(base_freq),
+        float(mfreq),
+        float(orientation_rad),
+        float(phase_turns),
+        float(delta_x),
+        float(delta_y),
+        ct.byref(out),
+    )
+    if status:
+        raise ValueError(f"upstream gabor impulse evaluation failed with status {status}")
+    return float(out.value)
+
+
+def pack_phasor16_record(
+    cx_rel: float,
+    cy_rel: float,
+    direction_rad: float,
+    base_freq: float,
+    phase_rad: float,
+    radius_px: float,
+    amplitudes: tuple[int, int, int, int, int, int],
+    *,
+    oct_shift: int = 0,
+    aniso_code: int = 0,
+    chroma_code: int = 0,
+    quadrature_normal: bool = False,
+) -> bytes:
+    """Pack one 16-byte S1 local Gabor/phasor record in little-endian layout."""
+    if len(amplitudes) != 6 or any(not -127 <= int(a) <= 127 for a in amplitudes):
+        raise ValueError("amplitudes must be 6 signed integers in [-127, 127]")
+    if not (0 <= oct_shift <= 3 and 0 <= aniso_code <= 7 and 0 <= chroma_code <= 7):
+        raise ValueError("oct_shift (0..3), aniso_code (0..7) or chroma_code (0..7) out of range")
+    u12_cx = max(0, min(4095, round(((float(cx_rel) + 16.0) / 320.0) * 4095.0)))
+    u12_cy = max(0, min(4095, round(((float(cy_rel) + 16.0) / 320.0) * 4095.0)))
+    two_pi = 2.0 * math.pi
+    u10_dir = max(0, min(1023, round(((float(direction_rad) % two_pi) / two_pi) * 1023.0)))
+    u10_freq = max(0, min(1023, round(((float(base_freq) - 0.25) / 7.75) * 1023.0)))
+    u10_phase = max(0, min(1023, round(((float(phase_rad) % two_pi) / two_pi) * 1023.0)))
+    u10_rad = max(0, min(1023, round(((float(radius_px) - 1.0) / 7.0) * 1023.0)))
+    geom = (
+        u12_cx
+        | (u12_cy << 12)
+        | (u10_dir << 24)
+        | (u10_freq << 34)
+        | (u10_phase << 44)
+        | (u10_rad << 54)
+    )
+    group = (oct_shift & 3) | ((aniso_code & 7) << 2) | ((chroma_code & 7) << 5)
+    flags = 1 if quadrature_normal else 0
+    return struct.pack("<Q6bBB", geom, *(int(a) for a in amplitudes), group, flags)
+
+
+def eval_phasor16_kernel_grad(
+    record16: bytes,
+    anchor: tuple[int, int],
+    global_xy: tuple[int, int],
+    subpixel: tuple[float, float] = (0.0, 0.0),
+) -> tuple[float, float, float]:
+    """Return (value, dvalue/dx, dvalue/dy) for one 16-byte S1 local Gabor/phasor record."""
+    raw = bytes(record16)
+    if len(raw) != _PHASOR16_BYTES:
+        raise ValueError("expected a single 16-byte phasor record")
+    src = (ct.c_uint8 * _PHASOR16_BYTES).from_buffer_copy(raw)
+    out = (ct.c_float * 3)()
+    status = _material_library().oegproc_eval_phasor16_kernel_grad(
+        src,
+        int(anchor[0]),
+        int(anchor[1]),
+        int(global_xy[0]),
+        int(global_xy[1]),
+        float(subpixel[0]),
+        float(subpixel[1]),
+        out,
+    )
+    if status:
+        raise ValueError(f"phasor16 kernel grad failed with status {status}")
+    return (float(out[0]), float(out[1]), float(out[2]))
+
+
+def eval_phasors16(
+    records: bytes,
+    anchor: tuple[int, int],
+    origin: tuple[int, int],
+    local: tuple[int, int],
+) -> tuple[float, ...]:
+    """Evaluate up to 16 local 16-byte S1 Gabor/phasor records across 9 material channels."""
+    raw = bytes(records)
+    count, rem = divmod(len(raw), _PHASOR16_BYTES)
+    if rem or count > _PHASOR16_LIMIT:
+        raise ValueError("expected 0..16 complete 16-byte phasor records")
+    src = (ct.c_uint8 * len(raw)).from_buffer_copy(raw) if raw else None
+    out = (ct.c_float * 9)()
+    status = _material_library().oegproc_eval_phasors16(
+        src,
+        len(raw),
+        count,
+        int(anchor[0]),
+        int(anchor[1]),
+        int(origin[0]),
+        int(origin[1]),
+        int(local[0]),
+        int(local[1]),
+        out,
+    )
+    if status:
+        raise ValueError(f"phasors16 evaluation failed with status {status}")
+    return tuple(float(v) for v in out)
+
+
+def pack_slope_moment16_record(
+    ex: float,
+    ey: float,
+    exx: float,
+    exy: float,
+    eyy: float,
+    *,
+    cx_q8: int = 128,
+    cy_q8: int = 128,
+    region_spec: int = 0,
+    rough_coupling_q8: int = 255,
+    weight_q8: int = 255,
+    flags: int = 0,
+) -> bytes:
+    """Pack one 16-byte S3 raw slope-moment record (E[sx], E[sy], E[sx^2], E[sx sy], E[sy^2])."""
+    ex_i = max(-32767, min(32767, round(float(ex) * 4096.0)))
+    ey_i = max(-32767, min(32767, round(float(ey) * 4096.0)))
+    exx_u = max(0, min(65535, round(float(exx) * 1024.0)))
+    exy_i = max(-32767, min(32767, round(float(exy) * 1024.0)))
+    eyy_u = max(0, min(65535, round(float(eyy) * 1024.0)))
+    return struct.pack(
+        "<hhHhHBBBBBB",
+        ex_i,
+        ey_i,
+        exx_u,
+        exy_i,
+        eyy_u,
+        int(cx_q8) & 0xFF,
+        int(cy_q8) & 0xFF,
+        int(region_spec) & 0xFF,
+        int(rough_coupling_q8) & 0xFF,
+        int(weight_q8) & 0xFF,
+        int(flags) & 0xFF,
+    )
+
+
+def eval_slope_moments16(
+    records: bytes,
+    local_xy: tuple[float, float],
+    s0_sdf: float,
+    base_roughness: float,
+    frame_2x2: tuple[float, float, float, float] = (1.0, 0.0, 0.0, 1.0),
+) -> tuple[float, float, float, float, float]:
+    """Evaluate S3 raw slope moments -> (mean_sx, mean_sy, cov_xx, cov_xy, cov_yy) in target O(2) frame."""
+    raw = bytes(records)
+    count, rem = divmod(len(raw), _SLOPE_MOMENT16_BYTES)
+    if rem or count > _SLOPE_MOMENT16_LIMIT:
+        raise ValueError("expected 0..8 complete 16-byte slope-moment records")
+    if len(frame_2x2) != 4:
+        raise ValueError("frame_2x2 must contain 4 floats (q00, q01, q10, q11)")
+    src = (ct.c_uint8 * len(raw)).from_buffer_copy(raw) if raw else None
+    q_buf = (ct.c_float * 4)(*(float(v) for v in frame_2x2))
+    out = (ct.c_float * 5)()
+    status = _material_library().oegproc_eval_slope_moments16(
+        src,
+        len(raw),
+        count,
+        float(local_xy[0]),
+        float(local_xy[1]),
+        float(s0_sdf),
+        float(base_roughness),
+        q_buf,
+        out,
+    )
+    if status:
+        raise ValueError(f"slope moments evaluation failed with status {status}")
+    return (float(out[0]), float(out[1]), float(out[2]), float(out[3]), float(out[4]))
+
+
+def canonical_edge_key(orient: int, edge_x: int, edge_y: int) -> int:
+    """Return deterministic uint32 S3 canonical edge key."""
+    return int(_material_library().oegproc_canonical_edge_key(int(orient), int(edge_x), int(edge_y)))
+
+
+def canonical_corner_key(corner_x: int, corner_y: int) -> int:
+    """Return deterministic uint32 S3 canonical corner key."""
+    return int(_material_library().oegproc_canonical_corner_key(int(corner_x), int(corner_y)))
+
+
+def _pack_nibble_pair(low_s4: int, high_s4: int) -> int:
+    if not (-7 <= int(low_s4) <= 7 and -7 <= int(high_s4) <= 7):
+        raise ValueError("4-bit signed nibble fields must lie in [-7, 7]")
+    lo = int(low_s4) & 0xF
+    hi = int(high_s4) & 0xF
+    return lo | (hi << 4)
+
+
+def pack_canonical_corner8(
+    corner_x: int,
+    corner_y: int,
+    *,
+    dir_idx: int = 0,
+    freq_idx: int = 0,
+    phase_idx: int = 0,
+    warp_idx: int = 0,
+    luma_i8: int = 0,
+    pbr_s4: int = 0,
+    metal_s4: int = 0,
+) -> bytes:
+    """Pack one 8-byte canonical corner endpoint record anchored at global (corner_x, corner_y)."""
+    if not -127 <= int(luma_i8) <= 127:
+        raise ValueError("luma_i8 must lie in [-127, 127]")
+    key = canonical_corner_key(corner_x, corner_y)
+    b4 = (int(dir_idx) & 0xF) | ((int(freq_idx) & 0xF) << 4)
+    b5 = (int(phase_idx) & 0xF) | ((int(warp_idx) & 0xF) << 4)
+    b7 = _pack_nibble_pair(pbr_s4, metal_s4)
+    return struct.pack("<IBBbB", key, b4, b5, int(luma_i8), b7)
+
+
+def pack_canonical_edge32(
+    orient: int,
+    edge_x: int,
+    edge_y: int,
+    corner0_8b: bytes,
+    corner1_8b: bytes,
+    *,
+    kx_i16: int = 0,
+    ky_i16: int = 0,
+    phase_u16: int = 0,
+    log_cell: int = 5,
+    warp_u8: int = 0,
+    luma_i8: int = 0,
+    normal_i8: int = 0,
+    ao_s4: int = 0,
+    rough_s4: int = 0,
+    metal_s4: int = 0,
+    aux_s4: int = 0,
+) -> bytes:
+    """Pack one 32-byte canonical edge record (16 B edge interior + 2 x 8 B endpoint corners)."""
+    c0, c1 = bytes(corner0_8b), bytes(corner1_8b)
+    if len(c0) != 8 or len(c1) != 8:
+        raise ValueError("corner0_8b and corner1_8b must each be 8 bytes")
+    if abs(int(kx_i16)) > 16384 or abs(int(ky_i16)) > 16384 or not 4 <= int(log_cell) <= 8:
+        raise ValueError("wavevector or log_cell outside Nyquist-safe bounds")
+    if not (-127 <= int(luma_i8) <= 127 and -127 <= int(normal_i8) <= 127):
+        raise ValueError("luma_i8 and normal_i8 must lie in [-127, 127]")
+    key = canonical_edge_key(orient, edge_x, edge_y)
+    head16 = struct.pack(
+        "<IhhHBBbbBB",
+        key,
+        int(kx_i16),
+        int(ky_i16),
+        int(phase_u16) & 0xFFFF,
+        int(log_cell),
+        int(warp_u8) & 0xFF,
+        int(luma_i8),
+        int(normal_i8),
+        _pack_nibble_pair(ao_s4, rough_s4),
+        _pack_nibble_pair(metal_s4, aux_s4),
+    )
+    return head16 + c0 + c1
+
+
+def validate_canonical_edges_s3(edges128: bytes, origin: tuple[int, int]) -> None:
+    """Validate 4x32 B (West, East, North, South) S3 canonical edge block."""
+    raw = bytes(edges128)
+    if len(raw) != _CANONICAL_EDGES_S3_BYTES:
+        raise ValueError("expected 128-byte S3 canonical edge block")
+    src = (ct.c_uint8 * _CANONICAL_EDGES_S3_BYTES).from_buffer_copy(raw)
+    status = _material_library().oegproc_validate_canonical_edges_s3(
+        src, len(raw), int(origin[0]), int(origin[1])
+    )
+    if status:
+        raise ValueError(f"S3 canonical edge validation failed with status {status}")
+
+
+def eval_canonical_halo_s3(
+    edges128: bytes,
+    origin: tuple[int, int],
+    local: tuple[int, int],
+    interior_channels: tuple[float, ...] | list[float],
+) -> tuple[float, ...]:
+    """Evaluate 9-channel S3 32 px shared Halo & outside-Halo C1 transition collar."""
+    raw = bytes(edges128)
+    if len(raw) != _CANONICAL_EDGES_S3_BYTES:
+        raise ValueError("expected 128-byte S3 canonical edge block")
+    if len(interior_channels) != 9:
+        raise ValueError("interior_channels must have 9 floats")
+    src = (ct.c_uint8 * _CANONICAL_EDGES_S3_BYTES).from_buffer_copy(raw)
+    in_buf = (ct.c_float * 9)(*(float(v) for v in interior_channels))
+    out_buf = (ct.c_float * 9)()
+    status = _material_library().oegproc_eval_canonical_halo_s3(
+        src,
+        len(raw),
+        int(origin[0]),
+        int(origin[1]),
+        int(local[0]),
+        int(local[1]),
+        in_buf,
+        out_buf,
+    )
+    if status:
+        raise ValueError(f"S3 canonical halo evaluation failed with status {status}")
+    return tuple(float(v) for v in out_buf)
+
+
 __all__ = [
     "MicroPrior",
     "MicroPriorV2",
     "Phasor16",
+    "canonical_corner_key",
+    "canonical_edge_key",
     "eval_bands32",
+    "eval_canonical_halo_s3",
     "eval_phasor16",
+    "eval_phasor16_kernel_grad",
+    "eval_phasors16",
+    "eval_slope_moments16",
     "eval_support_s0",
+    "eval_upstream_gabor_impulse",
     "material_noise2d",
+    "pack_canonical_corner8",
+    "pack_canonical_edge32",
+    "pack_phasor16_record",
+    "pack_slope_moment16_record",
     "rans4_decode_u2",
     "rans4_encode_u2",
+    "validate_canonical_edges_s3",
 ]

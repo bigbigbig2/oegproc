@@ -88,17 +88,20 @@ evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
 [[algorithm]]
 name = "MIT Gabor noise reference kernel"
 paths = ["third_party/src/webgl_gabor_noise/gnoise.glsl", "third_party/src/webgl_gabor_noise/LICENSE",
-         "csrc/material_operator.cpp", "csrc/material_operator.h", "src/oegproc/material.py"]
-entrypoint = "Upstream eval_cell and gnoise; local oegproc_eval_phasor16"
-runtime = "Vendored GLSL reference and local CPU support probe"
+         "csrc/material_operator.cpp", "csrc/material_phasor.cpp", "csrc/material_operator.h",
+         "runtime_wgsl/material_phasor.wgsl", "probes/material_phasor_harness.js",
+         "src/oegproc/material.py", "tests/native/gate1_operator_parity.cpp",
+         "tests/test_gate1c_phasor_and_s3.py"]
+entrypoint = "oegproc_eval_upstream_gabor_impulse; oegproc_eval_phasor16; oegproc_eval_phasor16_kernel_grad; oegproc_eval_phasors16; material_phasor16_channels"
+runtime = "C++20 upstream reference and zero-PyTorch client C++20/WGSL local Gabor evaluator"
 priority = "P2"
 status = "pending"
 upstream = "https://github.com/victor-shepardson/webgl-gabor-noise"
 revision = "7a9d90d02d854473b76075e073eb47b86500dcf2"
 upstream_files = "gnoise.glsl, LICENSE"
 license = "MIT. Upstream license text retained in third_party/src/webgl_gabor_noise/LICENSE."
-differences = "The CPU probe only evaluates one scalar, windowed impulse from a packed record. Source parity, global anchoring, band parameters and the WGSL port remain to be verified."
-parity_test = "tests/native/gate1_operator_parity.cpp"
+differences = "Replaces dynamic Poisson 3x3 cell loops with <= 16 fixed 16-byte global-coordinate-anchored C1 Hann-windowed Gabor records (support <= 8 px), adds octave/anisotropic bandwidth controls, analytic spatial gradients, independent 6-group physical channel mapping with zero dielectric metallic leak, and 1:1 C++20/WGSL hardware parity."
+parity_test = "tests/test_gate1c_phasor_and_s3.py"
 evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
 
 [[algorithm]]
@@ -170,4 +173,21 @@ differences = "Preserves v1 (1,432 B two-component isotropic 7-D GSM) as frozen 
 alternatives = "Single-Gaussian 21-D tree, frozen v1 1,432 B pooled isotropic mixture, and zero-cross-scale ablation are evaluated as paired controls on all 89 holdout materials. Heavy per-pixel neural CNN decoders were rejected due to 10 ms budget and edge-blurring artifacts."
 rationale = "Capture directional anisotropy, physical normal-slope to luma/AO orientation locking, cross-scale parent-child phase/volatility coupling, and 64-byte material latent conditioning within <= 8 px deterministic WebGPU evaluation."
 parity_test = "tests/test_gate1_micro_prior.py"
+evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "S3 LEAN raw slope moments and canonical edge 32 px Halo closure"
+paths = ["csrc/material_halo_s3.cpp", "csrc/material_operator.h",
+         "runtime_wgsl/material_halo_s3.wgsl", "probes/material_s3_harness.js",
+         "src/oegproc/material.py", "tests/native/gate1_operator_parity.cpp",
+         "tests/test_gate1c_phasor_and_s3.py"]
+entrypoint = "oegproc_eval_slope_moments16; oegproc_eval_canonical_halo_s3; material_eval_slope_moment_finalize; material_eval_canonical_halo_s3"
+runtime = "zero-PyTorch client C++20 and WGSL compute functions"
+priority = "P4"
+status = "pending"
+license = "Local implementation using repository dependencies and FastNoiseLite MIT lattice hash."
+differences = "Evaluates <= 8 x 16 B raw slope-moment records (E[sx], E[sy], E[sx^2], E[sx sy], E[sy^2]) across global/SDF-bevel/radial lobes with O(2) rotation and mirror-reflection transport prior to M - mu*mu^T PSD covariance recovery and r^4 roughness coupling, plus 4 x 32 B canonical edge + duplicated 8 B corner tensor-product Halo synthesis guaranteeing exact 0.0 pre-filter [-16, 16) overlap and 0-byte post-BC [-8, 8) hardware block overlap."
+alternatives = "Central-covariance interpolation without raw second moments drops bevel macro-slope variance under filtering; macroblock-interior blending inside [-16, 16) causes non-zero BC7/BC5 block seams across virtual-texture page boundaries."
+rationale = "Satisfy LEAN specular second-moment conservation across mirror/rotated UV charts and enforce zero-byte BC7/BC5 block consistency across 2-way edges and 4-way corners within the 320 B S3 macroblock budget."
+parity_test = "tests/test_gate1c_phasor_and_s3.py"
 evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
