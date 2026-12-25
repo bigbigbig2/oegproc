@@ -1,6 +1,6 @@
 # OEG-PROC 下一代工程路线图
 
-**现状：2026-12-25，阶段一/二独立研究完成；阶段三获批核心MIR研究检查点已执行并触发架构复审，非产品通过。** H/H3标准BC15/16，H4 GPU固定策略13/16；原产品A仍12/16、B关闭。H5真实六景精确共享6.99%（含作者Mip5.60%）。MIR真实小型Oracle的法线高频相位替代2/4通过，付费紧凑Normal 0.0428–0.0818 bpp全0/4过门，未证明实际同品质收益；场景0.25 bpp未达。停止同一研究机制，不开启阶段四、不替换生产BC/Judge/ABI、不夸称目标卡认证。
+**现状：2026-12-25，阶段一/二独立研究完成，阶段三MIR与局部谱/高阶PS复审研究检查点已执行并停止同机制。** H/H3成熟标准BC15/16、H4 GPU13/16；原产品A=12/16、B关闭。H5真实六景无损共享6.99%（含作者Mip5.60%）；MIR付费紧凑Normal 0.0428–0.0818 bpp但0/4。局部谱+密集源锚点复杂窗1/2 Pre通过但Normal字面锚点5.54bpp，不是完整实际码率；原作者PS三种固定Oracle 0/6。成熟Zstd真实精确Normal局部.10455 bpp方向窗，整9精确20.75821 bpp（Pre过门，原BC/H Post失门），复杂窗不适用；场景0.25 bpp未达，进入架构复审，未开启阶段四。
 
 ## 1. 工程目标与优先级
 
@@ -24,6 +24,7 @@
 | 阶段一补充：H3几何源联合选择 / H4成熟WGSL | H3真实32组合/22独立GPU，15/16无退化，最后窗协方差过、色/坡未过；H4真实64组合/44独立GPU，两固定策略均13/16，原H退化2；RTX实测非目标卡认证 | 两不同机制均未达预注册联合目标，停止复审；[最终决策](../artifacts/gate_reports/adaptive_phase1_followup_20261225/followup_final_decision.json) |
 | 阶段二：L0 场景共享表示（H5–H8） | 六景276材质、394活跃图；H5源级精确共享实包6.99%／含作者Mip5.60%；21个开发实包574,678,304B，582次完整适用Judge、1,940/1,940 Halo；部分 H6/H7 有局部同三路径门槛收益，固定整组未突破；H8负结果 | 已完成独立研究，冻结同机制停止；不等于产品通过，[阶段二证据](research/20261225-phase2-scene-shared-physical-fields.md) |
 | 阶段三：核心信息可替代性及紧凑条件谱（MIR） | 4类真实开发窗44个逐字段Oracle，正常高频相位2/4完整Pre过，保硬边置换2/4但真实字面锚点贵；16真实基包12,582,199B，Normal子字段0.0428–0.0818 bpp而三紧凑配置0/4完整Pre；多尺度期望矩可局部求但非产品Mip | 独立技术信号与真实负证据，触发架构复审/停止同机制，不等于产品通过；[MIR证据](research/20261225-phase3-structured-conditional-material-fields.md) |
+| 阶段三追加复审：LSP/PS及精确基线 | 两难窗WOLA与原版PS10个实际完整适用Pre Oracle，WOLA anchor复杂窗过门但真实Normal锚点5.54bpp、PS0/6；四真实精确基包3,806,951B/16冷宏+4重复/Halo0差、directional Normal .10455bpp，整9实际20.75821bpp原Pre通过 | 独立真实局部信号与基线修正；不冒充产品，同机制停止并复审，[实际证据](research/20261225-phase3-structured-conditional-material-fields.md) |
 | 新自适应表示、全流程码流、GPU 运行时与整景 | 没有新产品实现或证书 | 尚未开始 |
 
 所有来源和失败边界见 [研究历史](RESEARCH_HISTORY.md)。旧 Gate 2 C/D、P3/P4、R4/R6/R7/R8 不视为已执行；静态检查、软硬件解码对拍及历史测试不是整景品质、码率和性能通过。
@@ -41,7 +42,7 @@
 | 五：统一客户端及 GPU | 自适应包是否能按需、同构、有界地输出冻结物理页并保持切架连续？ | Fast/Hybrid/Fallback 候选路径与有界共享缓存分别实测；C++20/WGSL 对拍、恶意流、跨块 Halo 0 差异、O(2)、各尺寸与 Mip；实测冷/热读量、延迟、目标 GTX 1650 Ti 总链 P50 ≤10 ms、峰值 ≤24 MiB；尾段新版本如需改变需先单独批准。 |
 | 六：整景真实产品验收 | 全场景是否在质量和性能严格成立时实现低平均码率？ | Khronos 五景、Bistro、固定 16 窗以及独立留出，几何/材质/公共数据分账并披露全部摊销与例外。先检验 0.25 bpp 阶段目标，长期 0.025–0.050 bpp 只按真实同品质结果推进。 |
 
-阶段一/二完成独立研究；阶段三已执行信息可替代性MIR Level0/Level1最小攻坚。原产品A=12/16、B关闭；H/H3=15/16、H4=13/16不能冒称生产通过，目标GTX1650Ti完整冷合成/瞬态未认证。L0严格共享值得保留，PCA/原型仅选择性弱支持。MIR证实部分Normal高频相位可替代，但全谱二阶和局部矩并非充分条件，短支撑联合谱/粗场/少量锚点实际极低Normal成本无法过品质门；昂贵密集例外也无法解决数量级问题。既有最低三路径过门单窗3.992 bpp非数学下界，0.25 bpp未达。停止本轮机制；建议基于源空间信息必要性进行结构化/局部方向谱和条件生成的多模式组织，另行审查具有实质区别的局部谱与结构Oracle；不继续短FIR/单一网络/图元/低秩机械扫描。阶段四、主架构/产品ABI、生产BC、Judge或红线变更必须独立批准。
+阶段一/二独立研究完成，阶段三MIR/LSP核心检查点完成并触发架构复审。原Gate A=12/16、B关闭，H/H3=15/16、H4=13/16不冒充产品，目标GTX1650Ti未认证。MIR证明部分高频相位可替代但短FIR/源少量条件0/4；LSP WOLA的密集结构保护使复杂窗Pre通过，PS实际高阶+局部cov未全过，短FIR、WOLA/PS同机制停止。真实局部无损Zstd显示directional源Normal精确.10455bpp而complex8.57bpp，必须按真实源信息复杂度和模式选择；原0.25整景目标未证明。后续方向建议以保源定向相位/位置的局部稀疏结构事件系数作明确不同假设、实际计入系数及必要补偿，源侧成熟直接模式优先；不能机械重复全局统计生成或继续扫描。新机制需明确授权/预注册；生产ABI、BC、Judge、门及阶段四不得擅改。
 
 ## 4. 管理与验收
 
@@ -50,4 +51,4 @@
 - 遵循 [研究与验证](RESEARCH_PROTOCOL.md) 的预注册、同预算对照及连续两次独立证伪后停止规则；按 [执行与测试手册](STAGE_EXECUTION_AND_TEST_RUNBOOK.md) 使用仓内环境。
 - 旧代码文档字符串引用的 v4 §S2-2、S2-3、S2-5 与旧阶段一封板详细条件在 [原 v4 路线图精确快照](archive/v4-20261225/legacy_contracts/MASTER_EXECUTION_PLAN.md)。[旧 Gate 0](GATE0_OPERATOR_AND_RATE_CONTRACT.md) 只作为旧实现/测试技术参考，不是本路线的固定区域预算。
 
-本轮阶段三核心研究进入架构复审：[唯一研究报告](research/20261225-phase3-structured-conditional-material-fields.md) / [MIR最终独立证据](../artifacts/gate_reports/adaptive_phase3_20261225/mir_final_decision.json)；阶段二 [实际证据](research/20261225-phase2-scene-shared-physical-fields.md) 保全。MIR实际60次完整适用Pre Judge、16个真实基包，0/4低码率候选过门。禁止把Oracle或Normal子成本冒充整景压缩；不重复失败机制或自动开启阶段四、大规模训练、生产合同变更。下一项新机制由架构复审与用户批准决定。
+本轮阶段三追加局部谱/PS独立验证及真实精确基线修正已结束，[唯一研究记录](research/20261225-phase3-structured-conditional-material-fields.md) / [LSP最终证据账本](../artifacts/gate_reports/adaptive_phase3_20261225/lsp_final_decision.json)。原MIR [完整证据](../artifacts/gate_reports/adaptive_phase3_20261225/mir_final_decision.json)保持。新10实际Pre Oracle、4真实精确基包，当前同机制冻结停止；进行架构复审、下一独立机制待用户授权，阶段四/大规模训练/生产合同变更不自动执行。

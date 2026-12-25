@@ -199,3 +199,69 @@ M1首次观察到部分高频Normal位置/相位可替代的强信号（固定�
 - exact_normal_zstd_other7_lerc：借鉴MIR-L1相同25区封包（512²逻辑、544²规范pad、每宏9独立region、真实头/索引/offset/CRC），其它7继续LERC e0，NormalXY每区改为成熟Zstd9 lossless真实packed U8流，实际头/CRC及normal组件成本真实计入。
 - exact_joint9_zstd：同一区/索引/布局，每区全9原prepared U8直接用Zstd9实际无损帧，不生成额外Normal/Aux元数据；联合帧完整实际base计费，不将其拆分理论子通道码率。
 只两源×2真实包，全部prepared精确、规范Halo0差，实际冷读范围、实体码流、独立reader、SHA与原始字段逐字节验证；原完整适用Pre Judge prep已实际通过，可在实际源完全相等时复用原结果，不因无损而冒充原raw/生产Post/3D认证。若无法证明全部真实精确则不得复用。两个窗仅作解释信息复杂度，不代表场景bpp。以真实数值与MIR-L1固定 normal_direct_e4 base/other7控制比较，结论必须注明其e4可能失门而精确对照真实保留。生产Mip未存、未认证。若超低Normal成立，作为选择性直接精确模式，不推翻PS局部/高阶的独立物理Oracle研究，不调整任何Judge/ABI/静态包/产品门。
+
+## LSP-WOLA 实际局部反事实结果及真实精确源信息成本
+
+两个困难开发窗4个真实float32九通道Oracle冻结（oracle_fields_frozen.json SHA b21cb41da038bc07a962172c4ceee38ffdb300decf11f427613eabc60f268edc；wola_oracle.py SHA 74de9fa4f3d1562672e91813a0260d4e8fe65b91d19057d59e0c4ecd2ada5a1e；合成验证SHA 62fa7a4b4e089c84a75521f5f2370d2f62e705105de785d4bcb4594f6a22c0fc）。源实际生成2.937s；重叠identity/COLA误差1.388e-16/6.661e-16，实际pre-patch复低/幅值/互谱<1e-9，双坡度谱替换动作真实。评价实际完整Pre Judge矩阵 judge_matrix.json SHA e73f5f8fb02133495681b0d7214dfd436e8646343a1e5ab7d827d7d39a814ab1，无BC/GPU行为：
+
+| Oracle | directional_0 | complex_0 |
+|---|---|---|
+| 原MIR全局Normal相位hi8 | false: checker4.9472, aniso.1204 | false: checker1.8737, grazing.06798, render |
+| WOLA局部phase hi8 | false: HF3.91dB, checker3.430 | false: HF3.98dB, checker2.477, LEAN cov/aniso, grazing.0667 |
+| 同WOLA + 源Normal硬端点保护 | false: checker1.528>1.45，其余全适用门通过 | **true：完整适用Pre通过** |
+
+WOLA在每patch FFT操作前后理想谱数值保持，但重叠回到真实空间再分析出现显著局部幅谱漂移：p95双坡度相对L2 directional 无anchor.7023/.9465、加anchor.3817/.4714；complex无anchor.5890/.5968、加anchor.4233/.3972。实际物理逆映射前后局部amp近乎一致，主因重叠一致性/局部边界，而不是量化误差。因而**不能**把该失败解释成严格局部谱保持本身失效，也不能把带anchor正例解释为纯统计足够。无需继续扫窗口和种子。关键新信号：此前complex_0全局Normal高相位失败，现在局部phase+真实源硬边保护完整Pre通过，实际Normal改超1U8的像素55.73%；方向性窗口保护后实际更改8.58%，checker显著恢复但仍严格失败。两窗真实NormalXY锚点（不是七属性全码成本）：directional194046/262144=74.02%，mask123B、源值419B、头28B合计570B (0.017395bpp)；complex114619/262144=43.72%，mask15,691B、真实源值165,852B、头28B合计181,571B (5.541107bpp)。其他七字段完全源精确，实际位点精确保护。以上真实锚点部分仍不等于完整表示；complex唯一过门依赖全源幅谱+高成本字面锚点，是低码率前的物理可达性信号。
+
+具体异常为 directional_0 在 NormalXY 源硬边覆盖很高却非常便宜，进一步实际精确Normal源信息诊断（normal_cost/normal_cost.json SHA a4cb16bd29e58c2f25c48e49933f86cec3c46fe959c724050e5e10e90a4fd3ee）：
+| 源窗口 | 全Normal联合U8码数 | 512²全Normal Zstd9实际精确bpp | 按源硬边及非硬边分流的完整精确bpp |
+|---|---:|---:|---:|
+| directional_0 | 39 | **0.011505** | .018494 |
+| complex_0 | 6923 | 8.357452 | 8.573151 |
+
+均为真实头CRC实流及独立全源Normal精确读回；全512源粒度、未计其它七属性、原Mip与随机访问索引。结果说明同一属性中的方向性重复结构可以具有极低字面编码成本，而复杂Normal必须保留多得多原信息。过去统一LERC e4 Normal率不能直接作为所有材质最强基线：source-specific成熟无损模式可能比生成更强，须按真实有界封包复核。密集anchor保护的字面成本并不单调依赖覆盖面积，生成模式不能强制替换所有Normal。由于整套九通道色彩/粗糙等成本仍高，不能宣称发现全材质超低码率。原方向窗历史prepared Pre过、两Post失败于HF(2.81dB)/aniso(.1779)，complex_0历史三路径皆过；即使完整精确Normal源也不能消除既有BC瓶颈。
+
+### 原作者PS描述符的预算风险（源码静态审计，不是实付码流）
+
+从官方IPOL src/constraints.cpp allocate_stats 和 ps_lib.h 常量直接计数：固定N_pyr=4、N_steer=4、Na=7、nz=3，pixelStats6、pixelStatsPCA2、N_SMALLEST5。若直接逐数组保存所有已分配浮点通道/方向/父子/相关、含PCA 9+9+3，合计6,213 float =24,852B（512²三属性0.75842 bpp，256²则3.03369 bpp）。这只是该真实成熟实现在上述参数的**原样f32内存载荷估算**，包含冗余/对称/可能未使用元素、未压缩/未计低频原位及其它属性，不是数学下界或实际文件；原算法并未输出压缩码流。即使高级oracle品质过门，仍需真实编码这些必要统计、低频结构与条件场，且全局迭代不能直接用于运行时。避免把免费原始统计或高成本迭代当下一阶段产品结果。
+
+## LS-ZB 真实无损独立区域基线修正结果
+
+四个实际完整base包合计3,806,951 B，实际编码＋严格独立region/宏读核验0.625s。pack_frozen.json SHA 6322cdcb6f3d6c4197ed45eaaa4c2208dc695ab49c37f2199bd3bc72325750c7；exact_baseline.py SHA 372b60a281449ff5d6d2fdfd5a137c6e8239dfac7f1dc434eb10a8c8ada09497；双实际合成包及16畸形拒绝SHA 8156be9500df09d5fb2ea5456cbe059de990f4c419604c30cd180711a94efa3f。每材质25真实region、4次独立随机顺序宏冷读+1重复，共16冷+4重复；全部prepared九通道逐码精确、实际float32重建SHA与原MIR prepared原评判场相同、真实Halo零差。split的7属性全部LERC帧与MIR-L1原直接e4对应帧逐字节相等，包元数据均902B；联合帧不伪造Normal分配统计。
+
+| 窗口/模式 | 真实Normal子字段 | 全9实际base bpp | 全9实际bytes | 最大macro冷读B |
+|---|---:|---:|---:|---:|
+| directional_0 原MIR direct e4 | 49,899 B/1.52280 | 24.06409 | 788,532 | 旧实际账本 |
+| directional_0 exact normal Zstd+7 LERC | 3,426 B/.104553 | 22.64584 | 742,059 | 218,967 |
+| directional_0 exact joint9 Zstd | 不分配 | **20.75821** | 680,205 | 208,796 |
+| complex_0 原MIR direct e4 | 258,051 B/7.87509 | 35.23123 | 1,154,457 | 旧实际账本 |
+| complex_0 exact normal Zstd+7 LERC | 280,902 B/8.57245 | 35.92859 | 1,177,308 | 331,731 |
+| complex_0 exact joint9 Zstd | 不分配 | 36.84628 | 1,207,379 | 343,967 |
+
+**directional_0取得真正的精确直接模式率失真改进**：Normal局部真源无损比旧有损LERC e4少14.56倍，且旧direct e4在Pre失门、新确切prepared对照原完整适用Pre通过；全9真实base split减5.89%、joint减13.74%。与旧PH2 21候选中最低directional_0适用Pre过门的physical_e4 base24.20001 bpp相比，joint9的20.75821亦低14.22%（明确旧base含Mip record index不同口径，均未代入完整Mip数据）；这是源结构导致独立直接编码的优势，而非WOLA/PS生成成功。整图Normal真实源377B与局部canonical 3426B相差9.1×：真实随机访问粒度使frame、重复空间和索引开销上升；不可把整图.011505bpp误当局部.104553bpp。复杂窗新精确模式比旧LERC e4昂贵，且PH2 direct_e8已于20.14374 base三路径适用全过，因此新精确模式不是普遍胜A。源方向窗prepared原Pre过而原生产/H Post失败（HF2.81>2.80、anisotropy.1779>.085），complex旧prepared三路径已过；exact模式完整源相等不改变这些历史评判，未重新跑任何GPU/BC，仍无实际产品Mip/目标性能证书。全场景0.25仍未达，其他7字段非常昂贵。应该以每属性实际可压缩性决定不同mode，而不对所有法线使用统计生成。
+
+## LSP-PS 实际原作者高阶统计验证结果（无简化）
+
+官方IPOL原版执行器真实编译完成（27.95s、原634文件逐字节独立复核、MinGW/官方FFTW，本地研究隔离）。256²、三通道、原50轮、固定seed两次真实执行45.797/45.787s，产物逐字节相同SHA f03e0575ed4e312d5e8379f0517572313d9bbc77ef97010817839e274b2db1c3；synthetic_verified.json SHA 0b1ea8d602a1cc9eb4e81c037b3a14949c7e3af95f3432936ec6e34f69ba8438，实际作者License SHA 74bcc96310ea9052cca38c6e2b0a84010b3c5041306341597ed70b5baa8b5e01，bridge真实SHA（build审计）5dcc845c3f102c6c797b983e8a76ccca26371459c17fc9a0ddb0d68af1c8c27 以build_audit元数据实际字节为准；原算法没有改写，入口仅真实float ABI弥补原CLI双通道/灰度问题。
+
+两实际512²三通道原PS全50轮无重试：directional 180.8153s，complex 180.7903s，合计361.606s（6.03分钟）；归一实际协方差最低特征值200.338/77.988，均保真三通道。各真实planar 3,145,728B output SHA 83d0aefaec8aaaedc4fbc632488d751c18ff6fb01f9817cfd956331f85830258 / e3f300c1af9206000f6da7402180ef9646cd7268aca73006628869a01a5cc1cf；ps_source_frozen.json SHA 84e0e364d9d11773d399873e6516f06432682fb2f2c1a0742c7bb12f43a3fbda，输入/输出/日志/源归一精确可复核。Intel Core Ultra5 230F 10逻辑、固定4FFT threads，实际每2s采样RSS峰值下界209,874,944B/213,823,488B；ps_process_sampling.csv SHA 3b1f7196b74704cdba7e5402e15021da08e298a01cb6914ef00b27289c2e4178（不冒充生产GPU或确切峰值）。PS高级别计算与全部原source stats属于明确离线Oracle，不可用作生产10ms/GPU证明。
+
+沿同一真实原生PS输出形成6个实际固定物理field（低带复系数保留误差~1e-16），合成5.078s，oracle_fields_frozen SHA 6ee2e97fd9b79bf57571192f6ae28c655cb3b878f96d2b3e7c8d877ee49e4991；实际完整适用 Pre Judge 6次，12.875s，judge_matrix SHA b113ba2929157c3d04cbbeda3bf30d44d513e9affc8663d256b835cb0507b062：
+
+| Oracle | directional_0 | complex_0 |
+|---|---|---|
+| 作者PS实际Normal高带替换/保rough | checker3.065/aniso.2408失门 | checker5.458/aniso.1649/grazing.04512失门 |
+| 作者PS实际联合Normal+rough高带 | checker3.065/aniso.258失门 | checker5.458/aniso.1649/render.0403/grazing.06859失门 |
+| 同PS Normal高带＋源局部坡度cov条件 | HF5.367dB/aniso.2803失门 | checker5.179/aniso.1590失门；**grazing .0392通过，G3通过** |
+
+**成熟高阶PS本次0/6，完整适用Pre无通过。** 真实高频替换实际幅谱相对L2约1.08–1.17，说明以其原视觉纹理高阶统计作物理Normal重建，并没有精确保留必要的源方向谱。不得把该结果扩大成“所有高阶统计无效”。在complex_0加真实局部cov条件前后，source有效局部相对协方差漂移.09138→.04127（重投影高带后），grazing .04512→.0392跨门；但原PS高阶统计＋局部cov依旧不能恢复方向组织。directional即使源cov条件使checker恢复1.0，HF/方向又失门。再次证明：坡度矩、感知纹理统计、实际掠射反射、高频方向与空间位置是不同约束；不能用某项成功替代完整Judge。继续调PS scale/K/迭代、WOLA窗/seed或重启旧FIR无可靠机制差异，遵循连续独立假设停止规则，提交架构复审，不做实际PS低码率包装或GPU。
+
+## 本轮新的关键技术判断与后续建议（不改生产架构）
+
+有价值的进展并非获得一个万能生成器，而是发现**同一属性也需要不同表示机制**：
+- 方向性Normal源39码对、强精确重复结构，实际局部无损仅.104553 bpp且独立随机访问/Halo精确，旧LERC e4失门。要先做实际复杂度/重复性/码流基线判别，成熟直接/精确共享成本若已经足够低，不必生成。这是实质性Normal子字段量级同品质实证；其它七场仍高成本，整体20.75821 bpp未突破数量级，且历史BC尾段失门。
+- complex_0 源6923码对、精确Normal8.57 bpp；局部谱条件及真实高锚点可以使其Normal替代首次完整Pre过门（WOLA anchor），却用5.54 bpp字面锚点和免费源局部全谱。高阶PS及局部cov说明复杂材质的像素组织中仍有大量需专门表达的方向/相位/结构信息，不应强行均质统计生成。
+- 因此建议下一项不同可证伪机制为**保方向和相位的局部稀疏实际系数/结构事件表示**，不是加大噪声合成模型：成熟 [pyrtools](https://github.com/LabForComputationalVision/pyrtools) / [rjw57/dtcwt](https://github.com/rjw57/dtcwt) / [pytorch_wavelets](https://github.com/fbcotter/pytorch_wavelets) 的定向复系数、多尺度定位及相位是有潜力的工具（需固定版本、实际滤波器许可与随机访问的数值边界审查；不是再次普通Haar）。优先在一个明确复杂难窗固定真实付费选择少量保源复系数/位置与幅度、源侧合法物理代理目标优化，严格计入索引、幅/相位、边界、真实残差、必要共享成本；成熟直接Zstd/LERC加上原冻结最强RD点作为对照。先问稀疏必要方向信息本身是否显著低于原码率，若超量或品质无改善迅速停止，不声称数值稀疏理论即实际码率，避免运行时全图FFT/无界支持。不保全幅值免费、不增加逐材质神经权重。得正信号后才隔离多材质、源颜色和粗糙度耦合、Mip、GPU。此为提案，须遵守下一独立研究授权与预注册。
+- Zstd精确CPU独立区域并不等于生产GPU解码速度；实际全macro冷读取约209–344KB且其它属性重建很贵，未来需要目标GTX1650Ti实测、可移植熵码/CPU→GPU数据输送合同，不引入仅CUDA特定GPU桥冒称WebGPU。
+- 阶段最终仍无场景0.25bpp或长期目标证明，不改用户核心约束。原阶段一BC独立问题依旧；保留A12/16/B关闭。所有同机制停止；无新增GPU、训练或阶段四。
+
+本轮最终独立证据 local_spectrum_wola/ 与 local_spectrum_ps/、4个精确base包账本和10个实际Oracle、Judge矩阵、原PS授权源ZIP+编译+log+真实输入输出。独立汇总 lsp_final_decision.json SHA aba7731eb1ca6623527f19fd3a1b783480514eff7c7614efb77ccca2391e4f5e；独立保护 lsp_final_guardrails.json；复现归档 lsp_research_source.zip SHA 4fd387d25f94020a65d13b7218e9a65d7f5dda9fecc63cd4edf06f6cc5d9a6a0。完整保留作者原ZIP/DLL/许可证/实际源码和数据在独立本地目录；源码归档只含研究桥/原型与协议来源审计，不重新分发GPL FFTW二进制，依赖原工程已恢复库和官方已核验材料，非生产发布。独立核验原634作者文件、117原受保护代码、59旧账本、15归档、前次MIR全部证据；现有治理/P0/ABI等15/15回归通过（7.25s）。
