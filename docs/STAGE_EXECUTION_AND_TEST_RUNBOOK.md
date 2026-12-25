@@ -75,3 +75,140 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 | Gate 4 | Khronos 5 与 Bistro 实包双账本、按需切片和随机流送，满足 [整景目标](MASTER_EXECUTION_PLAN.md) 与物理门 |
 
 Gate 2–4 由编码端写真正的包，独立无真值、无 PyTorch 的进程仅接收计费字节、冻结资产和请求坐标。正序、逆序、乱序分别合成，核对物理页及重叠字节。现有 16 窗 Aux 均为常量，四窗没有镜像对。缺少适用样本时标记未覆盖。
+
+### Gate 2 P0 diagnostic repeatability (physical-unit correction)
+
+The frozen prior is trained on linear RGB and +Nxy/Nz (normal slope); Group B
+surrounding fields are sRGB and UNORM XY, whereas S3 uses height slope
+-Nxy/Nz. The v2 composition entry point converts base RGB to linear, adds
+the prior residual, returns sRGB, and adds the negated prior slope in the
+S3 height-slope domain before normalization. Prior bytes, Judge, BC shader,
+record counts, optimizer, and thresholds are unchanged. This is a
+single-variable composition hypothesis, not a quality-gate pass. The native
+ABI exposes its semantics version and the Python wrapper rejects old DLLs.
+The existing S3 denominator floor (Nz >= 0.18) is retained for this isolated
+change; the prior's training horizon floor is 2/255. Their effect on
+near-horizon slopes remains a separate hypothesis, not an altered prior.
+
+P0 review sequence (explicit diagnostic runs, not Step certificates):
+
+1. Rebuild and install the native library per the existing CMake procedure.
+   Run the small analytical test `ctest --test-dir <native-build> -C Release -R gate2_physical_units --output-on-failure`.
+   Verify PyTorch/native forward parity with the existing Gate 2 parity test
+   when the original frozen fixtures and prior are present.
+2. `.\.venv\Scripts\python.exe -B scripts/run_gate2_p0.py` records A0 raw
+   self, A1 prep only, A2 raw through hardware BC, and A3 prep through
+   hardware BC for the four litmus windows. `--window NAME` restricts a
+   diagnostic; its ledger cannot certify the full four-window scope.
+3. Add `--with-b` only for an authorized rerun of the fixed B fits. Record
+   actual initial, post-L-BFGS and checkpoint C++/PyTorch parity, both pre-
+   and post-BC Judge and supplementary findings, and region-specific errors.
+   The same GPU mutex is held during the fit and nested hardware probe.
+4. Each run writes a separate timestamped `gate2_p0_*.json` with source,
+   fixture, prior, sealed hashes, hardware receipts, and scope. Interrupted
+   runs remain incomplete. No old certificate or historical ledger is changed.
+   Spatial diagnostics partition 16 px shared bands, 16 px transitions, corners,
+   and unaffected interior, and report simple gradient-energy proxies rather
+   than claiming regional PSD Judge equivalence.
+
+The pre-existing 0/4 outcome belongs to the old composition experiment.
+Re-run with the same original data, prior, and optimizer settings before
+drawing a corrected-model conclusion, and keep Group C blocked unless the
+actual B gate passes. A3 alone must not be attributed solely to BC.
+
+#### Native hard-sampling parity correction (P0)
+
+When an actual post-BC WFS candidate hit a 0.151618183 forward mismatch,
+the run stopped at the unchanged absolute 2e-6 tolerance. A dedicated
+frozen-prior regression independently reproduced 0.29052848 error: the
+C++ prefix accumulation of raw archetype weights and the Torch normalized
+parallel accumulation put a fixed uniform draw on opposite sides of a
+one-ULP boundary. The Torch hard path now uses the original C++ sequence;
+the smooth surrogate retains its gradients. Straight-through selectors
+also now produce their exact hard value before differentiation. The
+regression checks the full actual native prior grid, with a float32-scale
+relative bound only for unbounded intermediate slopes, and unchanged
+absolute 2e-6 in physical [0,1] outputs. No frozen Judge threshold changed.
+A later independent P2 drill post-BC candidate showed a discrete 0.111378
+mismatch across six values. ABI v5 removes the remaining possibility of
+CPU/GPU hard threshold drift by calling the native CDF and all 32x3 GSM
+thresholds from the same existing native functions. Only the smooth Torch
+surrogate defines gradients. No prior pixels or weights are replaced. On
+any parity error the ledger includes the exact seed, roughness bin, origin,
+and f32 latent hex for deterministic diagnosis.
+
+### P1 controlled hypothesis: canonical shared stochastic detail (experimental)
+
+The P0 denim evidence showed a strong drop in high-frequency gradient energy
+in fully shared edge/corner regions, beyond the interior loss. Isolate
+whether S3 closure erases too much stochastic detail. Reuse the already
+frozen v2 MatSynth analysis and synthesis, not a noise substitute:
+`extract_crop_trees`, `infer_macroblock_latent_i8`, native
+`oegproc_eval_micro_prior_v2` (including its actual native grid entrypoint).
+The fixed shared latent has no gradient, so Torch caches the actual native
+grid only offline. This also removes a 2.68e-6 dark-sRGB cancellation parity
+failure observed at a full denim L-BFGS checkpoint. The 2e-6 tolerance is
+unchanged; a failed run is retained as incomplete evidence. A subsequent
+candidate showed that even with the exact native prior grid, 3.04e-6 of
+cancellation error remained in a near-black shared corner. ABI v4 therefore
+uses one identical native S3 composition function in both the full reference
+and the offline exact-forward bridge. The bridge receives only the actual
+native grid generated from the encoded latent, never source pixels; its
+analytic Torch straight-through backward remains differentiable. The full
+native evaluator still generates every detail from the prior/latent/seed
+on demand, without a grid or neighboring payload input.
+A single source-derived latent is duplicated in each internal S3 record;
+only complete source-valid trees are used. No Judge or phase-lock data
+enters the encoder. The shared prior has globally addressed pixels and a
+fixed seed namespace; its roughness bin derives from the shared material
+base. Constant source channels suppress the shared residual.
+
+For nominal Group B accounting, the 64 B S3 entropy reserve is occupied by
+62 signed latent bytes (indices 61/62 fixed zero) and a 16-bit enable/channel
+mask, retaining the original 320 B S3 slot and 2,048 B macro maximum.
+The diagnostic ABI v3/v4/v5 expands the in-memory parameter struct only, and v4 exposes the same native S3 kernel to the offline fitter. No
+serialization, additional weights, pixel map/indices, or neighboring
+payloads are introduced. This is an experimental alternative, not a
+modification of the Gate 0 accepted bitstream. S3 blend remains
+`w00 * interior + (1-w00) * shared`; apply shared detail in the same
+linear-RGB/normal-slope physical domains as P0. No new spatial support
+beyond the existing 8 px prior.
+
+Run fixed baseline `--with-b` and then `--with-b --shared-micro` with
+the same four frozen windows, seeds, optimizer and physical loss. Record
+actual C++ versus Torch parity and real BC7/BC5 zero-byte Halo before
+interpreting quality. Expect higher edge/corner gradient-energy ratios
+and a reduction in HF PSD vetoes without harming lock or LEAN/render.
+If this does not translate into the unchanged four-window Judge pass,
+retain it as research evidence, not an accepted operator. Do not proceed
+to Group C until all four actual B results pass. No GPU budget conclusion
+can be drawn from this unported experimental branch.
+
+### P2 controlled hypothesis: source-only native structure candidate selection
+
+P0's S0 encoder ranks metallic/luminance/roughness by a source Sobel heuristic
+and accepts the first successful stream. A real native diagnostic suggested
+that a successful but poorly selected geometry can conceal representation
+capacity: the fixed OpenCV Otsu/PCA alternative set can produce substantially
+more informative actual SDF partitions on some source windows. This is
+only a candidate-ranking observation, not a Group B pass or an upper bound.
+
+Test independently of P1 (mutually exclusive CLI switches). The fixed
+candidate set is linear luminance, UNORM normal X/Y, AO, roughness,
+dielectric-floor metallic, and first principal component across source
+fields, both polarities of each Otsu partition; use OpenCV's Otsu and PCA, original real C++ 320 B fitting, and
+actual client SDF. Rank only by two-level explained source variance on
+valid core texels. Include the baseline stream and preserve all original
+ring/segment limits; no fixture names, Judge metrics, evaluation masks,
+pixel payload, expanded support, or additional bytes enter the encoder.
+Use the winning native stream in the actual full continuous Group B
+operator, same learned prior, physical loss, Adam/L-BFGS, post-BC STE,
+C++ parity and real WebGPU tail; do not judge the hypothesis by the
+support ranking alone. Record baseline and every native candidate rank.
+
+Run `python -B scripts/run_gate2_p0.py --with-b --s0-native-search`.
+Compare all four unchanged litmus windows and all G1/G2/G3 vetoes against
+P0 and P1. A failure only rules out the tested candidate selection/solver
+configuration; it does not prove 0.25 bpp impossible. After two distinct
+failed hypotheses, follow RESEARCH_PROTOCOL's stop-and-review rule and
+keep C serialization and later GPU/product gates blocked.

@@ -1,4 +1,5 @@
 #include "material_operator.h"
+#include "material_physical_units.h"
 
 #include <algorithm>
 #include <array>
@@ -273,10 +274,139 @@ void eval_corner_f32(
     out_ch[8] = 0.0f;
 }
 
+// Common canonical S3 dispatch used by the full native synthesizer and the
+// offline exact-forward bridge. Same global coordinates and edge/corner kernels.
+void eval_canonical_halo_fields(
+    const oegproc_macroblock_b_param_f32* param,
+    int32_t lx, int32_t ly, int32_t gx, int32_t gy, float wx, float wy,
+    float f_ev[9], float f_eh[9], float f_c[9]) {
+    const bool use_east = lx >= 128;
+    const bool use_south = ly >= 128;
+    const bool is_diel = param->is_dielectric != 0;
+    const int ev_idx = use_east ? 1 : 0;
+    const int eh_idx = use_south ? 3 : 2;
+    const int cn_idx = (use_south ? 2 : 0) + (use_east ? 1 : 0);
+
+    if (wx > 0.0f && wy > 0.0f) {
+        eval_corner_f32(
+            param->corner_seed[cn_idx],
+            param->corner_dir_idx[cn_idx],
+            param->corner_freq_idx[cn_idx],
+            param->corner_phase_turns[cn_idx],
+            param->corner_warp_turns[cn_idx],
+            param->corner_amp[cn_idx],
+            is_diel,
+            gx,
+            gy,
+            f_c
+        );
+    }
+    if (wx > 0.0f && wy < 1.0f) {
+        eval_edge_f32(
+            param->edge_seed[ev_idx],
+            param->edge_log_cell[ev_idx],
+            param->edge_kx_turns[ev_idx],
+            param->edge_ky_turns[ev_idx],
+            param->edge_phase_turns[ev_idx],
+            param->edge_warp_turns[ev_idx],
+            param->edge_amp[ev_idx],
+            is_diel,
+            gx,
+            gy,
+            f_ev
+        );
+    }
+    if (wy > 0.0f && wx < 1.0f) {
+        eval_edge_f32(
+            param->edge_seed[eh_idx],
+            param->edge_log_cell[eh_idx],
+            param->edge_kx_turns[eh_idx],
+            param->edge_ky_turns[eh_idx],
+            param->edge_phase_turns[eh_idx],
+            param->edge_warp_turns[eh_idx],
+            param->edge_amp[eh_idx],
+            is_diel,
+            gx,
+            gy,
+            f_eh
+        );
+    }
+}
+
+void compose_shared_micro_ac(
+    const oegproc_macroblock_b_param_f32* param,
+    float w00, float w10, float w01, float w11,
+    const float f_ev[9], const float f_eh[9], const float f_c[9],
+    const float raw_detail[9], float shared_ac[9]) {
+    const float wb = 1.0f - w00;
+    if (wb <= 0.0f) return;
+    float mat_base[OEGPROC_MATERIAL_CHANNELS]{};
+    std::copy(param->material_base, param->material_base + OEGPROC_MATERIAL_CHANNELS, mat_base);
+    const bool is_diel = param->is_dielectric != 0;
+    if (is_diel) mat_base[7] = 0.0f;
+    float detail[OEGPROC_MATERIAL_CHANNELS]{};
+    std::copy(raw_detail, raw_detail + OEGPROC_MATERIAL_CHANNELS, detail);
+    float border[OEGPROC_MATERIAL_CHANNELS]{};
+    for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c) {
+        if ((param->shared_micro_channel_mask & (1u << c)) == 0u) detail[c] = 0.0f;
+        border[c] = mat_base[c] + (w10 * f_ev[c] + w01 * f_eh[c] + w11 * f_c[c]) / wb;
+    }
+    for (int c = 0; c < 3; ++c)
+        border[c] = oegproc::physical_units::add_linear_rgb_detail(border[c], detail[c]);
+    const float nx = std::clamp(border[3] * 2.0f - 1.0f, -0.97f, 0.97f);
+    const float ny = std::clamp(border[4] * 2.0f - 1.0f, -0.97f, 0.97f);
+    const float nz = std::sqrt(std::max(1.0f - nx*nx - ny*ny, 0.0324f));
+    const float sx = oegproc::physical_units::add_prior_to_height_slope(nx, nz, detail[3], 0.0f);
+    const float sy = oegproc::physical_units::add_prior_to_height_slope(ny, nz, detail[4], 0.0f);
+    const float inv_n = 1.0f / std::sqrt(1.0f + sx*sx + sy*sy);
+    border[3] = std::clamp(-sx*inv_n, -0.98f, 0.98f)*0.5f + 0.5f;
+    border[4] = std::clamp(-sy*inv_n, -0.98f, 0.98f)*0.5f + 0.5f;
+    for (int c = 5; c < OEGPROC_MATERIAL_CHANNELS; ++c) border[c] += detail[c];
+    if (is_diel) border[7] = 0.0f;
+    for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c)
+        shared_ac[c] = wb * (border[c] - mat_base[c]);
+}
+
+int32_t validate_canonical_halo_fields(const oegproc_macroblock_b_param_f32* p) {
+    for (int e = 0; e < OEGPROC_CANONICAL_EDGE_COUNT; ++e) {
+        if (p->edge_log_cell[e] < 4 || p->edge_log_cell[e] > 8 ||
+            !std::isfinite(p->edge_kx_turns[e]) || std::abs(p->edge_kx_turns[e]) > 0.25001f ||
+            !std::isfinite(p->edge_ky_turns[e]) || std::abs(p->edge_ky_turns[e]) > 0.25001f ||
+            !std::isfinite(p->edge_phase_turns[e]) ||
+            !std::isfinite(p->edge_warp_turns[e]) || p->edge_warp_turns[e] < 0.0f || p->edge_warp_turns[e] > 0.25001f) {
+            return -2;
+        }
+        for (int a = 0; a < 6; ++a) {
+            if (!std::isfinite(p->edge_amp[e][a]) || std::abs(p->edge_amp[e][a]) > 1.0001f) {
+                return -2;
+            }
+        }
+    }
+
+    for (int c = 0; c < 4; ++c) {
+        if (p->corner_dir_idx[c] < 0 || p->corner_dir_idx[c] > 15 ||
+            p->corner_freq_idx[c] < 0 || p->corner_freq_idx[c] > 15 ||
+            !std::isfinite(p->corner_phase_turns[c]) ||
+            !std::isfinite(p->corner_warp_turns[c]) || p->corner_warp_turns[c] < 0.0f || p->corner_warp_turns[c] > 0.118f) {
+            return -2;
+        }
+        for (int a = 0; a < 3; ++a) {
+            if (!std::isfinite(p->corner_amp[c][a]) || std::abs(p->corner_amp[c][a]) > 1.0001f) {
+                return -2;
+            }
+        }
+    }
+    return 0;
+}
+
 int32_t validate_macroblock_b_param(const oegproc_macroblock_b_param_f32* p) {
     if (!p || (p->rough_bin != 0 && p->rough_bin != 1) ||
         (p->is_dielectric != 0 && p->is_dielectric != 1) ||
-        (p->enable_s3_halo != 0 && p->enable_s3_halo != 1)) {
+        (p->enable_s3_halo != 0 && p->enable_s3_halo != 1) ||
+        (p->enable_s3_shared_micro != 0 && p->enable_s3_shared_micro != 1) ||
+        p->shared_micro_channel_mask > 0x1ffu ||
+        p->shared_micro_latent[61] != 0 || p->shared_micro_latent[62] != 0 ||
+        (p->enable_s3_shared_micro != 0 && p->enable_s3_halo == 0)) {
         return -1;
     }
     for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c) {
@@ -386,38 +516,55 @@ int32_t validate_macroblock_b_param(const oegproc_macroblock_b_param_f32* p) {
         }
     }
 
-    for (int e = 0; e < OEGPROC_CANONICAL_EDGE_COUNT; ++e) {
-        if (p->edge_log_cell[e] < 4 || p->edge_log_cell[e] > 8 ||
-            !std::isfinite(p->edge_kx_turns[e]) || std::abs(p->edge_kx_turns[e]) > 0.25001f ||
-            !std::isfinite(p->edge_ky_turns[e]) || std::abs(p->edge_ky_turns[e]) > 0.25001f ||
-            !std::isfinite(p->edge_phase_turns[e]) ||
-            !std::isfinite(p->edge_warp_turns[e]) || p->edge_warp_turns[e] < 0.0f || p->edge_warp_turns[e] > 0.25001f) {
-            return -2;
-        }
-        for (int a = 0; a < 6; ++a) {
-            if (!std::isfinite(p->edge_amp[e][a]) || std::abs(p->edge_amp[e][a]) > 1.0001f) {
-                return -2;
-            }
-        }
-    }
-
-    for (int c = 0; c < 4; ++c) {
-        if (p->corner_dir_idx[c] < 0 || p->corner_dir_idx[c] > 15 ||
-            p->corner_freq_idx[c] < 0 || p->corner_freq_idx[c] > 15 ||
-            !std::isfinite(p->corner_phase_turns[c]) ||
-            !std::isfinite(p->corner_warp_turns[c]) || p->corner_warp_turns[c] < 0.0f || p->corner_warp_turns[c] > 0.118f) {
-            return -2;
-        }
-        for (int a = 0; a < 3; ++a) {
-            if (!std::isfinite(p->corner_amp[c][a]) || std::abs(p->corner_amp[c][a]) > 1.0001f) {
-                return -2;
-            }
-        }
-    }
-    return 0;
+    return validate_canonical_halo_fields(p);
 }
 
 }  // namespace
+
+extern "C" uint32_t oegproc_macroblock_b_units_version() {
+    return 5u;
+}
+
+// Offline-only exact forward of the fixed-prior shared contribution.
+// 'prior_detail' is the deterministic native v2 grid generated from the
+// candidate latent, NEVER a source pixel/payload or client-side dependency.
+extern "C" int32_t oegproc_eval_macroblock_b_shared_s3_f32_grid(
+    const oegproc_macroblock_b_param_f32* param, const float* prior_detail,
+    int32_t local_x0, int32_t local_y0, int32_t width, int32_t height, float* out_shared_ac) {
+    if (!param || !prior_detail || !out_shared_ac ||
+        param->enable_s3_halo != 1 || param->enable_s3_shared_micro != 1 ||
+        (param->is_dielectric != 0 && param->is_dielectric != 1) ||
+        param->shared_micro_channel_mask > 0x1ffu ||
+        width <= 0 || height <= 0 || width > 288 || height > 288 ||
+        local_x0 < -16 || local_x0 > 272-width || local_y0 < -16 || local_y0 > 272-height)
+        return -1;
+    if (validate_canonical_halo_fields(param) != 0) return -2;
+    for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c)
+        if (!std::isfinite(param->material_base[c])) return -1;
+    for (int iy = 0; iy < height; ++iy) for (int ix = 0; ix < width; ++ix) {
+        const int32_t lx = local_x0 + ix, ly = local_y0 + iy;
+        const int64_t gx64 = int64_t{param->origin_x} + lx;
+        const int64_t gy64 = int64_t{param->origin_y} + ly;
+        if (gx64 < std::numeric_limits<int32_t>::min()+16 || gx64 > std::numeric_limits<int32_t>::max()-16 ||
+            gy64 < std::numeric_limits<int32_t>::min()+16 || gy64 > std::numeric_limits<int32_t>::max()-16)
+            return -1;
+        const std::size_t index = static_cast<std::size_t>(iy*width+ix)*OEGPROC_MATERIAL_CHANNELS;
+        float* dst = out_shared_ac + index;
+        std::fill(dst, dst + OEGPROC_MATERIAL_CHANNELS, 0.0f);
+        const float wx = halo_weight_from_offset(lx >= 128 ? lx-256 : lx);
+        const float wy = halo_weight_from_offset(ly >= 128 ? ly-256 : ly);
+        if (wx == 0.0f && wy == 0.0f) continue;
+        for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c)
+            if (!std::isfinite(prior_detail[index+c])) return -1;
+        float f_ev[9]{}, f_eh[9]{}, f_c[9]{};
+        eval_canonical_halo_fields(param, lx, ly, static_cast<int32_t>(gx64), static_cast<int32_t>(gy64),
+                                   wx, wy, f_ev, f_eh, f_c);
+        const float w00 = (1.0f-wx)*(1.0f-wy), w10 = wx*(1.0f-wy);
+        const float w01 = (1.0f-wx)*wy, w11 = wx*wy;
+        compose_shared_micro_ac(param, w00, w10, w01, w11, f_ev, f_eh, f_c, prior_detail+index, dst);
+    }
+    return 0;
+}
 
 extern "C" int32_t oegproc_eval_macroblock_b_f32_grid(
     const oegproc_macroblock_b_param_f32* param,
@@ -659,7 +806,11 @@ extern "C" int32_t oegproc_eval_macroblock_b_f32_grid(
             if (mp_st != 0) {
                 return mp_st;
             }
-            for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c) {
+            // S2a was trained in linear RGB and +normal XY/Z slope, not in
+            // encoded sRGB and UNORM XY. Defer those five channels until the
+            // physical composition below. AO, roughness, metal and Aux are
+            // already scalar linear quantities.
+            for (int c = 5; c < OEGPROC_MATERIAL_CHANNELS; ++c) {
                 acc[c] += s2_prior[c];
             }
 
@@ -737,8 +888,15 @@ extern "C" int32_t oegproc_eval_macroblock_b_f32_grid(
             const float nx_cur = std::clamp(full_pre_halo[3] * 2.0f - 1.0f, -0.97f, 0.97f);
             const float ny_cur = std::clamp(full_pre_halo[4] * 2.0f - 1.0f, -0.97f, 0.97f);
             const float nz_cur = std::sqrt(std::max(1.0f - nx_cur * nx_cur - ny_cur * ny_cur, 0.0324f));
-            const float sx_new = (-nx_cur / nz_cur) + mu_x;
-            const float sy_new = (-ny_cur / nz_cur) + mu_y;
+            for (int c = 0; c < 3; ++c) {
+                full_pre_halo[c] = oegproc::physical_units::add_linear_rgb_detail(full_pre_halo[c], s2_prior[c]);
+            }
+            // S3 and the optical loss convention use height slope -Nxy/Nz;
+            // the frozen S2 prior uses +Nxy/Nz. Transform once, in slope space.
+            const float sx_new = oegproc::physical_units::add_prior_to_height_slope(
+                nx_cur, nz_cur, s2_prior[3], mu_x);
+            const float sy_new = oegproc::physical_units::add_prior_to_height_slope(
+                ny_cur, nz_cur, s2_prior[4], mu_y);
             const float inv_nlen = 1.0f / std::sqrt(1.0f + sx_new * sx_new + sy_new * sy_new);
             full_pre_halo[3] = std::clamp(-sx_new * inv_nlen, -0.98f, 0.98f) * 0.5f + 0.5f;
             full_pre_halo[4] = std::clamp(-sy_new * inv_nlen, -0.98f, 0.98f) * 0.5f + 0.5f;
@@ -770,63 +928,32 @@ extern "C" int32_t oegproc_eval_macroblock_b_f32_grid(
                         final_ac[c] = interior_ac[c];
                     }
                 } else {
-                    const int ev_idx = use_east ? 1 : 0;
-                    const int eh_idx = use_south ? 3 : 2;
-                    const int cn_idx = (use_south ? 2 : 0) + (use_east ? 1 : 0);
-
-                    float f_c[OEGPROC_MATERIAL_CHANNELS]{};
-                    if (wx > 0.0f && wy > 0.0f) {
-                        eval_corner_f32(
-                            param->corner_seed[cn_idx],
-                            param->corner_dir_idx[cn_idx],
-                            param->corner_freq_idx[cn_idx],
-                            param->corner_phase_turns[cn_idx],
-                            param->corner_warp_turns[cn_idx],
-                            param->corner_amp[cn_idx],
-                            is_diel,
-                            gx,
-                            gy,
-                            f_c
-                        );
-                    }
                     float f_ev[OEGPROC_MATERIAL_CHANNELS]{};
-                    if (wx > 0.0f && wy < 1.0f) {
-                        eval_edge_f32(
-                            param->edge_seed[ev_idx],
-                            param->edge_log_cell[ev_idx],
-                            param->edge_kx_turns[ev_idx],
-                            param->edge_ky_turns[ev_idx],
-                            param->edge_phase_turns[ev_idx],
-                            param->edge_warp_turns[ev_idx],
-                            param->edge_amp[ev_idx],
-                            is_diel,
-                            gx,
-                            gy,
-                            f_ev
-                        );
-                    }
                     float f_eh[OEGPROC_MATERIAL_CHANNELS]{};
-                    if (wy > 0.0f && wx < 1.0f) {
-                        eval_edge_f32(
-                            param->edge_seed[eh_idx],
-                            param->edge_log_cell[eh_idx],
-                            param->edge_kx_turns[eh_idx],
-                            param->edge_ky_turns[eh_idx],
-                            param->edge_phase_turns[eh_idx],
-                            param->edge_warp_turns[eh_idx],
-                            param->edge_amp[eh_idx],
-                            is_diel,
-                            gx,
-                            gy,
-                            f_eh
-                        );
-                    }
+                    float f_c[OEGPROC_MATERIAL_CHANNELS]{};
+                    eval_canonical_halo_fields(param, lx, ly, gx, gy, wx, wy, f_ev, f_eh, f_c);
                     const float w00 = (1.0f - wx) * (1.0f - wy);
                     const float w10 = wx * (1.0f - wy);
                     const float w01 = (1.0f - wx) * wy;
                     const float w11 = wx * wy;
-                    for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c) {
-                        final_ac[c] = w00 * interior_ac[c] + w10 * f_ev[c] + w01 * f_eh[c] + w11 * f_c[c];
+                    if (param->enable_s3_shared_micro != 0) {
+                        // A material-shared frozen prior, evaluated on global coordinates,
+                        // restores stochastic detail without sending another tile's records.
+                        // The 62 B latent and 2 B mask are counted in S3, and 0x6a09e667 is a fixed seed namespace.
+                        float detail[OEGPROC_MATERIAL_CHANNELS]{};
+                        const int32_t shared_status = oegproc_eval_micro_prior_v2(
+                            prior_v2_bundle, prior_v2_bytes, param->shared_micro_latent,
+                            0x6a09e667u, mat_base[6] < 0.5f ? 0 : 1,
+                            param->origin_x, param->origin_y, lx, ly, detail);
+                        if (shared_status != 0) return shared_status;
+                        float shared_ac[OEGPROC_MATERIAL_CHANNELS]{};
+                        compose_shared_micro_ac(param, w00, w10, w01, w11, f_ev, f_eh, f_c, detail, shared_ac);
+                        for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c)
+                            final_ac[c] = w00 * interior_ac[c] + shared_ac[c];
+                    } else {
+                        for (int c = 0; c < OEGPROC_MATERIAL_CHANNELS; ++c) {
+                            final_ac[c] = w00 * interior_ac[c] + w10 * f_ev[c] + w01 * f_eh[c] + w11 * f_c[c];
+                        }
                     }
                 }
             } else {

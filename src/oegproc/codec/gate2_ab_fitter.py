@@ -50,6 +50,7 @@ from oegproc.material import (
     canonical_corner_key,
     canonical_edge_key,
     eval_macroblock_b_f32_grid,
+    eval_macroblock_b_shared_s3_f32_grid,
     eval_support_s0_grid,
     material_noise2d_grid,
 )
@@ -113,6 +114,8 @@ class Gate2FitConfig:
     candidate_checkpoints: Tuple[int, ...] = (20, 40, 60, 80)
     dielectric_floor_u8: int = 5
     enable_s3_canonical_halo: bool = True
+    enable_s3_shared_micro: bool = False
+    enable_s0_native_search: bool = False
     cpp_parity_tol: float = 2.0e-6
 
 
@@ -253,12 +256,65 @@ def _ensure_offline_s0_dll() -> Path:
     return dll_path
 
 
+def _native_s0_support_score(stream: bytes, source_fields: np.ndarray, active: np.ndarray) -> float:
+    """Source-only geometry ranking using the actual C++ S0 decoder.
+
+    Explained variance of a two-level partition is an encoder selection
+    criterion, NOT a Group B predictor, Judge loss, or capacity bound.
+    """
+    mask = active[16:272, 16:272]
+    if not mask.any():
+        return 0.0
+    src = source_fields[16:272, 16:272][mask].astype(np.float64)
+    sdf = eval_support_s0_grid(stream, -16.0, -16.0, 288, 288)[16:272,16:272,0]
+    inside = sdf[mask] > 0.0
+    if not inside.any() or inside.all():
+        return 0.0
+    base = float(np.sum((src-src.mean(axis=0))**2))
+    pred = np.where(inside[:,None], src[inside].mean(axis=0), src[~inside].mean(axis=0))
+    return float(max(0.0, 1.0 - np.sum((src-pred)**2) / max(base, 1e-12)))
+
+
+def _native_s0_source_candidates(sheet: np.ndarray, active: np.ndarray, floor: float):
+    """Use established OpenCV Otsu/PCA, never Judge or phase-lock masks."""
+    fields = sheet.copy()
+    rgb = fields[..., :3]
+    fields[..., :3] = np.where(rgb <= .04045, rgb/12.92, ((rgb+.055)/1.055)**2.4)
+    fields[..., 7] = np.where(fields[...,7] <= floor, 0.0, fields[...,7])
+    candidate_fields = {
+        "luminance_linear": fields[..., :3] @ np.array([.2126,.7152,.0722],np.float32),
+        "normal_x": sheet[...,3], "normal_y": sheet[...,4], "ao": sheet[...,5],
+        "roughness": sheet[...,6], "metallic": fields[...,7],
+    }
+    source = np.ascontiguousarray(fields[active], np.float32)
+    if len(source) >= 2:
+        mean, vec, _ = cv2.PCACompute2(source, None, maxComponents=1)
+        proj = cv2.PCAProject(np.ascontiguousarray(fields.reshape(-1,9)), mean, vec).reshape(288,288)
+        lo, hi = float(proj[active].min()), float(proj[active].max())
+        if hi-lo > 1e-6:
+            candidate_fields["physical_pc1"] = np.clip((proj-lo)/(hi-lo),0.0,1.0)
+    candidates = []
+    for name, field in candidate_fields.items():
+        z = field[active]
+        if len(z) == 0 or np.ptp(z) < .015:
+            continue
+        u8 = np.round(np.clip(z,0.,1.)*255.).astype(np.uint8)
+        threshold, _ = cv2.threshold(u8.reshape(-1,1), 0, 255, cv2.THRESH_BINARY|cv2.THRESH_OTSU)
+        iso = (float(threshold)+.5)/255.0
+        # Both polarities describe the same source partition, but the native
+        # even-odd ring topology can spend fewer bytes in either orientation.
+        candidates.append((name+":high", field, iso))
+        candidates.append((name+":low", 1.0-field, 1.0-iso))
+    return fields, candidates
+
+
 def fit_macroblock_s0_stream(
     sheet_288_f32: np.ndarray,
     active_288: np.ndarray,
     *,
     max_bytes: int = 320,
     dielectric_floor: float = 5.0 / 255.0,
+    native_candidate_selection: bool = False,
 ) -> Tuple[bytes, Dict[str, Any]]:
     """Extract <= 320 B S0 chained quadratic curve stream via OpenCV 4.6.0 + msdfgen v1.13."""
     dll_path = _ensure_offline_s0_dll()
@@ -311,33 +367,44 @@ def fit_macroblock_s0_stream(
             score_r = float(np.percentile(np.hypot(gx_r, gy_r)[act], 97.0)) * 0.85
             candidates.append(("roughness", rough, float(np.median(rough[act])), score_r))
 
-        candidates.sort(key=lambda item: item[3], reverse=True)
-        for tag, fld, iso, score in candidates:
+        def native_fit(fld, iso):
             fld_c = np.ascontiguousarray(np.clip(fld, 0.0, 1.0), dtype=np.float32)
             out_buf = (ct.c_uint8 * int(max_bytes))()
-            nb = int(
-                offline.oegproc_fit_support_s0(
-                    fld_c.ctypes.data_as(ct.POINTER(ct.c_float)),
-                    288,
-                    288,
-                    float(iso),
-                    1.15,
-                    4.0,
-                    out_buf,
-                    int(max_bytes),
-                )
-            )
-            if 28 <= nb <= max_bytes:
-                stream = bytes(out_buf[:nb])
-                return stream, {
-                    "selected_field": tag,
-                    "score": round(score, 5),
-                    "iso": round(iso, 5),
-                    "bytes": nb,
-                    "rings": int(stream[0]),
-                    "segs": int(stream[1]),
-                }
-        return b"", {"selected_field": "none", "bytes": 0, "rings": 0, "segs": 0}
+            nb = int(offline.oegproc_fit_support_s0(
+                fld_c.ctypes.data_as(ct.POINTER(ct.c_float)), 288, 288, float(iso),
+                1.15, 4.0, out_buf, int(max_bytes)))
+            return bytes(out_buf[:nb]) if 28 <= nb <= max_bytes else b""
+
+        candidates.sort(key=lambda item: item[3], reverse=True)
+        baseline = b""
+        baseline_info = {"selected_field": "none", "bytes": 0, "rings": 0, "segs": 0}
+        for tag, fld, iso, score in candidates:
+            stream = native_fit(fld, iso)
+            if stream:
+                baseline = stream
+                baseline_info = {"selected_field": tag, "score": round(score, 5), "iso": round(iso, 5),
+                                 "bytes": len(stream), "rings": int(stream[0]), "segs": int(stream[1])}
+                break
+        if not native_candidate_selection:
+            return baseline, baseline_info
+
+        # P2: fixed candidate set, actual native fitted streams, unchanged
+        # record limits. Compare using source-only decoded support, then run
+        # the same full optimizer and genuine BC tail on the selected stream.
+        source_fields, alternatives = _native_s0_source_candidates(sheet_288_f32, act, dielectric_floor)
+        base_rank = _native_s0_support_score(baseline, source_fields, act)
+        ranked = [(baseline, dict(baseline_info, support_rank=base_rank, kind="baseline"))]
+        for name, field, iso in alternatives:
+            stream = native_fit(field, iso)
+            if stream:
+                rank = _native_s0_support_score(stream, source_fields, act)
+                ranked.append((stream, {"selected_field": "otsu:"+name, "iso": round(iso, 5),
+                                       "bytes": len(stream), "rings": int(stream[0]), "segs": int(stream[1]),
+                                       "support_rank": rank, "kind": "native_search"}))
+        ranked.sort(key=lambda x: x[1]["support_rank"], reverse=True)
+        stream, chosen = ranked[0]
+        return stream, dict(chosen, baseline_support_rank=base_rank,
+                            ranked_native_candidates=[info for _, info in ranked])
     finally:
         ct.windll.kernel32.FreeLibrary(ct.c_void_p(offline._handle))
         for g in guards:
@@ -417,6 +484,23 @@ def _exp_neg_torch(y: torch.Tensor) -> torch.Tensor:
         val = torch.where(k_f >= 126.0, torch.zeros_like(p), p * torch.pow(2.0, -k_f))
     smooth = torch.exp(-yc)
     return smooth + (val - smooth).detach()
+
+
+def _add_linear_rgb_detail_torch(base_srgb: torch.Tensor, detail_linear: torch.Tensor) -> torch.Tensor:
+    """Match material_physical_units.h: decode code values, add linear detail, encode."""
+    base = torch.clamp(base_srgb, 0.0, 1.0)
+    linear = torch.where(base <= 0.04045, base / 12.92, torch.pow((base + 0.055) / 1.055, 2.4))
+    linear = torch.clamp(linear + detail_linear, 0.0, 1.0)
+    # Clamp the inactive power branch away from zero to keep its gradient finite.
+    encoded = 1.055 * torch.pow(torch.clamp_min(linear, 0.0031308), 1.0 / 2.4) - 0.055
+    return torch.where(linear <= 0.0031308, 12.92 * linear, encoded)
+
+
+def _add_prior_to_height_slope_torch(
+    normal_component: torch.Tensor, normal_z: torch.Tensor, prior_slope: torch.Tensor, height_slope: torch.Tensor
+) -> torch.Tensor:
+    """Training slope +Nxy/Nz is the negative of the existing S3 height slope."""
+    return (-normal_component / normal_z) - prior_slope + height_slope
 
 
 def _hermite01_torch(t: torch.Tensor) -> torch.Tensor:
@@ -585,6 +669,8 @@ class DifferentiableMicroPriorV2Sheet(nn.Module):
         device: torch.device,
     ) -> None:
         super().__init__()
+        self._native_prior = prior_v2
+        self._rough_bin = int(rough_bin)
         raw_f = np.frombuffer(prior_v2.payload_bytes, dtype="<f4").copy()
         prior_w = raw_f[0:64].reshape(2, 32)[int(rough_bin)]
         gsm_p = raw_f[64 : 64 + 384].reshape(32, 3, 4)
@@ -690,6 +776,15 @@ class DifferentiableMicroPriorV2Sheet(nn.Module):
         weights_k = self.pi_k * _poly_exp4_torch(4.0 * z[0:32])
         probs_k = weights_k / torch.sum(weights_k)
         cdf = torch.cumsum(probs_k, dim=0)
+        # Hard selections are noncontinuous, so even a 1-ULP difference in
+        # GPU division or reduction can select an entirely different GSM
+        # component. Reuse the exact native tables, independent of smooth
+        # Torch backward. This transfers only 128 floats per prior sheet.
+        with torch.no_grad():
+            cdf_np, w0_np = self._native_prior.hard_sampling_tables_f32(
+                z.detach().cpu().numpy(), self._rough_bin)
+            hard_cdf = torch.as_tensor(cdf_np, device=z.device)
+            hard_w0 = torch.as_tensor(w0_np, device=z.device)
 
         rb_skew = _poly_exp4_torch(0.35 * z[63])
         inv_rb = 1.0 / rb_skew
@@ -717,7 +812,7 @@ class DifferentiableMicroPriorV2Sheet(nn.Module):
             uc2 = getattr(self, f"_uc2_{m}")
             z2 = getattr(self, f"_z2_{m}")
 
-            cond = ua[:, None] < cdf[None, :-1]
+            cond = ua[:, None] < hard_cdf[None, :-1]
             any_hit = cond.any(dim=1)
             first_hit = torch.argmax(cond.to(torch.int32), dim=1)
             k_idx = torch.where(any_hit, first_hit, torch.full_like(first_hit, 31))
@@ -726,12 +821,13 @@ class DifferentiableMicroPriorV2Sheet(nn.Module):
             mid = 0.5 * (cdf_pad + cdf)
             width = torch.clamp(probs_k, min=0.02)
             onehot_soft = torch.softmax(-torch.square((ua[:, None] - mid[None, :]) / width[None, :]), dim=-1)
-            w_arch = onehot_soft + (onehot_hard - onehot_soft).detach()
+            # Exact hard forward; unchanged STE backward.
+            w_arch = onehot_hard + (onehot_soft - onehot_soft.detach())
 
             g0 = w_arch @ self.gsm_p[:, 0, :]
             w0_0 = _modulate_w0_torch(g0[:, 0], z[58])
             sel0_s = torch.sigmoid((w0_0 - uc0) * 18.0)
-            sel0 = sel0_s + ((uc0 < w0_0).to(torch.float32) - sel0_s).detach()
+            sel0 = (uc0 < hard_w0[k_idx,0]).to(torch.float32) + (sel0_s - sel0_s.detach())
             scale0 = sel0 * g0[:, 1] + (1.0 - sel0) * g0[:, 2]
             L0 = torch.einsum("bk,kij->bij", w_arch, self.L_mats[:, 0])
             chol0 = torch.bmm(L0, z0.unsqueeze(-1)).squeeze(-1)
@@ -741,7 +837,7 @@ class DifferentiableMicroPriorV2Sheet(nn.Module):
             w0_1 = _modulate_w0_torch(g1[:, 0], z[59])[:, None]
             vol1 = torch.sqrt(1.0 + torch.clamp(g1[:, 3], min=0.0) * e0)[:, None]
             sel1_s = torch.sigmoid((w0_1 - uc1) * 18.0)
-            sel1 = sel1_s + ((uc1 < w0_1).to(torch.float32) - sel1_s).detach()
+            sel1 = (uc1 < hard_w0[k_idx,1][:, None]).to(torch.float32) + (sel1_s - sel1_s.detach())
             scale1 = (sel1 * g1[:, 1:2] + (1.0 - sel1) * g1[:, 2:3]) * vol1
             P0 = torch.einsum("bk,kcij->bcij", w_arch, self.cross_p[:, 0])
             M0_q = P0[:, None, 0] + q_signs[None, :, 0, None, None] * P0[:, None, 1] + q_signs[None, :, 1, None, None] * P0[:, None, 2]
@@ -755,7 +851,7 @@ class DifferentiableMicroPriorV2Sheet(nn.Module):
             e1_leaf = e1.repeat_interleave(4, dim=1)
             vol2 = torch.sqrt(1.0 + torch.clamp(g2[:, 3], min=0.0)[:, None] * e1_leaf)
             sel2_s = torch.sigmoid((w0_2 - uc2) * 18.0)
-            sel2 = sel2_s + ((uc2 < w0_2).to(torch.float32) - sel2_s).detach()
+            sel2 = (uc2 < hard_w0[k_idx,2][:, None]).to(torch.float32) + (sel2_s - sel2_s.detach())
             scale2 = (sel2 * g2[:, 1:2] + (1.0 - sel2) * g2[:, 2:3]) * vol2
             P1 = torch.einsum("bk,kcij->bcij", w_arch, self.cross_p[:, 1])
             r_signs = q_signs.repeat(4, 1)
@@ -1127,6 +1223,36 @@ class ExactSealedBc7Bc5Surrogate(nn.Module):
 # Bit-Aligned PyTorch Counterpart of `csrc/material_macroblock_b.cpp`
 # ---------------------------------------------------------------------------
 
+def _encode_shared_micro_latent(raw_u8, valid, prior_v2, rough_bin):
+    """Reuse the frozen prior's existing moment/posterior encoder on valid source trees."""
+    from oegproc.prior.fit_micro_v2 import extract_crop_trees, infer_macroblock_latent_i8, unpack_v2_bundle
+
+    # The existing extractor samples an 8x8 phase grid (ordinal 0). Keep only
+    # complete source-valid 8x8 trees; no evaluation-derived masks enter here.
+    height, width = raw_u8.shape[:2]
+    gy, gx = min(8, height // 8), min(8, width // 8)
+    if not gy or not gx:
+        return np.zeros(64, np.int8), 0
+    ys = np.arange(gy) * (height // 8 // gy) * 8
+    xs = np.arange(gx) * (width // 8 // gx) * 8
+    off = np.arange(8)
+    patches = valid[ys[:, None, None, None] + off[None, None, :, None],
+                    xs[None, :, None, None] + off[None, None, None, :]]
+    use = patches.reshape(-1, 64).all(axis=1)
+    u0, u1, u2, _ = extract_crop_trees({"raw_u8": raw_u8}, 0)
+    if not use.any():
+        return np.zeros(64, np.int8), 0
+    pw, gp, cf, cp = unpack_v2_bundle(prior_v2.bundle_bytes)
+    to64 = lambda a: torch.as_tensor(a, dtype=torch.float64, device="cpu")
+    with torch.no_grad():
+        z = infer_macroblock_latent_i8(torch, to64(u0[use]), to64(u1[use]), to64(u2[use]),
+                                     int(rough_bin), to64(pw), to64(cf), to64(gp), to64(cp))
+    # Metal/Aux proxy gains are fixed zero: carry 62 latent bytes plus a
+    # 16-bit enable/mask word within S3's existing 64-byte reserve.
+    z[61:63] = 0
+    return z, int(use.sum())
+
+
 class _CanonicalHaloSharedParams(nn.Module):
     """Shared S3 canonical edge (12 unique on 2x2 grid) & corner (9 unique) continuous parameters."""
 
@@ -1137,9 +1263,37 @@ class _CanonicalHaloSharedParams(nn.Module):
         *,
         is_dielectric: bool,
         device: torch.device,
+        shared_micro: Optional[Tuple[np.ndarray, np.ndarray, MicroPriorV2]] = None,
     ) -> None:
         super().__init__()
         self._is_dielectric = bool(is_dielectric)
+        self.shared_micro_enabled = shared_micro is not None
+        self.shared_micro_latent = np.zeros(64, np.int8)
+        self.shared_micro_mask = 0
+        self.shared_micro_tree_count = 0
+        self._shared_native_prior_grids: List[np.ndarray] = []
+        if shared_micro is not None:
+            raw_u8, valid, prior_v2 = shared_micro
+            rough_bin = 0 if float(material_base[6]) < 0.5 else 1
+            self.shared_micro_latent, self.shared_micro_tree_count = _encode_shared_micro_latent(
+                raw_u8, valid, prior_v2, rough_bin)
+            varying = np.ptp(raw_u8[valid].astype(np.int16), axis=0) != 0
+            if is_dielectric:
+                varying[7] = False
+            self.shared_micro_mask = sum((1 << c) for c in range(9) if varying[c])
+            self.register_buffer("_shared_base", torch.tensor(material_base, dtype=torch.float32, device=device))
+            # The shared latent is fixed, not differentiated. Use the actual
+            # native int8 prior grid once, rather than an independently
+            # rounded Torch replica whose tiny error can be amplified in
+            # dark sRGB after cancellation in the linear-light domain.
+            const_mask = torch.as_tensor(varying.astype(np.float32), device=device)
+            with torch.no_grad():
+                for bi, origin in enumerate(((0,0),(256,0),(0,256),(256,256))):
+                    native = prior_v2.eval_grid(self.shared_micro_latent.tobytes(),
+                                                0x6a09e667, rough_bin, origin)
+                    self._shared_native_prior_grids.append(np.ascontiguousarray(native, dtype=np.float32))
+                    self.register_buffer(f"_shared_detail_{bi}",
+                                         torch.tensor(native, dtype=torch.float32, device=device) * const_mask)
         self.edge_index_map: Dict[Tuple[int, int, int], int] = {}
         edge_seeds: List[int] = []
         edge_log_cells: List[int] = []
@@ -1247,6 +1401,49 @@ class _CanonicalHaloSharedParams(nn.Module):
         amps = _softsign_torch(self.corner_amps_raw[cid])
         return ph, warp, amps
 
+    @torch.no_grad()
+    def export_cpp_halo(self, blk_idx: int, p: Optional[MacroblockBParamF32] = None) -> MacroblockBParamF32:
+        """One parameter export for both full native and exact shared-only forward."""
+        if p is None:
+            if not self.shared_micro_enabled:
+                raise ValueError("shared-only native export requires the P1 candidate")
+            p = MacroblockBParamF32()
+            p.origin_x, p.origin_y = (blk_idx % 2)*256, (blk_idx // 2)*256
+            p.is_dielectric = int(self._is_dielectric)
+            p.enable_s3_halo = 1
+            for c, value in enumerate(self._shared_base.detach().cpu().numpy()):
+                p.material_base[c] = 0.0 if self._is_dielectric and c==7 else float(value)
+        p.enable_s3_shared_micro = int(self.shared_micro_enabled)
+        p.shared_micro_channel_mask = int(self.shared_micro_mask)
+        for i in range(64):
+            p.shared_micro_latent[i] = int(self.shared_micro_latent[i])
+        ew, ee, en, es, cnw, cne, csw, cse = getattr(self, f"_ids_{blk_idx}")
+        edge_ids = (ew, ee, en, es)
+        edge_values = []
+        for e in edge_ids:
+            kx, ky, phase, warp, amp = self.decoded_edge_params(e)
+            edge_values.append(torch.cat([torch.stack([kx,ky,phase,warp]), amp]))
+        edges = torch.stack(edge_values).cpu().numpy()
+        for slot,e in enumerate(edge_ids):
+            p.edge_seed[slot] = int(self.edge_seeds[e])
+            p.edge_log_cell[slot] = int(self.edge_log_cells[e])
+            p.edge_kx_turns[slot], p.edge_ky_turns[slot], p.edge_phase_turns[slot], p.edge_warp_turns[slot] = map(float,edges[slot,:4])
+            for a in range(6):
+                p.edge_amp[slot][a] = 0.0 if self._is_dielectric and a==4 else float(edges[slot,4+a])
+        corner_ids = (cnw,cne,csw,cse)
+        corner_values = []
+        for cid in corner_ids:
+            phase, warp, amp = self.decoded_corner_params(cid)
+            corner_values.append(torch.cat([torch.stack([phase,warp]),amp]))
+        corners = torch.stack(corner_values).cpu().numpy()
+        for slot,cid in enumerate(corner_ids):
+            d_idx,f_idx = self.corner_dir_freq[cid]
+            p.corner_seed[slot],p.corner_dir_idx[slot],p.corner_freq_idx[slot] = int(self.corner_seeds[cid]),int(d_idx),int(f_idx)
+            p.corner_phase_turns[slot],p.corner_warp_turns[slot] = map(float,corners[slot,:2])
+            for a in range(3):
+                p.corner_amp[slot][a] = 0.0 if self._is_dielectric and a==2 else float(corners[slot,2+a])
+        return p
+
     def _eval_edge_field(self, eid: int, gx: torch.Tensor, gy: torch.Tensor, pert: torch.Tensor) -> torch.Tensor:
         kx, ky, ph, warp, amps = self.decoded_edge_params(eid)
         turns = kx * gx + ky * gy + ph + warp * pert
@@ -1321,7 +1518,36 @@ class _CanonicalHaloSharedParams(nn.Module):
         f_top_c = torch.where(self.use_east, f_cne, f_cnw)
         f_bot_c = torch.where(self.use_east, f_cse, f_csw)
         f_c = torch.where(self.use_south, f_bot_c, f_top_c)
-        return self.w00 * interior_ac + self.w10 * f_ev + self.w01 * f_eh + self.w11 * f_c
+        if not self.shared_micro_enabled:
+            return self.w00 * interior_ac + self.w10 * f_ev + self.w01 * f_eh + self.w11 * f_c
+        wb = 1.0 - self.w00
+        safe_wb = torch.where(wb > 0.0, wb, torch.ones_like(wb))
+        base = self._shared_base[None, None, :]
+        border = base + (self.w10 * f_ev + self.w01 * f_eh + self.w11 * f_c) / safe_wb
+        detail = getattr(self, f"_shared_detail_{blk_idx}")
+        rgb = _add_linear_rgb_detail_torch(border[..., :3], detail[..., :3])
+        nx = torch.clamp(border[..., 3] * 2.0 - 1.0, -0.97, 0.97)
+        ny = torch.clamp(border[..., 4] * 2.0 - 1.0, -0.97, 0.97)
+        nz = torch.sqrt(torch.clamp(1.0 - nx*nx - ny*ny, min=0.0324))
+        sx = _add_prior_to_height_slope_torch(nx, nz, detail[..., 3], torch.zeros_like(nx))
+        sy = _add_prior_to_height_slope_torch(ny, nz, detail[..., 4], torch.zeros_like(ny))
+        inv_n = torch.rsqrt(1.0 + sx*sx + sy*sy)
+        nnx = torch.clamp(-sx*inv_n, -0.98, 0.98)*0.5 + 0.5
+        nny = torch.clamp(-sy*inv_n, -0.98, 0.98)*0.5 + 0.5
+        scalars = border[..., 5:] + detail[..., 5:]
+        if self._is_dielectric:
+            scalars = torch.cat([scalars[..., :2], torch.zeros_like(scalars[..., 2:3]), scalars[..., 3:]], dim=-1)
+        border = torch.cat([rgb, nnx[..., None], nny[..., None], scalars], dim=-1)
+        soft_shared = wb*(border - base)
+        # Use the exact same native S3 kernel for forward when its nonlinear
+        # sRGB cancellation is sensitive to float rounding. Torch provides
+        # the analytic backward; it cannot alter the native forward values.
+        # The cached underlying grid is itself entirely native prior output.
+        with torch.no_grad():
+            p = self.export_cpp_halo(blk_idx)
+            hard_np = eval_macroblock_b_shared_s3_f32_grid(p, self._shared_native_prior_grids[blk_idx])
+            hard_shared = torch.as_tensor(hard_np, dtype=torch.float32, device=interior_ac.device)
+        return self.w00*interior_ac + (hard_shared + (soft_shared-soft_shared.detach()))
 
 
 class _SingleMacroblockSynthesizer(nn.Module):
@@ -1387,6 +1613,7 @@ class _SingleMacroblockSynthesizer(nn.Module):
             act,
             max_bytes=cfg.s0_max_bytes,
             dielectric_floor=cfg.dielectric_floor_u8 / 255.0,
+            native_candidate_selection=cfg.enable_s0_native_search,
         )
         self.s0_stream = s0_stream
         self.s0_info = s0_info
@@ -1733,7 +1960,10 @@ class _SingleMacroblockSynthesizer(nn.Module):
         z_lat = _softsign_torch(self.s2_latent_raw)
         if self.is_dielectric:
             z_lat = torch.cat([z_lat[:61], z_lat.new_zeros(1), z_lat[62:]], dim=0)
-        acc = acc + self.micro_prior_sheet(z_lat)
+        micro_detail = self.micro_prior_sheet(z_lat)
+        # First five channels are linear RGB and +Nxy/Nz, not code values.
+        # Defer to physical composition; scalar AO/Rough/Metal/Aux remain linear.
+        acc = acc + torch.cat([torch.zeros_like(micro_detail[..., :5]), micro_detail[..., 5:]], dim=-1)
 
         # 6. S2b: 16 stateless global FastNoiseLite bands + 8x9 mixer
         d_soft = (d / (3.0 + torch.abs(d))).unsqueeze(-1)
@@ -1771,8 +2001,9 @@ class _SingleMacroblockSynthesizer(nn.Module):
         nx_cur = torch.clamp(base_full[..., 3] * 2.0 - 1.0, -0.97, 0.97)
         ny_cur = torch.clamp(base_full[..., 4] * 2.0 - 1.0, -0.97, 0.97)
         nz_cur = torch.sqrt(torch.clamp(1.0 - nx_cur * nx_cur - ny_cur * ny_cur, min=0.0324))
-        sx_new = (-nx_cur / nz_cur) + mu_x
-        sy_new = (-ny_cur / nz_cur) + mu_y
+        rgb_new = _add_linear_rgb_detail_torch(base_full[..., :3], micro_detail[..., :3])
+        sx_new = _add_prior_to_height_slope_torch(nx_cur, nz_cur, micro_detail[..., 3], mu_x)
+        sy_new = _add_prior_to_height_slope_torch(ny_cur, nz_cur, micro_detail[..., 4], mu_y)
         inv_nlen = torch.rsqrt(1.0 + sx_new * sx_new + sy_new * sy_new)
         nx_new = torch.clamp(-sx_new * inv_nlen, -0.98, 0.98) * 0.5 + 0.5
         ny_new = torch.clamp(-sy_new * inv_nlen, -0.98, 0.98) * 0.5 + 0.5
@@ -1783,7 +2014,7 @@ class _SingleMacroblockSynthesizer(nn.Module):
         r_eff = torch.sqrt(torch.sqrt(r4_eff))
 
         out_full = torch.cat(
-            [base_full[..., 0:3], nx_new[..., None], ny_new[..., None], base_full[..., 5:6], r_eff[..., None], base_full[..., 7:9]],
+            [rgb_new, nx_new[..., None], ny_new[..., None], base_full[..., 5:6], r_eff[..., None], base_full[..., 7:9]],
             dim=-1,
         )
         return out_full - material_base_t[None, None, :]
@@ -1798,6 +2029,10 @@ class _SingleMacroblockSynthesizer(nn.Module):
         p.rough_bin = int(self.rough_bin)
         p.is_dielectric = 1 if self.is_dielectric else 0
         p.enable_s3_halo = 1 if self.cfg.enable_s3_canonical_halo else 0
+        p.enable_s3_shared_micro = int(halo_s3.shared_micro_enabled)
+        p.shared_micro_channel_mask = int(halo_s3.shared_micro_mask)
+        for i in range(64):
+            p.shared_micro_latent[i] = int(halo_s3.shared_micro_latent[i])
 
         mb = material_base_t.detach().cpu().numpy()
         dc = self.header_dc.detach().cpu().numpy()
@@ -1885,32 +2120,7 @@ class _SingleMacroblockSynthesizer(nn.Module):
             p.mom_eyy[m] = float(eyy[m])
             p.mom_k_rough[m] = float(k_r[m])
 
-        ew_id, ee_id, en_id, es_id, cnw_id, cne_id, csw_id, cse_id = getattr(halo_s3, f"_ids_{self.blk_idx}")
-        for slot, eid in enumerate((ew_id, ee_id, en_id, es_id)):
-            kx_e, ky_e, ph_e, wp_e, amp_e = halo_s3.decoded_edge_params(eid)
-            p.edge_seed[slot] = int(halo_s3.edge_seeds[eid])
-            p.edge_log_cell[slot] = int(halo_s3.edge_log_cells[eid])
-            p.edge_kx_turns[slot] = float(kx_e.item())
-            p.edge_ky_turns[slot] = float(ky_e.item())
-            p.edge_phase_turns[slot] = float(ph_e.item())
-            p.edge_warp_turns[slot] = float(wp_e.item())
-            amp_np = amp_e.detach().cpu().numpy()
-            for a in range(6):
-                p.edge_amp[slot][a] = 0.0 if (self.is_dielectric and a == 4) else float(amp_np[a])
-
-        for slot, cid in enumerate((cnw_id, cne_id, csw_id, cse_id)):
-            d_idx, f_idx = halo_s3.corner_dir_freq[cid]
-            ph_c, wp_c, amp_c = halo_s3.decoded_corner_params(cid)
-            p.corner_seed[slot] = int(halo_s3.corner_seeds[cid])
-            p.corner_dir_idx[slot] = int(d_idx)
-            p.corner_freq_idx[slot] = int(f_idx)
-            p.corner_phase_turns[slot] = float(ph_c.item())
-            p.corner_warp_turns[slot] = float(wp_c.item())
-            amp_c_np = amp_c.detach().cpu().numpy()
-            for a in range(3):
-                p.corner_amp[slot][a] = 0.0 if (self.is_dielectric and a == 2) else float(amp_c_np[a])
-
-        return p
+        return halo_s3.export_cpp_halo(self.blk_idx,p)
 
     def quota_ledger(self) -> Dict[str, Any]:
         header_b = 8 + 56
@@ -1928,6 +2138,10 @@ class _SingleMacroblockSynthesizer(nn.Module):
             "s1_slot_bytes": s1_b,
             "s2_slot_bytes": s2_b,
             "s3_slot_bytes": s3_b,
+            "s3_shared_micro_bytes": 64 if self.cfg.enable_s3_shared_micro else 0,
+            "s3_shared_micro_latent_bytes": 62 if self.cfg.enable_s3_shared_micro else 0,
+            "s3_shared_micro_mask_bytes": 2 if self.cfg.enable_s3_shared_micro else 0,
+            "s3_entropy_reserve_bytes": 0 if self.cfg.enable_s3_shared_micro else 64,
             "total_nominal_bytes": total_b,
             "within_2048_budget": total_b <= 2048,
         }
@@ -1981,11 +2195,14 @@ class Gate2Window512Model(nn.Module):
                 for i in range(4)
             ]
         )
+        if cfg.enable_s3_shared_micro and not cfg.enable_s3_canonical_halo:
+            raise ValueError("Shared S3 micro-field requires canonical Halo")
         self.halo_s3 = _CanonicalHaloSharedParams(
             w_f32,
             mat_base,
             is_dielectric=self.is_pure_dielectric,
             device=device,
+            shared_micro=(window_512_u8, act, prior_v2) if cfg.enable_s3_shared_micro else None,
         )
 
     def forward_sheets_288(self) -> List[torch.Tensor]:
@@ -2010,16 +2227,25 @@ class Gate2Window512Model(nn.Module):
         torch_sheets = self.forward_sheets_288()
         cpp_sheets: List[np.ndarray] = []
         max_diff = 0.0
+        worst = None
+        worst_prior = None
         for i, blk in enumerate(self.blocks):
             c_param = blk.export_cpp_param(self.material_base, self.halo_s3)
             c_grid = eval_macroblock_b_f32_grid(c_param, blk.s0_stream, self.prior_v2)
             t_grid = torch_sheets[i].detach().cpu().numpy()
-            diff = float(np.max(np.abs(t_grid - c_grid)))
+            abs_error = np.abs(t_grid - c_grid)
+            diff = float(np.max(abs_error))
+            if diff > max_diff:
+                y, x, c = np.unravel_index(np.argmax(abs_error), abs_error.shape)
+                worst = (i, int(y)-16, int(x)-16, int(c), float(t_grid[y,x,c]),
+                         float(c_grid[y,x,c]), int(np.count_nonzero(abs_error > self.cfg.cpp_parity_tol)))
+                worst_prior = (int(c_param.seed), int(c_param.rough_bin), list(blk.origin),
+                               np.asarray(list(c_param.s2_latent), dtype="<f4").tobytes().hex())
             max_diff = max(max_diff, diff)
             cpp_sheets.append(c_grid)
         if max_diff > self.cfg.cpp_parity_tol:
             raise AssertionError(
-                f"PyTorch vs C++20 golden forward synthesis parity exceeded {self.cfg.cpp_parity_tol}: max_diff={max_diff:.9g}"
+                f"PyTorch vs C++20 golden forward synthesis parity exceeded {self.cfg.cpp_parity_tol}: max_diff={max_diff:.9g}; worst (block, y, x, channel, torch, cpp, failed_values)={worst}; prior replay (seed, rough_bin, origin, latent_f32_hex)={worst_prior}"
             )
         return cpp_sheets, max_diff
 
@@ -2408,7 +2634,7 @@ def fit_window512_gate2_group_b(
     with torch.no_grad():
         _, post_lbfgs_parts = loss_fn(_pages16_torch_to_512(_sheets288_torch_to_pages16(seed_model.forward_sheets_288())))
     shared_trace.append({"phase": "lbfgs_strong_wolfe", "lbfgs_evals": lbfgs_evals, **post_lbfgs_parts})
-    post_lbfgs_cpp_diff = init_cpp_parity_diff
+    _, post_lbfgs_cpp_diff = seed_model.eval_golden_cpp_sheets_and_verify_parity()
     shared_elapsed = time.perf_counter() - t_shared0
     shared_params_cpu = {n: p.detach().cpu().clone() for n, p in seed_model.named_parameters()}
     del opt_warm, anchor_params, best_lbfgs_state
@@ -2578,6 +2804,12 @@ def fit_window512_gate2_group_b(
         }
 
     is_pure_diel = seed_model.is_pure_dielectric
+    shared_micro_info = {
+        "enabled": cfg.enable_s3_shared_micro,
+        "latent_i8_hex": seed_model.halo_s3.shared_micro_latent.tobytes().hex() if cfg.enable_s3_shared_micro else None,
+        "channel_mask": seed_model.halo_s3.shared_micro_mask if cfg.enable_s3_shared_micro else None,
+        "valid_trees": seed_model.halo_s3.shared_micro_tree_count if cfg.enable_s3_shared_micro else None,
+    }
     b_open = _run_stage3_branch(closed_loop_bc=False)
     b_postbc = _run_stage3_branch(closed_loop_bc=True)
     del seed_model, loss_fn, bc_surrogate, shared_params_cpu
@@ -2589,6 +2821,7 @@ def fit_window512_gate2_group_b(
         "device": str(device),
         "is_pure_dielectric": is_pure_diel,
         "quota_ledgers": quota_ledgers,
+        "shared_micro": shared_micro_info,
         "B_open": b_open,
         "B_postbc": b_postbc,
     }

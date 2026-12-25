@@ -319,7 +319,7 @@ bool check_gate1c_phasor_and_s3() {
     write_u64_le(rec.data(), geom);
     rec[8] = 127;   // BaseColor
     rec[9] = 64;    // Normal
-    rec[10] = -32;  // AO
+    rec[10] = static_cast<uint8_t>(-32);  // AO: preserve signed -32 on wire
     rec[11] = 48;   // Roughness
     rec[12] = 0;    // Metallic = 0 (dielectric zero leak)
     rec[13] = 25;   // Aux

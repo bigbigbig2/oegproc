@@ -94,6 +94,11 @@ OEGPROC_MATERIAL_API int32_t oegproc_eval_micro_prior_v2(
     float out_channels[OEGPROC_MATERIAL_CHANNELS]
 );
 
+/* Offline exact hard-selection tables from the same native CDF and GSM modulation. */
+OEGPROC_MATERIAL_API int32_t oegproc_micro_prior_v2_hard_tables_f32(
+    const uint8_t* bundle, int32_t bundle_bytes, const float latent_f32[64],
+    int32_t rough_bin, float out_cdf[32], float out_w0[32*3]);
+
 OEGPROC_MATERIAL_API int32_t oegproc_eval_micro_prior_v2_f32(
     const uint8_t* bundle,
     int32_t bundle_bytes,
@@ -345,8 +350,22 @@ typedef struct oegproc_macroblock_b_param_f32 {
     float corner_phase_turns[4];
     float corner_warp_turns[4];
     float corner_amp[4][3];
+
+    /* Optional, budgeted canonical S3 micro-field. 62 B latent (indices 61/62 fixed zero) + 2 B
+       enable/mask word from the existing 64 B S3 entropy reserve. */
+    int32_t enable_s3_shared_micro;
+    uint32_t shared_micro_channel_mask;
+    int8_t shared_micro_latent[OEGPROC_MICRO_PRIOR_V2_LATENT_BYTES];
 } oegproc_macroblock_b_param_f32;
 
+/* Group B semantic revisions: v2 S2 units, v3 optional shared S3, v4 common exact native S3 forward. */
+OEGPROC_MATERIAL_API uint32_t oegproc_macroblock_b_units_version(void);
+/* Offline exact-forward bridge: prior_detail is an actual native v2 prior grid.
+ * Full client Group B never reads this external grid; it generates detail locally. */
+OEGPROC_MATERIAL_API int32_t oegproc_eval_macroblock_b_shared_s3_f32_grid(
+    const oegproc_macroblock_b_param_f32* param, const float* prior_detail,
+    int32_t local_x0, int32_t local_y0, int32_t width, int32_t height, float* out_shared_ac
+);
 OEGPROC_MATERIAL_API int32_t oegproc_eval_macroblock_b_f32_grid(
     const oegproc_macroblock_b_param_f32* param,
     const uint8_t* s0_stream,

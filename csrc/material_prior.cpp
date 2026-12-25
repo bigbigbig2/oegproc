@@ -74,6 +74,23 @@ float modulate_w0(float w0_base, float z_s) {
     return num / (num + (1.0f - w));
 }
 
+// Authoritative CDF of native hard archetype sampling. Keep the exact
+// float32 sequence; offline callers may request the same small table.
+// The full client still computes it from the encoded latent and prior.
+int32_t micro_prior_v2_cdf(const uint8_t* payload, const float z[64], int32_t rough_bin, float cdf[kV2Archetypes]) {
+    float w_sum = 0.0f;
+    for (int k = 0; k < kV2Archetypes; ++k) {
+        const float pi_k = payload_f32(payload, kV2PriorWeightsOffset + rough_bin * kV2Archetypes + k);
+        if (!(pi_k > 0.0f)) return -2;
+        w_sum += pi_k * poly_exp4(4.0f * z[k]);
+        cdf[k] = w_sum;
+    }
+    if (!(w_sum > 0.0f) || !std::isfinite(w_sum)) return -2;
+    const float inv_w_sum = 1.0f / w_sum;
+    for (int k = 0; k < kV2Archetypes; ++k) cdf[k] *= inv_w_sum;
+    return 0;
+}
+
 uint32_t mix_u32(uint32_t x) {
     x ^= x >> 16;
     x *= 0x7feb352du;
@@ -204,6 +221,31 @@ extern "C" int32_t oegproc_validate_micro_prior_v2(
     return 0;
 }
 
+// Offline exact hard-selection thresholds; no texture pixels are returned.
+// This uses the same CDF and GSM modulation functions as the actual prior.
+extern "C" int32_t oegproc_micro_prior_v2_hard_tables_f32(
+    const uint8_t* bundle, int32_t bundle_bytes,
+    const float latent_f32[64], int32_t rough_bin,
+    float out_cdf[32], float out_w0[32*3]) {
+    if (!latent_f32 || !out_cdf || !out_w0 || (rough_bin != 0 && rough_bin != 1)) return -1;
+    if (!valid_v2_header(bundle, bundle_bytes)) return -2;
+    const uint8_t* payload = bundle + kHeaderBytes;
+    float z[64]{};
+    for (int i = 0; i < 64; ++i) {
+        if (!std::isfinite(latent_f32[i])) return -1;
+        z[i] = std::clamp(latent_f32[i], -1.0f, 1.0f);
+    }
+    const int32_t status = micro_prior_v2_cdf(payload, z, rough_bin, out_cdf);
+    if (status != 0) return status;
+    for (int k = 0; k < kV2Archetypes; ++k) for (int scale = 0; scale < kV2Scales; ++scale) {
+        const int gbase = kV2GsmOffset + (k*kV2Scales + scale)*4;
+        const float w0 = payload_f32(payload, gbase);
+        if (!(w0 > 0.0f && w0 < 1.0f)) return -2;
+        out_w0[k*kV2Scales + scale] = modulate_w0(w0,z[58+scale]);
+    }
+    return 0;
+}
+
 extern "C" int32_t oegproc_eval_micro_prior_v2_f32(
     const uint8_t* bundle,
     int32_t bundle_bytes,
@@ -243,22 +285,8 @@ extern "C" int32_t oegproc_eval_micro_prior_v2_f32(
     }
 
     float cdf[kV2Archetypes]{};
-    float w_sum = 0.0f;
-    for (int k = 0; k < kV2Archetypes; ++k) {
-        const float pi_k = payload_f32(payload, kV2PriorWeightsOffset + rough_bin * kV2Archetypes + k);
-        if (!(pi_k > 0.0f)) {
-            return -2;
-        }
-        w_sum += pi_k * poly_exp4(4.0f * z[k]);
-        cdf[k] = w_sum;
-    }
-    if (!(w_sum > 0.0f) || !std::isfinite(w_sum)) {
-        return -2;
-    }
-    const float inv_w_sum = 1.0f / w_sum;
-    for (int k = 0; k < kV2Archetypes; ++k) {
-        cdf[k] *= inv_w_sum;
-    }
+    const int32_t cdf_status = micro_prior_v2_cdf(payload, z, rough_bin, cdf);
+    if (cdf_status != 0) return cdf_status;
 
     const float rb_skew = poly_exp4(0.35f * z[63]);
     const float inv_rb_skew = 1.0f / rb_skew;

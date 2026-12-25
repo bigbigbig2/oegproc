@@ -22,6 +22,7 @@ import random
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -93,6 +94,11 @@ def _is_pid_alive(pid: int) -> bool:
             return True
 
 
+# A fitting thread may invoke the sealed WebGPU probe while holding the same
+# mutex. Only that thread and its verified on-disk ownership may nest it.
+_GPU_LOCK_LOCAL = threading.local()
+
+
 @contextmanager
 def gpu_lock(
     holder: str = "oegproc-v4-webgpu-bc",
@@ -105,6 +111,17 @@ def gpu_lock(
     target = paths.GPU_LOCK_PATH if lock_path is None else Path(lock_path)
     target.parent.mkdir(parents=True, exist_ok=True)
     my_pid = os.getpid()
+    key = str(target.resolve())
+    owned = getattr(_GPU_LOCK_LOCAL, "owned", None)
+    if owned is None:
+        owned = {}
+        _GPU_LOCK_LOCAL.owned = owned
+    if key in owned:
+        current = json.loads(target.read_text("utf-8"))
+        if current.get("nonce") != owned[key] or int(current.get("pid", -1)) != my_pid:
+            raise RuntimeError("GPU mutex ownership changed during nested call")
+        yield target
+        return
     nonce = f"{my_pid}-{time.time_ns()}-{random.randint(0, 999999)}"
     payload = json.dumps(
         {
@@ -151,9 +168,11 @@ def gpu_lock(
                 raise TimeoutError(f"Timed out waiting {timeout_sec:.1f}s for GPU mutex {target}")
             time.sleep(poll_interval_sec * (0.75 + 0.5 * random.random()))
 
+    owned[key] = nonce
     try:
         yield target
     finally:
+        owned.pop(key, None)
         try:
             if target.is_file():
                 cur = json.loads(target.read_text("utf-8"))
