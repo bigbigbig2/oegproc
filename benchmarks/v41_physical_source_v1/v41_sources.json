@@ -1,0 +1,865 @@
+{
+  "kind": "verified public official source mapping",
+  "source_download_plan_sha256": "02387add40019fb1eb2f2a3b29d820fdde8b71d0de6f37a7b299d2522665d965",
+  "source_download_ledger_sha256": "6628e143b5b6b82e12a17b3e9ec77ad2d5738c2a14e93c5c7f58d37c39097d7e",
+  "source_assets": {
+    "denim_fabric": {
+      "native": "2k",
+      "model": false,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "Diffuse.jpg": "denim_fabric/legacy/Diffuse.jpg",
+        "nor_gl.jpg": "denim_fabric/legacy/nor_gl.jpg",
+        "arm.png": "denim_fabric/legacy/arm.png"
+      },
+      "lossless_by_legacy": {
+        "Diffuse.jpg": {
+          "component": "Diffuse",
+          "task": "denim_fabric/lossless/Diffuse/denim_fabric_diff_2k.png",
+          "source_legacy_md5": "5d84c58b94a3094ea1edff88f4ed39d0",
+          "png_md5": "2d51a4b1d1ad6099ddef94cb64e9d70c"
+        },
+        "nor_gl.jpg": {
+          "component": "nor_gl",
+          "task": "denim_fabric/lossless/nor_gl/denim_fabric_nor_gl_2k.png",
+          "source_legacy_md5": "147f1a6f1eaa07d54b79377141ef7b33",
+          "png_md5": "a2d6a04f2c7cc9d0c5ba033534c638d0"
+        },
+        "arm.png": {
+          "component": "arm",
+          "task": "denim_fabric/legacy/arm.png",
+          "source_legacy_md5": "62e52f7b36812dfa0a3f353f82cde1fd",
+          "png_md5": "62e52f7b36812dfa0a3f353f82cde1fd"
+        }
+      },
+      "separate_metal": {}
+    },
+    "quatrefoil_jacquard_fabric": {
+      "native": "2k",
+      "model": false,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "Diffuse.jpg": "quatrefoil_jacquard_fabric/legacy/Diffuse.jpg",
+        "nor_gl.jpg": "quatrefoil_jacquard_fabric/legacy/nor_gl.jpg",
+        "arm.png": "quatrefoil_jacquard_fabric/legacy/arm.png"
+      },
+      "lossless_by_legacy": {
+        "Diffuse.jpg": {
+          "component": "Diffuse",
+          "task": "quatrefoil_jacquard_fabric/lossless/Diffuse/quatrefoil_jacquard_fabric_diff_2k.png",
+          "source_legacy_md5": "1e3d6ff60bdf57bf4f8b92e17a287d62",
+          "png_md5": "695c84dd3edabe4f8df1f9c957421ae0"
+        },
+        "nor_gl.jpg": {
+          "component": "nor_gl",
+          "task": "quatrefoil_jacquard_fabric/lossless/nor_gl/quatrefoil_jacquard_fabric_nor_gl_2k.png",
+          "source_legacy_md5": "bc767ffca7912a0701a984724b715776",
+          "png_md5": "31eb1da08cbeb895491083d3d99a435c"
+        },
+        "arm.png": {
+          "component": "arm",
+          "task": "quatrefoil_jacquard_fabric/legacy/arm.png",
+          "source_legacy_md5": "8f2eba97430a6ae6319dad1869361ce2",
+          "png_md5": "8f2eba97430a6ae6319dad1869361ce2"
+        }
+      },
+      "separate_metal": {
+        "arm": "quatrefoil_jacquard_fabric/separate/Metal/quatrefoil_jacquard_fabric_metal_2k.png"
+      }
+    },
+    "fine_grained_wood": {
+      "native": "2k",
+      "model": false,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "Diffuse.jpg": "fine_grained_wood/legacy/Diffuse.jpg",
+        "nor_gl.jpg": "fine_grained_wood/legacy/nor_gl.jpg",
+        "arm.png": "fine_grained_wood/legacy/arm.png"
+      },
+      "lossless_by_legacy": {
+        "Diffuse.jpg": {
+          "component": "Diffuse",
+          "task": "fine_grained_wood/lossless/Diffuse/fine_grained_wood_col_2k.png",
+          "source_legacy_md5": "cfbfbf2cc0e0633af9b959a0e6e17182",
+          "png_md5": "7762bdf53e42e7aa622140788bc5b291"
+        },
+        "nor_gl.jpg": {
+          "component": "nor_gl",
+          "task": "fine_grained_wood/lossless/nor_gl/fine_grained_wood_nor_gl_2k.png",
+          "source_legacy_md5": "24423b733087ca4cefe5833d131a1f62",
+          "png_md5": "c29616d3509274d1ba7c3fa7a111045f"
+        },
+        "arm.png": {
+          "component": "arm",
+          "task": "fine_grained_wood/legacy/arm.png",
+          "source_legacy_md5": "070170aff109c93d9442b908843a8f0e",
+          "png_md5": "070170aff109c93d9442b908843a8f0e"
+        }
+      },
+      "separate_metal": {}
+    },
+    "brown_leather": {
+      "native": "2k",
+      "model": false,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "Diffuse.jpg": "brown_leather/legacy/Diffuse.jpg",
+        "nor_gl.jpg": "brown_leather/legacy/nor_gl.jpg",
+        "arm.png": "brown_leather/legacy/arm.png"
+      },
+      "lossless_by_legacy": {
+        "Diffuse.jpg": {
+          "component": "Diffuse",
+          "task": "brown_leather/lossless/Diffuse/brown_leather_albedo_2k.png",
+          "source_legacy_md5": "1bd381c43817743a2affdd1ce2d193c7",
+          "png_md5": "73575f35a81a1243a4cd0b941e47a7cd"
+        },
+        "nor_gl.jpg": {
+          "component": "nor_gl",
+          "task": "brown_leather/lossless/nor_gl/brown_leather_nor_gl_2k.png",
+          "source_legacy_md5": "6e86bbaf5e995c4154b76a1e4b0f4f1c",
+          "png_md5": "79e5a78506947a412d2b739a4bec34b4"
+        },
+        "arm.png": {
+          "component": "arm",
+          "task": "brown_leather/legacy/arm.png",
+          "source_legacy_md5": "2889ad73bce0e089e58ee2183408f7d4",
+          "png_md5": "2889ad73bce0e089e58ee2183408f7d4"
+        }
+      },
+      "separate_metal": {}
+    },
+    "mud_cracked_dry_03": {
+      "native": "2k",
+      "model": false,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "Diffuse.jpg": "mud_cracked_dry_03/legacy/Diffuse.jpg",
+        "nor_gl.jpg": "mud_cracked_dry_03/legacy/nor_gl.jpg",
+        "arm.png": "mud_cracked_dry_03/legacy/arm.png"
+      },
+      "lossless_by_legacy": {
+        "Diffuse.jpg": {
+          "component": "Diffuse",
+          "task": "mud_cracked_dry_03/lossless/Diffuse/mud_cracked_dry_03_diff_2k.png",
+          "source_legacy_md5": "a9c41ff82bf62c58a91b6820d4439165",
+          "png_md5": "d9dcb43a04fd930202d49cea6432368f"
+        },
+        "nor_gl.jpg": {
+          "component": "nor_gl",
+          "task": "mud_cracked_dry_03/lossless/nor_gl/mud_cracked_dry_03_nor_gl_2k.png",
+          "source_legacy_md5": "55afe4da72279ddd605bbd185931e799",
+          "png_md5": "54f732a03a26f715104746f62eb75604"
+        },
+        "arm.png": {
+          "component": "arm",
+          "task": "mud_cracked_dry_03/legacy/arm.png",
+          "source_legacy_md5": "730d0545a9659d17ad8da1b012c25dcd",
+          "png_md5": "730d0545a9659d17ad8da1b012c25dcd"
+        }
+      },
+      "separate_metal": {}
+    },
+    "rock_pitted_mossy": {
+      "native": "2k",
+      "model": false,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "Diffuse.jpg": "rock_pitted_mossy/legacy/Diffuse.jpg",
+        "nor_gl.jpg": "rock_pitted_mossy/legacy/nor_gl.jpg",
+        "arm.png": "rock_pitted_mossy/legacy/arm.png"
+      },
+      "lossless_by_legacy": {
+        "Diffuse.jpg": {
+          "component": "Diffuse",
+          "task": "rock_pitted_mossy/lossless/Diffuse/rock_pitted_mossy_diff_2k.png",
+          "source_legacy_md5": "e05930fbfebb59176a238e3c1fa2186f",
+          "png_md5": "9420ca0973672563dd34c415fa5a595d"
+        },
+        "nor_gl.jpg": {
+          "component": "nor_gl",
+          "task": "rock_pitted_mossy/lossless/nor_gl/rock_pitted_mossy_nor_gl_2k.png",
+          "source_legacy_md5": "adbadd8113de993a8f7f55f7ae54acbe",
+          "png_md5": "9f07a4751204579373545c948b7b7d81"
+        },
+        "arm.png": {
+          "component": "arm",
+          "task": "rock_pitted_mossy/legacy/arm.png",
+          "source_legacy_md5": "6c9c8164d141bd55244e92b82d71a295",
+          "png_md5": "6c9c8164d141bd55244e92b82d71a295"
+        }
+      },
+      "separate_metal": {}
+    },
+    "rusty_painted_metal": {
+      "native": "2k",
+      "model": false,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "Diffuse.jpg": "rusty_painted_metal/legacy/Diffuse.jpg",
+        "nor_gl.jpg": "rusty_painted_metal/legacy/nor_gl.jpg",
+        "arm.png": "rusty_painted_metal/legacy/arm.png"
+      },
+      "lossless_by_legacy": {
+        "Diffuse.jpg": {
+          "component": "Diffuse",
+          "task": "rusty_painted_metal/lossless/Diffuse/rusty_painted_metal_diff_2k.png",
+          "source_legacy_md5": "dd4f975d539100c4d31fa91d41e1ea71",
+          "png_md5": "f0b2efbae36287fcef9526d45e809150"
+        },
+        "nor_gl.jpg": {
+          "component": "nor_gl",
+          "task": "rusty_painted_metal/lossless/nor_gl/rusty_painted_metal_nor_gl_2k.png",
+          "source_legacy_md5": "f9fe4bf3312f06b0eacd7c57470d6285",
+          "png_md5": "634f9d08d85e3d31d0e19f71fb0e57a9"
+        },
+        "arm.png": {
+          "component": "arm",
+          "task": "rusty_painted_metal/legacy/arm.png",
+          "source_legacy_md5": "c62fda6c0c59b85015587be7febc27da",
+          "png_md5": "c62fda6c0c59b85015587be7febc27da"
+        }
+      },
+      "separate_metal": {}
+    },
+    "WetFloorSign_01": {
+      "native": "2k",
+      "model": true,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "textures/WetFloorSign_01_nor_gl_2k.jpg": "WetFloorSign_01/legacy/textures/WetFloorSign_01_nor_gl_2k.jpg",
+        "textures/WetFloorSign_01_diff_2k.jpg": "WetFloorSign_01/legacy/textures/WetFloorSign_01_diff_2k.jpg",
+        "textures/WetFloorSign_01_arm_2k.jpg": "WetFloorSign_01/legacy/textures/WetFloorSign_01_arm_2k.jpg",
+        "WetFloorSign_01.bin": "WetFloorSign_01/legacy/WetFloorSign_01.bin",
+        "WetFloorSign_01_2k.gltf": "WetFloorSign_01/legacy/WetFloorSign_01_2k.gltf"
+      },
+      "lossless_by_legacy": {
+        "textures/WetFloorSign_01_nor_gl_2k.jpg": {
+          "component": "nor_gl",
+          "task": "WetFloorSign_01/lossless/nor_gl/WetFloorSign_01_nor_gl_2k.png",
+          "source_legacy_md5": "b38b4575c1e95e74a6a1fa9544ee57c0",
+          "png_md5": "ee00dba3ea45bc2a4b135c85c0b0c1df"
+        },
+        "textures/WetFloorSign_01_diff_2k.jpg": {
+          "component": "Diffuse",
+          "task": "WetFloorSign_01/lossless/Diffuse/WetFloorSign_01_diff_2k.png",
+          "source_legacy_md5": "cfe3f031a0ee80754338dfc41fd22912",
+          "png_md5": "546a50479dab94710265c11dd91ad5df"
+        },
+        "textures/WetFloorSign_01_arm_2k.jpg": {
+          "component": "arm",
+          "task": "WetFloorSign_01/lossless/arm/WetFloorSign_01_arm_2k.png",
+          "source_legacy_md5": "bf8c0ae45879a3d10c75b6473a55200a",
+          "png_md5": "caf15426ef39ef102c3734ac0efbc58a"
+        }
+      },
+      "separate_metal": {
+        "arm": "WetFloorSign_01/separate/Metal/WetFloorSign_01_metallic_2k.png"
+      }
+    },
+    "can_rusted": {
+      "native": "2k",
+      "model": true,
+      "qualification": "old manifest SHA-pinned all files",
+      "legacy": {
+        "textures/can_rusted_arm_2k.jpg": "can_rusted/legacy/textures/can_rusted_arm_2k.jpg",
+        "can_rusted.bin": "can_rusted/legacy/can_rusted.bin",
+        "textures/can_rusted_nor_gl_2k.jpg": "can_rusted/legacy/textures/can_rusted_nor_gl_2k.jpg",
+        "textures/can_rusted_diff_2k.jpg": "can_rusted/legacy/textures/can_rusted_diff_2k.jpg",
+        "can_rusted_2k.gltf": "can_rusted/legacy/can_rusted_2k.gltf"
+      },
+      "lossless_by_legacy": {
+        "textures/can_rusted_arm_2k.jpg": {
+          "component": "arm",
+          "task": "can_rusted/lossless/arm/can_rusted_arm_2k.png",
+          "source_legacy_md5": "74f2263e91179d60248356bebd140a89",
+          "png_md5": "1c6be204d5d1ecbcbe8768f66fd1b35e"
+        },
+        "textures/can_rusted_nor_gl_2k.jpg": {
+          "component": "nor_gl",
+          "task": "can_rusted/lossless/nor_gl/can_rusted_nor_gl_2k.png",
+          "source_legacy_md5": "f1ab53fb847987b78168963e5824c39b",
+          "png_md5": "2b8929411cf5c1d47b44641743814eee"
+        },
+        "textures/can_rusted_diff_2k.jpg": {
+          "component": "Diffuse",
+          "task": "can_rusted/lossless/Diffuse/can_rusted_diff_2k.png",
+          "source_legacy_md5": "2b865a93cb8690f61b5d2fc4c5288192",
+          "png_md5": "ca5ccff2484f7e6a02a0a3635b17b43d"
+        }
+      },
+      "separate_metal": {
+        "arm": "can_rusted/separate/Metal/can_rusted_metal_2k.png"
+      }
+    },
+    "old_drill_press": {
+      "native": "4k",
+      "model": true,
+      "qualification": "current official API verified; old original whole-file manifest missing; require full old-crop identity",
+      "legacy": {
+        "textures/old_drill_press_nor_gl_4k.jpg": "old_drill_press/legacy/textures/old_drill_press_nor_gl_4k.jpg",
+        "textures/old_drill_press_diff_4k.jpg": "old_drill_press/legacy/textures/old_drill_press_diff_4k.jpg",
+        "textures/old_drill_press_arm_4k.jpg": "old_drill_press/legacy/textures/old_drill_press_arm_4k.jpg",
+        "old_drill_press.bin": "old_drill_press/legacy/old_drill_press.bin",
+        "old_drill_press_4k.gltf": "old_drill_press/legacy/old_drill_press_4k.gltf"
+      },
+      "lossless_by_legacy": {
+        "textures/old_drill_press_nor_gl_4k.jpg": {
+          "component": "nor_gl",
+          "task": "old_drill_press/lossless/nor_gl/old_drill_press_nor_gl_4k.png",
+          "source_legacy_md5": "6fdefe1fac45ea2a1437322b4b0462db",
+          "png_md5": "13b8321afb660e65cbaaea3cefe99234"
+        },
+        "textures/old_drill_press_diff_4k.jpg": {
+          "component": "Diffuse",
+          "task": "old_drill_press/lossless/Diffuse/old_drill_press_diff_4k.png",
+          "source_legacy_md5": "f50a0410d63f120a1f7a5e96058f316b",
+          "png_md5": "1cfa497283872149001a1078530a1202"
+        },
+        "textures/old_drill_press_arm_4k.jpg": {
+          "component": "arm",
+          "task": "old_drill_press/lossless/arm/old_drill_press_arm_4k.png",
+          "source_legacy_md5": "33d1fadeb9be108449a1b468f95f7943",
+          "png_md5": "e970924cb613bd3f91f5b20765d65884"
+        }
+      },
+      "separate_metal": {
+        "arm": "old_drill_press/separate/Metal/old_drill_press_metal_4k.png"
+      }
+    },
+    "retro_multimeter": {
+      "native": "4k",
+      "model": true,
+      "qualification": "current official API verified; old original whole-file manifest missing; require full old-crop identity",
+      "legacy": {
+        "textures/retro_multimeter_nor_gl_4k.jpg": "retro_multimeter/legacy/textures/retro_multimeter_nor_gl_4k.jpg",
+        "textures/retro_multimeter_diff_4k.jpg": "retro_multimeter/legacy/textures/retro_multimeter_diff_4k.jpg",
+        "textures/retro_multimeter_arm_4k.jpg": "retro_multimeter/legacy/textures/retro_multimeter_arm_4k.jpg",
+        "retro_multimeter.bin": "retro_multimeter/legacy/retro_multimeter.bin",
+        "retro_multimeter_4k.gltf": "retro_multimeter/legacy/retro_multimeter_4k.gltf"
+      },
+      "lossless_by_legacy": {
+        "textures/retro_multimeter_nor_gl_4k.jpg": {
+          "component": "nor_gl",
+          "task": "retro_multimeter/lossless/nor_gl/retro_multimeter_nor_gl_4k.png",
+          "source_legacy_md5": "a7e5024d020dce73a00c7710dcf89454",
+          "png_md5": "08c8f796d251b591f07ebcecd58146fe"
+        },
+        "textures/retro_multimeter_diff_4k.jpg": {
+          "component": "Diffuse",
+          "task": "retro_multimeter/lossless/Diffuse/retro_multimeter_diff_4k.png",
+          "source_legacy_md5": "91def70ed13be230336e9345d12c0599",
+          "png_md5": "e5d29db71419bd294c4dfdf90ff01bca"
+        },
+        "textures/retro_multimeter_arm_4k.jpg": {
+          "component": "arm",
+          "task": "retro_multimeter/lossless/arm/retro_multimeter_arm_4k.png",
+          "source_legacy_md5": "50fce45cfc9e79bf3d70ba1b7fd75271",
+          "png_md5": "a9e530e5b94b505f92877f3b0ed602ae"
+        }
+      },
+      "separate_metal": {
+        "arm": "retro_multimeter/separate/Metal/retro_multimeter_metal_4k.png"
+      }
+    },
+    "vintage_radio_transceiver": {
+      "native": "4k",
+      "model": true,
+      "qualification": "current official API verified; old original whole-file manifest missing; require full old-crop identity",
+      "legacy": {
+        "textures/vintage_radio_transceiver_nor_gl_4k.jpg": "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_nor_gl_4k.jpg",
+        "textures/vintage_radio_transceiver_diff_4k.jpg": "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_diff_4k.jpg",
+        "textures/vintage_radio_transceiver_arm_4k.jpg": "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_arm_4k.jpg",
+        "textures/vintage_radio_transceiver_accessories_nor_gl_4k.jpg": "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_accessories_nor_gl_4k.jpg",
+        "textures/vintage_radio_transceiver_accessories_diff_4k.jpg": "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_accessories_diff_4k.jpg",
+        "textures/vintage_radio_transceiver_accessories_arm_4k.jpg": "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_accessories_arm_4k.jpg",
+        "vintage_radio_transceiver.bin": "vintage_radio_transceiver/legacy/vintage_radio_transceiver.bin",
+        "vintage_radio_transceiver_4k.gltf": "vintage_radio_transceiver/legacy/vintage_radio_transceiver_4k.gltf"
+      },
+      "lossless_by_legacy": {
+        "textures/vintage_radio_transceiver_nor_gl_4k.jpg": {
+          "component": "nor_gl",
+          "task": "vintage_radio_transceiver/lossless/nor_gl/vintage_radio_transceiver_nor_gl_4k.png",
+          "source_legacy_md5": "22e2f09c5c3848375b1c584f7c186f8a",
+          "png_md5": "f4384b1e1422f8a02b62bc743d1aee4e"
+        },
+        "textures/vintage_radio_transceiver_diff_4k.jpg": {
+          "component": "Diffuse",
+          "task": "vintage_radio_transceiver/lossless/Diffuse/vintage_radio_transceiver_diff_4k.png",
+          "source_legacy_md5": "344f3b0a8ce3fd3ea49ef90aeed2cc8e",
+          "png_md5": "8bfeea86ecd130174f567763ef561da0"
+        },
+        "textures/vintage_radio_transceiver_arm_4k.jpg": {
+          "component": "arm",
+          "task": "vintage_radio_transceiver/lossless/arm/vintage_radio_transceiver_arm_4k.png",
+          "source_legacy_md5": "d296a0e5de88a432070d9f7a4b02f617",
+          "png_md5": "b9abddce355b0d98f8cf9265b6c9d157"
+        },
+        "textures/vintage_radio_transceiver_accessories_nor_gl_4k.jpg": {
+          "component": "accessories_nor_gl",
+          "task": "vintage_radio_transceiver/lossless/accessories_nor_gl/vintage_radio_transceiver_accessories_nor_gl_4k.png",
+          "source_legacy_md5": "2e77d296bff75a5381f23d6d1f13f016",
+          "png_md5": "8b362af436cec093e6ef42800b111e82"
+        },
+        "textures/vintage_radio_transceiver_accessories_diff_4k.jpg": {
+          "component": "accessories_diff",
+          "task": "vintage_radio_transceiver/lossless/accessories_diff/vintage_radio_transceiver_accessories_diff_4k.png",
+          "source_legacy_md5": "c37ca1e8a035ee9e97b2ea460088d474",
+          "png_md5": "65d72a3babc36bf69dc732c202c5eb18"
+        },
+        "textures/vintage_radio_transceiver_accessories_arm_4k.jpg": {
+          "component": "accessories_arm",
+          "task": "vintage_radio_transceiver/lossless/accessories_arm/vintage_radio_transceiver_accessories_arm_4k.png",
+          "source_legacy_md5": "13dbc367a7e029031f2e12254a01cec3",
+          "png_md5": "bf0933800824f5c20fbe488031bf2531"
+        }
+      },
+      "separate_metal": {
+        "arm": "vintage_radio_transceiver/separate/Metal/vintage_radio_transceiver_metal_4k.png",
+        "accessories_arm": "vintage_radio_transceiver/separate/accessories_metal/vintage_radio_transceiver_accessories_metal_4k.png"
+      }
+    }
+  },
+  "files": {
+    "denim_fabric/legacy/Diffuse.jpg": {
+      "status": "verified",
+      "sha256": "164fdc3adbae7eab65171b05fb43aac5e3945615cb905b37b48049b2630c56d2",
+      "bytes": 3980719
+    },
+    "denim_fabric/lossless/Diffuse/denim_fabric_diff_2k.png": {
+      "status": "verified",
+      "sha256": "463ef83890dc3b6f2a9fa41cb0a1b63d3cf18e3909333f94f80816e59fe660e5",
+      "bytes": 11391647
+    },
+    "denim_fabric/legacy/nor_gl.jpg": {
+      "status": "verified",
+      "sha256": "832028890fa552e6ee758d8c63f09fccf5de01d83032affac404ddd3fa214d20",
+      "bytes": 2110796
+    },
+    "denim_fabric/lossless/nor_gl/denim_fabric_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "9b4fc458a4da376b635b6194247ed3aa7d58fcd21a8c534e9fa6c9bb9189ad48",
+      "bytes": 6282901
+    },
+    "denim_fabric/legacy/arm.png": {
+      "status": "verified",
+      "sha256": "4082b4257c219764c6f1f04cff415fe17975ba1e0514c08099d233929d231233",
+      "bytes": 13765019
+    },
+    "quatrefoil_jacquard_fabric/legacy/Diffuse.jpg": {
+      "status": "verified",
+      "sha256": "7ecc9e2c7f0e8640d229fefc7f97f0cb5615a73687c258d42072facc31f743cd",
+      "bytes": 2631567
+    },
+    "quatrefoil_jacquard_fabric/lossless/Diffuse/quatrefoil_jacquard_fabric_diff_2k.png": {
+      "status": "verified",
+      "sha256": "9bc3df32cfdc7b00994dd05850aed40dbfaf48d0610b9127febc8bd2668eda86",
+      "bytes": 20406272
+    },
+    "quatrefoil_jacquard_fabric/legacy/nor_gl.jpg": {
+      "status": "verified",
+      "sha256": "56526e6c911b17e572a41aae99b0b09f8f67ac3be75b693435a529e2c4dddb5a",
+      "bytes": 3928243
+    },
+    "quatrefoil_jacquard_fabric/lossless/nor_gl/quatrefoil_jacquard_fabric_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "06a96949236e2a301c69740e0a5b5255ddad466717f0f8cf22d0b3e22a745610",
+      "bytes": 23117886
+    },
+    "quatrefoil_jacquard_fabric/legacy/arm.png": {
+      "status": "verified",
+      "sha256": "66f6d5c5b746317039df566aed5717d87ac4df31e87a8652adb5cc7ad36343bc",
+      "bytes": 8454597
+    },
+    "quatrefoil_jacquard_fabric/separate/Metal/quatrefoil_jacquard_fabric_metal_2k.png": {
+      "status": "verified",
+      "sha256": "710a8263f368555f2d990af374ee606673ff24a7348244b88abba07888595255",
+      "bytes": 8124975
+    },
+    "fine_grained_wood/legacy/Diffuse.jpg": {
+      "status": "verified",
+      "sha256": "d97b1ab2c5206ac43bc0c42f21878da14f4d02497fd21396399406c03f3755a9",
+      "bytes": 1327517
+    },
+    "fine_grained_wood/lossless/Diffuse/fine_grained_wood_col_2k.png": {
+      "status": "verified",
+      "sha256": "a90e4b26c0fb05b8144c7dacf5f9caa76fc781966ab05b5239b1fc2daad69673",
+      "bytes": 5970519
+    },
+    "fine_grained_wood/legacy/nor_gl.jpg": {
+      "status": "verified",
+      "sha256": "c76fcd29434978227db5a35b5b0238da1bee0fb5fa8cdfc6819a76c7ef723f3c",
+      "bytes": 855682
+    },
+    "fine_grained_wood/lossless/nor_gl/fine_grained_wood_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "8bf311cca68565541749b32c91960e6e40fd9bfce651b923512394d571e21759",
+      "bytes": 3210822
+    },
+    "fine_grained_wood/legacy/arm.png": {
+      "status": "verified",
+      "sha256": "2759e0f20beaca2e8b95804bed00b1cc710e85b62ffc02b47762595598ed0df5",
+      "bytes": 6602081
+    },
+    "brown_leather/legacy/Diffuse.jpg": {
+      "status": "verified",
+      "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "bytes": 2137518
+    },
+    "brown_leather/lossless/Diffuse/brown_leather_albedo_2k.png": {
+      "status": "verified",
+      "sha256": "e3d2b4be0c73560e7ca061743a803531bff565a50ba6eee3ad77c6001d775feb",
+      "bytes": 7372676
+    },
+    "brown_leather/legacy/nor_gl.jpg": {
+      "status": "verified",
+      "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+      "bytes": 3030702
+    },
+    "brown_leather/lossless/nor_gl/brown_leather_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "a9a3f2bf3d04c0ffefc97fbe6aa7b9ed56992359a9a97e37571faa6a15aeefd3",
+      "bytes": 7284076
+    },
+    "brown_leather/legacy/arm.png": {
+      "status": "verified",
+      "sha256": "b7db6dc4fa33fc4869ca626fa65a266e79330da5620743852fa7cc3a16630fc4",
+      "bytes": 7486171
+    },
+    "mud_cracked_dry_03/legacy/Diffuse.jpg": {
+      "status": "verified",
+      "sha256": "5f711035ea182d94791259b22576eb4f54912e3f1d56786dcc391982f6f764b4",
+      "bytes": 3910412
+    },
+    "mud_cracked_dry_03/lossless/Diffuse/mud_cracked_dry_03_diff_2k.png": {
+      "status": "verified",
+      "sha256": "419252b13ddb77e75823356850292ebbc11e62fe87dea02f2a6b459e15df372c",
+      "bytes": 23096839
+    },
+    "mud_cracked_dry_03/legacy/nor_gl.jpg": {
+      "status": "verified",
+      "sha256": "cb3d9760fa63ff49406fd75d6494b7840e44ee9b75ba05a4d81e0b7300c12582",
+      "bytes": 5026404
+    },
+    "mud_cracked_dry_03/lossless/nor_gl/mud_cracked_dry_03_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "c86b49ab2f4f40e12fa6e6a7d74895f09b231b6a2b721e6c6063ba09d9c364f6",
+      "bytes": 23605047
+    },
+    "mud_cracked_dry_03/legacy/arm.png": {
+      "status": "verified",
+      "sha256": "00e5f25ef42607c075c33a889f74afd7f8c2e725a21d547e33876f54078f6792",
+      "bytes": 17338040
+    },
+    "rock_pitted_mossy/legacy/Diffuse.jpg": {
+      "status": "verified",
+      "sha256": "938e557db1ff4d67569e4bfef0c1afbd8539beb44fa281b14294faf12cead5f9",
+      "bytes": 4272323
+    },
+    "rock_pitted_mossy/lossless/Diffuse/rock_pitted_mossy_diff_2k.png": {
+      "status": "verified",
+      "sha256": "2d6bcf16e12ffe256582aaa3439d664acd5802d82716cfc3741dd3e934133a2b",
+      "bytes": 23203083
+    },
+    "rock_pitted_mossy/legacy/nor_gl.jpg": {
+      "status": "verified",
+      "sha256": "bab1d93c70140f8ef54766a2da15e58fe9cd62b91b4427aee4e8b3142923aee3",
+      "bytes": 4510263
+    },
+    "rock_pitted_mossy/lossless/nor_gl/rock_pitted_mossy_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "833309a66734c774ace15095f40f58358d2fe674cfbafbdb08418d207c3b15e5",
+      "bytes": 23307567
+    },
+    "rock_pitted_mossy/legacy/arm.png": {
+      "status": "verified",
+      "sha256": "242ee8d05487581c43736e4f9169f4ba5dc0cfa13d35f3fc74a8e772660a9390",
+      "bytes": 17071083
+    },
+    "rusty_painted_metal/legacy/Diffuse.jpg": {
+      "status": "verified",
+      "sha256": "883118fafabb56304f9e33ea2da3c183379b1c1b1c5a4702fdc335b0cf84614f",
+      "bytes": 1930544
+    },
+    "rusty_painted_metal/lossless/Diffuse/rusty_painted_metal_diff_2k.png": {
+      "status": "verified",
+      "sha256": "53a2d06926c4d3ab2dd93f10b8e1a5f1611b894d6bb7d9cc10c989789732d8c3",
+      "bytes": 23398446
+    },
+    "rusty_painted_metal/legacy/nor_gl.jpg": {
+      "status": "verified",
+      "sha256": "2289c10422d5082aea3cf37661008b281c4aec20f6d0b574df6d7887573eb70c",
+      "bytes": 2293576
+    },
+    "rusty_painted_metal/lossless/nor_gl/rusty_painted_metal_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "c8c6009bcc562788c01c52477e77d576d9bc82ac78ccff994eb4d3943924aa14",
+      "bytes": 23700973
+    },
+    "rusty_painted_metal/legacy/arm.png": {
+      "status": "verified",
+      "sha256": "46cba1e084bc37cf17a651fcec61d416bb3dd33cd42e2b40c0f593df31a009ae",
+      "bytes": 13785644
+    },
+    "WetFloorSign_01/legacy/textures/WetFloorSign_01_nor_gl_2k.jpg": {
+      "status": "verified",
+      "sha256": "9f1d068237273aae2a76b4b1cfb9fc79269b0b8c265ce0859e8daff21e22440f",
+      "bytes": 234546
+    },
+    "WetFloorSign_01/lossless/nor_gl/WetFloorSign_01_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "38b1cecb92f505f5d32fc8546228443487af364517df652fdcb373b77706fd18",
+      "bytes": 2213676
+    },
+    "WetFloorSign_01/legacy/textures/WetFloorSign_01_diff_2k.jpg": {
+      "status": "verified",
+      "sha256": "f2cc0de3faa39fa922c878ecdb84935f444a0d9276afe7e993e7e59e28f75b49",
+      "bytes": 115837
+    },
+    "WetFloorSign_01/lossless/Diffuse/WetFloorSign_01_diff_2k.png": {
+      "status": "verified",
+      "sha256": "8fc2d102e6311735d95dbd57800318133e5489bc64829a25b8161a12e499379e",
+      "bytes": 199227
+    },
+    "WetFloorSign_01/legacy/textures/WetFloorSign_01_arm_2k.jpg": {
+      "status": "verified",
+      "sha256": "dfe8b7eaa199845ba5e0049d73407c5fae8567803c7c22bdd7cf6c16c05e750d",
+      "bytes": 408113
+    },
+    "WetFloorSign_01/lossless/arm/WetFloorSign_01_arm_2k.png": {
+      "status": "verified",
+      "sha256": "f2e88bf1fe7407e7b3d9b3027bbf6c1943472f615180c2cc8770ebc7a38efa5e",
+      "bytes": 4868614
+    },
+    "WetFloorSign_01/separate/Metal/WetFloorSign_01_metallic_2k.png": {
+      "status": "verified",
+      "sha256": "e280cde7e0775c960c448ea75e95e4023e3c47f6f5a825ee08d07b397ebbe98e",
+      "bytes": 8264
+    },
+    "WetFloorSign_01/legacy/WetFloorSign_01.bin": {
+      "status": "verified",
+      "sha256": "d23cdec8975ac452d64ae97b08f1eecd22e38f052bd5d588d352dbc0f0373af0",
+      "bytes": 9496
+    },
+    "WetFloorSign_01/legacy/WetFloorSign_01_2k.gltf": {
+      "status": "verified",
+      "sha256": "8bb1e1d7099e2592f0778b8eaa4d8a2cd5cb52137069db9d83f81dae6486c097",
+      "bytes": 2688
+    },
+    "can_rusted/legacy/textures/can_rusted_arm_2k.jpg": {
+      "status": "verified",
+      "sha256": "132819a9e521c1f2a02ff069ae3840fa8278cb488e1d3eb835443d5b76e3c315",
+      "bytes": 2146553
+    },
+    "can_rusted/lossless/arm/can_rusted_arm_2k.png": {
+      "status": "verified",
+      "sha256": "43b2e7afa0dc1ab30125a3f166c5ee305bfae49b308ad5b9501b679a63e52a57",
+      "bytes": 12856039
+    },
+    "can_rusted/separate/Metal/can_rusted_metal_2k.png": {
+      "status": "verified",
+      "sha256": "72f498bc96175cd44f32cb8191fc6691d3196a6f6ddd90a0b84a0be37b925fa1",
+      "bytes": 3315410
+    },
+    "can_rusted/legacy/can_rusted.bin": {
+      "status": "verified",
+      "sha256": "169b333e0cbbb987f2874fa4d4af1b0d9bc710a39156e0e9b11b3b2283b2ccae",
+      "bytes": 97440
+    },
+    "can_rusted/legacy/textures/can_rusted_nor_gl_2k.jpg": {
+      "status": "verified",
+      "sha256": "5e2ceabc4bca7bda14b23a20fd6ab08b41f17359c9f7943d3883f5991e22132f",
+      "bytes": 2038056
+    },
+    "can_rusted/lossless/nor_gl/can_rusted_nor_gl_2k.png": {
+      "status": "verified",
+      "sha256": "163ec6bde6ada56a9d460ef2a233028c08de20072bfb607212b3f6de0818261b",
+      "bytes": 15614651
+    },
+    "can_rusted/legacy/textures/can_rusted_diff_2k.jpg": {
+      "status": "verified",
+      "sha256": "cdda6d418d6a41c5949e2ef5cd89aa605908fd804e2566353338c9d69341a54c",
+      "bytes": 2568361
+    },
+    "can_rusted/lossless/Diffuse/can_rusted_diff_2k.png": {
+      "status": "verified",
+      "sha256": "0901cb7e39f664d20e3ff14b86696f3619cba7e097f4176defaf035ab7524c14",
+      "bytes": 17224899
+    },
+    "can_rusted/legacy/can_rusted_2k.gltf": {
+      "status": "verified",
+      "sha256": "2cf970e314e0790881cadc70240cb21f73a37fcc820fc108f7588ff08d6d66ff",
+      "bytes": 2990
+    },
+    "old_drill_press/legacy/textures/old_drill_press_nor_gl_4k.jpg": {
+      "status": "verified",
+      "sha256": "f786745b0baeae6a826fe5d7f7b31422af7786741930892558f62aad7f8d3f58",
+      "bytes": 2342705
+    },
+    "old_drill_press/lossless/nor_gl/old_drill_press_nor_gl_4k.png": {
+      "status": "verified",
+      "sha256": "0152788e300ce2337e1b596b63c9a8e7c4d218eabb0707fa3af7a6db856783dd",
+      "bytes": 21808770
+    },
+    "old_drill_press/legacy/textures/old_drill_press_diff_4k.jpg": {
+      "status": "verified",
+      "sha256": "11cf25841dd9304dac6bfca0d12cbec12e031db183a88369f599d8818157c115",
+      "bytes": 8217352
+    },
+    "old_drill_press/lossless/Diffuse/old_drill_press_diff_4k.png": {
+      "status": "verified",
+      "sha256": "16110ddced1e5c98568ba06a7da23701efeda8981f175d43b3a8928461e0b826",
+      "bytes": 74259734
+    },
+    "old_drill_press/legacy/textures/old_drill_press_arm_4k.jpg": {
+      "status": "verified",
+      "sha256": "7148bde766e1ef5ad2908e9c23f78c67401fcd8b4fe6acbd81dd8843afb60407",
+      "bytes": 9391372
+    },
+    "old_drill_press/lossless/arm/old_drill_press_arm_4k.png": {
+      "status": "verified",
+      "sha256": "51b53d03f7420683cd1a18fdcc88211a67023edda710c8ada8cd9f38fcacdcc8",
+      "bytes": 50248449
+    },
+    "old_drill_press/separate/Metal/old_drill_press_metal_4k.png": {
+      "status": "verified",
+      "sha256": "41da7e2d254cb7b20e8c53b42c428860dae1297fec31b26177c272d65b6cfaed",
+      "bytes": 4087987
+    },
+    "old_drill_press/legacy/old_drill_press.bin": {
+      "status": "verified",
+      "sha256": "9ba55c8bd04686e021f706c30ebca9aee01f8ce7003fc31541bf47f39a7d33f8",
+      "bytes": 720460
+    },
+    "old_drill_press/legacy/old_drill_press_4k.gltf": {
+      "status": "verified",
+      "sha256": "856dbc0bf0e61af06e8abb4c75d43142fbb8cf7cc85d67f6fb51af6452b6e520",
+      "bytes": 4218
+    },
+    "retro_multimeter/legacy/textures/retro_multimeter_nor_gl_4k.jpg": {
+      "status": "verified",
+      "sha256": "af7dc025489497e8dc5f1a9ae87ee9e02a1982562a4ff4910701a4b8c7af5904",
+      "bytes": 4241578
+    },
+    "retro_multimeter/lossless/nor_gl/retro_multimeter_nor_gl_4k.png": {
+      "status": "verified",
+      "sha256": "9ab6162e4cf472793475dfdb75a6115fb1aa698d18a2ddd9a4b5c89d52979003",
+      "bytes": 9138473
+    },
+    "retro_multimeter/legacy/textures/retro_multimeter_diff_4k.jpg": {
+      "status": "verified",
+      "sha256": "8ee0c833e475f253d087288e25610da19719f5bd40babc7da47607904e2a2b24",
+      "bytes": 4444854
+    },
+    "retro_multimeter/lossless/Diffuse/retro_multimeter_diff_4k.png": {
+      "status": "verified",
+      "sha256": "155c429cce1134457f0f6130159e46279f1218f5e72b68c5e6f0335cdec0adc6",
+      "bytes": 12813266
+    },
+    "retro_multimeter/legacy/textures/retro_multimeter_arm_4k.jpg": {
+      "status": "verified",
+      "sha256": "86f95c7c3e9fe98ba66a668541921376fda7b726a807fb4ae892a064235f11d2",
+      "bytes": 5537192
+    },
+    "retro_multimeter/lossless/arm/retro_multimeter_arm_4k.png": {
+      "status": "verified",
+      "sha256": "82a8d2e08dc6c48203e9096c8d66a7a8f102b3cff0698af02cddc191d1f4ba61",
+      "bytes": 9269779
+    },
+    "retro_multimeter/separate/Metal/retro_multimeter_metal_4k.png": {
+      "status": "verified",
+      "sha256": "159d118c02ced0bcce5c3a459e57fa383b2a6dfe98efd7486e36af48148a7ed0",
+      "bytes": 42243
+    },
+    "retro_multimeter/legacy/retro_multimeter.bin": {
+      "status": "verified",
+      "sha256": "c2d626778b59eaa5293f7c666433a5b0224cdb2dc38d005a056f95b2ab24b2e8",
+      "bytes": 273368
+    },
+    "retro_multimeter/legacy/retro_multimeter_4k.gltf": {
+      "status": "verified",
+      "sha256": "ca0fe9d94b96abccbb5bc0f5e68a51618a0e6e54b5d27fa234ff8ecbb41c82f6",
+      "bytes": 13821
+    },
+    "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_nor_gl_4k.jpg": {
+      "status": "verified",
+      "sha256": "1338e3fb31ba80465379c60613fce60769dcd79b867543969734716d9a30b88f",
+      "bytes": 5968531
+    },
+    "vintage_radio_transceiver/lossless/nor_gl/vintage_radio_transceiver_nor_gl_4k.png": {
+      "status": "verified",
+      "sha256": "ec5f4492af40b9445997d3af0fa1eb18f5fe46497fe31a5a58dc09bac028c62c",
+      "bytes": 30391833
+    },
+    "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_diff_4k.jpg": {
+      "status": "verified",
+      "sha256": "430d20391ea55e956738843a94531d675a12ccccf241f716fecbb83835618016",
+      "bytes": 11776824
+    },
+    "vintage_radio_transceiver/lossless/Diffuse/vintage_radio_transceiver_diff_4k.png": {
+      "status": "verified",
+      "sha256": "591de3be51eff1eceb099fed4f8e3691eead8cd41fb4d3494f6a64a48e030fc2",
+      "bytes": 60190523
+    },
+    "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_arm_4k.jpg": {
+      "status": "verified",
+      "sha256": "97db1fcb58184c6bf2622b9e362c47321b0cee4755ae2ce59025afdff0c079ae",
+      "bytes": 14565583
+    },
+    "vintage_radio_transceiver/lossless/arm/vintage_radio_transceiver_arm_4k.png": {
+      "status": "verified",
+      "sha256": "11f5c027d7ddb9e8c6be02792c5908f9495ba61b8fca77406989316630c5a30a",
+      "bytes": 29383680
+    },
+    "vintage_radio_transceiver/separate/Metal/vintage_radio_transceiver_metal_4k.png": {
+      "status": "verified",
+      "sha256": "67d5b1af382831d508b5ae07d332d006985b7f747102daa286a74a36e8974326",
+      "bytes": 663926
+    },
+    "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_accessories_nor_gl_4k.jpg": {
+      "status": "verified",
+      "sha256": "42e4075801404c10b0cbf9d9b16a64b5e67e6819949f47192002d2712b10a7c1",
+      "bytes": 6366193
+    },
+    "vintage_radio_transceiver/lossless/accessories_nor_gl/vintage_radio_transceiver_accessories_nor_gl_4k.png": {
+      "status": "verified",
+      "sha256": "b2d6342582d7ff146ce13babf8f807b35ddb1ca2d27a713983e71f5ae78c001d",
+      "bytes": 32620567
+    },
+    "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_accessories_diff_4k.jpg": {
+      "status": "verified",
+      "sha256": "2155a2de30582fdf6f7df948b7aeae0214ae1335bd4e37312fbaf24b90c9ca4d",
+      "bytes": 10204909
+    },
+    "vintage_radio_transceiver/lossless/accessories_diff/vintage_radio_transceiver_accessories_diff_4k.png": {
+      "status": "verified",
+      "sha256": "0d6cb3dc32064606a0c05386577a97580e43bea7cbde4b50936aef0221acce41",
+      "bytes": 53884253
+    },
+    "vintage_radio_transceiver/legacy/textures/vintage_radio_transceiver_accessories_arm_4k.jpg": {
+      "status": "verified",
+      "sha256": "3b70e056e1cec8b616990540f3207448b762b3f725bb6c349efc3476b64fc67f",
+      "bytes": 12639204
+    },
+    "vintage_radio_transceiver/lossless/accessories_arm/vintage_radio_transceiver_accessories_arm_4k.png": {
+      "status": "verified",
+      "sha256": "3aa03603a1a12795b2ee244d8a5597a0469558f8312b99d4e63ba2f53ba84eb8",
+      "bytes": 26959077
+    },
+    "vintage_radio_transceiver/separate/accessories_metal/vintage_radio_transceiver_accessories_metal_4k.png": {
+      "status": "verified",
+      "sha256": "739e582d317f9ef5d6965355f17dc9cdbc0164755ebf45fabaeb8e3ff19aec77",
+      "bytes": 2083936
+    },
+    "vintage_radio_transceiver/legacy/vintage_radio_transceiver.bin": {
+      "status": "verified",
+      "sha256": "392976de8f78517141a42c8a4685463c8db508d3ce4ac04e7235d6a5374c0de1",
+      "bytes": 1740024
+    },
+    "vintage_radio_transceiver/legacy/vintage_radio_transceiver_4k.gltf": {
+      "status": "verified",
+      "sha256": "2e2e55ca9759deb4b3d6a41707b5081f8f6342d39a96e05a1490a942407257cf",
+      "bytes": 25848
+    }
+  }
+}

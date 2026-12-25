@@ -1,0 +1,28 @@
+{
+  "WetFloorSign_01_0": {
+    "kind": "metal-only causal diagnostic; NOT official V4.1 or V4, other original raw channels unchanged",
+    "legacy_fixture_sha256": "941268df5eedd4c459c9f9157240072b7b20b257abc92a0e2a64049448a2e85f",
+    "reference_v41_fixture_sha256": "512378dd4e9c856c3ea7a4d1c0621ecdcb103cca1b62f79d6407a599427e57b9",
+    "fixture_sha256": "dddaa05223a6c01ec2f82ff6491dc90ab0afa611c1ca78b79412697db3f7ab20",
+    "raw9_sha256": "e6ae7505b3cc9fd0ad312c011b48bf91f2a12ce330337f766e2172da87dd2a63",
+    "unchanged_array_sha256": {
+      "active": "5767c8814e2071b14501f410db8fa5f77e9816e8108de392b0849f67f551f949",
+      "pairs": "540c8b7fa8241a5a01bc3bf29835ff60e190733c3b5e6ddc712ce8e31a597fda",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "db4b64fd33b8a26f1313379a5456f26ca04311e6d17d3d5cda9b53ec9856954c"
+    }
+  },
+  "can_rusted_0": {
+    "kind": "metal-only causal diagnostic; NOT official V4.1 or V4, other original raw channels unchanged",
+    "legacy_fixture_sha256": "b3cf096a309afff0c82ddc70736380e8071c020c72879db76d0e73f885e187c7",
+    "reference_v41_fixture_sha256": "88046a2e1133d9d41fccc3eb85748c0cd730a8db89c75eb7d151fbcae0f15a55",
+    "fixture_sha256": "1e7e5b6c56a3adbb429e9bb7b6eb565cf5b0becdd7d53a38e3ae3eac16a1242f",
+    "raw9_sha256": "0ae1bc4cb0b580dddca9ac5c86fc570a6c27d5dc1bb63af5f51124c89dee29c2",
+    "unchanged_array_sha256": {
+      "active": "4c551c4e5426ef6ff2f623b87b56377d37bba01156a29d2263015227ac9e28e6",
+      "pairs": "1ab70c769f9dedc19a7fabf90d4037fe7747a519bc23a3fd4d937abcddc20d55",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "708fb580998b5ab8fad6b2f96cdef6dd594981e3ed1face70a939495d0fab0df"
+    }
+  }
+}

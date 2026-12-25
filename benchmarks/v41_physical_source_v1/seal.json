@@ -1,0 +1,49 @@
+{
+  "status": "sealed",
+  "reference_version": "v4.1-physical-source-v1",
+  "kind": "new benchmark source only, not product certificate",
+  "v41_inputs_sha256": "7d0d75ce9fffc844e74b66bc9ea1b5102cc397ca14302d634d06a2b3abcc859f",
+  "v41_sources_sha256": "406e67e1b50ddf89ed6cb33e6ad8f4e61ea492e7ce3f42f92582c2ee4e2b5b31",
+  "causal_diagnostic_manifest_sha256": "f4de1bfe01bf2ef1adcc5e2e0fddb9ff3d7e274b6ef64f9019dfd96bf026b3dd",
+  "source_identity_ledger_sha256": "c94fb2825030d0ff46bdfd48ff90a883f22936909a0616f83628469a3cd183fa",
+  "old_manifests": {
+    "v4_inputs": "b4438d8c5eed2fcf1e7eb2fdb22543b817e7d0af1dcf300b33b667fc38759bfa",
+    "v4_sources": "04bf50cf5e4049286a99872d49df1eeed1728fa3f33fff4a7e4db99dc88a669b"
+  },
+  "judge_and_bc_seals": {
+    "judge_v3": {
+      "bytes": 56861,
+      "sha256": "2d759fd55ead6bdb50af867b1ce1b1906a044b202320ce0b84ffe7d78df40cb3",
+      "passed": true
+    },
+    "bc_tail": {
+      "bytes": 14620,
+      "sha256": "557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae",
+      "passed": true
+    }
+  },
+  "fixture_count": 16,
+  "fixtures": {
+    "denim_fabric": "499dbb617bfb7f7ad254f821d9f95f49edde0a0bb9b1a37ee47d7c6176248eec",
+    "quatrefoil_jacquard_fabric": "c14db758bdd7bf9ea5c43a50da98e9e87356dc45c95ec36af20546e095d5018d",
+    "fine_grained_wood": "ec79c6f1c7ad0b5f9624f8447f45f492f3ba7231d84bc2bfb9d5a8494bceb50e",
+    "brown_leather": "08d1dc241bbe02918fa17fe89f698aef77ad29d2d6884ade35626980049588f8",
+    "mud_cracked_dry_03": "2535c143c059f944300f8eaac2b39453962ac53f9594ba3bf145064a64926b9f",
+    "rock_pitted_mossy": "f0be80911ddfb3fe0138127be67af314ecc0f2776b5c68d0da430edc0d190a33",
+    "rusty_painted_metal": "343d086042f7d26c8052ad402d3aa608d5c498cb5b3051a4da3e5b59159e8f8f",
+    "WetFloorSign_01_0": "512378dd4e9c856c3ea7a4d1c0621ecdcb103cca1b62f79d6407a599427e57b9",
+    "can_rusted_0": "88046a2e1133d9d41fccc3eb85748c0cd730a8db89c75eb7d151fbcae0f15a55",
+    "old_drill_press_0": "27201409e1f27fa81123205680cad8e414ea8fdd7ff65936dd97e05cc1015e58",
+    "old_drill_press_0_reflection": "76cf4613102099e340f4b89c64334af73f333d7274c71bdd2c80fcbd2deba794",
+    "retro_multimeter_0": "92ff0418c925dbab2e4e115a37df21881827ee4d8b7874f1cb1082fe7b356d8f",
+    "vintage_radio_transceiver_0": "ff3e337546db7ca5c99bbf2ba509be8c55133cab185338f6cd0d81f9d90511e3",
+    "vintage_radio_transceiver_0_reflection": "5e8714922c5fd129cff8d1790ee027511c0adbdf80066fe989fb9e429d87e887",
+    "vintage_radio_transceiver_1": "2c25e04e9de2ed48f39a1015b4730ea801dc3d4de60c63bae86e0cebc23e995d",
+    "vintage_radio_transceiver_1_reflection": "79920dc7dabe30902510e6c18ba91dae84a4dec32e048bdbe5958b7866e2aa0a"
+  },
+  "causal_diagnostics": {
+    "WetFloorSign_01_0": "dddaa05223a6c01ec2f82ff6491dc90ab0afa611c1ca78b79412697db3f7ab20",
+    "can_rusted_0": "1e7e5b6c56a3adbb429e9bb7b6eb565cf5b0becdd7d53a38e3ae3eac16a1242f"
+  },
+  "protocol_sha256": "8b14a50e9a0581ce9bbcbf2994ad07308d4ddfd7cf63021a88be326cda11fb18"
+}

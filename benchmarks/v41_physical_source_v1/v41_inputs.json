@@ -1,0 +1,645 @@
+{
+  "denim_fabric": {
+    "key": "denim_fabric",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      1024,
+      1024
+    ],
+    "materials": [],
+    "active": 262144,
+    "g5_pairs": 0,
+    "reflected_pairs": 0,
+    "geometry_anchors": 0,
+    "source_sha256": "45a8daf75200d7bfe49bd67770bf6f7fc1196dddabbee8e92b8f19f53c8d7f98",
+    "geometry_scene_bytes": null,
+    "geometry_sha256": null,
+    "ao_range": 148,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "499dbb617bfb7f7ad254f821d9f95f49edde0a0bb9b1a37ee47d7c6176248eec",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "2950fb6e2f129a22112b6bfcb461b9eb1397f7a69fb4fbe6f6a76bcc4a8069c8",
+    "legacy_source_sha256": "914d7ab83a0ca1445e1ad8decd2856853e4d097435709b97fdb0f35cc80989b4",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "45a8daf75200d7bfe49bd67770bf6f7fc1196dddabbee8e92b8f19f53c8d7f98",
+    "source_hashes": {
+      "color": "463ef83890dc3b6f2a9fa41cb0a1b63d3cf18e3909333f94f80816e59fe660e5",
+      "normal": "9b4fc458a4da376b635b6194247ed3aa7d58fcd21a8c534e9fa6c9bb9189ad48",
+      "arm": "4082b4257c219764c6f1f04cff415fe17975ba1e0514c08099d233929d231233"
+    },
+    "unchanged_array_sha256": {
+      "active": "f317dd9d6ba01c465d82e4c4d55d01d270dda69db4a01a64c587a5593ac6084d",
+      "pairs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "quatrefoil_jacquard_fabric": {
+    "key": "quatrefoil_jacquard_fabric",
+    "native_shape": [
+      2075,
+      2048
+    ],
+    "origin": [
+      1563,
+      1024
+    ],
+    "materials": [],
+    "active": 262144,
+    "g5_pairs": 0,
+    "reflected_pairs": 0,
+    "geometry_anchors": 0,
+    "source_sha256": "a627fe7ee992eed7bde7683b9849219636dc04dec044c2c0783977a6ecdcae65",
+    "geometry_scene_bytes": null,
+    "geometry_sha256": null,
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "c14db758bdd7bf9ea5c43a50da98e9e87356dc45c95ec36af20546e095d5018d",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "ca2affa749cfc4bd342e5256d471a47b74aa500779420c2eb83e2c3b2bafe3c3",
+    "legacy_source_sha256": "db4047193a3da9ac79d0132ba937b0f5462833d8592e6dca2cc75603f0ed0304",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "a627fe7ee992eed7bde7683b9849219636dc04dec044c2c0783977a6ecdcae65",
+    "source_hashes": {
+      "color": "9bc3df32cfdc7b00994dd05850aed40dbfaf48d0610b9127febc8bd2668eda86",
+      "normal": "06a96949236e2a301c69740e0a5b5255ddad466717f0f8cf22d0b3e22a745610",
+      "arm": "66f6d5c5b746317039df566aed5717d87ac4df31e87a8652adb5cc7ad36343bc"
+    },
+    "unchanged_array_sha256": {
+      "active": "f317dd9d6ba01c465d82e4c4d55d01d270dda69db4a01a64c587a5593ac6084d",
+      "pairs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "fine_grained_wood": {
+    "key": "fine_grained_wood",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      1536,
+      0
+    ],
+    "materials": [],
+    "active": 262144,
+    "g5_pairs": 0,
+    "reflected_pairs": 0,
+    "geometry_anchors": 0,
+    "source_sha256": "a4be0c34600384e597ca962aa96f177304cdbdea6d5b38c75c21aaf8d63d47a7",
+    "geometry_scene_bytes": null,
+    "geometry_sha256": null,
+    "ao_range": 247,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "ec79c6f1c7ad0b5f9624f8447f45f492f3ba7231d84bc2bfb9d5a8494bceb50e",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "07967354d7455f8c3feae669b45b935d602cd01063f704957f9ebd22c8a610e3",
+    "legacy_source_sha256": "b6451d7c6387876d85419b527d734df9969acbdc6890464153e73e9fc0b0983e",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "a4be0c34600384e597ca962aa96f177304cdbdea6d5b38c75c21aaf8d63d47a7",
+    "source_hashes": {
+      "color": "a90e4b26c0fb05b8144c7dacf5f9caa76fc781966ab05b5239b1fc2daad69673",
+      "normal": "8bf311cca68565541749b32c91960e6e40fd9bfce651b923512394d571e21759",
+      "arm": "2759e0f20beaca2e8b95804bed00b1cc710e85b62ffc02b47762595598ed0df5"
+    },
+    "unchanged_array_sha256": {
+      "active": "f317dd9d6ba01c465d82e4c4d55d01d270dda69db4a01a64c587a5593ac6084d",
+      "pairs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "brown_leather": {
+    "key": "brown_leather",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      1536,
+      0
+    ],
+    "materials": [],
+    "active": 262144,
+    "g5_pairs": 0,
+    "reflected_pairs": 0,
+    "geometry_anchors": 0,
+    "source_sha256": "a8abf83c974432c4f5712baf75c96ea23c9108ff13cd4f3b233284e9a1e55335",
+    "geometry_scene_bytes": null,
+    "geometry_sha256": null,
+    "ao_range": 112,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "08d1dc241bbe02918fa17fe89f698aef77ad29d2d6884ade35626980049588f8",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "66a485ec996141e155840b172a1f21ac78e77457ac14a3804ce5b8173c05bf40",
+    "legacy_source_sha256": "52995856c69dab44818d3e97b5ff6c130b0904747037362e1eefb4012187505a",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "a8abf83c974432c4f5712baf75c96ea23c9108ff13cd4f3b233284e9a1e55335",
+    "source_hashes": {
+      "color": "e3d2b4be0c73560e7ca061743a803531bff565a50ba6eee3ad77c6001d775feb",
+      "normal": "a9a3f2bf3d04c0ffefc97fbe6aa7b9ed56992359a9a97e37571faa6a15aeefd3",
+      "arm": "b7db6dc4fa33fc4869ca626fa65a266e79330da5620743852fa7cc3a16630fc4"
+    },
+    "unchanged_array_sha256": {
+      "active": "f317dd9d6ba01c465d82e4c4d55d01d270dda69db4a01a64c587a5593ac6084d",
+      "pairs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "mud_cracked_dry_03": {
+    "key": "mud_cracked_dry_03",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      1024,
+      512
+    ],
+    "materials": [],
+    "active": 262144,
+    "g5_pairs": 0,
+    "reflected_pairs": 0,
+    "geometry_anchors": 0,
+    "source_sha256": "4877e135e0a74452f2b98d5373281a821c78903d2f60786c282fab277b54446e",
+    "geometry_scene_bytes": null,
+    "geometry_sha256": null,
+    "ao_range": 233,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "2535c143c059f944300f8eaac2b39453962ac53f9594ba3bf145064a64926b9f",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "0fbbcac378bfc1c1b90bb8aa7fcd5f4cda7f35b758687724e6a856a87cc1d464",
+    "legacy_source_sha256": "28ba4c51195c068f9b4687ed7ae1ba12a5dfb730419b7b47e8f21b5b471acc1f",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "4877e135e0a74452f2b98d5373281a821c78903d2f60786c282fab277b54446e",
+    "source_hashes": {
+      "color": "419252b13ddb77e75823356850292ebbc11e62fe87dea02f2a6b459e15df372c",
+      "normal": "c86b49ab2f4f40e12fa6e6a7d74895f09b231b6a2b721e6c6063ba09d9c364f6",
+      "arm": "00e5f25ef42607c075c33a889f74afd7f8c2e725a21d547e33876f54078f6792"
+    },
+    "unchanged_array_sha256": {
+      "active": "f317dd9d6ba01c465d82e4c4d55d01d270dda69db4a01a64c587a5593ac6084d",
+      "pairs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "rock_pitted_mossy": {
+    "key": "rock_pitted_mossy",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      0,
+      1024
+    ],
+    "materials": [],
+    "active": 262144,
+    "g5_pairs": 0,
+    "reflected_pairs": 0,
+    "geometry_anchors": 0,
+    "source_sha256": "aac2f5d8981aa9a9071b949408a249f54023c3f4a0284ddfd012fd66918f40bb",
+    "geometry_scene_bytes": null,
+    "geometry_sha256": null,
+    "ao_range": 189,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "f0be80911ddfb3fe0138127be67af314ecc0f2776b5c68d0da430edc0d190a33",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "e5bc5039c8e569cd6d8a3cf400f464e56df474b1d9519a52de709666f6d9e412",
+    "legacy_source_sha256": "971279c50954baeb6f8be143f0bd99eb49f6e9e3718a5ca80239b12e72ceaba1",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "aac2f5d8981aa9a9071b949408a249f54023c3f4a0284ddfd012fd66918f40bb",
+    "source_hashes": {
+      "color": "2d6bcf16e12ffe256582aaa3439d664acd5802d82716cfc3741dd3e934133a2b",
+      "normal": "833309a66734c774ace15095f40f58358d2fe674cfbafbdb08418d207c3b15e5",
+      "arm": "242ee8d05487581c43736e4f9169f4ba5dc0cfa13d35f3fc74a8e772660a9390"
+    },
+    "unchanged_array_sha256": {
+      "active": "f317dd9d6ba01c465d82e4c4d55d01d270dda69db4a01a64c587a5593ac6084d",
+      "pairs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "rusty_painted_metal": {
+    "key": "rusty_painted_metal",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      1536,
+      512
+    ],
+    "materials": [],
+    "active": 262144,
+    "g5_pairs": 0,
+    "reflected_pairs": 0,
+    "geometry_anchors": 0,
+    "source_sha256": "322bbd09303d97cfbb2a519876a65cca565123b77f04c6403fafdd3af699e82d",
+    "geometry_scene_bytes": null,
+    "geometry_sha256": null,
+    "ao_range": 189,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "343d086042f7d26c8052ad402d3aa608d5c498cb5b3051a4da3e5b59159e8f8f",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "dde56915f421ebb0f5359dd4a734e40c47dcc45feddcb5beb3f045bb3e8668b9",
+    "legacy_source_sha256": "897f72d08d58e6cf9d3d56fd558b08ddd3c71b5b937e7843df2532fd41154875",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "322bbd09303d97cfbb2a519876a65cca565123b77f04c6403fafdd3af699e82d",
+    "source_hashes": {
+      "color": "53a2d06926c4d3ab2dd93f10b8e1a5f1611b894d6bb7d9cc10c989789732d8c3",
+      "normal": "c8c6009bcc562788c01c52477e77d576d9bc82ac78ccff994eb4d3943924aa14",
+      "arm": "46cba1e084bc37cf17a651fcec61d416bb3dd33cd42e2b40c0f593df31a009ae"
+    },
+    "unchanged_array_sha256": {
+      "active": "f317dd9d6ba01c465d82e4c4d55d01d270dda69db4a01a64c587a5593ac6084d",
+      "pairs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "WetFloorSign_01_0": {
+    "key": "WetFloorSign_01",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      1536,
+      1024
+    ],
+    "materials": [
+      0
+    ],
+    "active": 103121,
+    "g5_pairs": 158,
+    "reflected_pairs": 0,
+    "geometry_anchors": 11,
+    "source_sha256": "d7c487ea8c304bf86d012149dcbe062bd8f6f47ed90be025f2044360a99b8df6",
+    "geometry_scene_bytes": 2372,
+    "geometry_sha256": "db4b64fd33b8a26f1313379a5456f26ca04311e6d17d3d5cda9b53ec9856954c",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "512378dd4e9c856c3ea7a4d1c0621ecdcb103cca1b62f79d6407a599427e57b9",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "941268df5eedd4c459c9f9157240072b7b20b257abc92a0e2a64049448a2e85f",
+    "legacy_source_sha256": "c8f1040c9e630204cf699e83e4de45eaca3e7013d614b87ab9cec69d20e98aad",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "d7c487ea8c304bf86d012149dcbe062bd8f6f47ed90be025f2044360a99b8df6",
+    "source_hashes": {
+      "color": "8fc2d102e6311735d95dbd57800318133e5489bc64829a25b8161a12e499379e",
+      "normal": "38b1cecb92f505f5d32fc8546228443487af364517df652fdcb373b77706fd18",
+      "arm": "f2e88bf1fe7407e7b3d9b3027bbf6c1943472f615180c2cc8770ebc7a38efa5e"
+    },
+    "unchanged_array_sha256": {
+      "active": "5767c8814e2071b14501f410db8fa5f77e9816e8108de392b0849f67f551f949",
+      "pairs": "540c8b7fa8241a5a01bc3bf29835ff60e190733c3b5e6ddc712ce8e31a597fda",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "db4b64fd33b8a26f1313379a5456f26ca04311e6d17d3d5cda9b53ec9856954c"
+    }
+  },
+  "can_rusted_0": {
+    "key": "can_rusted",
+    "native_shape": [
+      2048,
+      2048
+    ],
+    "origin": [
+      512,
+      512
+    ],
+    "materials": [
+      0
+    ],
+    "active": 202812,
+    "g5_pairs": 244,
+    "reflected_pairs": 0,
+    "geometry_anchors": 21,
+    "source_sha256": "136069373344f8d5cf3f098627a83de6e36be288428a38cecb1c3ce8e64187be",
+    "geometry_scene_bytes": 11598,
+    "geometry_sha256": "708fb580998b5ab8fad6b2f96cdef6dd594981e3ed1face70a939495d0fab0df",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "blind",
+    "fixture_sha256": "88046a2e1133d9d41fccc3eb85748c0cd730a8db89c75eb7d151fbcae0f15a55",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "b3cf096a309afff0c82ddc70736380e8071c020c72879db76d0e73f885e187c7",
+    "legacy_source_sha256": "091005a8e26723a5a880ff58884e7a5bc03246809de0ff781a8131d59b813f8f",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "136069373344f8d5cf3f098627a83de6e36be288428a38cecb1c3ce8e64187be",
+    "source_hashes": {
+      "color": "0901cb7e39f664d20e3ff14b86696f3619cba7e097f4176defaf035ab7524c14",
+      "normal": "163ec6bde6ada56a9d460ef2a233028c08de20072bfb607212b3f6de0818261b",
+      "arm": "43b2e7afa0dc1ab30125a3f166c5ee305bfae49b308ad5b9501b679a63e52a57"
+    },
+    "unchanged_array_sha256": {
+      "active": "4c551c4e5426ef6ff2f623b87b56377d37bba01156a29d2263015227ac9e28e6",
+      "pairs": "1ab70c769f9dedc19a7fabf90d4037fe7747a519bc23a3fd4d937abcddc20d55",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "708fb580998b5ab8fad6b2f96cdef6dd594981e3ed1face70a939495d0fab0df"
+    }
+  },
+  "old_drill_press_0": {
+    "key": "old_drill_press",
+    "native_shape": [
+      4096,
+      4096
+    ],
+    "origin": [
+      2048,
+      1536
+    ],
+    "materials": [
+      0
+    ],
+    "active": 168307,
+    "g5_pairs": 668,
+    "reflected_pairs": 0,
+    "geometry_anchors": 54,
+    "source_sha256": "c3c51e5a90512ed00f11868b136788ee8b6ba6b66d8d18b902de4c3799125d4d",
+    "geometry_scene_bytes": 70286,
+    "geometry_sha256": "164909201e187e2dfcb63d00208a68973b97df03d7612bf5074ba365c8a29f7e",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "regression",
+    "fixture_sha256": "27201409e1f27fa81123205680cad8e414ea8fdd7ff65936dd97e05cc1015e58",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "a4e7ac5cb584dd6ae18baf18ecda7a682f0ab07194933450fca6141738529c85",
+    "legacy_source_sha256": "bbf57870bec1a857955e8bc78cc3304685169ff785c13552b8e9ea349d837aff",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "c3c51e5a90512ed00f11868b136788ee8b6ba6b66d8d18b902de4c3799125d4d",
+    "source_hashes": {
+      "color": "16110ddced1e5c98568ba06a7da23701efeda8981f175d43b3a8928461e0b826",
+      "normal": "0152788e300ce2337e1b596b63c9a8e7c4d218eabb0707fa3af7a6db856783dd",
+      "arm": "51b53d03f7420683cd1a18fdcc88211a67023edda710c8ada8cd9f38fcacdcc8"
+    },
+    "unchanged_array_sha256": {
+      "active": "9f8163dca7ed768a4fb923e59b625151f6c346238135136d9c66ab8467581eee",
+      "pairs": "ede68ec60a9d1cb9f1fb4e954dece80469a80a406330ce112a8ed6a0a34f9086",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "164909201e187e2dfcb63d00208a68973b97df03d7612bf5074ba365c8a29f7e"
+    }
+  },
+  "old_drill_press_0_reflection": {
+    "key": "old_drill_press",
+    "native_shape": [
+      4096,
+      4096
+    ],
+    "origin": [
+      0,
+      3584
+    ],
+    "materials": [
+      0
+    ],
+    "active": 69007,
+    "g5_pairs": 860,
+    "reflected_pairs": 496,
+    "geometry_anchors": 87,
+    "source_sha256": "aa801708550eedb7b87531f0f75e4e11315ad723e556aaa10179706d51b18250",
+    "geometry_scene_bytes": 70286,
+    "geometry_sha256": "164909201e187e2dfcb63d00208a68973b97df03d7612bf5074ba365c8a29f7e",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "regression",
+    "fixture_sha256": "76cf4613102099e340f4b89c64334af73f333d7274c71bdd2c80fcbd2deba794",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "b9a980f63aee346f857b72e7d39e781e5d73d960d74ceca703ee040dd8648aba",
+    "legacy_source_sha256": "4004ff66aef7fed6b2233a7189b6c8af652e60033c381a196bdf7d1dcfdd6498",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "aa801708550eedb7b87531f0f75e4e11315ad723e556aaa10179706d51b18250",
+    "source_hashes": {
+      "color": "16110ddced1e5c98568ba06a7da23701efeda8981f175d43b3a8928461e0b826",
+      "normal": "0152788e300ce2337e1b596b63c9a8e7c4d218eabb0707fa3af7a6db856783dd",
+      "arm": "51b53d03f7420683cd1a18fdcc88211a67023edda710c8ada8cd9f38fcacdcc8"
+    },
+    "unchanged_array_sha256": {
+      "active": "0c2366b417cc8712fbd0c6f70f40c57006f1fdfe3945cf495b97113afcf92747",
+      "pairs": "739df66ce535e72dc670071531153d7d68493a39abec6125555cc914a1b7ea90",
+      "mirror": "a17fccd7f5ee126d586c46119de16286ea630bdfb8bf41f5d04bd50b4757976d",
+      "geometry": "164909201e187e2dfcb63d00208a68973b97df03d7612bf5074ba365c8a29f7e"
+    }
+  },
+  "retro_multimeter_0": {
+    "key": "retro_multimeter",
+    "native_shape": [
+      4096,
+      4096
+    ],
+    "origin": [
+      512,
+      3584
+    ],
+    "materials": [
+      0,
+      1
+    ],
+    "active": 202912,
+    "g5_pairs": 27,
+    "reflected_pairs": 0,
+    "geometry_anchors": 4,
+    "source_sha256": "27ce62b7b42b0710a23b6d27429ed22a64cfc2d721c977d3ed8eddb4728755d7",
+    "geometry_scene_bytes": 29569,
+    "geometry_sha256": "a73f88a07faed769324060f43345276cef0ef01eb1768be1ff3159ba4492bbfb",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "regression",
+    "fixture_sha256": "92ff0418c925dbab2e4e115a37df21881827ee4d8b7874f1cb1082fe7b356d8f",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "b3608ba9818709b773dfc4b12da3b3b2d329fe6bcdeb7faf4a517d89125f45b6",
+    "legacy_source_sha256": "09d82aec279212ae6426c50bd1ee3f4073f69e63ce821a6f70d8716de728c925",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "27ce62b7b42b0710a23b6d27429ed22a64cfc2d721c977d3ed8eddb4728755d7",
+    "source_hashes": {
+      "color": "155c429cce1134457f0f6130159e46279f1218f5e72b68c5e6f0335cdec0adc6",
+      "normal": "9ab6162e4cf472793475dfdb75a6115fb1aa698d18a2ddd9a4b5c89d52979003",
+      "arm": "82a8d2e08dc6c48203e9096c8d66a7a8f102b3cff0698af02cddc191d1f4ba61"
+    },
+    "unchanged_array_sha256": {
+      "active": "7bb948b47cbd51c496c1ba0ebbf73532e495c2064ba5441f4fe26e5dc71da4b1",
+      "pairs": "98225a37e035c0076037065228b29725748983ad0fa0a26af9d36506d9ff9e8b",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "a73f88a07faed769324060f43345276cef0ef01eb1768be1ff3159ba4492bbfb"
+    }
+  },
+  "vintage_radio_transceiver_0": {
+    "key": "vintage_radio_transceiver",
+    "native_shape": [
+      4096,
+      4096
+    ],
+    "origin": [
+      3072,
+      2560
+    ],
+    "materials": [
+      0
+    ],
+    "active": 184424,
+    "g5_pairs": 403,
+    "reflected_pairs": 0,
+    "geometry_anchors": 2,
+    "source_sha256": "c6c3281617ed222c67a5f6d002f4a1e00a0b8dae3498fa1e08063ec9a16b9c7c",
+    "geometry_scene_bytes": 155182,
+    "geometry_sha256": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "regression",
+    "fixture_sha256": "ff3e337546db7ca5c99bbf2ba509be8c55133cab185338f6cd0d81f9d90511e3",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "20d3badec2407676b73e2a9fe94ba609844a3f9e42c60d3e5fe9cd8f356a1af0",
+    "legacy_source_sha256": "24c21f0d0c6f942a7fc5a5ecaae4b8a78526e93ec82dd82cc8bfb71d8ccff239",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "c6c3281617ed222c67a5f6d002f4a1e00a0b8dae3498fa1e08063ec9a16b9c7c",
+    "source_hashes": {
+      "color": "591de3be51eff1eceb099fed4f8e3691eead8cd41fb4d3494f6a64a48e030fc2",
+      "normal": "ec5f4492af40b9445997d3af0fa1eb18f5fe46497fe31a5a58dc09bac028c62c",
+      "arm": "11f5c027d7ddb9e8c6be02792c5908f9495ba61b8fca77406989316630c5a30a"
+    },
+    "unchanged_array_sha256": {
+      "active": "7fb136ebd016ccc9abdf55f197de359a1a06fbce4ab9af31fd2ad89bf2b92b87",
+      "pairs": "8dacbb25abf83821d1dd1fb25d44d5727ecc9937d627fcd912b04d09ebc055ba",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8"
+    }
+  },
+  "vintage_radio_transceiver_0_reflection": {
+    "key": "vintage_radio_transceiver",
+    "native_shape": [
+      4096,
+      4096
+    ],
+    "origin": [
+      3072,
+      3584
+    ],
+    "materials": [
+      0
+    ],
+    "active": 167935,
+    "g5_pairs": 225,
+    "reflected_pairs": 8,
+    "geometry_anchors": 34,
+    "source_sha256": "f2c96eb65ca794ba84554aced622fa80a59ec10f49c46cc9feb5c9259757a8df",
+    "geometry_scene_bytes": 155182,
+    "geometry_sha256": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "regression",
+    "fixture_sha256": "5e8714922c5fd129cff8d1790ee027511c0adbdf80066fe989fb9e429d87e887",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "1e5d4f9a7c0e7dfa9c85ade5c1315ce4b1f6cfee8ee9517260333d15bb0ae2ce",
+    "legacy_source_sha256": "e8e65914fe05c2acc3551aac783b9d2b9eb89a0191e53e6126dbadbb242ac908",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "f2c96eb65ca794ba84554aced622fa80a59ec10f49c46cc9feb5c9259757a8df",
+    "source_hashes": {
+      "color": "591de3be51eff1eceb099fed4f8e3691eead8cd41fb4d3494f6a64a48e030fc2",
+      "normal": "ec5f4492af40b9445997d3af0fa1eb18f5fe46497fe31a5a58dc09bac028c62c",
+      "arm": "11f5c027d7ddb9e8c6be02792c5908f9495ba61b8fca77406989316630c5a30a"
+    },
+    "unchanged_array_sha256": {
+      "active": "330cf43b254b3da1d4c1e8765fdb2929c52c341e17954a5aa2e13c74a2bd7863",
+      "pairs": "1c603d050ad7bd462a67b2c1e337beffcd96642cfd9ae5856cd1f139c8e2a8ee",
+      "mirror": "1d52505360f17bfb2fc676b8efd8cb6e09e4f4c442e7ade67678677d790ea4a5",
+      "geometry": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8"
+    }
+  },
+  "vintage_radio_transceiver_1": {
+    "key": "vintage_radio_transceiver",
+    "native_shape": [
+      4096,
+      4096
+    ],
+    "origin": [
+      1536,
+      3584
+    ],
+    "materials": [
+      1
+    ],
+    "active": 185424,
+    "g5_pairs": 820,
+    "reflected_pairs": 0,
+    "geometry_anchors": 26,
+    "source_sha256": "01bedf9e7dcb641b0bdc7d430b878d1e0eb592958d75ff513b7a8de37e47c859",
+    "geometry_scene_bytes": 155182,
+    "geometry_sha256": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "regression",
+    "fixture_sha256": "2c25e04e9de2ed48f39a1015b4730ea801dc3d4de60c63bae86e0cebc23e995d",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "3858fa405aa8213faf7282e4a398db60ede5fcd73a55df8b0ea78f62a4561791",
+    "legacy_source_sha256": "ff50e14739a11370f01d7d7c33c8de1afc730516682dce18b8b2bb77e8e56c59",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "01bedf9e7dcb641b0bdc7d430b878d1e0eb592958d75ff513b7a8de37e47c859",
+    "source_hashes": {
+      "color": "0d6cb3dc32064606a0c05386577a97580e43bea7cbde4b50936aef0221acce41",
+      "normal": "b2d6342582d7ff146ce13babf8f807b35ddb1ca2d27a713983e71f5ae78c001d",
+      "arm": "3aa03603a1a12795b2ee244d8a5597a0469558f8312b99d4e63ba2f53ba84eb8"
+    },
+    "unchanged_array_sha256": {
+      "active": "31b8024e7636b0ef3a5bef4a42857d16acd6c913aea6f63145e84d7b7036e5c7",
+      "pairs": "5b6c24f10ae0d0bb10ef60bdb4b139973538685c5edcc7d5b66eb80b951ea5d0",
+      "mirror": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geometry": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8"
+    }
+  },
+  "vintage_radio_transceiver_1_reflection": {
+    "key": "vintage_radio_transceiver",
+    "native_shape": [
+      4096,
+      4096
+    ],
+    "origin": [
+      1536,
+      3072
+    ],
+    "materials": [
+      1
+    ],
+    "active": 158727,
+    "g5_pairs": 1146,
+    "reflected_pairs": 28,
+    "geometry_anchors": 25,
+    "source_sha256": "5425cacd14373a95e7259be8d999f234c81055d356eb6baee5a43c96ced89747",
+    "geometry_scene_bytes": 155182,
+    "geometry_sha256": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8",
+    "ao_range": 0,
+    "aux_range": 0,
+    "split": "regression",
+    "fixture_sha256": "79920dc7dabe30902510e6c18ba91dae84a4dec32e048bdbe5958b7866e2aa0a",
+    "reference_version": "v4.1-physical-source-v1",
+    "legacy_fixture_sha256": "e22ed52cf8a749393382190afd7013da7526823f56654deb6e736b1d9cca49d9",
+    "legacy_source_sha256": "680842f3e08855ef457bbc6256f5c900e00a91d766bc346a480dab988e2fc88a",
+    "source_sha_kind": "new canonical raw9 U8 texel bytes, not legacy source hash semantics",
+    "raw9_sha256": "5425cacd14373a95e7259be8d999f234c81055d356eb6baee5a43c96ced89747",
+    "source_hashes": {
+      "color": "0d6cb3dc32064606a0c05386577a97580e43bea7cbde4b50936aef0221acce41",
+      "normal": "b2d6342582d7ff146ce13babf8f807b35ddb1ca2d27a713983e71f5ae78c001d",
+      "arm": "3aa03603a1a12795b2ee244d8a5597a0469558f8312b99d4e63ba2f53ba84eb8"
+    },
+    "unchanged_array_sha256": {
+      "active": "cea89f528a5e8f5bbc3ca73640b043dbc80313b7f4bb7a879be8edaf1bd46a71",
+      "pairs": "04b2cba6e89d6619628b8b7f893b9ca420eea88438a255a0bf2bb85dc9a8b756",
+      "mirror": "7360f3285b9ea33b2f1a46950afe28258e6290d86792ee7f2123997c8392b4ef",
+      "geometry": "33460e114b2abad4a659ac208fc841a3ff60aea9b2926ff7aee7199dd23a05c8"
+    }
+  }
+}
