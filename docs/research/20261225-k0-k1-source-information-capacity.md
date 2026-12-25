@@ -83,3 +83,81 @@
 - artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_closure/pack_frozen.json — SHA-256 fbfecd8584fe24230a9f9422b018065daf42ef5e6b53774ea2bda85c0d550a03
 - artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_closure/reproducibility_manifest.json — SHA-256 c9c7ede371152463a5186cc427007b89354c57526c7ffb80f751edd4501fc783
 - artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_closure/synthetic.json — SHA-256 0d6e0c2b7c46177e2b450b2693e6e17efec97aed1ef6107d38e7151a39da6d46
+
+
+---
+
+## 实际执行结果与最终决策（2026-12-25）
+
+本协议于 master 24c3e1e4112df4b78aa9229b2bc36618e7225dff、SHA256 24d20997b3dcecb6a49478b6bd2b2c45fb450b4b957c239b3301a5240ab4eb7d 冻结。K0/K1的有限预注册研究已完成并停止。**本轮无新全景合格生产码率，未证明0.25 bpp；未开启K2/K3/K4、PH4或改产品门。** 原最终 [冻结协议快照](../../artifacts/gate_reports/k0_k1_20261225/preregistered_protocol.md)、[总决策](../../artifacts/gate_reports/k0_k1_20261225/final_decision.json) SHA 860e4453e62005f877648be443b71fe91df937e0c53205282ff609fd5c149f30、[14份新研究源码归档](../../artifacts/gate_reports/k0_k1_20261225/research_source.zip)、[可复现全清单](../../artifacts/gate_reports/k0_k1_20261225/campaign_reproducibility_manifest.json) SHA 2184ada143b2f5af79b25d21e20e256099424b1cbc58bb5cbdc9bb4537f73d4a（200个实际证据文件222,801,433 B，不含manifest本身）。历史源/包在原路径只读核对。
+
+### K0：源法线方向与物理真值
+
+依据冻结候选排序，四个train TAR各第一顺位官方可用1K GL/DX配对，原16-bit二者R/B完全相同、G互补最大1码；实际62,854,417 B下载（官方CDN跳转白名单障碍保留原失败，依据旧官方运输证据更正允许域后原名单重试；未按测量结果更换候选）。原Tar真实normal_dx PNG与官方同名图在固定 native AREA 下的结果：
+
+| 新源 | Y相关 GL | Y相关 DX | GL/DX RMSE (U8) |
+|---|---:|---:|---:|
+| Tiles089 | +.986299 | −.986299 | 3.318 / 34.519 |
+| Metal037 | +.933098 | −.933093 | 1.099 / 4.711 |
+| MetalPlates011 | +.988534 | −.988534 | 1.894 / 22.512 |
+| WoodFloor014 | +.952697 | −.952695 | 1.668 / 7.425 |
+
+4新/4、2旧/2（MetalWalkway004 GL+.993493、SolarPanel004 GL+.879866）均满足冻定方向控制。独立OpenCV从原Tar/zip重新计算6/6数值逐项匹配；旧 loader 仍对这种 local DX 标签执行255−G，与已观察原像素方向矛盾。新样本不在历史80开发材质；四个来自固定源选择的独立实际训练TAR。该结果明确支持**六个对应源的标签/预处理方向异常，非整个MatSynth的随机总体统计**。不改原loader、源、参考，也不反推所有历史率或相对对照失效。[实际来源](../../artifacts/gate_reports/k0_k1_20261225/k0/normal_source_results.json) SHA f31aea82038950675b6386349ed3c9fcbb3a4a7e78ec79b15d173f4efc6309ad；[独立重算](../../artifacts/gate_reports/k0_k1_20261225/k0/scene_contract/normal_independent_recheck.json)。
+
+历史实证静态复核 438/438 文件2,129,219,964 B（32 fixture、4 seals、2 ledger、136 A实际输出及H/H3/H4 264独立评估引用），全实际SHA/字节匹配。旧 A0/A1/A2/A3 6/15/5/12、新V4.1 13/16/9/12；原A=12/16、B关闭，独立H/H3/H4不替代生产。[历史与评测覆盖审计](../../artifacts/gate_reports/k0_k1_20261225/k0/historical_A_and_coverage_audit.json)。
+
+**真实场景源语义也需要独立区分：** 六景234/276材质（1,030,750,208共同显示逻辑纹素，90.407%）实际使用SpecGloss/DDNA→canonical MR，并非与作者原参数必然物理等价；21材质传输、2 volume、1 clearcoat、1 sheen、23 alpha MASK/BLEND、16有emissive绑定。现冻结Judge没有完整透明/扩展物理覆盖，2D无实缝/镜像的窗口G5/O(2)不可适用；4/8/16矩统计非生产Mip。真实K1窗T06的原有效specular vs MR F0投影线性RGB RMSE .0330478（仅物理投影差，不是完整BRDF/覆盖验收）。[源语义清单](../../artifacts/gate_reports/k0_k1_20261225/k0/scene_contract/scene_semantic_coverage.json) 及 [20窗F0诊断](../../artifacts/gate_reports/k0_k1_20261225/k1_scene/source_semantics.json)。参照 [Khronos glTF 2.0规范](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)、[KHR_materials_specular原始规范](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_specular/README.md)，这类原始独立F0和扩展应单独审计；K1仍保留当前canonical比较合同，非原作者全工作流重建证明。
+
+### K1a/K1b：真实整景来源面积与冻结样本
+
+| 已核实范围 | 实际结果 |
+|---|---:|
+| 六场景、材质数 | 6 / 276 |
+| 共同显示逻辑纹素 | 1,140,117,504（Bistro 92.826%） |
+| 同采样/尺寸共格面积 | 1,025,429,504（89.9407%） |
+| 完整原生对齐512²候选 | 3,907窗 / 1,024,196,608（89.83255%） |
+| 非齐及不足完整窗等未测区域 | 115,920,896（10.16745%） |
+| 全九通道整材质常量 | 8,835,072（0.7749%） |
+| 全九通道联合常量宏核 | 689核 / 43,372,544（3.8042%） |
+| 严格可知全九通道常量Halo | 553核 / 34,459,648（3.0225%全场） |
+| Aux opacity语义 | 100,794,368（8.8407%） |
+
+重核18个实际已有H5(control/shared)/SGF-A场景包的全文件SHA/长度/头/索引/元数据/载荷与固定冷读，Bistro真实作者Mip sidecar 506,142,472 B/3,570 levels通过原文件及索引核验。SGF-A base 1,882,756,302 B；含已有作者Mip 2,388,898,774 B（共同显示分母诊断率13.21096/16.76247 bpp，源RGBA与绑定保真运输，**不是完整九通道合格场景生产率**）。这是真实源回退成本，不可凭抽样节省直接扣减。 [完整费用与面积](../../artifacts/gate_reports/k0_k1_20261225/k1_scene/scene_capacity_audit.json)。
+
+按冻结实际分层与SHA顺序，12target+8独立donor 20个真实512²窗口全部配额满足无替换，逐实际源图编码/解码hash复验；12×8 source identity交集0，8个donor内部28对交集0，全部实际raw9 NPY 47,188,480 B，[源冻结](../../artifacts/gate_reports/k0_k1_20261225/k1_scene/source_frozen.json) SHA 7649630d75b0e6fb92005f228dc1cbcc7e406733d2b470422065caca473213bc。实际目标面积3,145,728，仅0.27591%共同显示总体，既非全部候选窗，也不是無偏总体估计；余下候选和非eligible必须明确未测、真实回退付费。
+
+### K1c：完整适用独立 Pre / 真实码流
+
+编码先于任何独立Judge，复用Esri LERC官方int16残差、Zstd、CharLS成熟 AMF exact_menu、既有canonical region/物理矩/Mip及对拍实现；新代码为source-only固定选择、封套/索引、独立Reader与评判胶水。原版依赖和真实源码SHA记录保留，未从头重写复杂算法。[码流冻结](../../artifacts/gate_reports/k0_k1_20261225/k1_matrix/pack_frozen.json) SHA 059f5512236b9c094744aac8c86d10699ff086ef7dd3f139a60793a595481a52。
+
+| 固定评价 | 完整适用 Pre 通过 |
+|---|---:|
+| Raw源自比较 | 9/12 |
+| 固定P1准备源自比较 | 12/12 |
+| 免费全9 donor交叉替代 | 0/96（并要求Aux精确仍0） |
+| 直接LERC e8 | 3/12（T04/T08/T09） |
+| donor残差e8 | 0/12 |
+| donor精确残差e0 | 12/12 |
+| AMF exact_best | 12/12 |
+
+96 oracle按非opacity且>2组0/64、opacity 0/16、非opacity且≤2组0/16。全部实际168次独立评判（96交叉+24自验+48付费），160.562s；[独立Judges](../../artifacts/gate_reports/k0_k1_20261225/k1_matrix/judge_matrix.json) SHA dbf9d000cdaf8db2ac6de8b2a6d9849dc20fc6bd39cbd62c719f87ead76bce3d、[补充计费](../../artifacts/gate_reports/k0_k1_20261225/k1_matrix/supplementary_accounting.json)。Raw T01/T03/T06 本身即G3_DIELECTRIC_METAL_LEAK(0.0196>0.0050)；历史P1清零相应55,614/19,649/6,430个非零≤5金属码，固定准备源全部过门；另T05/T12改变128/346个低码但原自验通过。P1是固定历史物理诊断而非作者真值修正；实际M/A精确相对P1、Aux始终相对raw精确保持，独立记录跟raw的M差。新反例支持区分源自身物理准入与压缩表示失真；不能仅由该现象断言具体污染机制。
+
+以12窗3,145,728逻辑纹素为分母、所有局部base文件字节含固定头/索引/CRC，5个实际活跃bank付费（1,836,868 B含索引）或8项全量2,191,475 B：
+
+| 方案 | 局部base B | 条件bank已拥有 bpp（仅诊断） | 活跃bank付费 base bpp | 全bank付费 base bpp | 活跃bank+真实付费诊断Mip bpp |
+|---|---:|---:|---:|---:|---:|
+| 直接LERC e8 | 3,462,487 | 8.80556 | 8.80556 | 8.80556 | 28.27208 |
+| donor残差e8 | 4,978,808 | 12.66176 | 17.33316 | 18.23497 | 75.03671 |
+| donor残差e0 | 10,745,130 | 27.32628 | 31.99768 | 32.89949 | 66.18634 |
+| AMF exact_best | 4,078,880 | 10.37313 | 10.37313 | 10.37313 | 44.56179 |
+
+e8 donor无任何同品质配对，**不报告虚假同品质净节省百分比**；即使免费bank，e8残差比direct实际局部大43.80%仍无一个合格。真正同品质对照e0与AMF exact 12/12逐码同一P1；免费已有bank仅残差成本2.6343×direct exact，付活跃bank3.0847×，全bank3.1716×，12个目标无一免费e0 donor局部比同源exact更小。相应诊断Mip的e0与direct exact逐码矩场一致，各13,443,530 B单列；不能把诊断矩作为原作者真实Mip。严格U8误差≤8不代表物理保真：T07 donor e8棋盘16.008>1.45、LEAN mean slope .7398>.045、LEAN cov 50.7351>.160，实际严重失门。
+
+在冻结非重叠候选3,907窗的已知分层人口面积内，以各层选中样本实际局部base成本均值加权得到**仅成本诊断** direct e8 6.53137、donor e8 9.07820、donor e0 21.97710、exact_best 7.98921 bpp（未扩展bank成本、不代表未抽样材质、包括失败项，无全场景估计/置信保证）。0.25目标要在真实全域品质下证明，当前未测余1,136,971,776纹素与不同采样/边界不能省账。当前样本与PH1/2/AMF旧困难窗不同，不将数字直接当总体最低率或理论下界。
+
+### 独立审计与停止判定
+
+- 20源实际raw/P1、固定特征及供体匹配独立重算通过，目标和donor源SHA交集0；8 bank、bank目录、48真实base包及48诊断Mip侧车（432级）共105个实际文件82,688,346 B全部独立SHA/长度/二进制索引/CRC核验；首尾两目标×四模式8次独立Reader重检一致。所有目标真实四宏冷乱序/重复/内部规范Halo对照，4合成损坏例拒绝，不等于生产安全检验；最大冷读实际 direct e8 210,975 B、donor e8 443,293 B、donor e0 613,275 B、exact_best 245,747 B（仅各自样本极值，未计生产完整链）；不声称真实跨源全景Halo/BC。 [独立码包审计](../../artifacts/gate_reports/k0_k1_20261225/k1_matrix/independent_audit/packet_audit.json)。
+- K0：输入标签与真实方向的根因风险已获强独立信号。后续需要**单独授权**的源广覆盖验证、正式版本化修正/权威物理参考治理；不得用翻转后的结果改判旧冻结样本。保留现有相对/字节证据，真实全9作者语义/实际源工作流与canonical参考独立。
+- K1：预注册免费替代及有意义真实同品质付费收益均未达到；停止当前全分辨率固定donor选择+有界LERC残差机制，禁止扫相似度/参数。本次只否定已兑现的固定机制与有限bank，不否定所有跨材质结构、作者生成源、共同代表或其他新范式；无条件信息论下界。实际整景合格率仍未证实。K2强参考是否开始须结合可信源范围与新授权，不自动开始，也不启动K3/K4/PH4。
+- 现行生产代码、原始数据、原参考/V4.1封印、Judge、BC、ABI、产品门和旧研究数据均未改变；K0静态/来源，K1独立Pre。新合成对照/研究实测并非旧生产Step重签。仅独立科学问题研究完成，不宣称全产品达标。

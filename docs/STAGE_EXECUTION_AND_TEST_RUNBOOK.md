@@ -101,9 +101,9 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 目前新表示码流、冷读硬界、运行时及全量验收不存在已注册的新产品证书。若实验证据缺失，报告“未测/未实现”而非通过、零耗时或零字节。
 
-## 治理性整理的非侵入验收（本轮）
+## 治理性整理的非侵入验收（适用于治理提交）
 
-仅更新治理文档，不构成任何Step、Gate、K问题、算法、训练或生产实施。与干净master基线比对：
+仅更新治理文档的任务不构成任何Step、Gate、K问题、算法、训练或生产实施。K0/K1等另获明确批准的独立研究按其冻结协议实际执行并单独记录。与干净master基线比对：
 
 - 仅白名单活跃AGENTS、README和核心治理Markdown可变；git diff --check、git diff --name-only、git status --short --branch；生产/研究源码、依赖、测试、算法清单、冻结基准、旧Gate0、历史归档及PH1–PH3报告原样。
 - 逐字节对比ABI从“现行 v4 兼容与冻结物理接口（一至四）”到EOF及§0.3三账本、Gate0、冻结Judge、BC、参考封印、其他非治理追踪文件；旧研究证据链接和原始产物不改变，不搬移目录。

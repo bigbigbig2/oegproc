@@ -107,3 +107,10 @@ master 1ed6680/4c5ddd0/7f954bb/3719e4a预注册，[唯一研究记录](research/
 核心不确定性是严格品质下必须付费的作者信息及真实场景覆盖，而非预先判断分层/某类算法正确或错误。AMF真实品质进展16.95733 bpp/12/12适用Pre保留；三实际矩阵 [AMF](../artifacts/gate_reports/adaptive_phase3_20261225/amf/judge_matrix.json)、[AMF物理](../artifacts/gate_reports/adaptive_phase3_20261225/amf_physical/judge_matrix.json)、[AMF条件](../artifacts/gate_reports/adaptive_phase3_20261225/amf_conditional/judge_matrix.json) 的144行免费后验选择固定12窗4,644,744 B/11.81219 bpp，仅为菜单诊断，非合法source-only编码、整景率、Post或数学下界。SGF原图0.118469 bpp正控与baked逆拟合负结果分开；两GL/DX方向/来源疑点独立审查，不擅改参考亦不推论全库。
 
 后续 [唯一研究路线图](MASTER_EXECUTION_PLAN.md) 按K0–K4问题评审，首先源真值及条件信息容量/真实分布；强参考、标准BC独立归因，物理响应等高风险方向需证据和授权。成熟开源/作者实现为强制准入，禁止简化Demo失败否定完整机制。本轮仅治理重构，未启动新研究、训练、生产实现或重签证书。
+
+
+## K0/K1（2026-12-25）源真值、信息替代与实际场景覆盖
+
+协议提交24c3e1e，[唯一报告](research/20261225-k0-k1-source-information-capacity.md)、[总决策](../artifacts/gate_reports/k0_k1_20261225/final_decision.json)、[全复现清单](../artifacts/gate_reports/k0_k1_20261225/campaign_reproducibility_manifest.json)。新四train TAR固定首位官方配对4/4、旧对照2/2均证实原normal_dx像素GL方向，现loader反转矛盾；下载62.85MB，独立重算6/6，438历史实际文件2.13GB核SHA匹配。约90.407%真实六景共同显示面积SpecGloss/DDNA→MR，作者F0/透明/扩展/Mip/几何覆盖分离；不得据六源推全库，建议另审批版本治理，冻结数据/参考不变。
+
+真实6场景276材质共同显示N=1,140,117,504，Bistro92.826%，3,907对齐512候选，联合全9常量core只有3.8042%面积；18 H5/SGF-A实际包及Bistro作者Mip核验，SGF源transport含已有Mip2,388,898,774 B非全9合格产品。原生真实12目标8独立donor冻结；96oracle 0/96（Aux合取也0）；Raw自比9/12，P1 12/12，三个原自比为G3低码金属泄漏；48实包Pre，direct e8 3/12、donor e8 0/12、donor e0/AMF exact 12/12同一P1。base10.37313bpp exact vs donor e0局部27.32628、含活跃bank31.99768、全bank32.89949；按活跃bank同品质3.085倍而非收益，12窗无一局部e0比exact小。105实付文件82,688,346B（432诊断矩Mip级），独立SHA/索引CRC及抽读一致，168独立适用Pre评估。样本仅0.27591%总共同显示面积，未测不能免费，诊断Mip非原作者/生产Mip，无新Post/GPU。按预注册停止固定donor机制，不外推全部共享范式或信息论下界，无合格新整景率，A=12/16、B关闭，K2/K3/K4/PH4未开。
