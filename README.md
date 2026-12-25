@@ -1,30 +1,28 @@
 # OEG-PROC
 
-OEG-PROC 研究面向 WebGPU 虚拟纹理的场景级、自适应、生成式 3D/PBR 材质压缩。离线编译器将 glTF / GLB 几何与材质分账，研究分层物理材质场，分解跨材质、跨通道、跨频率的信息，区分可共享原型、确定性结构、条件微结构与付费保真补偿；客户端按缺页请求，有界地重建材质并输出硬件采样的 BC7 / BC5 物理页。
+OEG-PROC 研究面向 WebGPU 实时流送的场景材质信息压缩：在支持复杂已有 glTF/GLB 与九通道 PBR、保持作者信息和物理响应、原生分辨率及独立有界随机访问的前提下，最小化全场景真实材质字节。现有几何编译、物理参考、独立品质评估和标准 BC7/BC5 输出是兼容底座，不等于完成超低码率材质系统。
 
-**当前状态（2026-12-25）**：原 v4 资产/几何/UV、九通道参考、生产BC及冻结Judge保持。阶段一成熟BC固定H/H3=15/16，H4=13/16，原产品A=12/16、B关闭。阶段二真实六景276材质/394活跃图，H5源级无损净省6.99%（含作者Mip5.60%），H6–H8仅局部同门槛收益。**阶段三核心MIR可替代性研究检查点完成，按机制证伪规则转架构复审：** 44次独立Oracle完整适用Pre Judge证明部分真实法线高频相位可替代（2/4），16个实际付费包中紧凑Normal子字段0.0428–0.0818 bpp但低码率候选0/4品质通过；全九通道实际base仍22.94–22.975 bpp、未证明同品质突破。既有最低三路径联合过门3.992 bpp，场景0.25 bpp未达。暂不继续同机制扫描或新GPU/大训练、阶段四未开启。目标GTX1650Ti完整冷合成/瞬态未认证。详见 [阶段一](docs/research/20261225-phase1-physical-rate-baselines.md)、[阶段二](docs/research/20261225-phase2-scene-shared-physical-fields.md)、[阶段三MIR证据与复审](docs/research/20261225-phase3-structured-conditional-material-fields.md)。 本轮复审批准后追加局部谱/真实作者PS与精确基线研究：WOLA+密集源保护复杂窗1/2原适用Pre通过但Normal锚点昂贵；完整作者三通道PS 50轮+局部cov 0/6过门，停止同机制。directional_0 真实无损Normal局部.10455 bpp（较旧有损小14.56倍），全九无损20.7582 bpp/Pre通过、原Post仍失门；复杂材质仍昂贵。证据已归档，下一独立机制需复审批准。
+**2026-12-25 战略治理复审：** 用户确认目标驱动、证据先行的科研方式；L0–L3 及其他特定表示均为可选研究假设，不再作为必须实施的最终架构。PH1–PH3 的结果与失败完整保留，PH4 未开启。本轮仅治理重构，不启动后续研究、训练、生产改动或全量验收。现行问题及授权见 [唯一研究路线图](docs/MASTER_EXECUTION_PLAN.md)。
 
-**最新独立研究 PH3-OSP：** 两个困难开发窗口十个实际包。成熟过完备方向稀疏固定配置 0/4（必付低频超0.25子预算，1.0几乎未选择方向组）；官方 OpenJPEG 在 complex_0 真实 Normal 1.134247bpp vs 同布局旧7.875092bpp，完整适用Pre同门通过、全base净省19.13%。metal仍失败，非场景/产品通过。冻结研究、实际包、负面边界与后续模式分工见[唯一阶段三研究记录](docs/research/20261225-phase3-structured-conditional-material-fields.md)。
+| 已有实证（限定原样本、口径与路径） | 尚未解决 |
+|---|---|
+| 几何/UV、独立 Judge、真实 WebGPU BC 与回读；GTX1650Ti 历史尾段实测；成熟标准 BC H/H3 15/16、H4 13/16 | 原产品A=12/16、B关闭；新材质生产包、完整独立生产解码和目标卡整链未认证；历史Step1–5证书STALE |
+| H5六景精确共享基础净省6.99%（含作者Mip5.60%）；AMF-D固定12开发窗12/12适用Pre、最佳16.95733 bpp；原作者MaterialX图正控3,882 B / 0.118469 bpp | 未证明任意baked材质的生成式逆向、高品质整景0.25 bpp或长期0.025–0.050 bpp；所有失败和未测项原样保留 |
 
-**PH3-AMF 连续研究：** 168实际完整9通道包、129新独立Pre（168逻辑）。源逐码e4/e8仅4/12与1/12；固定物理方向/尺度差分约束D两档12/12，最佳16.95733bpp，较PH2同源无损省52.05%，但仍未达到原Level2同门联合率门，未做GPU/Mip，离场景目标远。C跨属性单驱动/E精确Metal结构真实净收益有限，停止该固定机制。见[唯一阶段三研究记录](docs/research/20261225-phase3-structured-conditional-material-fields.md)。
+阶段0.25 bpp（256²平均约2,048 B）及长期0.025–0.050 bpp为全九通道实际场景平均研究目标，非逐块硬限或已兑现承诺。困难块可真实付费；现有品质、原生尺寸、静态包、禁止项、随机访问、Halo、ABI、BC及目标硬件合同不变，所有私有/共享/索引/例外/Mip与对齐完整分账。
 
-**PH3-SGF 作者结构研究：** 原MaterialX author图真实3,882B/0.11847bpp正控，独立区域零差，但两既有复杂材质反解无同门净收益；原者绑定6场景省16.48MB（含已有Mip .685%）；固定16²真实精确D4字典不能超过强AMF。现有数据无原图/height；两开发源Normal标签与官方GL/DX匹配提示需独立来源治理（未修改参考）。见[唯一阶段三记录](docs/research/20261225-phase3-structured-conditional-material-fields.md)。
-
-
-
-
-下一代不再强制每个宏块最多 2,048 B；阶段性目标为同品质的场景材质平均 0.25 bpp，长期研究目标 0.025–0.050 bpp，均按真实落盘字节量计。品质、原生分辨率、随机访问、Halo、目标硬件性能及冻结验证规则保持。
+优先回答严格品质下作者特定信息能被替代多少、不同源信息条件下的实际场景覆盖率以及强成熟参考能否给出数量级可行性信号。复杂算法必须优先成熟开源复用或忠实移植。由证据选择技术及未来架构，而不是为了实施架构安排实验。
 
 ## 阅读入口
 
 | 资料 | 用途 |
 |---|---|
 | [开发约束](AGENTS.md) | 单 master 工作流、算法复用与反作弊规范 |
-| [主路线图](docs/MASTER_EXECUTION_PLAN.md) | 当前状态、阶段、进入/退出条件及尚未决定的问题 |
-| [架构与 ABI](docs/ARCHITECTURE_AND_ABI_CONTRACT.md) | 已确认的自适应方向、现行冻结物理页与计量边界 |
+| [主路线图](docs/MASTER_EXECUTION_PLAN.md) | 科学问题、证据门、优先级、授权及停止条件 |
+| [架构与 ABI](docs/ARCHITECTURE_AND_ABI_CONTRACT.md) | 现行合同、冻结物理页、计量边界与未定候选接口 |
 | [研究与验证](docs/RESEARCH_PROTOCOL.md) | 来源、预注册、独立对照、证伪与停机 |
 | [执行与测试手册](docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md) | 命令、环境、测试、证据与未测范围 |
-| [研究历史](docs/RESEARCH_HISTORY.md) | 既有失败边界、证据和禁止重复的机制 |
+| [研究历史](docs/RESEARCH_HISTORY.md) | 历史时点、失败边界及证据；原 [PH1](docs/research/20261225-phase1-physical-rate-baselines.md)、[PH2](docs/research/20261225-phase2-scene-shared-physical-fields.md)、[PH3](docs/research/20261225-phase3-structured-conditional-material-fields.md) |
 | [v4 历史归档](docs/archive/v4-20261225/README.md) | 原研究报告、协议及旧核心合同的精确字节 |
 | [旧 v4 Gate 0](docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md) | 历史实现参考，非下一代强制字节分区 |
 
@@ -39,7 +37,7 @@ OEG-PROC 研究面向 WebGPU 虚拟纹理的场景级、自适应、生成式 3D
 | 旧算子、共享先验、Gate 2 对照 | `csrc/material_*.cpp`、`src/oegproc/prior/`、`src/oegproc/codec/gate2_ab_fitter.py` |
 | 现行 GPU 物理页、回读 | `runtime_wgsl/bc7_bc5_multimode_tail.wgsl`、`src/oegproc/bc_tail/webgpu_bc.py`、`probes/` |
 
-旧实现和试验入口保留为真实数值及质量对照，并非新架构实现或产品资格。独立失败的 LN-R1 学习码流代码由历史标签保存，不进入主线。
+旧实现和试验入口保留为真实数值及质量对照，并非新架构、默认后续步骤或产品资格。独立失败的 LN-R1 学习码流代码由历史标签保存，不进入主线。
 
 ## 本地工作方式
 

@@ -1,5 +1,7 @@
 # 研究历史与结论边界
 
+**历史时点声明（2026-12-25 治理复审）：** 既有条目中的“下一步”和阶段建议仅为当时研究历史，不是当前执行授权。现行问题、权限和决策仅由 [唯一研究路线图](MASTER_EXECUTION_PLAN.md) 管理。原结果与历史条目原样保留，本次治理决策追加于末尾。
+
 ## 早期历史外部记录（未复跑）
 
 历史来源为用户提供的 oegproc_evolution_codex_postmortem_and_v4_master_direction.md 和工程对话。旧数据未经本仓复跑。下表用于防止重犯错误，不授予任何阶段通过资格。
@@ -97,3 +99,11 @@ master 5a5a43b/8244eba/cdea631/6f9afb6/b0f540f 源前预注册，[唯一研究�
 ## PH3-SGF连续A/B/C/D（2026-12-25）：原作者语义/程序图/来源与真实结构
 
 master 1ed6680/4c5ddd0/7f954bb/3719e4a预注册，[唯一研究记录](research/20261225-phase3-structured-conditional-material-fields.md) / [总决策](../artifacts/gate_reports/adaptive_phase3_20261225/sgf_campaign_final_decision.json)。本地4,445 crop/889材质/26,670PNG/11场景文件无原作者graph/height，原H11逆积分机制不重复。A原材料真实639纹理绑定/394源图/6场closure，base省16,479,805B、含原authoredMip .685%，活源93,072页全精确，6旧样本同字段36逻辑复用。B原author MaterialX图真实3882B=.118469bpp正控制，原shader/参数/依赖实费且独立区域零差，参考库16.8MB未静态/目标卡认证；两真实baked窗图only0/2，graph exact成本增8.27%，D门源候选两个均actual direct fallback，实际4同字段复用（保留native context异常和一纹素全图vscanonical边界差异）。C合法两官方原height资源17,383,765B，对齐门未过；strong metal_1原tar G与作者GL相关+.99349、与DX−.99350，loader实际精确255−G，需独立来源审查并授权修正，未改变原料/参考/Judge。D三真实全12场集合/36实际字段全exact，16²D4+offset实际33.51960bpp>旧AMF exact20.44018，跨材质244实际refs，停固定机制。SGF四机制全部独立审计、117/59/15历史保护、15回归通过，原A12/16/B关闭，无产品GPU/Mip新认证，无阶段四。
+
+## 全局战略复审与治理重置（2026-12-25）
+
+审查基线master d539444fc8f9e147be48288eee372394eb993ee4；用户批准从预设架构/阶段实施切换为目标与证据驱动。L0–L3和历史阶段作为候选、非最终架构；旧“下一步”不自动执行。生产几何/UV、原物理参考、冻结Judge、BC、ABI、所有原始包/失败证据及PH1–PH3报告全部保留。原A=12/16、B关闭、PH4未启、目标卡新完整链未认证。已有GTX1650Ti尾段单核历史实测不冒充冷路径。
+
+核心不确定性是严格品质下必须付费的作者信息及真实场景覆盖，而非预先判断分层/某类算法正确或错误。AMF真实品质进展16.95733 bpp/12/12适用Pre保留；三实际矩阵 [AMF](../artifacts/gate_reports/adaptive_phase3_20261225/amf/judge_matrix.json)、[AMF物理](../artifacts/gate_reports/adaptive_phase3_20261225/amf_physical/judge_matrix.json)、[AMF条件](../artifacts/gate_reports/adaptive_phase3_20261225/amf_conditional/judge_matrix.json) 的144行免费后验选择固定12窗4,644,744 B/11.81219 bpp，仅为菜单诊断，非合法source-only编码、整景率、Post或数学下界。SGF原图0.118469 bpp正控与baked逆拟合负结果分开；两GL/DX方向/来源疑点独立审查，不擅改参考亦不推论全库。
+
+后续 [唯一研究路线图](MASTER_EXECUTION_PLAN.md) 按K0–K4问题评审，首先源真值及条件信息容量/真实分布；强参考、标准BC独立归因，物理响应等高风险方向需证据和授权。成熟开源/作者实现为强制准入，禁止简化Demo失败否定完整机制。本轮仅治理重构，未启动新研究、训练、生产实现或重签证书。
