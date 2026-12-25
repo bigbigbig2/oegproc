@@ -25,6 +25,7 @@
 | 阶段二：L0 场景共享表示（H5–H8） | 六景276材质、394活跃图；H5源级精确共享实包6.99%／含作者Mip5.60%；21个开发实包574,678,304B，582次完整适用Judge、1,940/1,940 Halo；部分 H6/H7 有局部同三路径门槛收益，固定整组未突破；H8负结果 | 已完成独立研究，冻结同机制停止；不等于产品通过，[阶段二证据](research/20261225-phase2-scene-shared-physical-fields.md) |
 | 阶段三：核心信息可替代性及紧凑条件谱（MIR） | 4类真实开发窗44个逐字段Oracle，正常高频相位2/4完整Pre过，保硬边置换2/4但真实字面锚点贵；16真实基包12,582,199B，Normal子字段0.0428–0.0818 bpp而三紧凑配置0/4完整Pre；多尺度期望矩可局部求但非产品Mip | 独立技术信号与真实负证据，触发架构复审/停止同机制，不等于产品通过；[MIR证据](research/20261225-phase3-structured-conditional-material-fields.md) |
 | 阶段三追加复审：LSP/PS及精确基线 | 两难窗WOLA与原版PS10个实际完整适用Pre Oracle，WOLA anchor复杂窗过门但真实Normal锚点5.54bpp、PS0/6；四真实精确基包3,806,951B/16冷宏+4重复/Halo0差、directional Normal .10455bpp，整9实际20.75821bpp原Pre通过 | 独立真实局部信号与基线修正；不冒充产品，同机制停止并复审，[实际证据](research/20261225-phase3-structured-conditional-material-fields.md) |
+| 阶段三追加 OSP 定向系数 / OpenJPEG | 2窗10个实际包35,607,852B；dense两窗完整Pre通过但高成本；固定稀疏0/4且0.25低频不可达。官方J2K complex_0 Normal 1.134247 vs 旧7.875092bpp，同门全base净省19.13%；metal checker失败 | 固定稀疏停止；保留真实成熟直接基线，仅限Pre和两窗，不启动阶段四；[证据](research/20261225-phase3-structured-conditional-material-fields.md) |
 | 新自适应表示、全流程码流、GPU 运行时与整景 | 没有新产品实现或证书 | 尚未开始 |
 
 所有来源和失败边界见 [研究历史](RESEARCH_HISTORY.md)。旧 Gate 2 C/D、P3/P4、R4/R6/R7/R8 不视为已执行；静态检查、软硬件解码对拍及历史测试不是整景品质、码率和性能通过。
@@ -52,3 +53,5 @@
 - 旧代码文档字符串引用的 v4 §S2-2、S2-3、S2-5 与旧阶段一封板详细条件在 [原 v4 路线图精确快照](archive/v4-20261225/legacy_contracts/MASTER_EXECUTION_PLAN.md)。[旧 Gate 0](GATE0_OPERATOR_AND_RATE_CONTRACT.md) 只作为旧实现/测试技术参考，不是本路线的固定区域预算。
 
 本轮阶段三追加局部谱/PS独立验证及真实精确基线修正已结束，[唯一研究记录](research/20261225-phase3-structured-conditional-material-fields.md) / [LSP最终证据账本](../artifacts/gate_reports/adaptive_phase3_20261225/lsp_final_decision.json)。原MIR [完整证据](../artifacts/gate_reports/adaptive_phase3_20261225/mir_final_decision.json)保持。新10实际Pre Oracle、4真实精确基包，当前同机制冻结停止；进行架构复审、下一独立机制待用户授权，阶段四/大规模训练/生产合同变更不自动执行。
+
+阶段三 OSP 追加证据完成：真实空间定向过完备稀疏固定机制停止，作者 inverse 的虚部独立响应实证为零，不能否定整个相位定向类。成熟直接 OpenJPEG 基线作为 L1/L3 模式差异研究证据保留，尚不能替代产品或阶段二更强全通道基线。后续先架构审查，优先研究源自适应 mode 分工和其它7通道的真实成本，不继续盲扫方向参数，不改产品门。

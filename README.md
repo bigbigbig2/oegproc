@@ -4,6 +4,9 @@ OEG-PROC 研究面向 WebGPU 虚拟纹理的场景级、自适应、生成式 3D
 
 **当前状态（2026-12-25）**：原 v4 资产/几何/UV、九通道参考、生产BC及冻结Judge保持。阶段一成熟BC固定H/H3=15/16，H4=13/16，原产品A=12/16、B关闭。阶段二真实六景276材质/394活跃图，H5源级无损净省6.99%（含作者Mip5.60%），H6–H8仅局部同门槛收益。**阶段三核心MIR可替代性研究检查点完成，按机制证伪规则转架构复审：** 44次独立Oracle完整适用Pre Judge证明部分真实法线高频相位可替代（2/4），16个实际付费包中紧凑Normal子字段0.0428–0.0818 bpp但低码率候选0/4品质通过；全九通道实际base仍22.94–22.975 bpp、未证明同品质突破。既有最低三路径联合过门3.992 bpp，场景0.25 bpp未达。暂不继续同机制扫描或新GPU/大训练、阶段四未开启。目标GTX1650Ti完整冷合成/瞬态未认证。详见 [阶段一](docs/research/20261225-phase1-physical-rate-baselines.md)、[阶段二](docs/research/20261225-phase2-scene-shared-physical-fields.md)、[阶段三MIR证据与复审](docs/research/20261225-phase3-structured-conditional-material-fields.md)。 本轮复审批准后追加局部谱/真实作者PS与精确基线研究：WOLA+密集源保护复杂窗1/2原适用Pre通过但Normal锚点昂贵；完整作者三通道PS 50轮+局部cov 0/6过门，停止同机制。directional_0 真实无损Normal局部.10455 bpp（较旧有损小14.56倍），全九无损20.7582 bpp/Pre通过、原Post仍失门；复杂材质仍昂贵。证据已归档，下一独立机制需复审批准。
 
+**最新独立研究 PH3-OSP：** 两个困难开发窗口十个实际包。成熟过完备方向稀疏固定配置 0/4（必付低频超0.25子预算，1.0几乎未选择方向组）；官方 OpenJPEG 在 complex_0 真实 Normal 1.134247bpp vs 同布局旧7.875092bpp，完整适用Pre同门通过、全base净省19.13%。metal仍失败，非场景/产品通过。冻结研究、实际包、负面边界与后续模式分工见[唯一阶段三研究记录](docs/research/20261225-phase3-structured-conditional-material-fields.md)。
+
+
 下一代不再强制每个宏块最多 2,048 B；阶段性目标为同品质的场景材质平均 0.25 bpp，长期研究目标 0.025–0.050 bpp，均按真实落盘字节量计。品质、原生分辨率、随机访问、Halo、目标硬件性能及冻结验证规则保持。
 
 ## 阅读入口

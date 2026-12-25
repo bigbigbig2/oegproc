@@ -280,3 +280,33 @@ WOLA在每patch FFT操作前后理想谱数值保持，但重叠回到真实空�
 - normal_j2k_025 / normal_j2k_100：强成熟直接编码对照，复用 [OpenJPEG官方JPEG2000参考软件](https://www.openjpeg.org/) BSD2，通过现有 Python Pillow13.0.0/OpenJPEG2.5.4实际 _imaging.pyd SHA 7140f56d38dd6cd51512f8122386bcb914c5df2a82eb5f719c973527d9213cee、Pillow license SHA 988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236（实际归档记录为准），Pillow原JPEG2000 raw codestream no_jp2=True，Normal原双U8作为LA双码**不做premultiply和RGB转换**，num_resolutions=4、irreversible=True、mct=0、LRCP，quality_mode='rates', quality_layers=[64] / [16]（名义16bpp/64或/16；实际codestream包括header，尤其32px区域可能超名义率，严格计实际byte）。合成实际LA lossless回读逐码精确、两lossy档实际shape/码流验证。不是DCT；不人工设计 JPEG2000。真实direct Zstd（上一轮）与原MIR_L1 direct e4/PH2 e0/e4/e8对照保留，无需复刻历史研究。
 
 每profile两个窗口真实512²base pack，规范pad544² cuts=(0,32,256,288,512,544)，25 canonical region，独立macro新reader只查9实体区及实际索引；源7其它属性实际旧LERC帧必须相等；同一实际header/layout/CRC，计真实完整base、Normal子成本、全部公共meta、max冷读，并实际U8/float32独立decode/合成Halo零差。无新增作者Mip、无产品运行时认证；物理moments尺度诊断可从实际重建计算，不能冒充Mip存储或运行时达标。完整10个包/输出字段源侧冻结SHA后由独立 evaluator 读取actual core与原raw源/完整适用Pre Judge；若与旧实际源完全逐码匹配可按SHA复用源对照。目标Normal子bpp0.25/1不等于完整9通道目标；同品质真净收益至少须多窗实证，否则依照连续失败机制停止并重新审视源信息本身、强基线及不同mode，而非增加K、height或换seed。比较actual R-D（两个目标实际字节及dense控制/J2K），预估真实运算/读取风险但GPU实际未开始。所有code/source/pack/元数据/许可证/测试独立归档，无生产变更。
+
+## PH3-OSP 实证结果：局部方向空间系数与成熟 JPEG2000 对照（2026-12-25）
+
+本轮按已冻结协议在 master 45c8853 执行；只取 complex_0 / metal_0 两个预先指定真实开发窗口。复用 MIT pyrtools 1.0.11 作者 SteerablePyramidFreq 与 Pillow 13.0.0 / OpenJPEG 2.5.4 BSD-2 参考编解码，作者算法不改，记录 wheel、源码、许可证、合成和真实响应。四种 canonical shape、52 个 band/shape 的实际单位响应及平移验证通过，合成31个非法输入被拒绝。实测 pyrtools 作者 recon_pyr 中明确 real()，所有复杂方向带 Im 独立逆响应及交叉项为零。严格保留其实现与原协议每组选中 Re/Im 双斜率四个 i16 全部付费，不私删虚部或改变候选。此负面边界意味着不能称本轮已验证复虚相位独立重建贡献，也不能否决全部定向变换。
+
+10 个真实512² base包、25 canonical region/包，真实解码四个宏块独立访问9区，40独立冷读+10重复；独立最终审计再做50次冷读，Halo 0差；other7 的 LERC 帧逐字节等于旧 MIR-L1 direct e4，而不是以免费源信息省略。总35,607,852 B=Normal 25,832,282 B+其它7通道 9,766,550 B+9020 B头/表/region元数据；30个实际解码 NPY 147,828,480 B；编码+验证20.188s，独立冻结完整适用 Pre Judge 30.969s，未测运行时GPU、未付费Mip、未做Post-BC。以下率按512²逻辑像素计，包括共享Halo重复与各region码流所有付费项。
+
+| 固定模式 | complex_0 Normal / 9通道 base bpp / Pre | metal_0 Normal / 9通道 base bpp / Pre |
+|---|---|---|
+| dense量化16bit作者变换 | 389.625397 / 416.981537 / 通过 | 392.577087 / 424.886292 / 通过 |
+| sparse 0.25（不可达，真实low-only） | 0.648102 / 28.004242 / 失败 | 0.641846 / 32.951050 / 失败 |
+| sparse 1.0 | 0.971802 / 28.327942 / 失败 | 0.970764 / 33.279968 / 失败 |
+| 官方 J2K 名义0.25 | 0.317810 / 27.673950 / 失败 | 0.318817 / 32.628021 / 失败 |
+| 官方 J2K 名义1.0 | 1.134247 / 28.490387 / 通过 | 1.132812 / 33.442017 / 失败 |
+
+### 源机制、真实代价和同品质对照
+
+- dense 两窗定量后的实际 U8 Normal 两通道均逐码精确，其他7也精确，完整Pre 2/2；作者满浮点逆最大误差4.52e-6 / 8.13e-7，量化增量最大1.28e-5 / 1.55e-6。此为这两窗表示能力对照，不是数学无损编码保证，成本约390bpp，不能生产。
+- sparse 0.25 Normal目标8192B/窗口；B0=21,237 / 21,032B，未保留任何细节已超2.59/2.57倍。按协议如实记录不可达并输出实际 low-only，未偷删必要低频。1.0固定预算32768B，实际31,844 / 31,810B，控制只允许各4次非零K的真实字节拟合。complex K1665全为非方向real residual，无任何complex方向组；metal K1829=1811 real residual+18方向组（5+5+8粗尺度）。两窗分母各1,849,600组，保留不足0.1%。仅证明冻结能量贪心+过完备表示的实际重要方向分配不足及固定底成本过大；不宣称充分测试了定向复相位机制。
+- sparse 1.0的complex G2 HF 21.65dB（门2.80）、Aniso .5072（门.085）、LEAN协方差 .1938（门.160）、掠射 .0853（门.040）失败；metal HF20.05dB/Aniso .1694失败。0.25同样0/2。不继续扫K、height或依Judge调整权重。
+- **独立有效正结果**：complex_0 的固定官方 J2K 名义1.0档实际 Normal 37,167B（1.134247bpp，超过名义32768B），九通道完整base 933,573B（28.490387bpp），完整适用Pre通过。旧同布局、同其它7通道实体的 MIR-L1 direct e4：258,051B Normal / 1,154,457B 全base / 7.875092和35.231232bpp / Pre通过。新候选在相同验收门状态下省220,884B，Normal省85.597%（6.943倍少字节），九通道base省19.133%。误差并非逐项持平：新HF .747dB、checker1.1556、Aniso .0680、LEAN协方差 .02526、grazing .01537均达门，但旧direct e4部分误差更低。这不是相同逐项误差、不是规模化场景结论，也不替代PH2 complex_0 20.143738bpp原更低的全通道且三路径通过强基线。
+- metal_0 J2K名义1.0档实际37,120B（1.132812bpp），HF 2.5066、Aniso .0541、LEAN .00134、grazing .0009均通过，唯一checker 1.7581>1.45，完整Pre失败。不得把单项接近冒称通过；J2K名义0.25两个实际码流均超名义预算、两窗均失败。
+
+### 架构判定与停止规则
+
+L1中明确保留位置与结构的成熟直接变换支路，在难的complex法线已有真实门控净收益；前轮方向法线39对精确Zstd更优又证实模式异构是必要。这不是L0共享、L2生成、L3补偿完整统一成功。此次两窗全部非Normal原封保留，其最低固定成本约27.36/32.28bpp且未付费Mip，不能推断接近场景0.25bpp。最坏单宏实际冷读 dense 3,933,438B；J2K1.0 262,848/321,980B，有界九区依赖深度1但未完成WGSL、有限局部支撑、实际GPU性能/瞬态认证。局部FFT采用周期边界，不能冒称8px生产支撑或运行时滤波满足。
+
+固定过完备pyrtools稀疏机制停止。本轮J2K仅作为真实、成熟、可比较的**直接保真基线**保留，不全场替换、不硬扫rate、不宣称解决0.25。下一步建议先架构审查：源自适应 mode 分流（极少码值精确压缩；复杂法线成熟方向/多尺度直接编码；显著生成适用部分使用有界统计；真实付费难点补偿），若再研究定向稀疏，必须先找真正具有可用定向相位响应、低带底成本可控、可局部GPU实现的成熟/可复用基；做仅源侧合成可证伪检查，未达标不碰真实窗口；另优先推进其它7通道联合实际码率，不能只优化Normal。任何扩展、GPU生产实现、阶段四须遵守用户授权和原门。本次维护不改 Judge、ABI、生产BC、原源/契约，不开分支、不训练；15项治理/P0/ABI回归全部通过（6.48s），117原保护代码、59原证据、15个归档记录及前序PH2/MIR/LSP证据SHA核验。原A=12/16、B关闭、GTX1650Ti未认证。
+
+[冻结实际包](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/pack_frozen.json) SHA d2772d999b692b542a3af36740827f5a023b058630033bfea4880864f2c28436；[冻结独立Judge矩阵](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/judge_matrix.json) SHA 4c880bf348e5d6a3a9c3af144c7cbb7e15a5434c7212d9e992035af23c88c3c1；[独立审计决策](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/final_decision.json) SHA c882dae83c3167be24ecc90b3361ddfb36fe9d290da16022045759a6d95be8d0；[源码复现包](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/research_source.zip) SHA f02d9f034a2ff544c76fcfc0b44d9380551c9ceeb71bf00a65d86dd872009882。所有实验、实际包、独立解析、源/合成/真实测试均保留于本地隔离研究目录。
