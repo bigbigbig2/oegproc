@@ -113,3 +113,56 @@
 上述均在 `artifacts/gate_reports/v41_physical_source_20261225/`。全部原V4 SHA及新参考seal在评测结束后再验证无变化；源新V4.1小清单等值副本单独Git跟踪于 `benchmarks/v41_physical_source_v1/`（与已封存reference/对应文件SHA完全一致），新fixture/原源仍是独立artifacts，datasets不变。
 
 基于独立Normal证据，准予用户已授权的下一条**仅BC5的面积加权离散源逆校正**A诊断，预注册另文。不给BC7独立颜色问题开后门，不声称能解决全部4窗；不跳B。
+
+## V41-3：封存BC5下受限离散源校正（独立A诊断，完成）
+
+按 `V41_BC5_DISCRETE_SOURCE_FEASIBILITY_PROTOCOL.md` 一次性执行。用现有精确BC5前向和LEAN原矩、Torch成熟矩阵特征分解；不是自写BC编码器，也不是重复F1的连续Adam/STE。4×4有限候选（原输入、一次XY残差反馈、局部斜率均值/协方差对齐），原源trust、有界局部红黑选取及全有效UV面积加权。保留原粗糙度及其余7个源字段。单位检查tile roundtrip、局部梯度代价对全局差、部分有效UV协方差NumPy独立对照、trust和有限值全部通过。实际选取只使用原源，未读Judge结果或裁判遮罩、评估几何缝；16窗全部先冻结，再独立评估。没有依据逐窗评估结果回改源选择。密集choice map只属离线研究证据，绝非允许的宏块码流。
+
+实际16组候选全部由原封存WebGPU BC执行（RTX5060、原GPU互斥锁）；13组采用候选，另外3组沿用逐字节相同的原A3评估。5个物理尺度4/8/16/128/512的每项均值/协方差、逐点斜率及梯度守卫全部非劣才采用，不因为综合分下降覆盖单项退化。下表候选总分为独立源物理矩误差（不是Judge/压缩率），LEAN为最后经独立Judge的值，拒绝行保持原A3。
+
+| Window | Source A3 | Source candidate | Relative improvement | Frozen selection | Judge LEAN old → selected | Full pass |
+|---|---:|---:|---:|---|---:|---|
+| denim_fabric | 0.008611 | 0.007964 | 7.51% | discrete | 0.00590 -> 0.00577 | PASS |
+| quatrefoil_jacquard_fabric | 0.024144 | 0.021164 | 12.34% | discrete | 0.01643 -> 0.01567 | PASS |
+| fine_grained_wood | 0.004227 | 0.004135 | 2.18% | discrete | 0.00248 -> 0.00248 | PASS |
+| brown_leather | 0.016100 | 0.014077 | 12.56% | discrete | 0.01362 -> 0.01258 | PASS |
+| mud_cracked_dry_03 | 0.101914 | 0.096108 | 5.70% | discrete | 0.21754 -> 0.20546 | FAIL |
+| rock_pitted_mossy | 0.019499 | 0.016511 | 15.32% | discrete | 0.04946 -> 0.04245 | PASS |
+| rusty_painted_metal | 0.006129 | 0.005639 | 8.00% | discrete | 0.00265 -> 0.00236 | PASS |
+| WetFloorSign_01_0 | 0.024933 | 0.023486 | 5.81% | baseline_A3 | 0.18025 -> 0.18025 | FAIL |
+| can_rusted_0 | 0.013628 | 0.012461 | 8.56% | discrete | 0.03808 -> 0.03434 | PASS |
+| old_drill_press_0 | 0.005675 | 0.005309 | 6.45% | discrete | 0.00482 -> 0.00481 | PASS |
+| old_drill_press_0_reflection | 0.005389 | 0.004963 | 7.90% | discrete | 0.00926 -> 0.00926 | PASS |
+| retro_multimeter_0 | 0.003858 | 0.003426 | 11.20% | discrete | 0.00244 -> 0.00163 | PASS |
+| vintage_radio_transceiver_0 | 0.030845 | 0.025109 | 18.60% | discrete | 0.05273 -> 0.04613 | FAIL |
+| vintage_radio_transceiver_0_reflection | 0.011518 | 0.010761 | 6.58% | discrete | 0.04004 -> 0.03695 | FAIL |
+| vintage_radio_transceiver_1 | 0.011622 | 0.009294 | 20.02% | baseline_A3 | 0.03610 -> 0.03610 | PASS |
+| vintage_radio_transceiver_1_reflection | 0.022959 | 0.020943 | 8.78% | baseline_A3 | 0.13633 -> 0.13633 | PASS |
+
+候选整体源指标相对下降（包含3个拒绝候选）：mean 9.84%, median 8.28%; 13个真正采用候选：mean 9.45%, median 8.00%. 两类预像离散块选择计数（含拒绝候选，仅离线证据）：original 234,325, feedback 261, covariance-affine 27,558.
+
+实际计算 UTC 2026-12-25T06:39:54.981039+00:00 - 2026-12-25T06:43:04.741892+00:00；独立审计完成 UTC 2026-12-25T06:45:19.951777+00:00。实际BC5与精确前向最大差 5.96046448e-08；真实硬件与独立软件解码核心最大差 0.0；全部原Plane0/2 payload逐字节一样，按源信赖域重建输入、检查另外7个源字段不变、记录量化非法码情况；96个证据文件逐个SHA校验共 221,720,576 B, 80/80 Halo.
+
+独立审计及实际A门禁证据（SHA256）：
+- `artifacts/gate_reports/v41_physical_source_20261225/v41_bc5_discrete_feasibility.json` `967971cbded781fadaca90412d496fe44408d9108a73f11a3e01e45bb8363096`.
+- `artifacts/gate_reports/v41_physical_source_20261225/v41_bc5_discrete_independent_audit.json` `cb3033a61ecfedb27749c35c0f40bb090987833cb5382eded12c7f99ed461221`.
+- `artifacts/gate_reports/v41_physical_source_20261225/v41_final_A_feasibility_decision.json` `59558b2eef7086b739e2886f351649d1f210320715ac66696600ba52bc005efa`.
+- `artifacts/gate_reports/v41_physical_source_20261225/v41_final_guardrails.json` `241dd9ff88fdfd04c0fe9bb718532550270cc0090ab5df992384d00ce017b8ed`.
+- `artifacts/gate_reports/v41_physical_source_20261225/v41_bc5_discrete_unit_checks.json` `013aa3e2a1e707034e4ff7dfe2df1df0a7de33b8f945685201e7afae2a255eaf`.
+- `artifacts/tmp_probes/v41_physical_source_20261225/run_v41_bc5_discrete_feasibility.py` `2c68ca5742036b5f75a8fdd18f575eb9ce8ccc225784cd53affd023e077d83f1`.
+- `artifacts/tmp_probes/v41_physical_source_20261225/check_v41_bc5_discrete_units.py` `1186002cfc58c4dac3df6b1f63b8d5de6d2b9ae7a2a7d80311039d49d3272e4b`.
+- `artifacts/tmp_probes/v41_physical_source_20261225/audit_v41_bc5_discrete_feasibility.py` `80b037e116baa33b58ea770315682a1c5db956b6549df91e48fa24b71823fbd0`.
+
+### 完成判断
+
+- 受限离散源机制不是完全无效：原F1全拒绝，本轮对16/16真实BC源综合指标有改善、13/16严格守卫通过，协方差对齐是主要块级选择。**但它不能在固定BC尾段下解决当前A门禁。**12/16完整品质通过，0新增、0原通过退化。V4.1参考保持冻结；本轮输出不是替代参考。
+- Mud的Judge LEAN从0.21754下降到0.20546，离0.160仍差0.04546；不能将源矩改善等同于Judge过关。WFS候选综合分虽降，128/512尺度源均值变差，必须拒绝，原LEAN保持0.18025。vintage1及其reflection也因512尺度均值变差拒绝，未对拒绝的候选做选优Judge。
+- vintage0 G1锁定边界IoU 0.87218<0.880，RGB+Aux原实际BC页一字节未改；vintage0_reflection独立O2色差2.4191>1.2、斜率0.28989>0.120、协方差0.55132>0.080，仍失败。普通Judge与Halo通过不能覆盖supplementary veto。两个问题的RGB独立因果证据在V41-2，法线修正不是它们的充分解。reflection旧斜率0.29047、LEAN 0.55131，候选不具实质改进，甚至后者有极小独立评价退化。
+- 最后A决策：原A2/A3与冻结候选的实际A可达联合仍12/16，`allowed_to_consider_B=false`。未生成B、没有2048 B OEG包或编码产品验收，未开启R6/R7/R8、未修改ABI、8px约束、Judge阈值、BC尾部、训练集或旧数据。不能据这一步断言BC标准格式绝对不可能；只是证明本算法、原封存编码器下，这轮受限源校正不足。
+- 守卫全通过，原Judge/BC SHA不变，生产42文件静态扫描0违规，原算法人工复审待项仍保持11项，未伪造产品签章。原V4/新V4.1参考保留。
+
+### 下一项研究决策（建议，未执行；需独立授权）
+
+停止在当前一个封存编码器上反复扫源、加大网络/训练码率；首先区分**标准BC5/BC7格式的容量上限问题**和**当前特殊封存实时编码器搜索/失真分配问题**。保留V4.1已证实真实的源、所有16窗、完整原Judge+dedup/O2/halo、BC标准格式和页/块布局，用已有算法清单中的Microsoft DirectXTex固定版本（现有证据用途为独立DDS解码；拟议独立标准编码实验不应冒充封存BC）。可预注册`texconv` BC7 CPU完整模式（官方`-nogpu -bc x`）及成熟标准BC5 CPU压缩路径，固定格式、UNORM/sRGB、无mip/resample、分组RGB+Aux/Normal/ORM、同一真实页边界和独立解码、真实GPU采样。参见 [DirectXTex 官方Compress文档](https://github.com/microsoft/DirectXTex/wiki/Compress) 与 [Texconv官方参数](https://github.com/microsoft/DirectXTex/wiki/Texconv)。先静态核查固定oct2024版本实际参数，后单独执行，不应因当前wiki选项直接假定旧二进制支持。这个**标准格式可达性对照不是数学上的全局上界、不是速度合格、也不是产品原A通过**，不得因它通过而自动启动B。
+
+若独立成熟标准编码器在四个失败窗通过，说明还有标准格式可达空间，下一步才考虑显式授权的新尾段设计（保留格式/ABI、独立验证实时预算和GPU一致性）；如果也失败，不可武断宣称数学不可达，应继续查看成熟更高质量端点/选择器方法及O2规范化的物理表示是否有新证据，且只在一次预注册反证内推进。如果证据仍无可达空间，再由用户决定是否接受尾段格式/精度/ABI或验收目标的实质调整。**本轮未改动、未替换、未运行任何新BC尾段**。保留B为不可进入状态。
