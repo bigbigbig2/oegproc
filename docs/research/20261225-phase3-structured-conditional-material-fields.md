@@ -1,0 +1,49 @@
+# 阶段三：确定性结构、条件微结构与真实稀疏补偿（PH3-20261225）
+
+本阶段获用户明确授权，承接阶段二已冻结的 L0 结论。仅主分支 master，不开启新分支；全部候选隔离在 artifacts/tmp_probes 与 gate_reports。冻结 Judge、生产 BC、V4/V4.1 物理参考、ABI、门、既有历史保持；原 Gate A=12/16，Gate B 关闭。本阶段不启动大规模训练、不进入阶段四。GTX1650Ti 缺失，只能报告实际 RTX5060 或明确估计。目标仍场景平均0.25 bpp、长期0.025–0.050 bpp，困难宏块可超2048 B。阶段二最终决策 SHA 7dbaa7c1c5f428ba9986fd2db5d2d0e9b04c13fcc3edb6825dd1e5a29bf4ea5a；研究完成凭据 SHA adfb766e25799200f77dcd6f8a2006a50dd17f7f2cfa0bdce5c26bb8a79ac436。阶段二 H5 六景严格共享6.99%/含作者Mip5.60%；H6/H7仅局部选择性收益、H8多尺度失败。不得继续扫旧秩、字典或单一神经解码器。
+
+## 1. 试验窗口、实际字节及停止原则
+
+沿用阶段一真实开发12窗口和阶段二 source_audit.json（SHA 2b8f6725dee2de03ab6cd6add41891cfeaaf2305449e618e1999c776aecf5988），四类 smooth/directional/metal/complex，各3窗口，全部固定、不按质量选择。源 prepared 保持原有金属码≤5归零控制；原 raw 独立评估。仅可读取作者源纹理及独立开发数据，不得读取评判采样坐标、掩码、考卷或最终分数决定参数。先固定各候选算法、参数、真实分区接口，后进行 source-only 编码及合成/独立解码测试；冻结全包、SHA 与逐窗口完整九通道实际输出，再启动 Judge/GPU。每材质采用512²逻辑 core、edge clamp padded544²、canonical cuts=(0,32,256,288,512,544)，25区分配且每宏块只查9区，不依赖邻宏块、无整景预解码。Mips 按阶段二实付12物理量诊断存储9级（仅保守比较、不代表生产格式）；真实共享bank上限暂256KiB（场景数据全计费），局部描述上限256KiB，单record4MiB、偏移及CRC计费。真实序列化后以新reader冷请求、非顺序逐宏块、规范Halo、独立Mip读取校验；记录最大冷读取、工作集、依赖深度和可移植性。预读、快照与码流尝试全不改生产。原封存BC与H（DirectXTex颜色+Aux、rgbcx HQ BC5、封存ORM）固定，实际GPU及软件一致、Halo；Pre、原Post、H Post独立完整适用Judge，开发窗无三维几何的O(2)/G5不能冒称产品通过。已有阶段二 raw/prep、direct_e0/e4/e8 严格相同场与BC页、Judge结果可按实际完整源/码流SHA独立重验后做原样对照，不用假设相等；新候选全部真实GPU和独立Judge。不改变任何门。固定整组同品质门净节省为必要成功证据；每窗同门槛局部收益单列、不以事后选择拼装整景。无净收益/品质失门时停止同机制，不机械扫参。对固定候选和成功/失败场全面记录实际编码、字节、源码来源、许可及审计。
+
+## 2. H9：确定性多物理区域拓扑及源硬边保护
+
+历史 P2 单二元 Otsu/PCA/320B 曲线/SDF、Gaussian 图元以及 PH2 数学低秩不是本机制。区别：真实多物理连通区域拓扑直接作为编码数据，局部结构域独立物理仿射显式拟合，确定性边界不依靠连续图元近似，边缘源值必须可被付费保留。采用成熟 scikit-image 0.26.0（Felzenszwalb/Huttenlocher IJCV2004 [作者实现与论文](https://cs.brown.edu/people/pfelzens/segment/)，[官方发布](https://pypi.org/project/scikit-image/0.26.0/)）；安装364个带哈希RECORD一致，wheel CP312 win64 SHA abed017474593cd3056ae0fe948d07d0747b27a085e92df5474f4955dd65aec0；BSD-3-Clause及随附许可文件 SHA c0ae0d653416915f77a6364eef489ab59fcb319514a806422285cb4359657c5b。native graph/label 文件 SHA e3d50274a4d80ad2fb61d2f1a05a9f3fa9210997b00128d4165fd48fb2adcdeb/d4721b8283744e7711ab36c434986fd08bd700bff66742801079de3b5acaa8c4。离线 stock felzenszwalb（scale100,sigma0,min_size64）逐 canonical 区，在七物理场线性RGB、坡度自然±5.45归一、AO、rough^4及prepared continuous Metal/255执行；stock label 对(graph_id, Metal类别0/1..254/255)用4邻域连通拆分。每region连通拓扑按行使用(length:uint8,label:uint8)真实连续跨度，Zstd9实压；最多128标签且≤HW/64、跨度≤HW/16，否则拒绝结构。固定 SciPy 1.18.1 linalg.lstsq 以区域(1,x_norm,y_norm)为每个七物理属性拟合独立 affine，实际 int16 Q10 写入；秩不足或溢出固定退均值。解码不跨标签插值；计结构/系数/索引。Metal/Aux 始终原 prepared 无损。
+
+源硬边在整个 padded544 原源场上计算相邻差，与canonical分区本身无关：prepared Metal类别差异或七软U8任一相邻绝对差≥32时标记两侧端点，将端点所在本region 8×8块标为 exact。以上是独立源定义，不使用 Judge；paid候选对 exact 组逐码精确，其余块若预测最大绝对误差≤4则省略，否则 signed int16 LERC e4。每region按row-major记录 uint16 tile ID 和实际组元数据；每组 active8² delta 以[8*n,8,7]合并为一条真实 LERC int16 e0/e4，不按块反复加假头；两组独立、显式空组、索引/长度/数据计费。exact组精确还原。源边跨canonical cuts 亦不漏，解码器只读实际流不访问原mask。
+
+固定三个profile：
+- l1_predictor_only：仅图拓扑+仿射及精确MA，无软误差保证，仅诊断；结构拒绝时单物理均值，计实际字段及拒绝。
+- l1_sparse_e4：图拓扑、源硬边精确保留与付费补偿，全软U8最大误差≤4。
+- direct_sparse_e4：零预测、同硬边、同组及tile索引规则，全软U8最大误差≤4；结构拒绝时 l1_sparse_e4 退该region direct_sparse_e4 并记录，不能把fallback当结构收益。
+原PH2整区直接 e4 为额外真实控制。12窗×3；无需运行时 graph 分割，仅跨度写出/有限 affine/成熟残差解码。任何超限拒绝、回退比例、真硬边源码精确度、付费量、局部错误和同品质收益均报告。
+
+## 3. H11：高分辨率法线可积高度场与非可积付费例外
+
+原材质法线一般不保证积分成连续高度；不将法线统计简化为普通图像低通。历史 S2/Haar/图元不是本机制。科学问题：共享的标量高度是否代替两通道法线的确定性信息，并且不可积部分是否足够稀疏、实际减少真实字节。利用成熟离线 SciPy sparse.linalg.splu / SuperLU 直接求解固定梯度最小二乘；参考 [Agrawal 等 ICCV2005 normal gradient integrability](https://www.cs.cmu.edu/~ILIM/projects/IM/aagrawal/iccv05/surface_reconstruction.html)、[SciPy splu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.splu.html)。不采用 FFT/DCT、不在运行时解全局方程，不假设原始存在免费高度图。MatSynth tar只有六属性图，未提供高度源；高度全部从当前合法 NormalXY 推导和付费。
+
+逐 canonical region 在 PH2 同一物理 slope(-xy/nz, clip xy±.98, nz≥.18)域，使用与 np.gradient(edge_order=1)相符的中心差分/边界单侧差分构造稀疏 D_x,D_y；固定 gauge 顶左 z=0（对 normal equation 增加单点约束），用 scipy.sparse.linalg.splu 计算 (D_x^T D_x+D_y^T D_y+gauge)z=D_x^T s_x+D_y^T s_y；求解后减均值、实际量化至1/256高度单位，使用 int16 若可容纳否则 int32，写dtype标志，Zstandard9实际压缩，解码仅局部 np.gradient 中心/单侧差分、单位法线反变换到U8 XY。不按窗口改参数。SciPy1.18.1 runtime/dist 一致；1,536 带SHA安装RECORD逐文件匹配；SuperLU .pyd SHA 44a265b0bf2b4c6e278799a0de9a34fd7cfffd595cb8733736765402781e18bc；license SHA f0f5c56b298ec9795df1199edc328a987242716d14a1bde6813112e22dc15f99。其余7原通道完全一致，用同一真实 LERC e0 流（MA常量可显式常量），对照同样计费。全部 predictor actual 真实物理误差均记录，不要求或宣称完美可积。
+
+固定四个 profile：
+- normal_direct_e4：普通 NormalXY LERC e4，其余7通道完全一致，匹配对照。
+- height_predictor_only：完整标量高度q，仅按梯度反建法线，无软误差保证，其余7精确。
+- height_dense_e4：相同高度预测，实际 signed int16 LERC normal residual e4，加回clip U8。
+- height_sparse_e4：相同高度预测，只对 max(|normalXY_src-pred|)>4 的二维位置传真实 bitmask (packbits, Zstd9)和原始双码值 (Zstd9)，其他位置保留预测。所有例外数、bitmask、长度、两码值均计费；加回后的 normalXY 最大误差≤4。若无例外，真实头部+空组显式计费；不按最终Judge选择稀疏/密集。
+H11 与 H9 的 L3 对照分别测试逐像素法线精确例外和受硬边约束8²补偿，检查真实字节和同品质收益；解码不调用稀疏求解器、源图、全局场。真实高度预测误差、求解残差、非可积比例、各块拒绝/量化溢出、冷读取和完整物理评判均记录。只在证明固定候选同品质净收益的情况下建议后续开发；失败即停止当前机制。
+
+## 4. H10：作者 Hex by-example 条件多属性微结构
+
+区别于历史 S2/Gabor/Haar/SCM1 单一程序基、H7 8×8 平均/原型网格与 LN-R1 单一解码器：使用真实训练材质的保留方向性高频残差 exemplar，作者有界三采样 Hex 机制在8px低/中频物理场上构造新细部，跨通道共用局部地址与权重，而不是重播每材质大张纹理。采用 Morten Mikkelsen 原作者 [Practical Real-Time Hex-Tiling](https://github.com/mmikk/hextile-demo)（JCGT2022）固定 commit 43c3ed7e18e1e4539fa9323f72d5e2a65147ebb3，MIT LICENSE blob16dd868cd2cfddac6dd1634c80efa6cde037604b，hextile-demo/hextiling.h blob efde9801cfbc84eb4ed8da9669d8f0103f6f7eef。保存原作者源码、license、Git blob/内容SHA和适配差异，实际复用 TriangleGrid/MakeCenST/hash/bumphex2derivNMap/hex2colTex 对应真实函数、g_exp=7、fallOff=.6；固定 rotation=0 保方向；保留作者三角和坡度对比权重，七软通道在同一地址应用相同权重（线性 RGB、坡度XY、AO、rough^4），不分别随机。使用全局 p/32，中心相对位移最大32/(2√3)=9.238px，随机锚点10..21限制32² exemplar 域；作者 sin-hash CPU实际确定性验证，不冒称跨 GPU 位级一致。多通道适配并非原论文直接九通道实现，应单独验证不夸称。
+
+只使用固定历史 MatSynth720 训练组 global 缓存，逐row SHA与loader provenance/黑名单，开发12窗及冻结考卷不进入 bank。每训练材质固定5个32²对齐位置(64,64),(64,416),(240,240),(416,64),(416,416)。构造同8px Q1024物理粗均值残差，统计7 RMS +21跨通道相关+7×2方向×4滞后(1,2,4,8)自相关描述；训练描述标准化后固定 SciPy kmeans2 K32/seed42/20迭代，选最近真实训练patch而非平均原型。标准化clip±4、round(*31) int8；32×32²×7=229,376B raw bank 含元数据/Zstd实际计费，≤256KiB；不把只在离线拟合使用的描述计算冒充免费运行时表，真实所有运行时必要数据付费。目标开发材质只用自身合法源低/中频场和源残差描述选单材质bank ID；真实hex合成后以源侧物理统计拟合一次坡度2×2协方差根匹配和其他5通道尺度/bias，零方差显式退化；全部实际 float32 descriptor、引用和场源数据付费。每canonical region 8px物理粗均值 Q1024 + Zstd真实流、global origin、MA精确码流，外16px ghost在同一首末32px region内复制解码后的真实边界16/527，绝不读取源。base与hex相同粗场及付费补偿契约。
+
+固定四个profile、48逻辑候选：
+- l2_base_pred：8px粗场预测，无软误差保证，MA精确。
+- l2_hex_pred：同粗场+固定bank/实际hex联合微结构，无软误差保证，MA精确。
+- l2_base_e4：base真实 signed int16 LERC U8残差 e4，最大软码误差≤4。
+- l2_hex_e4：hex真实同型LERC残差 e4，最大软码误差≤4。
+比较微结构合成的物理质量、相同真实残差封装净收益及付费 Mip 后成本，全部bank摊销。运行时每像素3个有界例图取样+权重+物理域变换，无全场迭代；bank/descriptor容量、实际读取和目标硬件风险单列。不得以仅统计改善代替全部适用独立Judge，不做参数扫描/选最终分数最优的bank。不复用未审查license的IPOL quilting (AGPL) 或不明许可直方图实现。H10 不等于可直接替换原 S2 / 生产 WGSL；本轮只验证它的实际代表能力与成本。
+
+## 5. 本轮主线与同步验证
+
+H9（三个）、H10（四个）、H11（四个）共11个固定profile×12窗口=132个实际逻辑候选；允许 SHA 确认完全相同输出后合并实际质量计算，但不省略任何候选真实包与字节。source-only 代码和数据分开封存，阶段二原级别实包对照另计。三机制各独立、局部边界共用规范，阶段三不以预先选择方案成功为目的。候选质量不足时记录代表误差与两个独立固定 BC 的附加误差，不更换尾段/物理源、不调门禁。工程原保护件117、59原ledger、15归档文档、PH1+PH2封印、同一master均复核。独立原型源码实际封存，附明确执行流程和完成后单一研究记录；最终根据实际同品质/实际资源成本选择下一阶段研究或暂停，下一阶段另需用户审批。
