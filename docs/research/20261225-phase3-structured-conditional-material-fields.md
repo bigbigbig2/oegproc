@@ -192,3 +192,10 @@ M1首次观察到部分高频Normal位置/相位可替代的强信号（固定�
 - ps_normal_hi8：源所有属性不动，仅将物理坡度两通道高频radial>.125 cycles/px成分替换为真实PS输出高频（FFT实际复谱融合），低带原复系数保留。粗糙度原source不动，明确联合PS输出与原rough anchor跨属性关系可能变化。
 - ps_joint_hi8：同低带原相位，对坡度及rough⁴三通道同时应用成熟PS实际高频联合场；其它六原属性保留。实际f32物理逆映射，rough⁴/clamp漂移独立记录。
 - ps_normal_conditioned_hi8：与ps_normal_hi8同一真实PS slope residual高频，另由合法源条件充分的局部坡度均值/2×2联合cov correction（SciPy ndimage.gaussian_filter sigma8, reflect, truncate3；NumPy eigh fixed eigen floor1e-8：source cov root × generated cov inverse root，局部μ复原）；然后重新高通投影一次保持源低频复杂系数严格原样；记录矫正前后局部均值/协方差漂移和实际方向谱/高频幅值漂移。该附加条件为明确的**源免费Oracle**，不是作者PS原码流或实际低码率。低带复系数误差/源幅/跨谱/clip/物理inverse verify；所有端到端float32字段实际冻结SHA。全部源信息免费；三个profile×2窗共6个新真实成熟算法Oracle，每窗原PS原算法只有一次输出。评判一次转换实际整体字段；局部PS结果若仍失门，不能排除其他高阶模型/有界局部条件，只证伪本明确机制，不继续扫迭代、种子、grid、phase阈值。只有获得多窗实质品质信号才建议独立付费表示；保A/B关闭和原硬件要求。
+
+## 局部谱研究意外源信息基线修正（LS-ZB，非新生成算法）
+
+源侧已实际发现 directional_0 512²全NormalXY只有39个联合码对；成熟Zstd9完整精确源XY真流0.011505 bpp（377B，含header/CRC），而 complex_0有6923联合码对、精确流8.35745bpp。按真实锚点拆分的完整精确来源流反而 .018494 / 8.573151 bpp，参考 normal_cost/normal_cost.json SHA a4cb16bd29e58c2f25c48e49933f86cec3c46fe959c724050e5e10e90a4fd3ee。这与冻结旧LERC e4 normal的1.5228/7.8751bpp不是相同实际访问口径；某些方向性材质Normal本身具有可无损压缩的强重复结构，不应强制生成；极低子字段实际率也不能冒充完整9通道。故只在两个已固定困难窗建立**成熟精确字节基线修正**，不做新的参数扫描或独立生成假设：
+- exact_normal_zstd_other7_lerc：借鉴MIR-L1相同25区封包（512²逻辑、544²规范pad、每宏9独立region、真实头/索引/offset/CRC），其它7继续LERC e0，NormalXY每区改为成熟Zstd9 lossless真实packed U8流，实际头/CRC及normal组件成本真实计入。
+- exact_joint9_zstd：同一区/索引/布局，每区全9原prepared U8直接用Zstd9实际无损帧，不生成额外Normal/Aux元数据；联合帧完整实际base计费，不将其拆分理论子通道码率。
+只两源×2真实包，全部prepared精确、规范Halo0差，实际冷读范围、实体码流、独立reader、SHA与原始字段逐字节验证；原完整适用Pre Judge prep已实际通过，可在实际源完全相等时复用原结果，不因无损而冒充原raw/生产Post/3D认证。若无法证明全部真实精确则不得复用。两个窗仅作解释信息复杂度，不代表场景bpp。以真实数值与MIR-L1固定 normal_direct_e4 base/other7控制比较，结论必须注明其e4可能失门而精确对照真实保留。生产Mip未存、未认证。若超低Normal成立，作为选择性直接精确模式，不推翻PS局部/高阶的独立物理Oracle研究，不调整任何Judge/ABI/静态包/产品门。
