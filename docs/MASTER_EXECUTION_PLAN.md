@@ -81,6 +81,8 @@ R0原始源/A独立适配/P高精度作者物理参考/C当前九通道投影/J�
 
 K2-A固定强参考及补充正式probe均已实际完成；补充预注册 [官方RTXNTC单一.25能力核验](../artifacts/gate_reports/k2_perceptual_20261226/ntc/lowrate_probe_protocol.md)（SHA 3490eb1c6285dc2b9da99ffa4e39cf1396d4b8512e9423d69b14b38a7aac7efd）：仅请求原版.25、原拟合与源全部不变，实际原版CLI以exit1返回Cannot select a latent shape for 0.250 bpp，0.313s无包立即止，不自造shape、不按视觉结果择参；原主协议和原24已完成码流证据原样。
 
+K2-B真实作者结构/同材质条件微结构主协议冻结9830d17；追加[直接参照实际字节匹配澄清](../artifacts/gate_reports/structure_perceptual_20261226/representation/rate_match_protocol.md)（SHA 19ac2f9d40158220ce0bcfde54e90fbd207b452089b2dbf254b3c26f408871ca），仅在真实固定菜单byte不足目标cap85%且有源侧预先冻结括区间时按真实size最多3中点精确比较，保留旧证据、不读任何视觉评价、不改核心实验；不是新增质量门或算法盲扫。
+
 ### 3.1 证据驱动的进入与退出条件
 
 1. 研究入口：根本问题、相关历史/反证、成熟参考与来源审查、冻结数据及强基线、预计成本、可区分的成功/失败/部分信号和授权齐全。源不清的资产隔离；Oracle归因与真实付费严格区分。
