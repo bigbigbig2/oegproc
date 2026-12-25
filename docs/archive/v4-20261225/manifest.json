@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "kind": "historical_research",
+      "original_path": "docs/ADAPTIVE_SHARED_PRIMITIVES_RESEARCH_CHECKPOINT_20261225.md",
+      "archive_path": "docs/archive/v4-20261225/ADAPTIVE_SHARED_PRIMITIVES_RESEARCH_CHECKPOINT_20261225.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 27144,
+      "sha256": "6ffdad30b7cb053f30e82d0aac0553174ff22360dc8995acd787ae74981363b2"
+    },
+    {
+      "kind": "historical_research",
+      "original_path": "docs/ADAPTIVE_SHARED_PRIMITIVES_RESEARCH_PROTOCOL.md",
+      "archive_path": "docs/archive/v4-20261225/ADAPTIVE_SHARED_PRIMITIVES_RESEARCH_PROTOCOL.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 7297,
+      "sha256": "c066a06e8ed38886c87783d32dbc8fb445f59185eb13a7c84cb196be88e7b2d3"
+    },
+    {
+      "kind": "historical_research",
+      "original_path": "docs/GATE2_RESEARCH_CHECKPOINT_P0_P2_20261225.md",
+      "archive_path": "docs/archive/v4-20261225/GATE2_RESEARCH_CHECKPOINT_P0_P2_20261225.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 11851,
+      "sha256": "e8e78e5a6b4a494625d42ec6b79dd344e6bf8dd0540382e8496ec69fe35bbaa4"
+    },
+    {
+      "kind": "historical_research",
+      "original_path": "docs/SOURCE_PHYSICAL_FEASIBILITY_CHECKPOINT_20261225.md",
+      "archive_path": "docs/archive/v4-20261225/SOURCE_PHYSICAL_FEASIBILITY_CHECKPOINT_20261225.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 20868,
+      "sha256": "08ab958f03a18c83cd9a8cacf2502e141a0f47a906c26ec86e3ceaccc176156d"
+    },
+    {
+      "kind": "historical_research",
+      "original_path": "docs/SOURCE_PHYSICAL_FEASIBILITY_PROTOCOL.md",
+      "archive_path": "docs/archive/v4-20261225/SOURCE_PHYSICAL_FEASIBILITY_PROTOCOL.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 7580,
+      "sha256": "d34bdd21d819fa619d01b08ab7a997eda3007483908f6dba392b94ab8e54724f"
+    },
+    {
+      "kind": "historical_research",
+      "original_path": "docs/V41_BC5_DISCRETE_SOURCE_FEASIBILITY_PROTOCOL.md",
+      "archive_path": "docs/archive/v4-20261225/V41_BC5_DISCRETE_SOURCE_FEASIBILITY_PROTOCOL.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 5928,
+      "sha256": "443ce8b46817a3ccfe6f1c48cf9de449261c39fd274541fe0d7bdfa28e2bd64f"
+    },
+    {
+      "kind": "historical_research",
+      "original_path": "docs/V41_PHYSICAL_SOURCE_REFERENCE_CHECKPOINT_20261225.md",
+      "archive_path": "docs/archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_CHECKPOINT_20261225.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 20328,
+      "sha256": "1f83fa04997d60703a152c7270e445285ca1c818bf2fc0bf65b820f0f4c70591"
+    },
+    {
+      "kind": "historical_research",
+      "original_path": "docs/V41_PHYSICAL_SOURCE_REFERENCE_PROTOCOL.md",
+      "archive_path": "docs/archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_PROTOCOL.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 7880,
+      "sha256": "8b14a50e9a0581ce9bbcbf2994ad07308d4ddfd7cf63021a88be326cda11fb18"
+    },
+    {
+      "kind": "legacy_contract_exact_snapshot",
+      "original_path": "docs/ARCHITECTURE_AND_ABI_CONTRACT.md",
+      "archive_path": "docs/archive/v4-20261225/legacy_contracts/ARCHITECTURE_AND_ABI_CONTRACT.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 8550,
+      "sha256": "52468ab1e43a648a9d60b6165b9ec4ff0ca154a82bd5083281c164e0c42bf23b"
+    },
+    {
+      "kind": "legacy_contract_exact_snapshot",
+      "original_path": "docs/MASTER_EXECUTION_PLAN.md",
+      "archive_path": "docs/archive/v4-20261225/legacy_contracts/MASTER_EXECUTION_PLAN.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 8865,
+      "sha256": "046627949b8f5e90fabc71d90414986704e1d94c1e158403a3967ffddd4169cb"
+    },
+    {
+      "kind": "legacy_contract_exact_snapshot",
+      "original_path": "docs/RESEARCH_HISTORY.md",
+      "archive_path": "docs/archive/v4-20261225/legacy_contracts/RESEARCH_HISTORY.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 2406,
+      "sha256": "e59a01467e9ca7d012ebbe419d3bff2ae999345fea94e7aaf839a0a7e70731dc"
+    },
+    {
+      "kind": "legacy_contract_exact_snapshot",
+      "original_path": "docs/RESEARCH_PROTOCOL.md",
+      "archive_path": "docs/archive/v4-20261225/legacy_contracts/RESEARCH_PROTOCOL.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 6941,
+      "sha256": "79f79984fa50dde9838dcfc3e86f77004230e63c83e2c6f05fa3ce63f08fccad"
+    },
+    {
+      "kind": "legacy_contract_exact_snapshot",
+      "original_path": "docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md",
+      "archive_path": "docs/archive/v4-20261225/legacy_contracts/STAGE_EXECUTION_AND_TEST_RUNBOOK.md",
+      "git_commit": "355f7bd9a21741a1a451284ebb58200d2e62f278",
+      "bytes": 17919,
+      "sha256": "bbd519c460b8ab58e2b7513755ff1b73a5be0b16c9cdbee8c5e5f2e6588382dd"
+    },
+    {
+      "kind": "historical_neural_research_not_merged",
+      "original_path": "docs/LEARNED_MATERIAL_RESEARCH_CHECKPOINT_20261225.md",
+      "archive_path": "docs/archive/v4-20261225/LEARNED_MATERIAL_RESEARCH_CHECKPOINT_20261225.md",
+      "git_commit": "7ddbd989eac2479409399cc91c91279a6af00c82",
+      "bytes": 12070,
+      "sha256": "7f4ec44d07164dc896f99829d0409abb084929047fd868afba7e33aba0594c3e"
+    },
+    {
+      "kind": "historical_neural_research_not_merged",
+      "original_path": "docs/LEARNED_MATERIAL_RESEARCH_PROTOCOL.md",
+      "archive_path": "docs/archive/v4-20261225/LEARNED_MATERIAL_RESEARCH_PROTOCOL.md",
+      "git_commit": "7ddbd989eac2479409399cc91c91279a6af00c82",
+      "bytes": 5366,
+      "sha256": "e7943f91962f6a410286cbbe40d48bd674367e49e67110020915726852349312"
+    }
+  ]
+}

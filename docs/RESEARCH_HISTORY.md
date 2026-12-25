@@ -1,5 +1,7 @@
 # 研究历史与结论边界
 
+## 早期历史外部记录（未复跑）
+
 历史来源为用户提供的 oegproc_evolution_codex_postmortem_and_v4_master_direction.md 和工程对话。旧数据未经本仓复跑。下表用于防止重犯错误，不授予任何阶段通过资格。
 
 | 方案 | 已有观测 | 后续决定 |
@@ -22,3 +24,43 @@
 - 斜率均值与二阶原始矩须在统一切架合并。直接混合 Cholesky 因子或对数插值不能保证方差守恒。粗糙度的等方补量无法恢复一般各向异性差值。
 
 每条新结论写明运行版本、证明范围和证据位置。未验证的研究建议进入路线图。
+
+## 本轮 v4 已结束研究（2026-12-25，真实本机复核）
+
+下表按问题归档，不再作为活跃工作分支；原报告、协议和哈希在 [V4 档案](archive/v4-20261225/README.md)，原实验结果位于本机 artifacts（不随 Git 克隆分发）。
+
+| 研究 / 检查点 | 真实结果与约束 | 结论与证据 |
+|---|---|---|
+| P0–P2 / `6a5e012` | 迁移原环境与资产，修复色域/斜率物理单位、ULP 硬采样；三个历史 B 候选各 0/4，2044 B 是连续名义配额，不是真序列化；原 C++/Torch 与 GPU 对拍、Halo 等数值证据有效 | [报告](archive/v4-20261225/GATE2_RESEARCH_CHECKPOINT_P0_P2_20261225.md) · [实际对照账本](../artifacts/gate_reports/gate2_p0_p1_p2_comparison_v5_20261225.json)。P3/P4 未执行，固定 S0–S3 字节不是新方向必选。 |
+| LN-R1 / `7ddbd98`（独立归档） | MatSynth 720/80 训练/开发材质，成熟 VQ 与 Q4 对照，各 8000 步；真实 192 包，0.228/0.448/0.889 bpp，48 组 BC 前/后完整品质均 0/48，C++/Torch max 3.576e−7、Halo 0 差 | [协议](archive/v4-20261225/LEARNED_MATERIAL_RESEARCH_PROTOCOL.md) · [报告](archive/v4-20261225/LEARNED_MATERIAL_RESEARCH_CHECKPOINT_20261225.md) · [实测](../artifacts/gate_reports/learned_material_v1_r1_20261225/evaluation.json)。不再主攻该 stride16 单网格点式模型：增通道/码本及更多步不是新机制；不外推所有神经压缩。 |
+| R1–R3 Adaptive Shared Primitives / `ae4af41` | A+ 8 个稠密源候选 4/8 通过, WFS 阻塞；原作者 Image-GS CUDA 真实运行 16 组 BC 前后均 0/16；自适应位置对比有源误差收益，原有效投影范围 1090/1122 >8 px | [协议](archive/v4-20261225/ADAPTIVE_SHARED_PRIMITIVES_RESEARCH_PROTOCOL.md) · [报告](archive/v4-20261225/ADAPTIVE_SHARED_PRIMITIVES_RESEARCH_CHECKPOINT_20261225.md) · [判定](../artifacts/gate_reports/adaptive_shared_r1_20261225/r3_gate_decision.json)。未建立适用整块产品表示，禁止把连续浮点图元名义预算当真实码流。 |
+| R5 场景复用 / `ae4af41` | Bistro 严格完整宏块重复 1262/14412（8.76%），Khronos5 6/1232；D4 未增重复；逐级 UV 安全界外只能做保守统计，未获删除许可 | [复用账本](../artifacts/gate_reports/adaptive_shared_r1_20261225/r5_exact_reuse.json) · [Mip界](../artifacts/gate_reports/adaptive_shared_r1_20261225/r5_per_mip_uv_bound.json)。精确共享不足以独立达成长目标；近似原型及引用净收益是待研究问题。R4/R6/R7/R8 未打开。 |
+| F0–F1 物理源追溯 / `ad74eed` | WFS 与 can_rusted 的 packed ARM JPEG 引入非物理金属伪值有直接同源官方文件证据；WFS 原窗 37,355 个有效像素金属非零，官方无损对应严格 0；64 个受限连续校正点均因源守卫拒绝，WFS 原失败未解 | [协议](archive/v4-20261225/SOURCE_PHYSICAL_FEASIBILITY_PROTOCOL.md) · [报告](archive/v4-20261225/SOURCE_PHYSICAL_FEASIBILITY_CHECKPOINT_20261225.md) · [F1实测](../artifacts/gate_reports/source_physical_feasibility_20261225/f1_split_source_feasibility.json)。必须独立源版本修正，不改原考卷；不再围绕相同连续代理场扫优化步数。 |
+| V4.1 物理参考 / `355f7bd` | 官方 12 资产 88 文件恢复同源，原 16 窗和新 lossless/U8 规则明确；136 A 评估与 68 次真实 BC，旧 A0/A1/A2/A3=6/15/5/12，新=13/16/9/12，A-ready 仍 12/16；WFS 仅替换真实 Metal 恢复边界 IoU .70135→1 | [协议](archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_PROTOCOL.md) · [报告](archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_CHECKPOINT_20261225.md) · [完整A](../artifacts/gate_reports/v41_physical_source_20261225/v41_paired_full_a_controls.json) · [参考封印](../benchmarks/v41_physical_source_v1/seal.json)。新旧参考均冻结；物理源纠错不是压缩通过。 |
+| V4.1 BC5 受限离散校正 / `355f7bd` | 16 次实际 BC 输出，16/16 源综合矩改善，13/16 全源守卫接受，平均候选误差下降 9.84%；Mud LEAN .21754→.20546 仍>.160；WFS .18025，vintage0 G1 .87218<.880，vintage0_reflection O2 超限；0 个新增完整达标，最终 A-ready 12/16 | [独立协议](archive/v4-20261225/V41_BC5_DISCRETE_SOURCE_FEASIBILITY_PROTOCOL.md) · [最终决策](../artifacts/gate_reports/v41_physical_source_20261225/v41_final_A_feasibility_decision.json) · [独立审计](../artifacts/gate_reports/v41_physical_source_20261225/v41_bc5_discrete_independent_audit.json)。独立校正改善非率收益；禁止继续产品 B，不把标准 BC 格式断言数学不可达。 |
+
+**关键根因不是一项：** 旧表示在无 BC 时也广泛失败；正确物理源自身经过当前封存 BC 仍有独立 G1/G3/O(2) 瓶颈。解决源数据或 BC 不等于解决超低码率表示。旧 A 及 B 失败仍保留。现有所有原始证据、数据和硬件结果不等于新架构产品验收。
+
+## 下一代研究决策及避免重犯
+
+- 已确认：场景级共享、多模式材质表示和自适应率分配。2048 B 从每块固定硬上限调整为阶段平均量参考，真实场景私有信息必须计费；长目标 0.025–0.050 bpp 尚无实测证明。具体合同见 [现行 ABI](ARCHITECTURE_AND_ABI_CONTRACT.md)。
+- 不将单一神经网格、单一 Gaussian 图元、旧固定 S0–S3 或场景精确重复作为万能主方案。可保留经证明有效的成熟子算子；若新研究复用旧机制必须明确不同的可证伪预测、真实成本与独立比较。
+- 产品 A 仍被四个真实窗口阻塞，现有封存 BC5/BC7 的错误原因与标准格式的理论容量不能混为一谈。下一步先对新架构的品质/率失真基线作独立方案评审，而非自动续跑当前失败试验。
+- 研究目录的原协议与报告按字节归档；原提交与标签可恢复所有旧源码，历史引用的原路径不可用新合同静默替换。研究脚本/实包/模型/证据继续在原路径保存，不清理真实失败材料。
+
+## Git 历史定位与维护
+
+| 关键版本 | 原 SHA | 归属 |
+|---|---|---|
+| 之前原主线 | `5661a03` | `archive/v4-original-main-20261225` |
+| P0–P2 完整基线 | `6a5e012` | master 的历史祖先 |
+| 自适应图元和精确复用 | `ae4af41` | master 的历史祖先 |
+| 旧源物理研究 | `ad74eed` | master 的历史祖先 |
+| 物理源新版本及离散诊断 | `355f7bd` | `archive/v4-research-complete-20261225` |
+| 独立学习型材质（未合入代码） | `7ddbd98` | `archive/v4-learned-material-20261225` |
+
+本轮整理亦建立 [产物目录与保护分类](../artifacts/gate_reports/workspace_consolidation_20261225/artifact_catalog.json)，目录保留原位置；未获证据确认的临时缓存不删除。
+
+本次文档重构前 [完整 refs 与证据基线](../artifacts/gate_reports/workspace_consolidation_20261225/pre_consolidation.json) 包含原分支、跟踪文件 SHA 与全部既存账本 JSON 检查，以及可恢复 Git bundle。15 份归档文档（含 5 份旧核心合同）逐字节可核对 [归档清单](archive/v4-20261225/manifest.json)。原 `GATE0_OPERATOR_AND_RATE_CONTRACT.md` 在旧路径原样保留，以兼容算法登记和代码注释。
+
+今后每项独立研究在本索引用一行链接记录**问题、相对旧研究差异、固定条件、实测范围、结论及证据**；活跃工作按 master 的统一路线图和现行合同执行。完整协议及原始证据不在此重复粘贴。
