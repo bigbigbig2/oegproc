@@ -70,6 +70,7 @@ C++20 黄金解码 / 同构 WebGPU -> 真实 BC 物理页 -> 独立 Judge
 - 阶段三 [MIR核心证据](research/20261225-phase3-structured-conditional-material-fields.md)：法线全谱幅值/互谱免费Oracle可替代部分高频相位(2/4)，但无条件局部联合置换0/4，完整全局统计不足。真实4场景开发窗中，联合短FIR/粗场/稀疏anchor的Normal实际0.0428–0.0818 bpp，三低码率候选各0/4完整Pre；其余七通道真实费22.87bpp，不能冒称场景目标。实际有界独立reader/规范Halo通过，统计期望Normal矩可从同一真实描述符局部求取但非原作者/实际Mip或目标硬件认证。建议在研究范围按源空间必要性选择局部方向谱/确定性结构/随机场模式；架构复审待批准，不修改此合同的既有L0–L3方向、生产ABI、参考/Judge或BC门。
 - 追加局部谱/作者PS [实证](research/20261225-phase3-structured-conditional-material-fields.md)：WOLA加源Normal锚点在复杂窗Pre过但锚点5.54bpp，原PS50轮两难窗3个固定组合0/6；Zstd成熟精确双窗canonical基包真实证明源信息复杂度不同（directional Normal .10455bpp、complex8.57bpp），全9仍高、原BC尾段独立失门。研究模式选择应使用真实率失真与原生源信息判别，建议下一步有明确区分的局部定向相位/稀疏结构表达；非已批准的生产架构变更。未认证目标卡或整个产品。
 - OSP [追加实证](research/20261225-phase3-structured-conditional-material-fields.md)：作者过完备复方向变换的虚部逆响应为零；固定稀疏0/4且低频成本超预算，停止该固定机制。成熟直接OpenJPEG在complex_0同一Pre门获 Normal 1.134247bpp及全base净收益19.13%，metal失败。仅研究证据，不能替代原生产ABI、标准BC尾端、独立随机访问的GPU/有界支撑和全Mip/GTX1650Ti认证。
+- 连续 AMF [实证](research/20261225-phase3-structured-conditional-material-fields.md)：全9真实源只读选模，D固定物理方向/尺度差分界保护两档12/12完整适用Pre，16.95733bpp最佳，仍无全场景/真实付费Mip/运行时结论。源物理差分是编码源控制，不替代Judge/产品ABI或引入新运行时合约；同门Level2未达，原BC及G5/O(2)/Halo/GTX1650Ti约束保持。
 - 当前原 Judge、当前 BC、旧新参考、评测和规则均受保护。不同标准 BC 编码实现仅可经独立方案验证，不得任意变更原封印。批准改变生产尾段或 ABI 时须另立版本、保持原版回归、证明品质与成本；改 Judge/阈值须用户明确决策，当前不允许。
 
 ---

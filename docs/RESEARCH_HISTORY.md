@@ -89,3 +89,7 @@ master 5a38373/c01ec85/5c164b3 三协议冻结；[单一路线研究记录](rese
 ## PH3-OSP（2026-12-25）：局部方向稀疏真实码流与成熟直接变换
 
 master 45c8853 预注册，[唯一阶段三记录](research/20261225-phase3-structured-conditional-material-fields.md) / [独立审计决策](../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/final_decision.json)。MIT pyrtools 1.0.11 原作者实际逆只用实部，52个形状/band的单位权重验证Im独立响应为零；仍完整付费复系数。两窗10个真实base包35,607,852B；完整Pre dense 2/2且两窗Normal U8逐码精确但389.625/392.577bpp，固定sparse 0/4、0.25低频底21,237/21,032B>8192，1.0只选中0/18定向组，不能否决整个相位类；停止此固定机制。成熟BSD2 OpenJPEG 1.0名义档实际complex Normal 37,167B=1.134247bpp vs 旧258,051B=7.875092，同适用Pre门通过，真实全base净节省220,884B=19.13%；metal仅checker1.758>1.45失败。仍非场景/产品和全部Mip/GPU证据。独立核验50次冷读、Halo0差、other7逐实体帧相同。保护117/59/15及15回归通过，原A12/16、B关闭，无生产ABI/BC/Judge变化。保留成熟模式差异正信号，停固定方向稀疏机制，重新审查模式分工及全通道真实字节。
+
+## PH3-AMF连续A/B/C/D/E（2026-12-25）：成熟全9模式与源物理结构保护
+
+master 5a5a43b/8244eba/cdea631/6f9afb6/b0f540f 源前预注册，[唯一研究记录](research/20261225-phase3-structured-conditional-material-fields.md) / [全研究决定](../artifacts/gate_reports/adaptive_phase3_20261225/amf_campaign_final_decision.json)。固定12真实dev、168实际base包89,804,273B、129新增实际独立Pre/168逻辑；CharLS2.4.4官方BSD3成熟算法、A exact全12同源旧无损真省42.21%，J2K8 7/12、adaptive e4/e8 4/12、1/12；B真实付费最小值补偿2/12、1/12且成本高，停。C条件预测实际exact省2.22%、E4共同完整Pre4窗仅538B净省，停。D固定源物理差分界1/8，24实际完整Pre全部通过，16.95733bpp较完整12窗旧无损省52.05%，同e4共同7窗省17.88%/e8共同4窗成本增0.18%，未达Level2≥8Pre与≥6共同且≥30%净省。E Metal无损类别/过渡全9逐码等同已评判源，实际自适应Metal仅省4497B=0.81%/全9 .056%，停。仍未达场景0.25、无完整Mip/GPU/产品；12挑战窗严格MA直接成本1.44545bpp，非下界或场景代表。所有840独立冷读+重读、Halo0差；117/59/15前序保护、15回归全部核验，原A12/16、B关闭，未改原ABI/BC/Judge、未入阶段四。

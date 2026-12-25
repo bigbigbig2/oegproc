@@ -363,3 +363,55 @@ AMF A/B源-only固定真实菜单SHA a220b6dfc6e299c433425ceb090ae794ee3bcc774cd
 每25 canonical region M源标量的预注册四种独立候选：既有已实际付费的exact_best直接M记录（mode0/1/2/10原实体）；新mode16 **category mask + exact transition**，二值金属纯255 mask 与非0/255 mixed mask严格互斥，两个mask分别实际选常量literal/packed bits+Zstd9/成熟 Pillow PNG1完整无损码流最小；mixed按源扫描顺序actual原U8值Zstd9付费（K=0真实零长度），严格重组并验证位置、数量、互斥/中间值范围；mode17每region sorted unique palette（1..256字节）+ceil(log2n)真实bitpacked index planes Zstd9；mode18原始U8的8 bitplanes实际packed+Zstd9。三种新增机制仅使用可逆简单bit-pack/映射，编码依赖成熟实际zstd/Pillow PNG，不新造复杂codec。所有mode、palette、header、形状、长度、CRC和padding实付、独立parser拒绝多余位/错误长度/越界/非canonical参数。每固定region一次实际编码，按实际总frame长度min选择，tie原mode ID；不看Judge或改变源值。
 
 固定两全9 profile metal_factored（M强制16）、metal_adaptive（实际最小已有direct与16/17/18），其余8组直接旧exact_best原实际帧。24个真实全9 base包(12×2)，独立magic/profile、同25 canonical region每macro9记录、四288实际独立非顺序冷读+重复，CRC/偏移/全码流真计；actual core、float32、sheets及全部九通道 prepared/source/past exact SHA精确一致，证明Halo零差。对每窗 per-M actual最小/二值pure、mixed份额及新成本、其它组成本、全包差、平均/最坏读取；只有实际全部九通道字段与过去exact_best完全逐码一致且源/past SHA一致时复用原12个已实际独立完整Pre结果，区分24逻辑与0新增Judge、原12实际物理评判，不重复执行完全相同字段浪费时间、不得冒称产品或GPU/Mip达标。若无损结构净收益有限如实记录，不扩展其类别阈值，不按材质事后任选作为场景率。仍仅master隔离artifact，不改产品Judge、ABI、生产BC、原红线、无第四阶段/训练。
+
+## PH3-AMF A/B/C/D/E 连续实证总收敛（2026-12-25；168个真实全九通道包）
+
+用户要求连续探索，不再按小步停止。承接 OSP 遗留边界，真正完成四条不同机制共五子项：A整九通道成熟模式菜单，B付费L3残差，C非线性条件属性驱动，D物理方向/尺度差分选模，E精确Metal类别/过渡结构。本轮不按Judge选模/率、全程固定12真实开发窗（四类各3）、所有实际源码流和内容先冻结，再独立完整适用Pre；仅原raw/prepare, Metal<=5归零契约不变，原产品A=12/16 B关闭。使用唯一master，现有LERC/Zstd/OpenJPEG之外新增实际官方BSD3 CharLS 2.4.4（原196源文件哈希相等，MSVC 19.44 Release DLL、原C API ILV_NONE无颜色转换，144合成/384畸形拒绝，未改作者算法或venv）；L3合成96/672畸形；C独立驱动源/形状/CRC；D五分析差分边界合成；E 48准确/146畸形合成。原有生产BC/Judge/ABI与原物理源保持。
+
+### 1. 完整真实率与品质矩阵
+
+统一以512²逻辑像素全9通道base计，真实region帧、索引、CRC及所有参数/描述符付费，Halo规范区域计入，**尚不含生产Mip/标准BC运行时**。A/B源编码72包（40.39s），C48（59.11s），D24（87.78s），E24（4.00s）。总168实际全九通道包 / 89,804,273B / 504 NPY字段；129新增独立完整适用Pre Judge、168逻辑完整结果（C 33物理/48逻辑、15同窗相同core SHA复用；E 24逻辑用A/B exact同源同core同sheets实际12 Judge复用，无新判）。全部独立第二次冷读/重复840次，Halo零差、MA逐码精确；A/B20,383实际候选，D同20,383码流与解码SHA精确匹配，C独立复编码300region/3,000 distinct candidate区域选项。独立审计实际数据和全部源码包在原隔离研究目录。
+
+| 实际全9固定profile | 12窗平均base bpp | 完整适用Pre | 备注 |
+|---|---:|---:|---|
+| A exact_best |20.44018|12/12|与原PH2 exact_e0同源逐码，真省42.21%|
+| A direct_j2k8 |7.84881|7/12|成熟直接变换有实证但不全窗|
+| A adaptive_e4 |9.74411|4/12|仅源逐码上限不足|
+| A adaptive_e8 |7.50710|1/12|仅源逐码上限不足|
+| B l3_direct_e4 |26.74568|2/12|J2K32+最小付费残差成本普遍过高|
+| B l3_direct_e8 |20.55141|1/12|停止固定补偿机制|
+| C scalar_exact |20.65336|12/12|独立标量实际对照|
+| C conditional_exact |20.19470|12/12|同源逐码净省2.2208%|
+| C scalar_e4 |9.86644|4/12|独立标量实际对照|
+| C conditional_e4 |9.71890|4/12|共同同门4窗净省仅0.0290%|
+| D physical_e4 |17.01624|**12/12**|严格物理差分约束、实源净省|
+| D physical_e8 |**16.95733**|**12/12**|本轮全12窗完整Pre通过的最低固定全9率|
+| E metal_factored |20.71108|12/12复用|精确类别分解本体成本反升|
+| E metal_adaptive |20.42874|12/12复用|Metal净省0.812%，全9净省0.056%|
+
+### 2. 独立机制结论（不对失败继续扫参数）
+
+A 成熟直接预测/变换/精确模式差异的真实收益：exact_best=8,037,405B，源逐码同原PH2 direct_e0=13,907,201B，净省5,869,796B(42.2069%)。固定 J2K8 7/12中符合旧e4同门4窗实际省61.8739%、旧e8同门3窗省48.3217%，不是固定全窗通过。complex_0 J2K8 完整Pre通过且全9实际7.95380bpp，旧PH2 direct_e8全3路径通过20.14374bpp（新只Pre）；不得冒称同Post或产品。CharLS在源误差选择主导，但E4/8仅4/12和1/12。仅U8近无损绝不等同于物理品质，高频能量、方向、checker、硬边、macroLab会遭破坏，例directional_1 HF83.55dB；旧Q1/PCA/单一神经失败及OSP方向稀疏不重复。
+
+B J2K32真基底+最小残差付费三种zero/dense/sparse，2400 L3候选中605 zero、1556 dense、239 sparse，A的e4/e8仅30/1800、42/1800选中L3，固定 L3整体成本更高且品质差（2/12、1/12），故停止这种固定点值补偿，不能将L∞保真误称BRDF保真。该负结果不否决所有L3来源结构补偿，只否当前固定低码率基底+逐码修正。
+
+C 实际跨属性非线性16桶驱动 L0 细化：所有被选344驱动严格exact，真实LUT/残差全计，合成相关信号强但真实12窗条件exact相对scalar无损2.22%净节省（8,121,233→7,940,878 B）；e4共同同门4窗1,855,900→1,855,362B仅538B (0.029%)。directional_1 E4字节省21.2%但仍未过Judge；complex三窗E4零收益。不能据源相关性自动压缩，固定单驱动表止损。C 并行执行时独立评判收尾fingerprint因唯一研究文档追加D预注册被拒；独立核验其余139项保持、先前文档精确前缀与唯一D协议追加、actual pack/原全部实际窗口文件未变后，仅补齐汇总，不修改或重跑Judge；保留 bd47eb1e... 文档专门审计及全部原证据。
+
+**D 核心正结果**：源物理域所有分量、4方向×4尺度的固定数学相对差分误差界1/8，不读取Judge或利用验收掩码/坐标，索引所有源组的实际解码字段；仍满足逐码e4/e8及MA exact。全部24/24完整适用Pre通过，且24个全局物理差分独立诊断满足规定（不仅区内）。同A旧e4/8从4/12、1/12上升到12/12。真实17.01624/16.95733bpp，成本相对全窗A exact减少16.75%/17.04%，相对原PH2全窗exact_e0实际净节省51.8878%/52.0544%。但是同e4共同过去同Pre门7窗实际17.8833%，e8与旧e8仅4个共同窗且成本增加0.17545%；e8与旧e4共同7窗17.9012%。按照冻结的Level2≥8窗完整Pre且≥6共同同门且实际base至少30%净节省联合条件，A/B和D均未达，未启动全12窗真实GPU/Post、实际付费Mip。Level2准备复用原封存&H成熟编码、9层真实合成Mip包/独立读取+4畸形拒绝/胶页重叠验证，但仅准备不冒称已完成真实GPU或场景Mip，未替换产品原尾段。D机制保留为后续源结构保真约束/编码候选源only筛选（不能代替冻结Judge），不是为了追求分数放宽门槛。
+
+E M物理类别与精确过渡：12窗padded规范区域总3,551,232采样，纯0=2,351,850、纯255=353,615、混合845,767（23.82%，非二元）；强制类别+过渡实际M 660,114 B vs旧553,590B，多19.24%；选择直接/实际类别+过渡/位平面的自适应M 549,093B，仅省4497B(0.8123%)，全9省0.05595%。300 region选择175常量、78 Zstd、30 CharLS0、12类别、5位平面，palette零选。24新全9包逐码同历史exact refs完全一致，其他8组真实旧码流逐组实体相同，全部复用原12已实际独立Pre判，未为相同字段重复运行。E固定机制同品质收益极小，停止继续扫分区/阈值。
+
+### 3. 码率挑战的真实量级与架构下一步
+
+D physical_e8 全组实际贡献：RGB 5.9442、Normal 4.8013、AO 1.9728、R 2.7516、Metal 1.4079、Aux .0376、头表.0420 bpp；合16.95733。当前12窗 exact M+Aux 1.44545bpp 本身为全9阶段0.25bpp的5.7818倍，即使其他7免费也不满足该档；E最优Metal仍1.39642bpp（非信息论下界，不可把挑战窗当整景）。本轮最佳全窗完整Pre固定base约为0.25目标67.829倍，且未计完整Mip/生产BC，长期.025–.050更远。历史真实源普查已明确开发80全局材质中Metal 72/80、Aux79/80严格常量；六真实场景材料276个中Metal整材质常量75个，规范display-grid core宏块常量5,051/17,425、非恒定源的halo eligible中4,195/15,751常量。实际不同材质/场景构成差别大，只说明要做真实场景加权和自适应分配，不能用12个困难开发窗均值假装整景实际率。
+
+本阶段已经证明：L0单驱动共享有时小增益但不能承担全部信息；L1真实定向/直接结构有必要，成熟直接和精确模式为有效选择；L2统计生成不得吞没确定性空间相关信息，既有证伪禁止重复；L3按逐码修正不够，必要时应先保真物理结构再付真实局部残差；运行时仍要独立随机访问、规范Halo、目标卡和Mip实际验证。下一步不再扫同类codec或简单点值误差，建议扩大到**真实作者结构/材质层级、可识别共享区域语义、源自适应模式及物理差分源约束的一体化机制**，先验证是否存在真正可共享或可生成的源信息，揭示需保真保留的体量，困难样本灵活付费；能获得作者材质程序/图时可作为物理因子先验但需核实实际资产是否提供；只有源侧可解释、真实预算、独立Judge同门显著提升再升级真实双BC/付费Mip。不得据难窗证据宣称场景目标达成；不得为码率放宽原品质门。用户未授权第四阶段或大型训练，不主动跨门。
+
+### 4. 证据与工程状态
+
+- [连续全研究决定](../../artifacts/gate_reports/adaptive_phase3_20261225/amf_campaign_final_decision.json) SHA 960367d77dc2719c0c38a740ae8daf79701ab5b890e27ef92fc61eeffbc18e55，实际168包89,804,273B。
+- [A/B审计决策](../../artifacts/gate_reports/adaptive_phase3_20261225/amf/final_decision.json) SHA ad475bf1245849a9a95765b4670f485cf586e80a25c03a228f26e3337052b0e5；源码ZIP a71ef07918d30b5f643d4044e78cb86c8a206b743686d597c5f637346ff392e9。
+- [C审计](../../artifacts/gate_reports/adaptive_phase3_20261225/amf_conditional/final_decision.json) SHA 075822e1bd40888eb220cdab39463790167a9beb4a4863d76718f2647c787367；源码ZIP a216cdfa290e09b1fe693b93a2af69b583e6fae91d8bd1bde7e061216bc9e5f1。
+- [D审计](../../artifacts/gate_reports/adaptive_phase3_20261225/amf_physical/final_decision.json) SHA 724d4e44e76b02719dc328468d237f27d21b15e311d3230ecb61725a9d5d9ad2；源码ZIP 1a704efd52c832adbc9c3d4a1394f10521578ee1c0747480a07f3d4cc69f4349。
+- [E审计](../../artifacts/gate_reports/adaptive_phase3_20261225/amf_metal/final_decision.json) SHA c9ed6af7f707571d0687bb9917883fd0203dbc5a5fab27f5ed68239c3acf2f8b；源码ZIP b53d603d9475785a684b43178d3e3324ba6638f3fd42a0de5eada542dc5c82e0。
+- 117保护代码、59旧ledger、15历史归档、PH2/MIR/LSP/OSP完整前序证据逐SHA复核，旧单一研究报告字节为精确前缀；15/15治理/P0/ABI隔离回归真实通过(71.90s)。仅唯一master，无产品变更、无GPU训练，原A/B、目标卡GTX1650Ti和真实Mip状态明确不变。
