@@ -77,3 +77,7 @@ master d16c441 冻结融合分层物理材质场研究方向与两独立问题�
 ## PH2（2026-12-25）：场景级共享物理材质表示
 
 master cfb33b3 冻结原协议。[协议及真实结果](research/20261225-phase2-scene-shared-physical-fields.md) / [最终决策](../artifacts/gate_reports/adaptive_phase2_20261225/phase2_final_decision.json)。真实六景276材质、394个活跃源图；H5源级常量和无损去重实包2,041,987,131→1,899,236,107 B（6.99%），含作者Mip后5.60%，严格像素、引用、Halo一致。H6/PCA、显式因子、H7跨材质原型、H8 Haar及独立控制21个真实包574,678,304 B（含付费Mip诊断），252逻辑开发候选、183不同场、三路径实际Judge 549次；含H5共582次，1,940/1,940 Halo，硬软0差。原封存BC及H均10/12源对照A-ready；H5六景窗口两Post均3/6；原产品12/16不变。部分固定窗口的PCA2/原型有局部同门槛收益，固定整组无同品质净收益；显式物理因子与多尺度机制未证实收益，停止同机制扫描。最低三路径联合过门单窗3.992 bpp基础，非数学下界；0.25 bpp未达。117原受保护代码、59旧账本、15历史档案及冻结Judge/BC核验通过；产品B关闭，未开启阶段三，目标卡未认证。
+
+## PH3-MIR（2026-12-25）：核心信息可替代性与有界联合坡度谱
+
+原H9/H10/H11协议master451b367保存，H9/H11源成本负证据/H10合成保留但未完成联合Judge；用户改变方式为机制确证优先。master bafaf4c冻结MIR-L0，abeaea8冻结MIR-L1。[唯一报告](research/20261225-phase3-structured-conditional-material-fields.md) / [独立最终账本](../artifacts/gate_reports/adaptive_phase3_20261225/mir_final_decision.json)。四类真实开发窗44次Pre Oracle：N高频相位2/4（metal_0替换两坡度AC能量84%/82%），源全谱/低相位真实值免费，不是码率；共相位1/4、独立0/4，局部无保护置换0/4、源硬边/MA保护2/4但真实literal锚点13.53–19.13bpp。16真实base包12,582,199B、64独立宏冷读取+16重复、80对Halo0差、other7精确，低码率Normal子字段.0428/.07134/.08184bpp vs direct4.226；固定每种0/4完整Pre，direct2/4；全9 base22.94–22.975bpp、余七实付22.87bpp。方向谱/BRDF失败说明真实二阶cov匹配不足；固定短FIR与anchor未产生同品质收益，停止同机制。直接真实descriptor求多尺度期望坡度矩但非实际作者Mip/GPU认证。60完整适用Pre Judge，15项既有回归通过，保护原代码117/ledger59/档案15及PH2全部证据；原A=12/16、B关闭、未启阶段四、无生产变更。按研究停止规则进入架构复审，建议有本质区别的局部方向谱/确定性结构条件化机制，须用户批准后执行。

@@ -66,7 +66,8 @@ C++20 黄金解码 / 同构 WebGPU -> 真实 BC 物理页 -> 独立 Judge
 
 - 旧 V4 的 `benchmarks/v4_inputs.json`、`v4_sources.json` 和原 datasets 完整冻结。新增独立 [V4.1 源清单](../benchmarks/v41_physical_source_v1/v41_inputs.json) 与 [来源封印](../benchmarks/v41_physical_source_v1/seal.json)，证据在 [物理源报告](archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_CHECKPOINT_20261225.md)。V4.1 不是改写原考卷，也不意味着旧源实验自动通过。
 - 真实 A 对照区分原图、预处理、仅 BC、预处理+BC。当前 V4.1 原封存 A-ready 12/16，产品 B 未开放。阶段一独立标准 BC 固定 H/H3 15/16，H4 成熟 WGSL 13/16；剩余 O(2) 未解决、目标卡未认证；不替换生产尾段，见 [阶段一证据](research/20261225-phase1-physical-rate-baselines.md)。阶段二已完成获批 L0 独立表示研究并与尾段研发解耦，比较完整适用 Pre-BC、原封存 BC Post-BC、固定 H Post-BC，不把离线或预 BC 研究等同产品通过。
-- 阶段二 [实际证据](research/20261225-phase2-scene-shared-physical-fields.md)：H5 六景源级精确共享实包基础净省6.99%、计入作者Mip后5.60%；H6–H8 21个真实开发包及两固定实际 Post-BC 路径仅证明选择性局部收益，未达到场景0.25 bpp。582 次完整适用 Judge、Halo 1,940/1,940，目标 GTX1650 Ti 未认证。保留 L0 严格共享与局部模式的研究价值，不将普通数学低秩/物理因子/Haar 当作通用压缩器；原产品 A/B、生产 ABI 和既有红线保持，阶段三待授权。
+- 阶段二 [实际证据](research/20261225-phase2-scene-shared-physical-fields.md)：H5 六景源级精确共享实包基础净省6.99%、计入作者Mip后5.60%；H6–H8 21个真实开发包及两固定实际 Post-BC 路径仅证明选择性局部收益，未达到场景0.25 bpp。582 次完整适用 Judge、Halo 1,940/1,940，目标 GTX1650 Ti 未认证。保留 L0 严格共享与局部模式的研究价值，不将普通数学低秩/物理因子/Haar 当作通用压缩器；原产品 A/B、生产 ABI 和既有红线保持，后续生产变更待授权。
+- 阶段三 [MIR核心证据](research/20261225-phase3-structured-conditional-material-fields.md)：法线全谱幅值/互谱免费Oracle可替代部分高频相位(2/4)，但无条件局部联合置换0/4，完整全局统计不足。真实4场景开发窗中，联合短FIR/粗场/稀疏anchor的Normal实际0.0428–0.0818 bpp，三低码率候选各0/4完整Pre；其余七通道真实费22.87bpp，不能冒称场景目标。实际有界独立reader/规范Halo通过，统计期望Normal矩可从同一真实描述符局部求取但非原作者/实际Mip或目标硬件认证。建议在研究范围按源空间必要性选择局部方向谱/确定性结构/随机场模式；架构复审待批准，不修改此合同的既有L0–L3方向、生产ABI、参考/Judge或BC门。
 - 当前原 Judge、当前 BC、旧新参考、评测和规则均受保护。不同标准 BC 编码实现仅可经独立方案验证，不得任意变更原封印。批准改变生产尾段或 ABI 时须另立版本、保持原版回归、证明品质与成本；改 Judge/阈值须用户明确决策，当前不允许。
 
 ---

@@ -84,3 +84,89 @@ MIR-L0 44次冻结Pre Judge已完整执行（矩阵 SHA 7d4f8ee7975d692922d7d741
 4. `normal_fir_anchor32`：同一真实粗场、FIR、协方差/均值修正；固定源真实坡度锚点(x,y)=(16+32i,16+32j)，16²×2 Q1024 int16实际Zstd，384–? 实际长度实报（未压缩1024B/512²，即0.03125bpp，仅该字段）。以实际量化+taps和L求有限协方差函数 C(d)（SciPy correlate2d，radius14），对每个固定anchor以 C(d) pinvh(C(0)) [source_qslope(a)-prediction(a)] 条件修正，实际仅一个锚点可覆盖任何像素（stride32>2*14）且无全局求解；退化情况显式记录且锚点位置按其已付费源量化值写回；不依赖任何邻宏块或source自由信息。NDF/BRDF非线性仍待独立评价，不能把二阶匹配当成功。
 
 全部Normal生成物经确定性单位法线反变换、实际U8四舍五入，其他七源值严格无损；区域原点与码流元数据真实计入。每material独立真实包（header,profile, shared model actual data index/CRC, 25 canonical region record索引/offset/CRC和原7的LERC e0；direct另含normal LERC e4），沿用PH2 core512²/padded544²/cuts(0,32,256,288,512,544)，每宏块只读9 canonical records +一个实际全付费material descriptor；model decoder按规范逻辑位置切片，边界外取实际clamp source-free重建、重复/非顺序宏块验证和zero Halo；不使用full-image decoder。总base实包bpp，normal独立子载荷bpp（只为归因，绝不代替全九通道base率），cold读及share bytes真实计入；同data/格式直接e4公平控制，历史PH2更强同品质基线另比较。Mip先不复制阶段二密集诊断；本Level1只计**实际base包**（明确未包括独立运行时Mip、不冒称完整场景率）；可以从实际独立重建用同Physical moments基准验证4/8/16/32/128尺度，下一机制如同品质高收益才做尺度感知筛选。不运行产品GPU：只有出现多窗实际同品质数倍normal净收益且有场景目标潜力，再做Level2/GPU；如全部低率候选品质失门（或其他通道已超目标）停止机制，不再机械扫参数/码率。全pack+解码器+实际字段+SHA冻结再运行Judge；使用相同完整适用Pre评判，原生产与H历史对照不冒称新产品已验证。阶段三不改变生产红线，不开分支。
+
+## MIR-L0 实际结果与失败归因（本轮第一关键里程碑）
+
+四个真实开发窗口、44次完整适用Pre-BC Judge（非三维验收）。源生成仅27.984s，四worker独立评判55.359s；生产BC/GPU未运行。实际Oracle完整float32九通道保存并逐文件SHA冻在 oracle_fields_frozen.json（f45c9cd3d2ec1b822c9397f13d5a4deae9b04ad7cc7c5e0dbbdfb0db7b459c56）；完整Judge及 Material Class × Attribute × Frequency × Representation × Physical Metric 实际矩阵 judge_matrix.json（7d4f8ee7975d692922d7d741802a5610fcf221d233e403c6d5b56078d19f30b9），每行有source-only频谱/物理域逆变换/源锚点/6层有效坡度矩、G1/G2/G3与补充原判。完整结果：
+
+| 固定干预 | smooth_0 | directional_0 | metal_0 | complex_0 |
+|---|---|---|---|---|
+| prepared / 七场物理往返 | 通过 | 通过 | 通过 | 通过 |
+| N相位 hi4（>1/4 cycles/px） | 通过 | checker | 通过 | checker、render、grazing |
+| N相位 hi8（>1/8 cycles/px） | 通过 | checker、aniso | 通过 | checker、render、grazing |
+| RGB 相位 hi8 | 通过（常色无实质替代） | G1边/色、G2、render | 通过 | G1边/色、Lab |
+| AO/Rough 相位 hi8 | 通过 | checker | render、grazing | grazing |
+| 七软场共同相位 hi8 | 通过 | G1、G2、render | render、grazing | G1、G2、render、grazing |
+| 七软场独立相位 hi8 | checker | G1、G2、render | render、grazing | G1、G2、render、grazing |
+| N 8²联合样本置换 | aniso | aniso | aniso | aniso |
+| 七软场8²联合置换 | aniso | G1、aniso、render | G1边、aniso | G1、aniso |
+| 七软场8²真实硬边/MA保护置换 | aniso | 通过 | 通过 | G1 boundary |
+
+第一项真正可替代的因果证据是 Normal 高频相位，而非所有高频值可免费替换。hi8 对smooth_0两坡度AC能量替换32.2%/13.4%、92.91%像素发生>1码变化，metal_0为84.1%/81.8%及80.35%；两者完整Pre均过。normal谱幅/互谱误差在理想Oracle域约1e-16、最终实际物理坡度互谱最大相对误差~2e-8（metal），原有硬属性完全保持。两个通过样本不是全部复杂场景，且还利用全真实频率幅值/低相位、未改七场，**没有真实低码率证明**。directional_0 同样极小全局幅/互谱偏差却 checker=4.9472/aniso=.1204；complex_0 checker=1.8737/grazing=.06798。由于原G2计算依赖源stoch区域与Hann窗，乘局部窗的频谱是复谱卷积，而不是原全图幅谱。全局功率谱保持并不保证局部包络/锁区外方向统计，不能仅以phase或一个全局频谱统计宣称充分。complex_0高频相位后8²局部有效协方差相对漂移约.1206，空间非平稳至关重要。
+
+第二项反证：精确保留8²内联合normal sample/坡度原始矩或完整七软场sample分布，仍在4/4材质方向频谱失败（N置换aniso .3047/.7674/.2925/.5459）。G3从逐texel Cook–Torrance nonlinear probes形成分布，不能只靠一二阶坡度矩；roughness只在有效cov加入 .5 E[r⁴]I，无论怎样改粗糙度都不能代替dev anisotropy/坡度均值。metal_0 N相位hi8 grazing .00194，而七场共相位 .15674；AO/Rough独自扰动已 .1563，说明粗糙度与法线/材质空间关系尤其敏感。smooth共同相位pass、独立phase checker=1.8259（共同1.4352），提供相对相位/跨域一致性具体信号，不过不能仅凭此一对窗否认其它统计机制。G1照原位置要求 Lab/metal硬边及梯度；Aux虽不直接进当前主Judge仍属9通道 ABI，不能省略。真实几何O(2)/Halo/BC独立问题保留。
+
+### 源锚点实际保真成本（辅助L3诊断，不是完整码流）
+
+对预注册的同一 source-defined hard edge mask，实际无损压缩bitmap及其上七软原码向量（Zstd9，header、length、count、CRC真实计费，独立完全恢复）：
+- smooth_0: 锚点0，实际仅头/压缩空stream 0.001953 bpp，仍因缺方向组织未通过普通置换。
+- directional_0: 锚点74.02%，**仅锚点**13.52832 bpp；保护后实际改动20.22%且Oracle过。
+- metal_0: 锚点49.42%，仅锚点18.64810 bpp；保护后实际改动29.10%且oracle过。
+- complex_0: 锚点43.72%，仅锚点19.12723 bpp；保护后改动53.24%仍边界 IoU=.85373<.88。
+源码和4个真anchor流及独立证据 anchor_cost/anchor_cost.json（c6edb61ba9ea75c6c1e8dea005220fcb7c6d67b6bb26411489b567b6e711f237）。源MA、未锚定像素、其它产品开销未计入，绝不是完整压缩器。不能将字面保护大量真值冒称极低码率；实际应探索非常稀疏真锚点约束条件谱场，而非逐源边点密集保留。此数据只是可复核的一个真实实现成本，不是 Shannon rate-distortion 下界；当前无已知真实源概率模型、门槛非单一MSE、可接受编码等价类复杂，不能由本次Oracle阴性结果推出数学不可达。
+
+## 国内外成熟技术筛选与与历史差异
+
+- [IPOL Random Phase Textures 2011](https://www.ipol.im/pub/art/2011/ggm_rpn/) 原作者 C GPL-3.0-or-later：多通道共相位严格保互功率谱，是有效Oracle思想，未把GPL代码引入生产；全图谱和原源幅值不免费、无界全图计算不适合运行时。
+- [Gaussian Texture Inpainting IPOL2017](https://www.ipol.im/pub/art/2017/198/) 作者 BSD-2-Clause：Gaussian kriging给定真实锚点产生条件样本，适于检验少量空间相位约束；原作者全局协方差求解不是运行时。MIR-L1独立采用其条件公式，以量化有限支撑FIR协方差给出局部、source-free、无全图求解的不同子机制。不会冒称原IPOL算法直接GPU版。
+- [Portilla–Simoncelli原论文/完整高阶统计](https://www.cns.nyu.edu/pub/Lcv/portilla99.pdf)，[IPOL2021 BSD3成熟C++](https://www.ipol.im/pub/art/2021/324/)：跨方向/尺度幅值与相邻相位高阶统计。MIR阴性表明可能必要，但全图迭代不是有界解码；灰度/RGB算法不能冒充九通道物理生成，不因知名度加入生产。Heeger–Bergen多尺度对应类似限制。
+- [LEAN](https://userpages.cs.umbc.edu/olano/papers/lean/)；[LEADR](https://hal.inria.fr/hal-00858220/en)；[Han等频域normal滤波](https://www.cs.columbia.edu/cg/normalmap/)；[Glint antialiasing作者MIT源码](https://github.com/ASTex-ICube/aa_real_time_glint)：坡度矩可跨Mip线性聚合但NDF/尾部/遮挡不保证；球面法线分布频域卷积不是空间FFT。LEADR源码带MERL成分需单独许可；不替换生产GGX/Judge。本轮MIR-L1将真实描述符计算footprint物理矩与真实源/实际样本对照，不把预期统计当实际作者Mip。
+- [NVIDIA NTC原论文](https://research.nvidia.com/publication/2023-08_random-access-neural-compression-material-textures) / [RTXNTC SDK原始实现](https://github.com/NVIDIA-RTX/RTXNTC)：真正的多属性、多Mip随机访问工业参考，但每材质优化MLP并存权重，与零逐材质权重红线冲突；论文按BPPC（每通道）口径，不能直接当本工程九通道bpp。SDK低端硬件建议load时transcode及特定硬件加速，不能视为GTX1650Ti冷合成证明。此前共享MLP已经0/48，不照搬此路线。
+- [Adobe 半程序卷积材质先验](https://research.adobe.com/publication/a-semi-procedural-convolutional-material-prior/) 与 [MATch DiffMat](https://research.adobe.com/publication/match/)：支持结构引导、多通道属性耦合与可编辑生成，但优化参数/图选择、图程序与引导所有信息需付费并独立随机访问；只作为潜力方向，不将漂亮材质图的渲染相似等价Judge。程序化/基元若无法编码真实独有结构，即退场。
+- 原工程冻结Judge源码审计（judge_v3.py 943–992 G1；338–530、994–1017 G2；532–717、1026–27 G3）表明位置锁定与局部统计的明确区别；实际粗尺度对齐128²矩，细尺度4/8/16平方窗在128内分布；AO/Aux当前不是G1主项不能据此省略。G5/O2/Halo为独立几何关系。用户要求的量级突破应聚焦空间条件化联合谱和硬语义信息成本，而非再进行固定码本/低分辨率MLP量力扫描。
+
+## MIR-L1 实际付费结果、MIP诊断与核心架构复审
+
+16个固定四窗/四profile base码流共12,582,199 B，真实编码及独立冷解码合计12.703s、全适用独立Pre Judge 16次合计17.110s。实际pack_frozen.json SHA 2a53f445b15238862b37c1825668506b7bd5d050bd4ea41f063d5e748b40602d，judge_matrix.json SHA 69b0f1a07c9837686515acbe630274b860dd3f6c1eb4810103ecb62c66ed8bfc。64次独立macro冷请求+16次重复请求，规范Halo全部0差，其他七通道原prepared完全精确，MA精确，输入码流、U8/float32 core、4页sheets均实际记录，未启动任何新BC/GPU。模型真实源码 slope_model.py SHA 30f0f345a19c98480d374b6561da7a7c4a770cc3d34260625178de06c2bf38b8；75个独立region vs whole bit exact、256量化锚点准确、18非法流拒绝、flat退化；合成 slope_synthetic_verified.json SHA 014dbb27687e7e6eec035a592011ca040c7ec9ee78dff4e08765f6b592ab4762。真实容器 mir_packet.py SHA 664ab6634f7e03b08c3e81ef151ea06814b097bd727973e02d9ce988bb527147；四model pack合成与35畸形流拒绝、独立区验证均通过（synthetic_model/report.json SHA b01c4af8bc4670e12ce9d7612fa360f62b71f98abd5a4c3688ac57508e7cbf30）。
+
+| 固定四窗实包 | Normal付费子部件 B | Normal子部件 bpp | 全9实际base B | 全9 base bpp | Pre过门 |
+|---|---:|---:|---:|---:|---:|
+| normal_direct_e4 | 553,907 | 4.225975 | 3,554,559 | 27.119133 | 2/4 |
+| normal_grid16 | 5,606 | .042770 | 3,006,258 | 22.935928 | 0/4 |
+| normal_fir15 | 9,351 | .071342 | 3,010,003 | 22.964500 | 0/4 |
+| normal_fir_anchor32 | 10,727 | .081841 | 3,011,379 | 22.974998 | 0/4 |
+
+所有profile实付other7均2,997,044 B（22.8656 bpp），全部包索引/metadata各3,608 B；Normal字段3种低码流比direct省约99×/59×/52×，但**没有同品质过门**，不能称压缩突破、也不能把子字段码率冒充每纹素完整九通道。Normal_Direct_e4本身只有smooth_0和complex_0过门、directional_0和metal_0高频checker/方向频谱失败；正规Pre对照prep 4/4通过（MIR-L0）。原PH2强基线最低完整三路径过门基础3.992 bpp仍保留为既有真实证据，不存在新的达标码率。实际全9成本约15%下降，不满足同品质及0.25bpp。该小试验没有全场景码率估计、Mip生产认证或新Post-BC结果。
+
+| 已付费FIR真实窗 | Normal子bpp FIR / anchor | G2角向偏差 FIR / anchor（≤.085） | G2 checker FIR / anchor（≤1.45） | G3 grazing FIR / anchor（≤.040） |
+|---|---|---|---|---|
+| smooth_0 | .10727 / .12552 | .1326 / .1325 | 3.4528 / 3.8900 | .02622 / .02279 |
+| directional_0 | .03223 / .03244 | .3268 / .3316 | 1 / 1 | .00852 / .00841 |
+| metal_0 | .06375 / .07449 | .0979 / .0987 | 1.702 / 1.752 | .00225 / .00223 |
+| complex_0 | .08212 / .09491 | .2618 / .2616 | 1.0903 / 1.0849 | .06563 / .06551 |
+
+Grid16 单独失去真实HF能量（rolloff大19.59–97.97dB）；FIR将4窗该项恢复到0–.31dB，但4窗角向全部不通过，同时complex仍失BRDF。真实metal_0源残差cov和FIR实际协方差已拟合到~1e-11绝对差（pack fit审计），但角向/空间频谱仍失败：并非简单“噪声能量不足”或全局协方差拟合错误。固定15tap支撑高频响应和16px粗场无法保证原图局部谱峰、包络/空间位置；有限anchor条件仅修正局部坡度，不足以修复方向统计。基于冻结机制停止而非增加tap数、格点、锚点或换seed扫参。这个机制真实码率潜力巨大但品质被证伪；不能把它改名后当成功。
+
+### Mip：统计期望可局部求值，但无法自动等于实际作者物理响应
+
+从真实FIR/anchor有限协方差 C(d)、mean和条件C0求 slope原始二阶矩期望，不落盘独立密集F32 Mip；48个固定尺寸(8/16/32/128)局部footprint调用与whole统计诊断对应位置≤1e-9，12模型实际描述符的header+descriptor冷读194–4,165 B；expected_mip_moments.json SHA a1a788262d081dc90288b4c0b7e0e57ff8afb1aa98284ceb0dc96951e358e6ac。8²尺度 source 有效坡度cov相对偏差（比较同原/source-exact roughness）：
+- FIR期望值 smooth .0070, directional .0044, metal .0015, complex .1108；实际重建对应 .0074/.0045/.0017/.1191。
+- 条件anchor期望值 .0069/.0044/.0015/.1107；实际重建 .0073/.0045/.0017/.1191。
+这是明确的部分可解析多尺度证据：真实付费模型可以从同一描述符生成 slope期望矩，无需另外存储整套F32 Normal矩阵。却不是产品Mip：当前expected只是统计期望，固定随机一次实际样本、U8 clip、GGX尾部和实际作者Mip可能不同；对比roughness采用两基包中同原精确rough source 值，未来粗尺度其他属性如何低代价得到未解决；当前查询内部仍按footprint样本范围计算，256/512 footprint的有界快速聚合、所有九通道与实际GPU性能待后续。Level1只支付真实base，未宣称完整含Mip bpp。历史PH2 21实包359,618,580 B密集moment-Mip占574,678,304B的62.58%，是保守验证付费成本而非不可突破数学下界。无需继续把这一昂贵诊断格式当产品Mip格式。
+
+### 量级目标与新表示范式（阶段三核心技术复审，未改正式生产架构）
+
+M1首次观察到部分高频Normal位置/相位可替代的强信号（固定两真实类、全适用独立Pre），但只有免费全幅谱与真实低相位存在的Oracle；不等同低成本替代。M2的付费机制在Normal上低于0.1bpp但0/4品质、全九22.94–22.975bpp；不能声称同品质净收益、M3低于1/0.5bpp完整证据、M4 0.25bpp或M5 0.025–0.050bpp路径已证明。当前已知强基线仍最低3.992bpp（三路径同过门单窗，非数学下界）。局部真实锚点稀疏看似低成本，却未挽救已有表示；密集硬边literal锚点实付13.53–19.13bpp，故L3有吞噬所有收益的真实风险。保留原始物理品质、空间结构、随机访问、原BC及设备目标无法靠单一高压缩生成器自然兼得。
+
+**不同的建议范式：按源信息必要性决定模式的“局部联合方向谱/结构约束材质场 + 稀疏异常”**，不是僵硬串联L0–L3四层各压缩一次，也不是继续把整个法线交给短滤波器或通用网络。以确定性空间相位锚定硬边、语义和局部方向carrier，真正可替代的部分以受局部联合方向频谱、跨属性统计及必要真实稀疏信息约束的随机场表示；各材质/各属性、频带有不同模式，无法预测部分实际fallback计费。潜在实质差异是将源**可接受等价类**内的微纹理具体相位作为可以消除的信息，保局部谱/包络而非均一全局场；不要求每个pixel逐点重建高频，保留真正位置依赖的信息。Mip以同一表示的局部NDF/坡度期望与确定性几何覆盖生成，单独独立证明真实环境BRDF。维持全局先验4 MiB等红线、无逐材质神经权重；源私有物理数据与所有稀疏event引用计费。
+
+下一项最小新机制建议（需要架构复审后明确授权，不在本轮自动启动）：
+1. 反事实局部方向谱及锁边条件：采用成熟复数steerable pyramid/Portilla–Simoncelli（独立许可源码需审查）作为**仅Offline Oracle**，严格保护源硬结构但不将全部源边免费，验证全局phase失败的directional/complex是否因非平稳方向包络、高阶跨尺度联合统计而能被替代；不按Judge择参数，先两个此前难样的固定极简对照，若没有明显潜力停止。
+2. 有希望才验证实际**稀疏定向频谱/局部条件token直接描述代替稠密图**，需与此前失败的SCM1/Gabor和MIR-FIR有可区分证据：保source-derived局部方向峰/联合频谱、真实确定性相位/锚点及例外，而不是增加同一FIR tap或者MLP。若局部源包络/锚点字段本身超过目标，快速终止；小模型仅承担有证据可替代的条件分布，避免把复杂结构交给随机生成。
+3. 攻坚颜色/粗糙/AO独立基础成本；本轮其余7精确成本22.87bpp，即使Normal零字节也远高于0.25。必须评价跨属性结构和真实近/远端响应，不能盲目用Normal子字段99倍压缩乘所有字段。独立评判、同品质全量计费后才能泛化。
+4. 报告场景fallback面积的现实约束：若普通块.05bpp、困难块4bpp，欲全景.25需困难块面积≤5.06%（简单线性预算，未含共享开销）；若困难块24bpp则≤.835%。长期.025–.05bpp对困难块要求更严。只是预算敏感性例子，真实资产分布需计全场景。任意复杂原作者材质并承诺超低平均并非无条件可满足，若困难信息范围广，需要明确产品适用范围/自适应预算（由用户批准），不降低Judge。
+5. 原生产BC尾段独立保留产品A=12/16、B关闭，未启动新GPU或阶段四。若新表示取得可观同质率失真且多个材质低于阶段预算，再进入标准GPU实际尾段、O(2)/Halo、GTX1650Ti冷合成/瞬态认证。当前研究核心Checkpoint完成、H9/H11既有成本负证据与本轮固定FIR机制被证伪，按连续独立假设停止规则转架构复审；不以完成研究为技术目标达成，也不无限实验。
+
+### 独立交付
+
+原工程 artifacts/gate_reports/adaptive_phase3_20261225/mir_l0 与 mir_l1，实际44 Oracle及16实包、源码、完整字段/源护边实包、物理矩报告及judge矩阵，完整保留。mir_final_decision.json SHA 0dc4edb05189da6de7041fa46c1ead81b27cee276f4134afe6a7415b709b8930；mir_final_guardrails.json、mir_reproducibility_manifest.json、mir_research_source.zip SHA be16e198806ea2cbb267890cc64b44d5581b6349499ce78193a513eb15203eaf。源码包含新MIR实验/独立decoder/合成测试/独立评判/审计及冻结协议，需结合原工程已验证数据/依赖缓存复现。独立核验117保护代码、59旧账本、15历史归档、完整阶段二证据SHA及阶段一报告SHA；产品原Judge/BC seal与隔离通过。另实际现有治理/P0/ABI 15/15回归通过（6.82s）。保持唯一master；不修改原源、原评判、尾段、生产ABI或门。未训练、未运行GPU、未冒称MIR阶段产品认证。
