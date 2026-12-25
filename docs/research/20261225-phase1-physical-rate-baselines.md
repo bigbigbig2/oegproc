@@ -182,3 +182,84 @@ H 是针对原独立因果分组已知 Normal 和 RGB 失败，而保留已有�
 - GPU timestamp-query 实测真实输入每宏块4页P0+P1编码 P50/P95（固定24轮/3热身）；P2未合并则分别披露，不能把P0/P1当完整尾段；记录编译耗时、不含上传、真实GPU设备和实际工作集（静态字节明确非驱动峰值），与原3平面封存对照。目标卡不可得，不伪造数据或推算通过。若两preset不能兼顾品质与实际实时预算，按本实现和配置限定否定；无同构整链及GTX1650Ti证据不得宣称产品A/B通过。
 
 执行：在 artifacts/tmp_probes/adaptive_phase1_followup_20261225 与 artifacts/gate_reports/adaptive_phase1_followup_20261225 隔离本轮，原证据不变，GPU mutex串行；冻结协议SHA/提交和两个机制的源码/参数/单测后执行真实候选生成，候选全部冻结后独立评价。预计15–35 min、额外≤2 GiB；每浏览器操作固定超时，MILP每plane 30s，记录失败/停止及未测范围。两项不同机制均未达目标即停机复审；不启动阶段二、不改产品门或源参考、不推远程。
+
+
+---
+
+# 阶段一补充实际结果（PH1-FU-20261225）
+
+上文补充协议在 master 提交 d16c441cad4eef0b0dbe6d77ef392eac7b32f9d4 冻结，独立[协议副本](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/preregistered_followup_protocol.md) SHA 0eefb80f5fbbccbc91e09772922d83e3cb36effd368324be179c8ab76f5f8e61。原 PH1 报告（b3229e7c28d70636672b8e026acd79e7756ea1af）保持为本文件逐字节前缀；原 PH1 决策、其源码、有效证据和产品 A=12/16 不变。没有启动阶段二、训练、新码流或替换封存 BC。融合 L0–L3 分层物理材质场纳入主 [架构与 ABI](../ARCHITECTURE_AND_ABI_CONTRACT.md) 及 [路线图](../MASTER_EXECUTION_PLAN.md)，不另开分支/平行路线图。
+
+## H3：源几何驱动的联合物理候选选择
+
+已执行原几何独立采样、真实候选标准 BC 块选择和独立物理验收；同一规则覆盖全部16窗的 raw/prep，无利用评判采样坐标、掩码以及评判分数，所有原 ORM 平面保持字节一致。源算法使用 SciPy 1.18.1 / HiGHS MILP，12个独立三节点穷举微型问题与线性运输/重叠字节单元通过；实际12次有镜像几何的 plane×控制求解 status 0 / gap 0（最慢0.516 s，仅离线），其余13窗精确保留 H。独立验证32个页组合、512实际144页、557,568 canonical 4×4 块位置（每位置3平面）、105,984重复页位置逐字节相同。所有候选都来自已冻结成熟 BC 实际字节，非自编近似 BC。选择不具在线有界证明，求解最优只在当前有限候选、物理代理目标和邻域内成立，不证明标准格式界限。
+
+| 窗口（raw/prep源一致，仅列一组） | 反射几何采样 / 节点 / 边 | 改变 canonical P0/P1 块 | 源联合目标 P0/P1相对下降 |
+|---|---:|---:|---:|
+| old_drill_press_0_reflection | 1768 / 737 / 2345 | 554 / 28 | 42.3% / 30.5% |
+| vintage_radio_transceiver_0_reflection | 37 / 45 / 92 | 36 / 31 | 60.3% / 31.7% |
+| vintage_radio_transceiver_1_reflection | 173 / 95 / 262 | 78 / 61 | 33.9% / 38.5% |
+
+实际 H3 A2=12/16，A3=15/16，A-ready=15/16，与 H 通过集合一致（新增0，退化0）；32逻辑候选实际22个不同整窗 GPU textureLoad+完整 Judge，独立核验54文件实例、239,475,456 B，110/110 Halo，软件/硬件最大差0。
+
+| 最后电台镜像缝（prepared A3） | 原固定 H | H3 | 门限 | 结果 |
+|---|---:|---:|---:|---:|
+| O(2) Lab 色差 p95 | 1.4633 | 2.2341 | ≤1.20 | FAIL |
+| O(2) 坡度均值 p95 | 0.13172 | 0.14401 | ≤0.12 | FAIL |
+| O(2) LEAN 协方差 | 0.17501 | 0.05776 | ≤0.08 | PASS（新增该单项通过） |
+| O(2) 结构各向异性 | 0.03814 | 0.01419 | ≤0.10 | PASS |
+
+完整 Judge 与 Halo 通过，但两项独立 O(2) veto 尚在。源物理联合目标大幅改善不保证独立完整品质：当前有限块候选与几何邻域代理使二阶矩一致性显著改善，而颜色/均值失真仍大。不得用优化器最优或单项 LEAN 通过冒充完整通过，按预注册停止该机制，不修改采样、阈值或选择规则。原独立固定 H 仍为较好的总体基线，H3 仅提供几何驱动方向的部分因果证据。
+
+H3 实际证据（SHA-256）：
+
+- [source_frozen.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/o2/source_frozen.json) 0598b883ef849a7bd31543c5af14cf5027c056f71866ec8b3189f9eed19986d6
+- [implementation_frozen.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/o2/implementation_frozen.json) 1cd1adc3746360aa8db5bec17d4115a112d277decab643cb28d9a0c1747c54f6；[synthetic.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/o2/synthetic.json) c8b0bc86d01578ef5a3285206723088a4fa2317b1710a2f8828abf34b0d0c53a
+- [geometry_independent_audit.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/o2/geometry_independent_audit.json) 8b8950a49c416b3d301bf60aae6c69eee6a505d052743e17feba5824f95e7fa3
+- [quality.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/o2/quality.json) 0d43238497d855583c4697048ffe89bb814c53615efe4fcb4dbbffef0e22abfa
+- [independent_audit.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/o2/independent_audit.json) 4d715d4442685ca20542400fc70fbdf2a945f2b05d641d9936ef71c93cf4d0e5
+- [decision.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/o2/decision.json) c6525c67f973458d3b6fde97de33b756ea8da58d7ad069770bf822891b813c06
+- [source_h3.py](../../artifacts/tmp_probes/adaptive_phase1_followup_20261225/o2/source_h3.py) f68859e3a7dfbc1cdafef9f9fd46f58b5d1a3e4c83eb0fb1f3dfd9c373b6618b；[evaluate_o2.py](../../artifacts/tmp_probes/adaptive_phase1_followup_20261225/o2_validation/evaluate_o2.py) ef2462a90203f4bd9a6e578832b653ade18f8c4cb7f40f170d178b6d35cc2e1b
+
+## H4：成熟 WGSL GPU 编码（两固定 preset）
+
+复用 [hasenbanck/block_compression](https://github.com/hasenbanck/block_compression/tree/975d5fa163373f3d91d4be95a7b7a87c3802123a) MIT 的真实 Intel ISPC kernel WGSL 移植，保留原始 BC7/BC5 shader 未做算法简化。合成前置验证48个独立页与全域切片字节一致，两组合10/10 Halo、九通道软件/硬件0差。实际全16窗32源控制的两方案64逻辑候选先冻结，之后44个不同真实GPU输出完整 Judge（严格相同实际 BC 字节去重）；768个真实独立物理页对544全域切片逐字节相同，220/220 Halo、软件/硬件0差异，116证据文件680,496,780B独立复核。原封存 ORM 保持字节一致，128个原封存宏块重跑输出与旧实际页 SHA 一致。
+
+| 固定策略 | A2 raw | A3 prep | A-ready | 相对原封存12 | 相对固定 H 15 |
+|---|---:|---:|---:|---|---|
+| 原封存 | 9/16 | 12/16 | 12/16 | 基线 | — |
+| 原离线 H | 12/16 | 15/16 | 15/16 | +3，零退化 | 基线 |
+| H3 几何选择 | 12/16 | 15/16 | 15/16 | +3，零退化 | +0，零退化 |
+| H4 alpha_basic | 10/16 | 13/16 | 13/16 | +1，零退化 | +0，退化2 |
+| H4 alpha_ultrafast | 10/16 | 13/16 | 13/16 | +1，零退化 | +0，退化2 |
+
+两 H4 策略均新增 vintage_radio_transceiver_0 相对原封存通过，但相比 H 均回退 Mud、WFS，剩余 radio0_reflection 仍有3个 O(2) veto（普通 Judge 与 Halo 无 veto）：basic 色差1.2173、ultrafast 2.2809（门限1.20），两者坡度0.29047（门限0.12）、LEAN协方差0.55131（门限0.08）。不能因色差接近阈值或在不同策略中选单项较优即修改规则、按窗口混搭或宣称过门。
+
+真实设备 RTX 5060（driver 581.80，8151 MiB），WebGPU adapter Blackwell，底层 WebGPU API 未直接暴露，不能把 WebGL D3D11 renderer 当成 WebGPU 后端证据。每宏块4页，P0/P1合计8个独立 dispatch，每组24轮含3热身；raw/prep两平面严格相同源码值才复用。原三平面封存重跑128真实宏块比较；时间均为 GPU timestamp-query 的编码部分，不含上传、读回和源生成。
+
+| 编码策略 | 真实宏块 | P50范围 ms（跨宏块） | P50中位 ms | P95范围 ms | 范围 |
+|---|---:|---:|---:|---:|---|
+| 原封存 RTX | 128 | 0.162304–0.194944 | 0.192896 | 0.165120–0.204960 | 全三平面 |
+| H4 alpha_basic RTX | 64 | 3.834688–4.122400 | 3.991152 | 4.081792–4.329888 | 仅P0/P1 |
+| H4 alpha_ultrafast RTX | 64 | 0.323584–0.349920 | 0.347088 | 0.324832–0.352288 | 仅P0/P1 |
+
+原目标尾段 P50≤0.8ms/P95≤1ms 在 GTX1650Ti 上；basic 两平面在 RTX 已超该值，ultrafast 时间可参考但完整三平面、真实材质合成、C++同构、实际驱动瞬态峰值、目标 GTX1650Ti 均未验收。真实四窗批逻辑显式分配37,972,288B（不是单请求工作集）；单宏块两平面显式资源约829,872B（非驱动/整个链峰值）。不能据此认证整链≤10ms、瞬态≤24MiB 或冷读上限。H4 两固定 preset 未达到品质及实时联合条件，依预注册停机，不替换 H 或原生产尾段，不扩大成对所有 GPU BC 编码器的否定。
+
+H4 实际证据（SHA-256）：
+
+- [synthetic.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/wgpu/synthetic.json) e2a58302ee9c5e015a0b5f73a0e549e81e07f204286a1a9526c3eb77f1e4a634
+- [h4_code_freeze.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/wgpu/h4_code_freeze.json) 428d87574a3a1cb53a40d6953bf7891f79039cae01ff72d333916c14b797c306
+- [h4_encoding_frozen.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/wgpu/h4_encoding_frozen.json) 54376d0eac495d4b819988123a3a45e97747aa34c0d7265cdde1b2eb50c895c2
+- [h4_quality.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/wgpu/h4_quality.json) 4423025733179e4aa9923a186ef855f3619cd9affb96089377377a30bcd72bf8
+- [h4_independent_audit.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/wgpu/h4_independent_audit.json) e86d5fcd39cc471b4b247f4591fd1ea013fb68382eb97b3fe652dfba7262300c
+- [h4_decision.json](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/wgpu/h4_decision.json) 95e07890db880faefaf8e5ce04900e2c66dea0d177cc462573e1b8c43662b31a
+
+## 补充阶段一最终决策
+
+**授权的研究已完整执行，产品物理 A 仍未通过。** 两独立补充机制均没有达到预注册16/16且零回退目标：H3证实有限源几何联合选择可改善部分 O(2) 物理矩，但完整门不成立；H4证实可复用 WGSL 的同格式硬件运输和实际 GPU 速度，但固定配置不维持 H 品质。原最佳固定 H 仍15/16，原封存仍12/16，产品 B 不开放。不按考卷再扫同机制、源校正、候选混搭或阈值调整。原阶段一 H2 的真实RD结论不变。
+
+合计补充96逻辑标准BC结果、66实际不同GPU完整Judge结果，330/330 Halo，170文件实例919,972,236 B独立审计，均非 OEG 存储包；H3实际评价 UTC 08:47:03–08:51:20；H4 编码 UTC 08:47:06–08:49:00、独立评判08:49:18–08:55:34。复核117旧非重构跟踪文件、59原始账本及 PH1证据SHA，生产42路径0违规，11项既存人工来源审查仍 pending，原BC/Judge、源参考全部未改。
+
+建议会审：将**独立表示研究**与产品物理尾段研发分开，不放开品质原则。继续阶段二需用户授权，独立以固定真实源、逐属性常量/共享、跨通道因子分解为首要机制，明确独立 pre/post 物理和原 H 诊断对照、同品质真实计费；产品 B 仍禁止。实时尾段保留同格式成熟参考，未来如提出与本次有限候选不同、可证伪的机制，先约定可用目标 GTX1650Ti 与完整链验证路径，不因新压缩研究而隐去这项产品门。无 Stage2、无训练、无新ABI、无新生产尾段。
+
+[补充最终决策](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/followup_final_decision.json) SHA 8d5d213c6a3c3f5cd78b9243d68571a2d336e025cfcb83d403b14f375ef2020c；[最终护栏](../../artifacts/gate_reports/adaptive_phase1_followup_20261225/followup_final_guardrails.json) SHA 241dd9ff88fdfd04c0fe9bb718532550270cc0090ab5df992384d00ce017b8ed。
