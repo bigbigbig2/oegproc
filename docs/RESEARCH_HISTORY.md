@@ -64,3 +64,7 @@
 本次文档重构前 [完整 refs 与证据基线](../artifacts/gate_reports/workspace_consolidation_20261225/pre_consolidation.json) 包含原分支、跟踪文件 SHA 与全部既存账本 JSON 检查，以及可恢复 Git bundle。15 份归档文档（含 5 份旧核心合同）逐字节可核对 [归档清单](archive/v4-20261225/manifest.json)。原 `GATE0_OPERATOR_AND_RATE_CONTRACT.md` 在旧路径原样保留，以兼容算法登记和代码注释。
 
 今后每项独立研究在本索引用一行链接记录**问题、相对旧研究差异、固定条件、实测范围、结论及证据**；活跃工作按 master 的统一路线图和现行合同执行。完整协议及原始证据不在此重复粘贴。
+
+## PH1（2026-12-25）阶段一实际研究
+
+统一协议在 master 8232091 冻结。[原协议与实际结果](research/20261225-phase1-physical-rate-baselines.md) / [最终决策](../artifacts/gate_reports/adaptive_phase1_20261225/phase1_final_decision.json)。真实独立标准BC固定混合15/16，对旧12/16新增3且零退化，剩1镜像O(2)窗；原封存BC未替换，B未打开。独立开发域12×8成熟LERC/Zstd实际包96个，83,260,366B，固定测试点完整适用品质 post 44/96，A-ready开发最低通过的已测率2.766174 bpp，全部包未达到0.25 bpp；此为有限实际基线而非数学下界。场景级结构/常量/描述信息共享须实包计费验证，阶段二未运行。

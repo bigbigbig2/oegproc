@@ -49,3 +49,115 @@ H 是针对原独立因果分组已知 Normal 和 RGB 失败，而保留已有�
 ## 4. 执行上界、产物与停止条件
 
 源核验、官方二进制/上游作者源码、编译/单元/运输适配先完成，预注册本文件后才真实全量编码。固定独立假设 H1（编码容量）与 H2（实际本地率代价）绝不扫同机理额外参数。预计完整 CPU编码/真实 GPU独立评价 15–30 分钟（受实际设备/吞吐影响），证据及实际字节 <3 GiB；固定批次与超时，失败/中断留不完整账本。CUDA/WebGPU互斥锁；CPU RD独立并行，但不并发争用 GPU。在 `artifacts/tmp_probes/adaptive_phase1_20261225/{format,rd}` 保存源码/依赖/包、在 `artifacts/gate_reports/adaptive_phase1_20261225` 保存冻结指纹与独立评估；不修改原数据、Judge/BC、旧账本、主线算法及源注册。历史11项人工来源待查不冒充产品复核。完整结果追加本研究文档，更新唯一 [研究历史](../RESEARCH_HISTORY.md)，不再另开分支。若上述证据/实现条件不成立，停机归因；阶段一研究结束后提交下一方向决策，**不自动开始阶段二或新产品 B**。
+
+---
+
+# 阶段一实际结果（PH1-20261225，独立诊断完成）
+
+上文为提交 `8232091d1f8a677ea7069cc03d064d2c08d36a9a` 的预注册原文；原始完整文件 SHA `26933e7389813be058821a8b7f2cac0721875e67749a1a1ddc395b08e720ae05` 已保存在 [冻结协议副本](../../artifacts/gate_reports/adaptive_phase1_20261225/preregistered_protocol.md)。源、候选族、切块、误差档和选择规则均按冻结协议，未按 Judge 结果二次调整。下文仅追加真实结果，**从未修改原生产 BC shader / Judge / source reference / ABI，也没有真实新 OEG 压缩产品**。
+
+## H1：标准 BC 物理格式能力
+
+| policy | A2 raw | A3 prep | Any A-ready | New vs sealed | Regression vs sealed |
+|---|---:|---:|---:|---:|---:|
+| sealed v4.1 | 9/16 | 12/16 | 12/16 | 0 | 0 |
+| DX_full | 9/16 | 10/16 | 10/16 | 3 | 5 |
+| RGB_full | 8/16 | 9/16 | 9/16 | 2 | 5 |
+| H_DX_RGB_sealedORM | 12/16 | 15/16 | 15/16 | 3 | 0 |
+
+固定统一 H 策略保留原专护 ORM，替换颜色 BC7 和法线 BC5 的成熟 CPU 参考，从原封存 A-ready 12/16 增加到 **15/16**，真实恢复 Mud、WFS、Vintage0，原12个通过窗没有退化。两套通用全平面编码虽恢复部分困难窗，但各自也使原5窗退化，实现质量不能仅由一般码值误差或更多模式保证。此固定混合为目前同格式可达性证据，不是实时替代方案；源定量比较只用于独立评价，不是编码选择。
+
+四个原 A3 失败窗的真实关键指标：
+
+| Window / metric | Original sealed A3 | Fixed H A3 | Threshold | Result |
+|---|---:|---:|---:|---|
+| mud_cracked_dry_03 / lean | 0.21754 | 0.06009 | <=0.160 | PASS |
+| WetFloorSign_01_0 / lean | 0.18025 | 0.12188 | <=0.160 | PASS |
+| vintage_radio_transceiver_0 / iou | 0.87218 | 0.92593 | >=0.880 | PASS |
+| vintage0_reflection / o2_lab_de_p95 | 2.41910 | 1.46330 | <= 1.2 | FAIL |
+| vintage0_reflection / o2_slope_mean_jump_p95 | 0.29047 | 0.13172 | <= 0.12 | FAIL |
+| vintage0_reflection / o2_lean_cov_jump | 0.55131 | 0.17501 | <= 0.08 | FAIL |
+
+实执行：108个不同成熟平面编码，96逻辑页组合因完全相同源码流去重后66组实际独立GPU结果，162个真实文件共718,426,368 B已逐个SHA核验，330/330 BC Halo，软硬件核心差0。官方DirectXTex CPU 全544 BC7 单平面壁钟中位13.727s（38个），rgbcx HQ BC5中位0.664s（16个）；这不是目标1650Ti实时尾段计时。DX prepared Plane0 实际mode7 22,409块（当前封存主要4/5/6），但未做逐模式因果消融，不能断言mode7本身造成通过。
+
+电台0镜像缝的常规 Judge 与 Halo 已通过，但独立 O(2) 8 个实际样本的色差、斜率、协方差仍有三项 veto；幅度明显下降仍未达到门限。以上三个新增通过窗证明在**同真实 BC 格式、现有物理页布局**下存在实际编码字节使其通过，原封存编码器的质量是直接瓶颈之一，不能认为这些窗由 BC 格式容量数学决定。剩一窗此批固定方法未解决，不证明标准格式整体不可达。下一步若考虑尾段改进，应以现有成熟参照作为真实黄金，对各物理组和 O(2) 源切架做联合有界编码设计，禁止读取 Judge 缝采样去特判。CPU 参考速度不是目标卡运行时，V4.1 原封存 A-ready 依然 12/16，产品 B 严格不开放。
+
+## H2：12 个固定开发窗实际独立包率失真
+
+实际包96个，83,260,366 B，共384个独立宏块；独立真实封存BC/原Judge共87个不同pre字段与87个不同post字段，逻辑192个RD pre/post及48个A控制通过同字段逐字节去重，87×4真实宏块GPU压块。证据174个 NPY、348真实宏块软件解码逐值复核、435/435 Halo全部逐字节通过。当前开发A-ready 10/12; 固定真实包 pre/post完整适用品质 51/96 / 44/96; 至少一档实际 post品质达标 10/12; 其中 A-ready窗有达标点 10/10; 所有字节最小测试率 0.759766 bpp；真正过完整适用品质的最低已测率 2.766174 bpp；A-ready独立开发窗内最低已通过测试点 2.766174 bpp.
+
+| profile | Actual bpp min / median / max | Pre pass | Post pass | Post pass in A-ready |
+|---|---|---:|---:|---:|
+| lerc_0 | 4.674 / 37.622 / 53.822 | 12/12 | 10/12 | 10/10 |
+| lerc_1 | 3.957 / 40.402 / 56.957 | 9/12 | 8/12 | 8/10 |
+| lerc_2 | 2.766 / 33.751 / 48.896 | 7/12 | 8/12 | 8/10 |
+| lerc_4 | 1.926 / 27.536 / 41.031 | 7/12 | 5/12 | 5/10 |
+| lerc_8 | 1.355 / 21.691 / 33.603 | 4/12 | 3/12 | 3/10 |
+| lerc_16 | 0.901 / 16.416 / 26.683 | 0/12 | 0/12 | 0/10 |
+| lerc_32 | 0.760 / 12.073 / 20.386 | 0/12 | 0/12 | 0/10 |
+| zstd_0 | 3.585 / 37.824 / 62.407 | 12/12 | 10/12 | 10/10 |
+
+| Window | A0/A1/A2/A3 | A-ready | Lowest fixed post pass profile | Actual bpp | Actual mean B/logical macro |
+|---|---|---|---|---:|---:|
+| smooth_0 | P/P/P/P | PASS | lerc_2 | 13.5092 | 110667.2 |
+| smooth_1 | P/P/P/P | PASS | lerc_2 | 2.7662 | 22660.5 |
+| smooth_2 | P/P/P/P | PASS | lerc_8 | 6.6882 | 54789.5 |
+| directional_0 | P/P/F/F | FAIL | none | N/A | N/A |
+| directional_1 | P/P/P/P | PASS | zstd_0 | 14.0342 | 114968.2 |
+| directional_2 | F/P/F/P | PASS | lerc_4 | 41.0306 | 336122.8 |
+| metal_0 | F/P/F/P | PASS | lerc_0 | 41.9073 | 343305.0 |
+| metal_1 | F/P/F/P | PASS | lerc_8 | 20.1320 | 164921.8 |
+| metal_2 | P/P/F/F | FAIL | none | N/A | N/A |
+| complex_0 | P/P/P/P | PASS | lerc_8 | 22.7138 | 186071.5 |
+| complex_1 | P/P/P/P | PASS | lerc_2 | 47.2948 | 387439.2 |
+| complex_2 | P/P/P/P | PASS | lerc_4 | 38.8280 | 318079.0 |
+
+| Group | A-ready | With any passing fixed post | Among A-ready | Lowest passing bpp in A-ready | Extreme e32 median coded bpp (not quality) |
+|---|---:|---:|---:|---:|---:|
+| smooth | 3/3 | 3/3 | 3/3 | 2.7662 | 0.7671 |
+| directional | 2/3 | 2/3 | 2/2 | 14.0342 | 14.0171 |
+| metal | 2/3 | 2/3 | 2/2 | 20.1320 | 12.7977 |
+| complex | 3/3 | 3/3 | 3/3 | 22.7138 | 16.7390 |
+
+上述数据只是 LERC+Zstd 及真分区帧的固定诊断范围，不是数学必要率或各种生成式表示的上界/下界。A-ready 不是实际包通过的充分条件；原封存 BC 控制失败的窗单列源/尾段问题，该窗的压缩失败不直接归为表示容量。开发域 2D 没有真实3D缝对、反射样本覆盖限定；所有实测率同时披露真实重复区和帧头，不能外推正式整景/目标硬件。
+
+### 字节成本启示（纯现有实包分账，未追加候选）
+
+- 96 个完整诊断包均未达到 0.25 bpp（与品质无关仅检查真实字节）；4×8 B 索引与每块固定 88 B 局部帧开销使每场景诊断包有 384 B framing（平均 96 B/块），长期目标平均 205–410 B/块时，诊断帧本身就占约 23–47%。这不是新 ABI 的合理头部，实际设计必须消除重复描述。
+- 9,346,410 B 是实际重复 canonical region payload 已逐字节计费，不是新共享算法已经实现的节省。12/12 开发窗中，已有 7 窗的 Metal/Aux 两通道为全域常量，现行 LERC 诊断仍对这组使用重复 region header，约 0.107666 bpp（约882 B/块）：甚至单个常量通道组的通用帧成本就超过长期全通道目标。可见共享显式常量/材质轻头的必要性；不能把该诊断所需字节当成信息熵下界。
+- 三个金属开发窗的 LERC Metal/Aux 严格无损分流实际为 5.6049–8.8221 bpp（未含其他七通道及 framing）；这是本通用分区编码器的真实代价，强烈支持明确编码确定性材质分区与复杂度分级方比复制密集图更有价值，但尚未证明哪种新表示达标。
+- 简单与方向/金属/复杂类别的实测成本显著不同，支持场景级自适应预算的必要性；只是提高困难块允许上限远不足以达成最终平均率。要让大量普通块真正代价极低，必须先从场景/材质层级消除字段、结构和描述冗余，再研究生成丰富微结构；不能直接继续增加单一神经 latent、字典、BC 源校正或扫更高误差档。
+
+## 阶段一决定（非产品签章）
+
+两个固定研究问题均已完整执行、独立审计。实际标准格式可达 15/16 是相比既有封存尾段 12/16 的实质突破；剩余 O(2) 是明确独立瓶颈。原封存尾段和原 Judge 保持冻结，现有产品 B 仍不满足前置。H2 的实际保真率远非阶段平均 0.25 bpp 和长期 0.025–0.050 bpp；此处不能把诊断率当最低可能，也不能宣称全局低率目标已被否定。
+
+推荐下一次会审：①保留 BC7/BC5 格式和物理页，按实际可达黄金对照制定**独立、版本化实时物理尾段及 O(2) 一致性**设计，不把成熟 CPU 压缩程序直接在线移植；需另行授权并真正测目标 GTX1650Ti。②按主路线图阶段二，先做真实场景/材质级常量、独立通道及结构原型共享的信息与真实字节账（含各级 Mip、索引、共享读取、例外与跨块重复成本）；新机制先独立无损/同物理品质证伪，之后才研究近似原型、统计生成和自适应组合。两问题可以作为独立设计议题，不将任何一个成功冒充另一项。没有启动阶段二、训练新模型或实现新产品包；下一阶段由用户审定。
+
+## 结果与护栏证据 SHA-256
+
+- [format_encoding_frozen.json](../../artifacts/gate_reports/adaptive_phase1_20261225/format_encoding_frozen.json) `5a287d7522cd0d3eeba5e9e4f4f41e81ae49027f2d1ed4b712a098d879792bf1`
+- [format_quality.json](../../artifacts/gate_reports/adaptive_phase1_20261225/format_quality.json) `8fecf772af4f5a5bd4b2a6bf7c199ab824485526117ff7d128b18116ea967330`
+- [format_decision.json](../../artifacts/gate_reports/adaptive_phase1_20261225/format_decision.json) `e2f34625d31328604b5edf93c3273ea35cdad91def221d50e8e7d47ab4cd5168`
+- [format_independent_audit.json](../../artifacts/gate_reports/adaptive_phase1_20261225/format_independent_audit.json) `c53ee1d54197facc5ee0f124bf125c3832c46b9f9cf2aaa6bfc35f0220334fb7`
+- [format_result_analysis.json](../../artifacts/gate_reports/adaptive_phase1_20261225/format_result_analysis.json) `9ac12c36418dd934de4e09781045e028917282162fbbf1cc886c28af39c661b1`
+- [rd_quality_frozen_plan.json](../../artifacts/gate_reports/adaptive_phase1_20261225/rd_quality_frozen_plan.json) `011fa64eca8cefc2aa4371ef2fdba5559ac8935d0d04c06ca46edbe9f69c8ddb`
+- [rd_quality.json](../../artifacts/gate_reports/adaptive_phase1_20261225/rd_quality.json) `cdf39371c556e3a2ebb42b8aab06d8413fa9c73d5596cac6c09459a9f58ce024`
+- [rd_quality_independent_audit.json](../../artifacts/gate_reports/adaptive_phase1_20261225/rd_quality_independent_audit.json) `022e03e0b0c1fd811f102eb9c0bc25ea02096aed3af9b04ab973da93e9494b40`
+- [rd_packet_cost_diagnostics.json](../../artifacts/gate_reports/adaptive_phase1_20261225/rd_packet_cost_diagnostics.json) `8f3a569d81b82072054152c3f9b941adaac96959854cf1d9b0c0497065f413c9`
+- [phase1_final_guardrails.json](../../artifacts/gate_reports/adaptive_phase1_20261225/phase1_final_guardrails.json) `241dd9ff88fdfd04c0fe9bb718532550270cc0090ab5df992384d00ce017b8ed`
+- [phase1_final_decision.json](../../artifacts/gate_reports/adaptive_phase1_20261225/phase1_final_decision.json) `d7a9c673d7286952f5b86bf8d29fcfe9220b572b3d94aa88534e86a62b40b44e`
+- [preregistration.json](../../artifacts/gate_reports/adaptive_phase1_20261225/preregistration.json) `de9cd7ed1dbea1d26a93c017dff08b13e301017ea2df3d184f3d81eb7da06fd9`
+- [preregistered_protocol.md](../../artifacts/gate_reports/adaptive_phase1_20261225/preregistered_protocol.md) `26933e7389813be058821a8b7f2cac0721875e67749a1a1ddc395b08e720ae05`
+- [ledger.json](../../artifacts/tmp_probes/adaptive_phase1_20261225/rd/full12/ledger.json) `d2f0a31b5554686b90549c7df540ea8a4a98f81da407b59d740ec6b521ffe7c9`
+- [independent_audit.json](../../artifacts/tmp_probes/adaptive_phase1_20261225/rd/full12/independent_audit.json) `caec794d58e005e650750ccdf2c7aadf7d826b616dae5e50926b696d67050cd1`
+- [rd_packets.py](../../artifacts/tmp_probes/adaptive_phase1_20261225/rd/rd_packets.py) `a1ffcdfc4fe9e230f8ec68b2f70b517585ac189fceb29874fc64b3a7d961ce40`
+- [run_rd_quality.py](../../artifacts/tmp_probes/adaptive_phase1_20261225/rd/run_rd_quality.py) `3bc7bc60f11d45654cbafe8cab566a49d55150b2ab584917d38f211c3f3478a5`
+- [audit_rd_quality.py](../../artifacts/tmp_probes/adaptive_phase1_20261225/rd/audit_rd_quality.py) `b8ec5481c2c8533bbe3c4cb648a719f2c396f788e45ec8fb81661dd431115dae`
+- [format_transport.py](../../artifacts/tmp_probes/adaptive_phase1_20261225/format/format_transport.py) `d646c43c631cf213246f792ead8f5d23e2c3761c898ea5afd2113a52e1e4d97c`
+- [encode_real_format.py](../../artifacts/tmp_probes/adaptive_phase1_20261225/format/encode_real_format.py) `b0fc3eab9fff2b34f0309c57e4bc674aaebe40bca2986ef89a4d640874ad2994`
+- [evaluate_format.py](../../artifacts/tmp_probes/adaptive_phase1_20261225/format/evaluate_format.py) `d350f6f86a7be7509f16469316831082638d792be08250c95549864ae905b573`
+- [unit_report.json](../../artifacts/tmp_probes/adaptive_phase1_20261225/format/unit_report.json) `8aabb25022a3a07534b926ec64a0844ba1f7621684f46622cea2d3c1f5460aa7`
+- [encoder_build_provenance.json](../../artifacts/tmp_probes/adaptive_phase1_20261225/format/encoder_build_provenance.json) `1667c854e9885d9d785125ee06e57d3a778c96516998e5c472cbabbfc7aab740`
+
+原整理快照的117个非重构代码/配置/冻结文件与59份旧账本逐字节核验一致；生产42路径静态扫描0违规，11项既有人工来源审查仍pending。新算法仅进入artifacts研究诊断，不登记为生产已批准实现。实际 H1 源CPU编码 UTC 2026-12-25T08:08:45.219321+00:00 – 2026-12-25T08:13:51.050757+00:00；H1 独立GPU/Judge UTC 2026-12-25T08:14:18.041409+00:00 – 2026-12-25T08:20:30.014589+00:00；H2 独立GPU/Judge UTC 2026-12-25T08:13:16.899118+00:00 – 2026-12-25T08:26:55.595001+00:00
