@@ -47,3 +47,26 @@ H11 与 H9 的 L3 对照分别测试逐像素法线精确例外和受硬边约�
 ## 5. 本轮主线与同步验证
 
 H9（三个）、H10（四个）、H11（四个）共11个固定profile×12窗口=132个实际逻辑候选；允许 SHA 确认完全相同输出后合并实际质量计算，但不省略任何候选真实包与字节。source-only 代码和数据分开封存，阶段二原级别实包对照另计。三机制各独立、局部边界共用规范，阶段三不以预先选择方案成功为目的。候选质量不足时记录代表误差与两个独立固定 BC 的附加误差，不更换尾段/物理源、不调门禁。工程原保护件117、59原ledger、15归档文档、PH1+PH2封印、同一master均复核。独立原型源码实际封存，附明确执行流程和完成后单一研究记录；最终根据实际同品质/实际资源成本选择下一阶段研究或暂停，下一阶段另需用户审批。
+
+# 阶段三重新授权后的核心可行性优先研究（2026-12-25，MIR-L0）
+
+用户新授权明确纠正此前过早全面构建候选与GPU/全量RD的做法。上一轮 H9/H10/H11 协议与已经生成的中间证据保持不变，停止在未完成状态，不继续跑原132候选。H9 36源侧候选实际完成、结构58/300 region；H11四个实际包完成，固定整体基础28.997(直接 normal e4)、34.565(高度预测)、37.197(密补)、36.643(疏补)bpp；从字节本身无整体突破，不冒称完成Judge。H10作者Hex原型及合成验证完成，训练bank未启动/未完成，不自动恢复。原冻结报告前缀4dd001f83549327070eb17671ede39707ab009837204c57cada8b4d908962316及PH2完整SHA保持。
+
+## MIR-L0：Material Information Replaceability Study，最小因果实验预注册
+
+优先验证核心假设：在不改变硬属性且保留部分重要源信息时，能否仅改变高频相位/空间排列仍过冻结完整适用Pre-BC Judge？先不开发新生产编码器，不跑GPU或BC。若从源免费取得全幅谱/局部联合样本等条件下都难以替代，则单纯同幅谱或统计生成不够；如果通过且替代量实质，才依据类别和机制规划小型真实码流。该实验是离线Oracle，不收费的输入仍需全部披露，不提供理论或实际压缩率。不声称性能、全景、O(2)/三维接缝或产品通过。
+
+固定四材质：原阶段二12窗中按每类别编号0取 smooth_0 / directional_0 / metal_0 / complex_0；在任何新评判前固定，不按原始分数择选；唯一源码源审计 artifacts/tmp_probes/adaptive_phase1_20261225/rd/source_audit.json SHA 2b8f6725dee2de03ab6cd6add41891cfeaaf2305449e618e1999c776aecf5988；全部独立开发数据（非冻结验收16窗），raw原始参考与prepared既有金属码≤5归零保留。原PH2的252开发候选失败计数：Pre-BC 各 veto (可重叠) azimuth PSD anisotropy 76、checker spike26、grazing BRDF20、radial HF14、boundary IoU11、macro Lab7；原生产及H Post的anisotropy均97，边界39与17。故核心是空间方向、频谱、局部非平稳与BRDF关系，而非简单像素MSE。结果详见阶段二真实账本，不能反过来按评判采样位置选择Oracle替换区。
+
+来源依据：[Oppenheim/Lim, The Importance of Phase in Signals, IEEE 1981](https://dsp-group.mit.edu/wp-content/uploads/2024/11/ImportancePhaseSignals_1981.pdf)（相位承载位置/结构信息）、[Heeger/Bergen SIGGRAPH1995](https://www.cns.nyu.edu/labs/heegerlab/content/publications/Heeger-siggraph95.pdf)（方向子带响应统计）、[Portilla/Simoncelli IJCV2000](https://www.cns.nyu.edu/pub/Lcv/portilla99.pdf)（高阶跨尺度/方向联合统计，不能只匹配二阶幅谱）、[Olano/Baker LEAN I3D2010](https://userpages.cs.umbc.edu/olano/papers/lean/)（坡度矩可线性过滤但不是全部GGX空间/尾部信息）。本试验仅复用 NumPy 2.5.5/SciPy 1.18.1 FFT、RNG、统计成熟数值函数，不移植论文复杂迭代算法。全幅FFT仅此明确获批的高成本离线Oracle诊断；**不在生产编码器或运行时全图FFT；无DCT**。Scipy已验证版本/安装RECORD/许可（见H11前置审计）。一切Oracle使用全原始源、不可假装可随机访问或真实低码率，所有高频相位的生成seed固定20261225，禁止试多个种子择优。
+
+固定11 profile/四个小样本，最多44次独立完整适用Pre Judge：
+- `prep_control`、`physical_roundtrip7`：精确prepared、七物理软通道域往返控制；确保域变换本身失败不误归因替代。
+- `normal_phase_hi4`、`normal_phase_hi8`：只改变物理坡度高于1/4、1/8 cycles/texel的频谱相位，保留低频复系数，全频复幅值，两个坡度以同一相位旋转保全互谱；seed由固定随机实高斯场的FFT相位确定、维持Hermitian。
+- `color_phase_hi8`：线性RGB三通道同相位旋转；`ar_phase_hi8`：AO、roughness^4同相位旋转；其它属性、MA保持。
+- `joint_phase_hi8`：上述七软物理通道同相位（完整互谱/协方差保留）；`independent_phase_hi8`：每软通道独立种子序列、单通道幅谱不变，破坏相对互相位；用于分离跨通道关系对品质的作用。
+- `normal_perm8`：每固定8×8 source cell 将完整原U8法线双码作为同一条样本置换，精确保持局部法线联合样本/坡度均值、二阶矩/高阶统计，位置与空间相关性失去。
+- `joint_perm8`：每固定8×8 cell 把全部七软U8作为向量共同置换，保原地块联合分布、不保具体位置和与MA的空间关系。
+- `joint_anchor_perm8`：同一固定随机排名，在原prepared源相邻任一软码差≥32或Metal类别0/1..254/255变化的两端固定为真实锚点；其它像素只在同8cell同原exact MA组合内共同置换；保持源定义硬边、分区及局部联合样本。锚点全部源侧固定，不访问Judge；锚点密度、可替代面积及未变更比例实际披露，不把高锚点比例视作成功。Perm每块共同具体源样本全部是免费oracle真信息，绝不是低码流。
+
+物理域 = linear sRGB、slope=-clip(xy,±.98)/max(sqrt(max(1-||xy||²,1e-4)),.18)、AO、max(.03,rough)^4，原MA不变；FFT复谱幅值/低频误差/互谱实际独立数值验收，逆物理映射float32、夹域造成的统计变化/被夹比例与roundtrip单列；最终输入实际float32，perm精确U8再归一Float32。测source侧实际置换像素比例、各通道RMSE、各尺度(1/2/4/8/16/32) slope矩、频带原能量、相位后幅谱和互谱差异、源硬边锚点比例。各替换全部生成、SHA冻结；然后独立评判入口只读取字段与原raw参考，active全窗、不带三维pair或mirror，不读取Judge坐标参与替换。利用原完整evaluate及Supplementary frozen，记录所有 veto、指标及源对照。结果首次回报仅是小规模机制信号；下一步若多样本显示可替代，有证据再预注册少量真实付费锚点/统计表示或强负证据进一步归因，而不是循环调整随机seed、频率或门。若回转控制自身失门，相关 phase结果须限定解释。GPU/BC及Level1、2、3必须基于显著潜力逐级，不自动进行。保持唯一master，不更改生产、Judge、旧合同和原参考。
