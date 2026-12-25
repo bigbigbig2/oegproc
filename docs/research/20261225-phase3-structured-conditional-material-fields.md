@@ -170,3 +170,14 @@ M1首次观察到部分高频Normal位置/相位可替代的强信号（固定�
 ### 独立交付
 
 原工程 artifacts/gate_reports/adaptive_phase3_20261225/mir_l0 与 mir_l1，实际44 Oracle及16实包、源码、完整字段/源护边实包、物理矩报告及judge矩阵，完整保留。mir_final_decision.json SHA 0dc4edb05189da6de7041fa46c1ead81b27cee276f4134afe6a7415b709b8930；mir_final_guardrails.json、mir_reproducibility_manifest.json、mir_research_source.zip SHA be16e198806ea2cbb267890cc64b44d5581b6349499ce78193a513eb15203eaf。源码包含新MIR实验/独立decoder/合成测试/独立评判/审计及冻结协议，需结合原工程已验证数据/依赖缓存复现。独立核验117保护代码、59旧账本、15历史归档、完整阶段二证据SHA及阶段一报告SHA；产品原Judge/BC seal与隔离通过。另实际现有治理/P0/ABI 15/15回归通过（6.82s）。保持唯一master；不修改原源、原评判、尾段、生产ABI或门。未训练、未运行GPU、未冒称MIR阶段产品认证。
+
+# MIR-L0 局部方向谱与高阶联合结构复审后研究（2026-12-25，最新用户授权）
+
+上一轮 MIR最终决策 0dc4edb05189da6de7041fa46c1ead81b27cee276f4134afe6a7415b709b8930（master 12f4518）。核心Oracle法线高频相位2/4；短FIR/锚点实包0/4。最新用户授权继续复审推荐，严格成熟开源优先。本次只针对**不同假设**：局部非平稳联合方向谱、空间结构条件和高阶跨尺度统计是否解释全局相位Oracle在难窗失败。选上一预注册中两个真实反例 directional_0/complex_0（故是反例选样，若有正信号须进一步隔离代表性泛化）。原source_audit.json SHA 2b8f6725dee2de03ab6cd6add41891cfeaaf2305449e618e1999c776aecf5988，raw参考、prepared（原金属码≤5处理）不变，保持其它七原属性。只做高成本离线oracle，披露全部源值；不宣称低码率、全场景、实际运行时Mip/GPU/BC。唯一master，产品A仍12/16、B关闭、原BC/Judge/ABI/源封印不变，不开启阶段四、不恢复H9–H11批量或H10训练。
+
+## LSP-WOLA：局部谱反事实（2个固定候选×2难窗）
+
+区别于全图相位和短FIR：实际保源局部方向谱及normal互谱并重叠合成，查看空间非平稳性。成熟复用 SciPy1.18.1 signal.windows.hann(64,sym=False)+fft.rfft2/irfft2、NumPy；来源/安装哈希/许可证证据见MIR/H11。无DCT、无生产全图FFT。NormalXY按既有物理坡度域。64² analysis/synthesis WOLA、stride32、反射pad32、sqrt(periodic Hann)外积，重叠后除实际sum(window²)。每patch windowed F_x,F_y 修改radius>.125 cycles/px：同一seed20261225真实Gaussian FFT归一的单位相位屏（所有patch共用屏，避免邻窗独立phase抵消，保跨窗相对phase关系，不冒称自由随机完整重构）；低带保持复系数、高带两坡度保双幅谱/互谱。记录实际叠加重分析局部幅谱、跨功率、低复phase、12-bin方向及全图实际频谱漂移/物理逆转换影响；合成后不宣称频谱仍严格一致。若失败伴随局部谱显著漂移只能归本WOLA实现，不能否定局部谱信息可替代性。
+- local_normal_phase_hi8_wola：上述源局部联合相位替代，仅Normal更改；
+- local_normal_phase_hi8_wola_anchor：与上候选严格相同WOLA输出，仅将原MIR-L0 source-defined hardmask 两侧原prepared NormalXY码值恢复；其它7原属性不变。真源边定位由相邻任一软通道Δ≥32或Metal类别变化确定，不读Judge锁区/坐标。实际付费mask packbits+Zstd9、ordered XY码Zstd9、header/CRC独立精确恢复；仅部分anchor流，非完整表示成本。报告源保护覆盖、有效替换、实际价；不得以密集真源保护结果冒充低码率。
+先合成identity WOLA/COLA、Hermitian/低复系数/双坡度互谱相对差<1e-9、固定seed实际一致、anchor精确；再两固定源共4oracle实际float32、SHA冻结后原完整适用独立Pre Judge；无三维seam pairs/Mirror、无BC，旧MIR全图phase和prep为严格既有对照。预计秒至30s源生成。不做窗/种子/频带扫描。源幅/anchor等信息均free oracle。另独立高阶对照以真实成熟PS原算法、源码许可证及实际参数和浮点ABI证据冻结后执行，不以简化算法冒充成熟PS。
