@@ -8,6 +8,9 @@ OEG-PROC 研究面向 WebGPU 虚拟纹理的场景级、自适应、生成式 3D
 
 **PH3-AMF 连续研究：** 168实际完整9通道包、129新独立Pre（168逻辑）。源逐码e4/e8仅4/12与1/12；固定物理方向/尺度差分约束D两档12/12，最佳16.95733bpp，较PH2同源无损省52.05%，但仍未达到原Level2同门联合率门，未做GPU/Mip，离场景目标远。C跨属性单驱动/E精确Metal结构真实净收益有限，停止该固定机制。见[唯一阶段三研究记录](docs/research/20261225-phase3-structured-conditional-material-fields.md)。
 
+**PH3-SGF 作者结构研究：** 原MaterialX author图真实3,882B/0.11847bpp正控，独立区域零差，但两既有复杂材质反解无同门净收益；原者绑定6场景省16.48MB（含已有Mip .685%）；固定16²真实精确D4字典不能超过强AMF。现有数据无原图/height；两开发源Normal标签与官方GL/DX匹配提示需独立来源治理（未修改参考）。见[唯一阶段三记录](docs/research/20261225-phase3-structured-conditional-material-fields.md)。
+
+
 
 
 下一代不再强制每个宏块最多 2,048 B；阶段性目标为同品质的场景材质平均 0.25 bpp，长期研究目标 0.025–0.050 bpp，均按真实落盘字节量计。品质、原生分辨率、随机访问、Halo、目标硬件性能及冻结验证规则保持。

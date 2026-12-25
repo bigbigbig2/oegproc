@@ -454,3 +454,71 @@ D physical_e8 全组实际贡献：RGB 5.9442、Normal 4.8013、AO 1.9728、R 2.
 预注册三个完整12材质真实collection pack，同局部随机访问合同：tile_direct每个非严格constant tile独立Zstd9实际frame，constant真实值inline；tile_shared_exact同属性组跨region/材质完整原raw tile逐字节精确去重，direct实体bank索引不递归、constant仍inline；tile_parametric_D4同组非constant源tile尝试正交D4 8种固定可逆空间变换(stable 0..7，rot90 k再左右flip)，NormalXY须按GL物理向量方向同时变换码值（k=1时255-G,R，k=2两码互补，k=3 G,255-R，左右flip互补R；逆还原），其他组仅空间变换。每个D4 transformed tile per-channel min U8记录为真实偏置，normalized byte=transformed-min，选lexicographically min规范byte串、tie变换ID，精确byte相等才共享bank，同组不混；decoder actual offset addition+逆D4，范围/碰撞/维度/shape严格验证。全部8 D4选择为固定数学规范化并非质量参数扫描，不跨源图用未知gamma/法线不保真变换，不假设复用量大；原码值必须逐码一致。无复杂算法手写：simple reversible normalization + mature Zstd9 actual blobs。
 
 所有scene/development collection-specific bank数据实体收费而非静态或免费源码；真实header、material/region/index、offset/length/CRC、constant frame、每region真实Zstd9压缩row-major refs、param偏置/方向、byte dictionary目录/frame、独立SHA均实际计费。所有bank引用direct, no recursion，单宏读9 canonical descriptors及仅所需bank record，重复ID仅单次请求内读一次（实际独立读范围/唯一refs/工作集/最坏读取/依赖深度记录），不能默认全字典GPU cache，不承诺生产端8px/≤10ms/GTX。逐材质每profile4非顺序冷宏+重复、全9完整core U8/float32/sheets与源prepared及原AMF exact_core SHA相同/MA exact、Halo零差后可明确复用原12窗曾实际完整适用Pre Judge；逻辑36、实际0新相同场评判、不冒称Post/产品。所有语义真实选择固定，不据评判趁机拼不同模式。实际每collection跨材质模板共享/跨region/constant/方向/offset贡献、实际字典和refs/索引/总bytes，和tile_direct公平同布局、旧AMF强全9exact 8,037,405B实际对照。相同源品质净收益不足即止固定机制，不扩字典尺寸求胜。合成先验证D4对任意U8/Normal的物理逆变换、constant/重复patch、parser/CRC/非法数据、冷read/halo之后才实际源窗口。仅唯一master隔离artifact、原产品A12/16 B关闭、无GPU/训练/改生产ABI/Judge/标准/阶段四。
+
+## PH3-SGF 原作者语义、程序图及高分辨率结构连续研究总收敛（2026-12-25）
+
+承接 AMF 已证明的源物理结构保护，实际完成四个不同方向而非重复固定codec/旧物理低秩参数扫描。唯一master、所有原合同/源码/历史及实际候选冻结不变，无大型训练、阶段四或产品尾段改变。独立[总决策](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_campaign_final_decision.json) SHA 0e9efdcccace7a8dd63fb685aba5224f0a88b3fa0c1ee866e412c6165b0b590d；[复现总清单](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_campaign_reproducibility_manifest.json) SHA 338c89f7dfaaea795afe2abd031fc61f693c47801feae3310dae12ae6d2c6dfb。
+
+### 1. 原作者结构是否真实可用
+
+[实际metadata-only普查](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_source_inventory.json) SHA 3811df48e3679468d58eff141f6ccfa539c4a2ef4ccdbdfe96ff603cc965492f：5个本地MatSynth TAR=889材质、4,445组crop/26,670六种PNG，全部JSON只有name/tag，零author程序图、零原Height；11实际GLTF/GLB metadata为导出烘焙资产，不提供原作者可执行节点图。官方 [MatSynth](https://github.com/Code-SY95/MatSynth) 完整公开源有16bit displacement和创建方式元数据，但局部迁移tar已裁掉，公开HF filter实际501。不能把原本无图的PBR贴图当原程序图压缩，也不能把生成图缩小伪装恢复作者纹理。历史 H11 已积分推高度真实base直接28.997bpp、高度34.565、密补37.197、疏补36.643bpp，保留旧实证、**本轮未重复推未知作者height**。研究走两条口径：真实提供author graph时的源程序接入；只有baked source时保真/结构复用且需真实付费回退。
+
+### 2. SGF-A：不改变原作者语义而裁剪无用原source分量
+
+严格读原glTF作者绑定/因子/UV/采样器/扩展，Bistro DDNA保RGBA（通用normal RGB与旧gloss A并集）；完整639 author texture ref、394真实source images、6原场景、所有不确定语义保守原RGBA。独立重排已冻结H5实际Zstd源帧，新magic/目录mask/CRC/索引全付费，alias初次活跃复制真实payload，不依赖免费旧包，原材质metadata byte实体保持、Bistro 506,142,472B原 authored mip 整件实际复制/计费。结果如下：
+
+| 真实计费 | 旧H5 shared | SGF-A | 净节省 |
+|---|---:|---:|---:|
+| 6景base |1,899,236,107B|1,882,756,302B|16,479,805B / .867707%|
+| 含原 authored Mip |2,405,378,579B|2,388,898,774B|16,479,805B / .685123%|
+
+Helmet一景省5.6162%，Bistro base省.896762%；大部分被省通道原本已常量、去重，因此不是数量级突破。实际76.05s编码；独立全部93,072活跃288标量页含Halo/实体逐字节一致、26,343宏实例、36原冷读；终审15.86s再独立1,143次冷读和4,008页。6/6实际旧物理抽样全九通道U8/float32逐码一致，36原Judge逻辑复用、原实际11/11/11（Pre/sealed/H；6/6 Pre、3/6 sealed/H）不变；无新增GPU或Judge。精确的是原材质所需分量，不冒称原完整RGBA的未用值也无损，也非完整场景产品品质认证。该机制是真实作者绑定数据流闭包，不重复H5整体纹理共享。[最终决策](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_closure/final_decision.json) SHA 46f8c6b12582c53341fb5604dc4d233319fb58cffb60a21d69902c83376ffea2；[复现ZIP](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_closure/research_source.zip) dacc249b5b412ed8e0ce9a48b86f9d5a0e519a5a618a1871ff4f3db1777ae79d。
+
+### 3. SGF-B：真实可执行的原程序化图与固定逆结构拟合
+
+复用 [官方ASWF MaterialX](https://github.com/AcademySoftwareFoundation/MaterialX) 1.39.6原Win wheel，342 RECORD实际验证、tag及license核查、原作者tiledshape.mtlx和原NG_tiledhexagons/GenGlsl真实实现。没有用另写的简易算法替代。原GPU参考RTX5060 OpenGL4.6/GLSL4.60走gpu_lock；原多原生context先失败且保留证据，单最近context用真实付费XML/GLSL初始化、冷重编/实际uniform成功。原作者图只定义变化的base color、原standard surface默认rough=.2/metal=0，平面Normal与缺失AO/Aux明确付费常量；不能冒称九个复杂属性均由该原图定义。
+
+**正控制真实低码率：**原XML 348B压缩、vertex661B、pixel2089B、六f32常量24B、descriptor framing28B、head/index/region732B，总3,882B/512² = **0.118469bpp**。全512与25独立绝对UV局部生成float32/U8零差、4次独立冷宏+重复、Halo零、4 malformed拒绝，最大实际冷读3434B。该证据支持真实原程序只保存图而非先烘焙图后压缩，在适用数据上极有潜力。MaterialX wheel 5,772,011B、解包16,815,345B、官方标准库299文件1,502,824B参考依赖另列，尚不能直接满足全局4MiB/生产WGSL/8px/GTX限制；此低码率仅原图本体与实际资源包，不冒称任意现有PBR可达到。正控[账本](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_graph/author_graph_positive_control.json) SHA829aa7d43e60b93a28e9388553f2bb6e7334f1c72c0c088ea8ef974ab3ff69e8。
+
+固定两真实baked窗 directional_0、complex_0 原图共享结构mask驱动七物理分量，两端点14f32及5个实际图参数，Metal/Aux exact。SciPy DE实际各50/<=175前向，source-only四组归一loss .988688/.992299（几乎不解释源纹理；无Judge调参），独立程序重新读真实付费graph复现六包，directional全512 vs独立canonical恰一binary边界texel差异（float delta1），complex0差；实际包严格以canonical局部mask及实际残差为准，Halo及重复零差。原首次native上下文错误ledger 7bea04a3b4d5f644f629f2c63cf23e39f2cbb809773c8436848cd97923556736保留，新进程不重新拟合、不重生成6包-证据，实际重放5.866s；不冒称全图与局部在全部边界位级相同或产品执行器完成。
+
+| 实际策略 | directional_0 | complex_0 | 完整适用Pre |
+|---|---:|---:|---|
+| graph_only |13,482B / .411438bpp|4,736B / .144531bpp|0/2真实新完整Pre|
+| graph_exact, 真付费 |387,103B|937,944B|2/2同旧source field复用|
+| 旧AMF exact |334,173B|889,650B|2/2原实际|
+| graph_physical_e4实际 |231,663B|715,248B|2/2同D旧field复用、两者均实际纯direct fallback|
+
+图only低名义率但明显失败：directional HF97.97dB / Aniso .5667 / MacroLab 21.481，complex HF115.61dB / 边界IoU0 / grazing .1379。完整graph_exact总1,325,047B比旧同源exact1,223,823B多8.27%，公共图资源跨2材质只收一次1,321,949B仍无收益；physical graph候选234,860/718,388 B大于实际同布局纯direct，固定整窗选direct；原D base 231,555/715,140B，此新包框架每窗108B增加。6真实实包、2次真实新增完整Pre、4件全9/sheets/float32同旧SHA复用原实际Judge不重新拟合，真正强制保真后本固定图无收益。不能以两个窗证明全程序化逆图不可能；证明不能把单一简单原结构模板当任意已有PBR逆向通用压缩器。[B最终独立决策](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_graph/final_decision.json) SHA9e86b87c8afdc58a45c91791e2aeb2361f9ef64ba458f3fc7dfb24ee51e64a39；[复现ZIP](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_graph/research_source.zip) bdbcf5e3fceb0468a5a8ece6665eddc6dee2832b74e41a7bc055d391cb7dfc0c。
+
+### 4. SGF-C：真实作者高度源验证及潜在法线来源标签问题（需单独数据治理批准）
+
+固定两已有开发对应物（metal_1 acg_metal_walkway_004、metal_2 acg_solar_panel_004）从[官方 ambientCG CC0](https://docs.ambientcg.com/license/)实际取两件1K-PNG ZIP 总17,383,765B，真实原metadata均称 height field photogrammetry，确实包含16bit displacement、原GL/DX normal等，没有可执行原图。首次固定包装器错拒原16bit Normal，保留失败证据且严格在同已取ZIP上修正native bitdepth（先AREA后round/257）一次，不调源对齐、无参数搜索、不重新取版本。冻结对齐gate，两资产均未过，不构建作者高度预测包、不重复H11、不替换参考。[来源验证审计](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_height/final_decision.json) SHA66d726045a658cdb9170bdd98f2503222146a41af6470818eb6fa1e297738d7d；[复现ZIP](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_height/research_source.zip) 7ad4dc9c497860cf88daa43ad22d0a2b8e145397b152fb0f254059f1dde1d0f1。
+
+原对齐核验揭示重要源治理边界：metal_1对应官方Color三色相关.9965–.9971、NormalX .9940，但冻结raw Y vs官方GL为-0.99349。独立直接读两个原tar真实名normal_dx.png、metadata及官方同一资产成对GL/DX16bit源，验证官方R/B完全一致、G严格互补误差最大1个16bit码，现loader冻结raw精确R=tarR/G=255−tarG，绝非算法拟合。实际原tar G对官方：
+
+| 来源对应开发窗 | tar G vs 官方 GL r / U8 RMSE | tar G vs 官方 DX r / U8 RMSE |
+|---|---|---|
+| metal_1 | +.993493 / 1.511 | -.993503 / 22.910 |
+| metal_2 | +.879866 / .859 | -.878365 / 3.124 |
+
+官方[MatSynth数据说明](https://github.com/Code-SY95/MatSynth)明确其normal为OpenGL；本工程local成员命名normal_dx且loader按DX翻绿。两真实对应作者源的实测提示**可能存在本地数据标签/预处理与转换契约不一致**，尤其metal_1高度明确；由于当时MatSynth版本、原机器预处理脚本尚不可知，绝不能仅两材质泛化为全889材质错误，也不能把当前冻结产品参考擅自翻转。所有以前同raw的实际实验数据仍保留，结论仅限实际输入；跨资产/物理方向的普遍推断需进一步来源审计。单独核验的来源诊断SHA191c0d6560d313727bdd090f498575f3782ec7ce68750f90f96a8bd5a894df76，尚未更改任何原始贴图、loader、训练cache、V4/V4.1/Judge或旧产品A/B。建议获得原MatSynth数据准备脚本/日志并独立审计更多源（先用户授权独立修正版，不能默默重写原参考）。
+
+### 5. SGF-D：真实高分辨率16²局部结构方向/偏置共享
+
+固定12同源开发窗，真实6属性组、16×16高分辨率tile、完整实际bank/refs/offset/D4/整数偏置/constant/CRC/索引收费，无训练无递归。Normal D4按GL向量swap/互补严格逆转；非恒定53,426 group tile，constant29,806。三集合真实包，全部36实际窗口全9、MA、Halo、core/F32/sheets逐码同原AMF exact，原12完整实际Pre可复用36逻辑，0新Judge或GPU；独立144冷宏+36重复及终审再180，真实样本9,813个原始非恒定tile独立检查全部D4/偏置规则。
+
+| 集合策略 | 实际集合bytes | base bpp | 跨材质真实复用 |
+|---|---:|---:|---:|
+| 独立16² |14,116,453|35.9000|0|
+| exact共享 |13,515,566|34.37186|109 refs|
+| D4+偏置参数共享 |13,180,443|33.51960|244 refs|
+| 旧成熟AMF exact |8,037,405|20.44018|强同源全9对照|
+
+D4实际净减独立tile6.63%，但比强原全9无损基线多63.99%；真实跨材质重复极有限。D4 bank 11,996,901B+metadata948,564B+region refs234,978B，最大实际cold531,712B，最高1,615 bank refs/宏、661,504B工作集、依赖深2，不能冒称高效GPU随机寻址。该可复用结构机制成立但局部固定小块成本超过收益，停止16²而不是扫大小或重新包装VQ。真实15.11s源trial、独立终审7.84s。[D最终决策](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_patch_dictionary/final_decision.json) SHA c64a60e02f1276927a2d25f852d8d94dce4042e2a9e1a70f510d0d3b501075b4；[复现ZIP](../../artifacts/gate_reports/adaptive_phase3_20261225/sgf_patch_dictionary/research_source.zip) 752fcda1ebd1f604f2818d9f063bee494ce1627572f6eb88a54fd4d54e233b43。
+
+### 6. 连续研究决策与下一授权边界
+
+保留两个互补支路，不把一个条件生成器压所有源：**原图资产**尽量保持其可执行生成器和实际必要资源/参数/共享依赖，当前仅从真实官方author正控制验证0.118469bpp图包；**只有baked PBR**仍必须采用可解释结构提取+付费残差/直接保真回退，经AMF-D源物理差分和原完整Judge验证。固定六边形程序逆拟合、语义死通道裁剪、16²exact+D4字典均未显示场景0.25bpp级净收益，不能将正控制当原12窗/场景压缩突破。最高优先级转为源数据来源/物理方向独立审计及取得真正可用author程序化资产，不应再在可能不一致的物理源上做同类参数扫、或擅自训练新系统/改变工程目标。原作者图模板和Graph发行路径有实际潜力，但复杂已有baked图反解仍科学困难；真实作者图可覆盖率为本地零，不强承诺极低平均率。当前原产品A12/16、B关闭、没有生产GPU/真实Mip新认证、GTX1650Ti未测；任何新源真值/loader/训练数据修正和阶段四须用户审批。
+
+117保护代码/59旧账本/15归档、前序PH2/AMF及四机制独立审计全部核验；原研究文档完整为前缀、原15/15治理/P0/ABI隔离回归通过（6.42s），所有成果仅master文档/隔离artifact，无新分支、无生产或冻结参考变更。
