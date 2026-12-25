@@ -157,16 +157,16 @@ R4/R6/R7/R8 不是环境失灵，而是明确遵守失败停止条件。无产�
 - 完整训练/配置/源码 SHA/实际时间/硬件/原始输出在 `artifacts/tmp_probes/adaptive_shared_r1_20261225/igs_author_runs/<label>_<mode>/` 及 `igs_launch_logs/`。全部正式质量、频谱、结构、halo、真实尾端数据与决策账本在 `artifacts/gate_reports/adaptive_shared_r1_20261225/`。
 
 
-## Final source and guardrails fingerprints
+## 最终源码与护栏指纹
 
-- Original full verify_guardrails: passed=true; source_errors=0; existing pending_algorithm_reviews=11 (not new approvals); production DLL ownership and original Python isolation passed; 42 static production files, 0 violations; Judge/BC seals and both DLL SHA unchanged. The non-escalated run was interrupted after no output; the normal authorized temporary isolation check independently completed successfully, with the exact final JSON stored below. This is not a product certificate.
-- \`scripts/run_adaptive_aplus.py\`: \`3eb18bbc9b5622eed722dc74662a259ac368dc093802463507ad3338971a1dab\`
-- \`artifacts/tmp_probes/adaptive_shared_r1_20261225/run_image_gs_author.py\`: \`31620ffe5794099ca061eb15499ba4e7a277dc55ae0b85ce7fb4fbed00e1041b\`
-- \`artifacts/tmp_probes/adaptive_shared_r1_20261225/run_author_suite.py\`: \`b1e450c022f253e7328d860ddfe22973ffd9d86bf97642d182bb13dc619992d2\`
-- \`artifacts/tmp_probes/adaptive_shared_r1_20261225/capture_r3_frozen_evidence.py\`: \`ae7e49f8f73a3dd05858adb7d63888ae221a10c7d340dba88757534fa33f1406\`
-- \`artifacts/tmp_probes/adaptive_shared_r1_20261225/audit_author_locality.py\`: \`7c8bb707a8c987d590d39df4dddae9889f6327d375e00052f1f6267d1dd753c5\`
-- \`artifacts/tmp_probes/adaptive_shared_r1_20261225/r3_reserve_a_controls.py\`: \`bcd9773656b0f4e6d031e099ee093aa8687b3a56bfea38e8a69909de85080305\`
-- \`artifacts/tmp_probes/adaptive_shared_r1_20261225/r5_per_mip_uv_bound.py\`: \`9ad9e3d31f228474d940bff49bad69dd16e81c55ec012890d1329be770a826e0\`
-- \`artifacts/gate_reports/adaptive_shared_r1_20261225/r5_exact_reuse.py\`: \`b9187d5ed10fd4d399a5266e28df36bccfee466d6fec059957bd807722f6ae75\`
-- \`artifacts/gate_reports/adaptive_shared_r1_20261225/r3_gate_decision.json\`: \`66be2730cce7bd5a3ad2e7c0b2ee03af8bad16857ff08ac04a4507984973418b\`
-- \`artifacts/gate_reports/adaptive_shared_r1_20261225/final_guardrails.json\`: \`7caf924303e45d3d91e16f1345209e33eaab57082ffee6667a208ec0dcdbed25\`
+- 原工程完整 verify_guardrails 通过：source_errors=0；11项既有算法审查仍待人工确认（非本次新增审批或产品认可）；生产 DLL 归属与 Python 隔离通过；42个生产源文件、0违规；Judge、BC 封存及两个 DLL 哈希无变化。最初受限只读环境复核长时间无输出后仅中断该自有检查，随后在允许原工具临时目录写入的环境中独立完成完整检查，实际 JSON 如下。不是产品证书。
+- `scripts/run_adaptive_aplus.py`: `3eb18bbc9b5622eed722dc74662a259ac368dc093802463507ad3338971a1dab`
+- `artifacts/tmp_probes/adaptive_shared_r1_20261225/run_image_gs_author.py`: `31620ffe5794099ca061eb15499ba4e7a277dc55ae0b85ce7fb4fbed00e1041b`
+- `artifacts/tmp_probes/adaptive_shared_r1_20261225/run_author_suite.py`: `b1e450c022f253e7328d860ddfe22973ffd9d86bf97642d182bb13dc619992d2`
+- `artifacts/tmp_probes/adaptive_shared_r1_20261225/capture_r3_frozen_evidence.py`: `ae7e49f8f73a3dd05858adb7d63888ae221a10c7d340dba88757534fa33f1406`
+- `artifacts/tmp_probes/adaptive_shared_r1_20261225/audit_author_locality.py`: `7c8bb707a8c987d590d39df4dddae9889f6327d375e00052f1f6267d1dd753c5`
+- `artifacts/tmp_probes/adaptive_shared_r1_20261225/r3_reserve_a_controls.py`: `bcd9773656b0f4e6d031e099ee093aa8687b3a56bfea38e8a69909de85080305`
+- `artifacts/tmp_probes/adaptive_shared_r1_20261225/r5_per_mip_uv_bound.py`: `9ad9e3d31f228474d940bff49bad69dd16e81c55ec012890d1329be770a826e0`
+- `artifacts/gate_reports/adaptive_shared_r1_20261225/r5_exact_reuse.py`: `b9187d5ed10fd4d399a5266e28df36bccfee466d6fec059957bd807722f6ae75`
+- `artifacts/gate_reports/adaptive_shared_r1_20261225/r3_gate_decision.json`: `66be2730cce7bd5a3ad2e7c0b2ee03af8bad16857ff08ac04a4507984973418b`
+- `artifacts/gate_reports/adaptive_shared_r1_20261225/final_guardrails.json`: `7caf924303e45d3d91e16f1345209e33eaab57082ffee6667a208ec0dcdbed25`
