@@ -65,7 +65,8 @@ C++20 黄金解码 / 同构 WebGPU -> 真实 BC 物理页 -> 独立 Judge
 ### 0.4 参考版本与 A/B 分层
 
 - 旧 V4 的 `benchmarks/v4_inputs.json`、`v4_sources.json` 和原 datasets 完整冻结。新增独立 [V4.1 源清单](../benchmarks/v41_physical_source_v1/v41_inputs.json) 与 [来源封印](../benchmarks/v41_physical_source_v1/seal.json)，证据在 [物理源报告](archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_CHECKPOINT_20261225.md)。V4.1 不是改写原考卷，也不意味着旧源实验自动通过。
-- 真实 A 对照区分原图、预处理、仅 BC、预处理+BC。当前 V4.1 原封存完整 A 可达性 12/16，故产品 B 未打开。已完成独立标准BC固定H 15/16、H3源几何选择15/16、H4两个成熟WGSL策略13/16；剩余O(2)窗未过且目标卡未验收，候选均不替换冻结输出合同。证据见 [阶段一研究](research/20261225-phase1-physical-rate-baselines.md)。表示本身还存在独立失败，解决尾段并不保证压缩成功。用户已批准阶段二 L0 共享表示研究与生产尾段研发解耦，可在预先独立开发域做实包/Pre-BC并分别利用封存BC与固定H独立Post-BC诊断；不更改原产品A/B，不得把离线标准BC对照或诊断通过当封存BC的产品资格。见 [阶段二预注册](research/20261225-phase2-scene-shared-physical-fields.md)。
+- 真实 A 对照区分原图、预处理、仅 BC、预处理+BC。当前 V4.1 原封存 A-ready 12/16，产品 B 未开放。阶段一独立标准 BC 固定 H/H3 15/16，H4 成熟 WGSL 13/16；剩余 O(2) 未解决、目标卡未认证；不替换生产尾段，见 [阶段一证据](research/20261225-phase1-physical-rate-baselines.md)。阶段二已完成获批 L0 独立表示研究并与尾段研发解耦，比较完整适用 Pre-BC、原封存 BC Post-BC、固定 H Post-BC，不把离线或预 BC 研究等同产品通过。
+- 阶段二 [实际证据](research/20261225-phase2-scene-shared-physical-fields.md)：H5 六景源级精确共享实包基础净省6.99%、计入作者Mip后5.60%；H6–H8 21个真实开发包及两固定实际 Post-BC 路径仅证明选择性局部收益，未达到场景0.25 bpp。582 次完整适用 Judge、Halo 1,940/1,940，目标 GTX1650 Ti 未认证。保留 L0 严格共享与局部模式的研究价值，不将普通数学低秩/物理因子/Haar 当作通用压缩器；原产品 A/B、生产 ABI 和既有红线保持，阶段三待授权。
 - 当前原 Judge、当前 BC、旧新参考、评测和规则均受保护。不同标准 BC 编码实现仅可经独立方案验证，不得任意变更原封印。批准改变生产尾段或 ABI 时须另立版本、保持原版回归、证明品质与成本；改 Judge/阈值须用户明确决策，当前不允许。
 
 ---
