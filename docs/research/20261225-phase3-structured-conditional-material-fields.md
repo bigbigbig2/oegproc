@@ -339,3 +339,11 @@ L1中明确保留位置与结构的成熟直接变换支路，在难的complex�
 ### 预源核验依赖安全修正
 
 在读取任何真实窗前，CharLS 上游安全核验发现2.4.2旧版受已在2.4.3修复漏洞影响；改为官方2.4.4 commit 9930a2a2fa75f516c4a08708180c9907fa501a97，ZIP SHA 66f0b9ac62fad52e4143ef65af5e837d03a0e6a2dd29548f3e92cc7e18615d56，BSD3 原源码。算法/NEAR档位不变；CharLS原 C API 2通道不能 sample interleave，所有1/2/3通道固定原生 ILV_NONE 单component planar scans，HWC↔CHW仅内存无损传输，一个实际JPEG-LS stream并从实际原header核验，不人为更改颜色或属性。这是预源安全与正确接口修正，不是按质量择参，保留原协议字节作前缀。
+
+# PH3-AMF-C：实际付费跨属性物理条件预测（连续独立研究，2026-12-25）
+
+AMF A/B 已冻结主协议 SHA 19095a860d35fb20ec6d1dc135e937cd381c4eab0bca6500fbda1f9b18cbdb8f，C独立并行但不变更前6配置或候选。不是历史PCA/H6低秩、原型H7或单一生成器：检验真实PBR各属性共享的非线性条件信息能否由实际付费的少量、可解释且有界的映射表示；若复杂属性不相关允许真实直接回退。不碰冻结Judge/验收卷，不改BC/原ABI/原源/产品门、只在master、隔离实验、不训练。使用固定同12窗 source_audit SHA 2b8f6725dee2de03ab6cd6add41891cfeaaf2305449e618e1999c776aecf5988，prepared仅Metal<=5归零；同原raw独立评估。
+
+固定源机制：每个 canonical region 的候选driver为无、G(1)、AO(5)、Roughness(6)、Metallic(7)共5固定模式。driver实际以成熟独立标量exact码流付费；decoder先解同region driver。每个其他属性分量建立16个固定driver高4bit桶的源条件中位数u8 LUT（空桶0，偶数中位数按固定量化策略，16B全付；需记录实现，不读Judge），对源s和预测p，最小整数残差 r=sign(s-p)*max(abs(s-p)-e,0)，只保留q=p+r。exact e0；e4固定RGB/Normal/AO/R(0..6)逐码误差<=4，而Metal/Aux(7,8)永远e0。条件 residual 可用成熟Zstd9或CharLS0对(r mod256)U8无损编码，另固定signed-int16 + Zstd9等价模式；decoder q=(p+rmod) mod256 或p+r，检查形状、边界与实际源误差。每个目标可选付费 LUT+residual 或相同容器直接成熟编码场：constant严格常量、raw Zstd9、LERC0、CharLS0；e4另外实际LERC4/CharLS4，任何实际超误差不得选。仅依据真实序列化长度（候选含每channel模式帧和付费LUT等）最小，确定性固定mode ID tie；选择区域整体5 driver时需包含driver标记+实际driver和全部target记录。无driver直接回退，模式成本绝不是免费。不存在跨区域依赖；每区只保存一个实际driver、最多8个16B LUT，不云端查表/其它宏数据，不擅自递归。该条件机制不是训练复杂算法；底层成熟复用 AMF CharLS 2.4.4 actual C API / LERC4.1.1 / zstd9，来源许可沿A/B账本。先合成无损/误差、恶意长度/索引/CRC及退化常量验证，后才允许真实源。
+
+四个固定profile scalar_exact、conditional_exact、scalar_e4、conditional_e4；真实48 base packages(12窗×4)，无其它threshold/driver扫描。全部采用同512逻辑、pad544、25 canonical region、四288宏每次冷读九区、独立非顺序+重复验证、CRC及实际数据付费、元数据开销真计。既保留完整实际9通道u8 core及float32、sheets SHA，也记录driver选择、每target直接/残差/表字节、总实际率、极端读取量及局部依赖深度。独立Pre完整Judge 48次与AMF相同；exact两个 profile 实际prepared相同可按逐码和SHA重用相同已实际执行的Judge，仅明确区分逻辑与物理独立次数。不得按Judge评分改变候选或拼场景结果。相同profile独立来源字节不变；若固定条件机制同门无真实净收益则停止，不能靠参数扫/扩大driver库冒充突破。任何GPU、Mip、产品认证需明确后续Gate条件；本Level1不冒称场景均值。源值L∞不是物理品质保证，真实BRDF、LEAN等按独立全适用Judge归因；与A/B整体和PH2更强固定同门对照，不把源数学统计当成功。
