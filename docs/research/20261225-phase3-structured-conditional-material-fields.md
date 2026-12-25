@@ -310,3 +310,28 @@ L1中明确保留位置与结构的成熟直接变换支路，在难的complex�
 固定过完备pyrtools稀疏机制停止。本轮J2K仅作为真实、成熟、可比较的**直接保真基线**保留，不全场替换、不硬扫rate、不宣称解决0.25。下一步建议先架构审查：源自适应 mode 分流（极少码值精确压缩；复杂法线成熟方向/多尺度直接编码；显著生成适用部分使用有界统计；真实付费难点补偿），若再研究定向稀疏，必须先找真正具有可用定向相位响应、低带底成本可控、可局部GPU实现的成熟/可复用基；做仅源侧合成可证伪检查，未达标不碰真实窗口；另优先推进其它7通道联合实际码率，不能只优化Normal。任何扩展、GPU生产实现、阶段四须遵守用户授权和原门。本次维护不改 Judge、ABI、生产BC、原源/契约，不开分支、不训练；15项治理/P0/ABI回归全部通过（6.48s），117原保护代码、59原证据、15个归档记录及前序PH2/MIR/LSP证据SHA核验。原A=12/16、B关闭、GTX1650Ti未认证。
 
 [冻结实际包](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/pack_frozen.json) SHA d2772d999b692b542a3af36740827f5a023b058630033bfea4880864f2c28436；[冻结独立Judge矩阵](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/judge_matrix.json) SHA 4c880bf348e5d6a3a9c3af144c7cbb7e15a5434c7212d9e992035af23c88c3c1；[独立审计决策](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/final_decision.json) SHA c882dae83c3167be24ecc90b3361ddfb36fe9d290da16022045759a6d95be8d0；[源码复现包](../../artifacts/gate_reports/adaptive_phase3_20261225/oriented_sparse/research_source.zip) SHA f02d9f034a2ff544c76fcfc0b44d9380551c9ceeb71bf00a65d86dd872009882。所有实验、实际包、独立解析、源/合成/真实测试均保留于本地隔离研究目录。
+
+# PH3-AMF：整九通道自适应模式、成熟预测/变换编码与真实L3补偿连续研究（2026-12-25）
+
+用户已再次明确授权连续探索，而非每小机制停等。承接原PH3（非阶段四），冻结基线 master cee8b6e，OSP final SHA c882dae83c3167be24ecc90b3361ddfb36fe9d290da16022045759a6d95be8d0。遵守原 AGENTS、ABI、RESEARCH_PROTOCOL；没有权利更改产品门、冻结Judge/参考、生产BC、C++/WGSL ABI、新分支、新大规模训练或第四阶段。原 A12/16 B关闭。源只允许固定12个历史开发窗，四类各3，不碰验收卷、不依据Judge坐标/掩码/结果选择候选。source_audit SHA 2b8f6725dee2de03ab6cd6add41891cfeaaf2305449e618e1999c776aecf5988，raw、prepared（仅M<=5归零）及原PH2、MIR/LSP/OSP有效SHA保护。固定全部12窗，绝不据结果挑窗/择码率。原协议只允许 source-only 选模，完整适用独立Pre-BC；后续按明确Level2条件真实Post/Mip，结果不足转独立机制而非同机制扫参。
+
+## AMF-A：成熟算法的真实全属性菜单及固定配置
+
+按属性物理语义固定分组：RGB 0..2、Normal XY 3..4、AO 5、Rough6、Metallic7、Aux8。M与Aux严格无损保持prepared（不保护污染原M<=5），不参与任何有损候选。每源canonical region、各属性组候选各实际编码一次，实际 parse/decode 得源侧逐码 L∞误差及实际字节。常量模式0仅源严格常量、直接存通道常量；模式1 Zstd 9 raw exact（付全部原U8/帧），模式2..5 Esri LERC官方4.1.1 e=0/2/4/8；模式6..9 官方 OpenJPEG 2.5.4/Pillow 13.0.0 raw J2K 固定比4/8/16/32，4 resolutions / irreversible=True / mct=0 / LRCP，模式 L/LA/RGB按原码，无premultiply/颜色转换。Metal/Aux仅常量/Zstd/LERC0/JLS0。另模式10..13官方CharLS JPEG-LS near=0/2/4/8；v2.4.2 官方BSD3源码/版本SHA/许可证/C ABI实际独立编译与shape/NEAR逐码合成验证；若版权/编译/接口无法验证，仅允许官方 imagecodecs 固定wheel备用，同样核验嵌套源码/授权和参数；两条路径都不可用则留该模式id禁用、显式记录并继续其它固定组，不另找替代扫软件。绝不手工重写成熟复杂编码器。所有依赖、source、合成及 malformed 测试先冻结，未验证禁止真实源编码。模式14/15为下述L3 e4/e8，底层可重用实际J2K32码流。
+
+## AMF-B：真正有界的L3最小残差补偿
+
+不同于历史literal anchor和免费Oracle：使用固定 J2K ratio32实际低码率底b，完全实际解码为q，源s为原U8，误差上限 e=4 或8，定义最小整数补偿 residue=sign(s-q)*max(abs(s-q)-e,0)，恢复 q+residue；所有非零、位置、元数据皆实付，L∞逐码误差严格<=e（不等于物理质量保证）。以128~512目标并非逐组承诺，实际底+修正费用独立分解。每个组只比较两种固定等价序列化：密集有符号int16残差Zstd9，或稀疏实际flattened位置单调delta-u32 Zstd9 + 有符号int16非零值Zstd9；若零修正仅头；选实际len最低，固定mode id tie、检查CRC/长度/shape/count/overflow/严格索引/无尾随。支付实际J2K原codestream及修正/头/对齐，不能用理论非零数代替。编码器只访问 source and decoder output，不读 Judge；已知M/A严格无损，不用L3有损。源实测可量化L3在六属性上的收益和失败。只固定 ratio32 + e4/e8，不搜索其他码率/阈值、不把自制demo当真实成熟变换。
+
+## 预注册固定六profile，每窗同样完整菜单
+
+- exact_best：逐组只从真实解码严格等于源的无损模式0,1,2,10选最低实际字节；disabled排除；相同字节以mode ID。
+- direct_j2k8：RGB/N/AO/R固定J2K ratio8，M/A使用exact_best。名义不等实际；记录真实率，不称预算必达。
+- adaptive_e4、adaptive_e8：RGB/N/AO/R在所有实际允许码流的源U8 L∞<=4/8候选中选实际已计费最小，包括两个L3候选（解码实际误差合格才入选），严格exact回退，无Judge；Metal/Aux仅exact_best。门槛是编码源误差而非产品门，实际物理完整Judge独立。
+- l3_direct_e4、l3_direct_e8：RGB/N/AO/R固定对应L3补偿模式14/15，其他两组 exact_best。对照固定J2K8、adaptive、exact；以相同品质门、实际字节、源预误差分布检验L3净收益，不同误差不能冒充同质量。所有6配置×12窗=72实际base包。
+
+容器沿用512逻辑 / edge-clamped padded544 / cuts 0,32,256,288,512,544 的25块共享规范区域，单独4宏288，单宏9 cell冷读，依赖深1；每包独立有界，实际头表offset/length/CRC、每region固定6 group项 mode u8+length u32及实码流付费。独立cold verify四宏非顺序+重复，Halo全重叠0差，原其它信息无免费传入。实际core/sheets SHA和32位浮点输出、所有候选源误差/字节、被选mode计数、区域/属性账本、头/索引/bound、读取最坏值、manifest、source-only计划及全包先冻结；仅之后完整适用Pre Judge 72判，未通过不改候选；旧PH2同一12窗direct_e0/e4/e8实际全路径全通道base/Mip账本作为强参考，旧仅Normal付费候选不得代替全通道。不过旧Pre和当前Pre可以同门公平比较，保留逐项物理误差差别；不能事后拼全场最佳。实际bpp统一按512²逻辑全九通道base、明确未支付Mip的限制。GPU性能仅实测目标卡才称达标；OpenJPEG/CharLS是成熟CPU reference但有界region并非承诺可WGSL/8px支持，CPU冷读和内存仅诊断。
+
+## 逐步执行与连续决策
+
+第一里程碑合成源码+全部源only实际菜单及完整72 base冻结；第二里程碑独立Pre 72和真实RD（每部分大小、平均、中位、困难样本，实际source模式语义、L3底/补偿分解）、完整对比PH2最强同门数据及历史确切源。若固定 adaptive_e4 或 adaptive_e8 全12中≥8个完整Pre通过，同时相对于同窗历史PH2 direct_e4或e8的同门Pre对照（至少6个共同通过）实际总base省≥30%，则在其中优先e4、否则e8（固定全窗profile）做独立Level2：沿用先前固定封存生产&混合H实际BC及物理Mip诊断格式的真实计费路径（不按窗/分数挑选，全部12窗、独立全Judge/Halo/HW-SW）。仅此代表进入后续诊断，不等产品验收。未达阈值不扫同类码率/阈值；仍连续完成额外独立源侧结构验证和全通道余量归因，提供下一层直接可证伪的方案，不因每个局部失败结束授权。正式阶段四、大训练、ABI/产品红线仍需用户审批。
