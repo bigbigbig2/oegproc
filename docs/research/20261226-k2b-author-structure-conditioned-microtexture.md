@@ -117,9 +117,9 @@ NREF-1物理P及当前C9实际来源清单 `artifacts/gate_reports/native_refere
 
 ### 9.1 复现锁定、零源解包与 `4 × 288×288` `0.0` Halo 证明
 
-- **预注册锁定**：按提交 `68341fabcaf425f375e734cabd68a7b40d0cc47c` 预先锁定的第 8 节协议（冻结快照 `artifacts/gate_reports/structure_perceptual_k2b2_20261226/preregistered_k2b2_protocol.md` SHA-256 `bb3cdc7e74009e5e34145c8a6f4f2c73bfad057564b98a7a6cac7002e462e6cd`）一次执行完成（全 5 材质含全部 `FLIP 1.7` 与 `Judge V3` 评测总墙钟仅 `216 s`，较 `K2-B` `1,335 s` 提速 `6.2×`）。注：官方 `cjxl v0.13.0` CLI 合法 `--distance` 硬上限实测为 `25.0`（`range: 0.0 .. 25.0`），故 `direct_jxl` 菜单保持官方全范围 `d ∈ {0, 1, 2, 4, 8, 16, 25}`（`d=25.0` 即全分辨率 `direct_jxl` 官方最低码率底线）加 `67c6288` 最多 3 中点精确配对。
+- **预注册锁定**：按提交 `68341fabcaf425f375e734cabd68a7b40d0cc47c` 预先锁定的第 8 节协议（冻结快照 `artifacts/gate_reports/structure_perceptual_k2b2_20261226/preregistered_k2b2_protocol.md` SHA-256 `bb3cdc7e74009e5e34145c8a6f4f2c73bfad057564b98a7a6cac7002e462e6cd`）一次执行完成（全 5 材质含全部 `FLIP 1.7` 与 `Judge V3` 评测总墙钟 `216–263 s`，较 `K2-B` `1,335 s` 提速 `5.1×–6.2×`）。注：① 官方 `cjxl v0.13.0` CLI 合法 `--distance` 硬上限实测为 `25.0`（`range: 0.0 .. 25.0`），故 `direct_jxl` 菜单保持官方全范围 `d ∈ {0, 1, 2, 4, 8, 16, 25}`（`d=25.0` 即全分辨率 `direct_jxl` 官方最低码率底线）加 `67c6288` 最多 3 中点精确配对；② `.oegk2b2` 实际打包头 `<8sHHBBHIIIII` 为 `36 B` + `4 B` 外层 CRC32 = `40 B`（较 §8.2 草算 `32+4=36 B` 多 `4 B`，所有包账本均按真实落盘 `40 B` 保守全额计费）。
 - **独立零源解包、损坏拒收与有界宏块 Halo 审计**：
-  - `Tiles089_b2_hextile.oegk2b2`（`20,994 B`，SHA-256 `a6cc1ef780685af5c0f946c28ed4af101b968f0b896c19783eba6ebfcb7f9fc5`）两次无源独立解码 SHA-256 完全一致（`6991e1c3516c00061100a301ce18eb8672ed9071a9f67a82e707a6672af19caf`）；`10 / 10` 篡改/截断包全部确定性拒收。
+  - `Tiles089_b2_hextile.oegk2b2`（`20,994 B`，SHA-256 `a6cc1ef780685af5c0f946c28ed4af101b968f0b896c19783eba6ebfcb7f9fc5`）两次无源独立解码 SHA-256 完全一致（`6991e1c3516c00061100a301ce18eb8672ed9071a9f67a82e707a6672af19caf`）；`17 / 17` 恶意/篡改/截断包（含重签合法外层 CRC32 的错维 `32×128` JXL、损坏内层 Zstd/JXL 流、`MicroPriorV2` `NaN` 增益、非法 `rough_bin` 与保留标志位）全部确定性拒收。
   - 全部 5 个材质的 `b2_microprior_v2`（调用原生 C++20 `oegproc_asset.dll` + 静态先验 `matsynth_micro_v2.oegprior` `429,248 B`）与 `b2_hextile` 均严格在 **`4` 个 `288×288` 有界宏块**（`origin ∈ {(0,0),(256,0),(0,256),(256,256)}`, `local0=(-16,-16)`）独立合成，**`50 / 50`（`100%`）跨宏块 `32 px`（`±16 px`）Halo 重叠区最大逐像素绝对差严格为 `0.0`**。
 
 ### 9.2 无量纲门控面积与零封装税五分项真实字节账本（`512×512 = 262,144` 纹素，`0.25 bpp = 8,192 B`）
