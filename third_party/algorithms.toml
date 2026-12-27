@@ -243,3 +243,21 @@ license = "OpenCV Apache-2.0, libjxl BSD-3-Clause, python-zstandard BSD-3-Clause
 differences = "Joint source band, reversible packet framing, fixed vs paid seed ablation and per-window controls. No trained dictionary. Frozen GGX evaluated with supplemental probe inputs in an independent function namespace."
 parity_test = "scripts/research/k2_ic1/study.py"
 evidence = "docs/research/20261227-k2-ic1-structure-capacity-direct-uv.md"
+
+[[algorithm]]
+name = "K2-R2-POC PyTorch CUDA causal inverse-procedural masonry and bevel-skeleton synthesizer"
+family = "research-offline"
+paths = ["scripts/research/k2_r2_poc/codec_r2_gpu.py",
+         "scripts/research/k2_r2_poc/eval_r2_diagnostics.py",
+         "scripts/research/k2_r2_poc/run_r2_poc.py"]
+entrypoint = "codec_r2_gpu.encode_material_oegr2_gpu; codec_r2_gpu.IndependentOegr2Context.decode_macroblock_288"
+runtime = "Isolated PyTorch CUDA (GTX 1650 Ti) inverse fitting and bounded 288x288 macroblock evaluation + sealed WebGPU BC7/BC5 Halo audit"
+priority = "P2"
+status = "pending"
+upstream = "https://github.com/xirtus/Mapsynth"
+revision = "f214b8be9bc7b42b068db8d9276109073fd44110"
+upstream_files = "src/stack.rs (single-height causal curvature/cavity coupling), src/rock.rs (rounded/chipped joint blocks), src/solid/worn.rs (brushed directional paint micro-grain); composed with OpenCV findContours/approxPolyDP/Canny, LOCO-I 2D-MED predictor, python-zstandard, and FLIP 1.7"
+license = "Mapsynth MIT/Apache-2.0 (local reference only, zero build coupling), OpenCV Apache-2.0, PyTorch BSD-3-Clause, python-zstandard BSD-3-Clause"
+differences = "Replaces forward-only procedural generation with 2D-FFT/1D-comb wavy course-and-joint extraction, Laplace harmonic dead-UV base grid relaxation, Canny-NMS 1D residual slope bevel polylines binned into 64x64 cells, PyTorch CUDA Adam spectral+SWD+unclamped-GGX optimization, and stateless modulo-4K 288x288 evaluation."
+parity_test = "scripts/research/k2_r2_poc/run_r2_poc.py"
+evidence = "docs/research/20261228-k2-r2-gpu-inverse-procedural-poc.md"
