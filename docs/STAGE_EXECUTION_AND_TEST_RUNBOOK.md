@@ -2,9 +2,9 @@
 
 后续研究以 [唯一研究路线图](MASTER_EXECUTION_PLAN.md) 的实证问题、权限与决策门为准，生产仍遵守 [架构与 ABI](ARCHITECTURE_AND_ABI_CONTRACT.md)；本手册 Step 1–5 与后续 Gate 1/2 旧入口是 **现有 v4 兼容回归套件及证据**，不是新架构阶段，也不证明产品目标通过。旧详细执行口径原文保存于 [历史手册快照](archive/v4-20261225/legacy_contracts/STAGE_EXECUTION_AND_TEST_RUNBOOK.md)。
 
-当前实际工作区 `D:\oegproc`、运行环境 Windows、仓内 Python 3.12 + 原 `.venv`；本次局部回归发现迁移环境缺原 `requirements-original.txt` 中固定的 FLIP 1.7，已从官方 CP312 Windows wheel 校验 SHA 并以 `uv pip install --no-deps --no-index --offline` 恢复唯一缺项，详见 [依赖恢复证据](../artifacts/gate_reports/workspace_consolidation_20261225/flip_dependency_restore.json)。Torch/NumPy 及所有其他已有分发版本不变，不盲目重装整个原需求清单。命令均以仓根为基准。原开发测试设备 RTX 5060 8GiB 与目标 GTX 1650 Ti 4GB 不同，不能用新设备结果替代目标硬件验收。当前 Judge/BC 和原旧新参考保持冻结。
+在当前仓根运行 PowerShell，使用 Windows x64、仓内 Python 3.12 `.venv` 和 `oegproc.paths` 解析路径。`--status` 首行应指向当前仓根。原开发设备 RTX 5060 8 GiB 与目标 GTX 1650 Ti 4 GB 分开报告。旧迁移环境的 FLIP 1.7 恢复过程见[历史依赖记录](../artifacts/gate_reports/workspace_consolidation_20261225/flip_dependency_restore.json)（依赖本机归档）。
 
-本次整理时，原 Step 1–5 证书均显示 STALE inputs，不覆盖历史证书。历史套件中的计数是既有记录，不是本次新证书；先读取状态，严格复核旧证书，区分历史、缺失、过期、失败和实际通过。原 P0–P2 等独立结果通过归档 [研究历史](RESEARCH_HISTORY.md) 查找。
+先查本地证书状态。`scripts/run_stage_gates.py` 的 Step 5 输入指纹包含仓根和 `docs/` 顶层 Markdown。文档改动也可能产生 `STALE inputs`。按既有状态报告，治理检查不重签证书。历史计数及本机证据缺项见[研究历史](RESEARCH_HISTORY.md#2026-12-27-治理复核)。
 
 ## 新研究质量纪律与复核顺序
 
@@ -84,7 +84,7 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 针对原先具体数值修正，经授权可追加 `tests/test_gate2_ab_capacity.py` 相应用例、既有 CTest 或真实 GPU 回读点测，不能据局部回归签发完整 Step、Gate 或新产品证书。`--strict` 对已有 11 项人工来源 pending 会报未完成；不以自动静态检查替代人工审查。已封存 Judge/BC 和两个 DLL 哈希、基准清单与源参考不得在整理性提交中变更。Git 变更检查 `git diff --check`；活动文档的本地链接、UTF-8/LF、归档清单哈希及可恢复标签独立核对。
 
-### 本次主线整理的局部验收结果
+### 2026-12-25 主线整理的历史局部验收
 
 [整理回归账本](../artifacts/gate_reports/workspace_consolidation_20261225/regression_result.json) 记录原 15 项 CPU 治理/P0 回归、6 项既有 C++/GPU/BC 对拍回归全部通过（21/21），3 个已有原生测试程序通过。首次治理测试因原环境缺固定 FLIP 依赖出现 14/15；按原 pin 恢复后全量局部复核通过，失败原日志和修复来源保留。护栏通过，生产路径 42 个、0 违规，11 个来源条目仍待人工审核。目标卡性能、完整 Step 1–5、新自适应产品阶段、真实场景压缩率均未重新验收，五份原 Step 证书保持原字节及 STALE 状态。
 
@@ -92,7 +92,7 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 ## 独立研究与新生产候选的测试边界（尚未实现完整新产品）
 
-新增测试与真实验收按 [研究路线图](MASTER_EXECUTION_PLAN.md) 单独登记，旧冻结阈值和测试文件不能改判。K0–K4是证据驱动问题，当前K2已获独立高容量感知RD研究授权；独立科学Pre可按批准方案与BC解耦，生产B的既有前置门不受影响。所有真实运行先给范围、输入 SHA、预计时间/写盘量、设备、冻结规则、权限与失败停机条件。临时探针在规定目录，原记录不可覆盖。
+新增模块、依赖和测试在本手册登记，选题和范围见[研究路线图](MASTER_EXECUTION_PLAN.md)。已完成的 K2 系列和 S2A 依各自协议归档。新研究按对应授权和预注册执行，独立科学 Pre 可在批准范围内与 BC 解耦。运行前写明假设、要证伪的现象、预期结果、输入 SHA、设备、预计耗时与写盘量、磁盘余量、超时和失败停机条件。临时探针在规定目录，保留原始证据。
 
 | 新主线测试 | 必须记录，不可替代 |
 |---|---|
@@ -101,7 +101,7 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 | 真实自适应码流 | 版本、头、索引、保真例外、共享数据、对齐、完整 payload 哈希；每块实际字节、异常占比、平均/最大/分位、固定分母和独立静态先验 |
 | 安全与随机访问 | 独立无真值/无 PyTorch 解析，截断/篡改/恶意记录拒绝；正序、逆序、乱序请求，冷/热实际读取量、最大共享表访问及有限循环；不能隐式预整图 |
 | 运行时输出 | C++20/WGSL 同构，逐通道、物理矩、真实 BC 页、16 px Halo 字节零差和 O(2)，所有 Mip/实际非对齐逻辑尺寸与变动 Aux 覆盖；无有效样本则明确未覆盖 |
-| 真卡与场景 | RTX5060 开发结果与目标 GTX1650Ti 分开；P50≤10 ms、瞬态≤24 MiB，尾段/缓存成本分列；Khronos 五景、Bistro 和留出实包真实几何/材质/公共账本；达标质量下检验平均 0.25 bpp 阶段目标及长期 0.025–0.050 bpp |
+| 真卡与场景 | RTX 5060 开发结果与目标 GTX 1650 Ti 分开。整链 P50 ≤10 ms、瞬态 ≤24 MiB，尾段、冷读与缓存成本分列。Khronos 五景、Bistro 和留出实包记录几何、材质、公共开销，按[路线图](MASTER_EXECUTION_PLAN.md)分别报告各目标的实际全费差距。 |
 
 目前新表示码流、冷读硬界、运行时及全量验收不存在已注册的新产品证书。若实验证据缺失，报告“未测/未实现”而非通过、零耗时或零字节。
 

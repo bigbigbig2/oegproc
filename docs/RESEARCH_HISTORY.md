@@ -151,3 +151,48 @@ master `2530021` 预注册，[唯一研究记录](research/20261227-k2b3-purifie
 ## K2-S2A 阶段 2A（2026-12-27）：网格有效 UV 占空掩码净化攻克 `Bistro <= 0.250 bpp` 与 `2×2` 斜率协方差结构法线 `Mip 0` 诚实止损 / `Mip >= 1` 证实
 
 master `3d816de` 预注册，[唯一研究记录](research/20261227-k2s2a-uv-mask-and-slope-covariance-bistro.md) / [实际报告](../artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/final_report.md) / [总决策](../artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/final_decision.json) / [实物清单](../artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/campaign_reproducibility_manifest.json)。针对台阶 1 剩余 `3.89 MB`（`0.2796 → 0.2500 bpp`）缺口，在 `Bistro` 全 `329` 张唯一 SVBRDF 源槽上落盘 `5 × 329 = 1,645` 份 `.oegbs2a` 实包与 `5` 份 `.oegidx` 索引（全 `5` 组多模态槽 `2,820/2,820` 宏块 Halo `0.0` 差，`14/14` 重签外层 CRC 内层篡改拒收，上游 `xirtus/Mapsynth` `f214b8b` `trace_mips.wgsl` 逐点对拍 `< 1e-6`，`bistro.gltf` 与 `GEOM554` 定点 UV 掩码 `IoU = 0.980–0.988` 且 `6 px` `M_safe` 活跃覆盖 `100.0%`）：① **机制 2（`mode = 4` `2×2` 子纹素斜率协方差）在 `Mip 0` 触发预注册止损并证伪 vs 在 `Mip >= 1` 正面证实**——在 `Mip 0` 点采样下，`mat 202` `4K` 鹅卵石 `82°` 掠射 `Grazing82 FLIP` 从 `0.219449` 恶化至 **`0.367000`（`Δ = +0.147551 > +0.015` 止损线）**，接触单确认 `1–3 px` 砂浆窄沟与倒角亮边属相位锁定地平线、不可由零均值二阶协方差随机微扰恢复，按规则立即关闭 `Mip 0` `mode = 4`（拒绝冒领 `S2A_Joint_Target` `23.573 MB` / `0.1794 bpp`）；反之在 `Mip 1..3` 经 `trace_mips.wgsl` 审计证实 `tr(ΔΣ)` 折算粗糙度稳定优于无 `ΔΣ` 普通 `1/2` 法线降采样（`Mip 3` 粗糙度偏差 `-0.01601 → -0.00151`、`Grazing82 FLIP` `0.10232 → 0.08069`、`rSWD` `0.00638 → 0.00444`）；② **单靠机制 1（`S2A_UV_Only`，`68` 张结构法线 `100%` 保留 `1:1` 原生分辨率）实打实攻克 `Bistro <= 0.250 bpp`**——全景精确 Sutherland-Hodgman `[0,1]^2` 半平面裁剪保守 UV 光栅化检出 `224/329` 张部分占空 UV 槽（平均有效占空 `62.43%`），岛内 `9×9` 腐蚀样块净化、`M_safe` 外死区沟槽平滑与 `1/16` 占空方差增益包络（配 `2×2` 单调 `Catmull-Rom` 与闭环 VarDCT `F0` 振铃抑制）将多模态覆盖从 `43` 张翻倍至 **`95` 张（`60 Hex + 35 NoMicro`）**，在 `15+3`（`18`）审计窗零掠射退化、零沟槽条纹且 `18/18` 窗 `metal_leak_p99 = 0.0` 下（`mat 202` `Grazing82 FLIP 0.2200 vs 0.2194`、`mat 8` 有效 UV `rSWD 0.05578 vs 0.05569`、`12` 窗逐材质有效 UV `rSWD 0.01740 vs 0.01707`）较台阶 1 再省 **`4,133,625 B`（`4.134 MB`）**，将整座 `Bistro` 压入 **`Tier-Target 0.248161 bpp`（`32,601,747 B = 32.602 MB <= 32.843 MB / 0.2500 bpp`，全显示 `0.246440 bpp`，较 `K1-SG JXL d=1.0` 压缩 `5.80×`、较无损源槽 `Zstd-3` 压缩 `39.17×`）** 与 **`Tier-HQ 0.374005 bpp`（`49,134,379 B = 49.134 MB`，较台阶 1 省 `6.870 MB`）**；同时明确整槽 `JXL` 冷读（`P50 = 65.3 KB / P95 = 711.0 KB`）与 `WGSL` `256×256` 瓦片化未完成范围。原生产合同、Gate A (`12/16`)、Gate B（关闭）与全部封印不变。
+
+## 2026-12-27 治理复核
+
+基线为 `master` 的 `0b8e5e24f4daede2967e136ed477232ab6d5cbb3`。本条记录文档整理与已归档费用复算。既有结论、预注册和证书按原时点解释。研究方向与重新启用条件见[唯一研究路线图](MASTER_EXECUTION_PLAN.md)。
+
+### S2A 的证据范围
+
+- [研究记录](research/20261227-k2s2a-uv-mask-and-slope-covariance-bistro.md)与[本地总决策](../artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/final_decision.json)分别记录协议和执行结果。`s2a_uv_only_target` 的 329 份包合计 32,580,564 B，加绑定 15,241 B 和目录 5,942 B 得 32,601,747 B。按 1,050,988,544 逻辑纹素计 0.248161 bpp。原 0.25 档只余 241,645 B。
+- 同口径 12 个有效 UV 窗口逐材质均值如下。UV Only 相对 Direct 的 rSWD 增量 0.000330，符合原协议相应容差。相对直接编码的比较与相对原作的视觉保真分别解读。旧台阶 1 报表使用的裁窗、保护路径和聚合方式按原记录保留。
+
+| S2A 中重新评价的 Target 路径 | 普通 FLIP | 掠射 82° FLIP | rSWD |
+|---|---:|---:|---:|
+| Direct | 0.076417 | 0.096529 | 0.017067 |
+| 台阶 1 多模态 | 0.088897 | 0.105256 | 0.017368 |
+| S2A UV Only | 0.090426 | 0.105374 | 0.017397 |
+
+- 本轮 2,820 对 Halo 来自研究解码审计。独立有界子流经过真实 BC 尾段后的重叠字节、完整 Mip、全景镜头运动及目标卡整链仍需验证。已有封存尾段对拍另见 [K3-GP](research/20261226-k3-geom554-uv-gutter-padding.md)。
+- [台阶 1 本地账本](../artifacts/gate_reports/step1_purified_bistro_20261227/final_decision.json)中，NREF-1 的 `8/8` 指八个已知 512² 窗的路由 rSWD 比较，Direct 实际命中字节上限 `5/8`。Tiles089 的 `50.12%` 是 76 个所选像素的平均亮度落差保持率。后续引用时保留样本、指标与预算命中范围。
+
+### 预算推导的复算方法
+
+使用 `artifacts/tmp_probes/step2a_uv_cov2x2_bistro_20261227/bistro_slots_s2a/` 下 `meta/im_*.json` 的 `packets.s2a_uv_only_target`。按唯一 `im_i` 与对应 `.oegbs2a` 长度核对，字段和包括 `framing_bytes`、`base_or_meso_bytes`、`aux_and_hairline_bytes`、`micro_bytes`。以下来自已有元数据与文件长度，未重新编码或评价图像。
+
+| 分组 | 槽数 | 载荷 B |
+|---|---:|---:|
+| Direct 中 `phase_locked_structured_normal_relief` | 68 | 16,358,878 |
+| Direct 中 `alpha_cutout_or_translucent` | 37 | 8,050,998 |
+| 其余 Direct | 129 | 6,171,265 |
+| Hex 与 NoMicro | 95 | 1,999,423 |
+| 合计 | 329 | 32,580,564 |
+
+- 预算反事实。只把前两行设为免费，其他费用照付，`8 × (32,601,747 − 16,358,878 − 8,050,998) / 1,050,988,544 ≈ 0.06236`。该值只描述特定账本的剩余费用。
+- 固定字段示例。逐槽计算 `ceil(W/16) × ceil(H/16)`，合计 5,862,580 格。每格固定 1 B 约占 0.04463 bpp。这里假设全覆盖、无熵压缩，未含其他字段。
+- 目录示例。逐槽按宽高分别整除 2、最小为 1，计至 1×1。逐级求 `ceil(W/256) × ceil(H/256)`，基础层 22,906 块，全链 33,091 块。若额外每块 8 B，目录就要 264,728 B。该布局仅用于预算估算。
+- 回退归因。按 `mode == 3` 且 `mesh_uv_occupancy < 0.98`、有效纹素至少 64 筛得 164 槽、18,972,974 B，与上表存在交集。参见[原研究编码器](../artifacts/tmp_probes/step2a_uv_cov2x2_bistro_20261227/codec_s2a.py)的 `encode_bs2a_multimodal_slot_packet`。透明提前返回和结构法线回退均可返回预先生成的直接包。该组字节表示受影响的总载荷，实际可省量未知。
+
+### 历史定位与本机可用性
+
+本次在治理前七份活跃文档中核对了 90 个不同的本地链接目标，34 个历史产物在此工作区缺失，均位于 `artifacts/gate_reports/`。仓内[归档清单](archive/v4-20261225/manifest.json)的 15 份快照逐份 SHA-256 吻合。上文列出的三枚 `archive/*` 标签未在本地列出。`5661a03`、`355f7bd` 可解析，`7ddbd98` 在本地未解析到。此记录仅描述本机快照。
+
+旧路线图单列的补充定位保存在此。历史路径缺失时，可先查同一研究的仓内记录及上述 Git 基线。
+
+- [SGF 来源诊断](../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_height/source_handedness_diagnostic.json)与[源方向研究记录](research/20261225-phase3-structured-conditional-material-fields.md)。
+- [官方 RTXNTC 单一 0.25 档补充协议](../artifacts/gate_reports/k2_perceptual_20261226/ntc/lowrate_probe_protocol.md)，原 SHA-256 `3490eb1c6285dc2b9da99ffa4e39cf1396d4b8512e9423d69b14b38a7aac7efd`。见 [K2-A](research/20261226-k2-perceptual-rate-distortion.md)。
+- [K2-B 实际字节匹配澄清](../artifacts/gate_reports/structure_perceptual_20261226/representation/rate_match_protocol.md)，原 SHA-256 `083477e8b6c6f3c7fc9b93349f9653fd31fe0c3dd868c97785e56473e9e237fb`。见 [K2-B](research/20261226-k2b-author-structure-conditioned-microtexture.md)。

@@ -1,15 +1,15 @@
 # OEG-PROC 数据与运行时接口
 
-## 0. 当前产品约束与开放研究边界（2026-12-25 治理复审）
+## 0. 当前产品约束与开放研究边界
 
-本文件是现行合同与兼容边界的唯一入口。**第一至第四节逐字保留原 v4 已有/设计 ABI，仍约束当前实现及冻结对照；第 0 节区分已确认目标、正式限制及开放研究候选，不定义新包或确认最终架构。** 用户批准目标驱动治理，不再将L0–L3或其他表示作为必选架构；这不授权改变生产合同。 旧固定 S0–S3 流及其逐宏块 2,048 B 硬限额见 [Gate 0 历史实现合同](GATE0_OPERATOR_AND_RATE_CONTRACT.md)，原测试继续按旧合同核对，不改判。
+本文件定义现行合同。第一至第四节逐字保留原 v4 已有或设计中的 ABI，约束当前实现及冻结对照。第 0 节界定计量方式、正式限制和开放问题。旧固定 S0–S3 流及其逐宏块 2,048 B 硬限额见 [Gate 0 历史实现合同](GATE0_OPERATOR_AND_RATE_CONTRACT.md)。
 
 ### 0.1 经过确认的设计约束
 
 | 项目 | 现行决策 |
 |---|---|
-| 目的 | 保证真实 PBR 物理质量和实时随机访问，减少整场景实际材质字节。而非所有块使用同一表示和同一字节数。 |
-| 总率 | 按真实内容成本评估允许不同有限预算的候选；阶段场景材质平均目标 0.25 bpp（256² 均一核平均对应 2,048 B），允许单个复杂块超过；长期 0.025–0.050 bpp 为研究目标，未证明可达。 |
+| 目的 | 在真实光照、视角和过滤下保持 PBR 观感、作者结构与物理响应，支持实时随机访问，减少整场景材质字节。 |
+| 总率 | 按 §0.3 的全场景逻辑面积结算，允许复杂块超过均值。保留原 0.25 bpp 阶段对照（256² 平均 2,048 B）和旧逐块测试。当前第一阶段及长期研究目标见[路线图](MASTER_EXECUTION_PLAN.md)，费率目标不更改冻结接口与验收。 |
 | 保真 | 原生分辨率、九通道语义、封存 Judge V3 与其补充检查（包括异纹素去重、O(2) 和 Halo）保持。确定性结构不能靠生成器猜测；例外信息如实补偿。 |
 | 先验与计量 | 全局唯一冻结共享静态包 ≤4,194,304 B，零逐材质神经网络权重、零像素域 DCT、禁止逐纹素密集索引。场景私有非权重描述/原型必须计费并可独立解码；不允许免费藏进全局先验。 |
 | 客户端 | 保留独立随机访问、零 PyTorch C++20/WGSL 同构、在现行 288² 域/8 px 外侧支撑余量内局部求值和规范 Halo；新增共享上下文、读取和工作集有明确有限硬界，待实际布局和性能验证。 |
@@ -52,17 +52,10 @@
 
 ### 0.4 参考版本与 A/B 分层
 
-下列PH1–PH3为历史证据与当时判断；现行问题优先级与授权仅见 [唯一研究路线图](MASTER_EXECUTION_PLAN.md)，不据历史建议自动恢复研究。
-
-- 旧 V4 的 `benchmarks/v4_inputs.json`、`v4_sources.json` 和原 datasets 完整冻结。新增独立 [V4.1 源清单](../benchmarks/v41_physical_source_v1/v41_inputs.json) 与 [来源封印](../benchmarks/v41_physical_source_v1/seal.json)，证据在 [物理源报告](archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_CHECKPOINT_20261225.md)。V4.1 不是改写原考卷，也不意味着旧源实验自动通过。
-- 真实 A 对照区分原图、预处理、仅 BC、预处理+BC。当前 V4.1 原封存 A-ready 12/16，产品 B 未开放。阶段一独立标准 BC 固定 H/H3 15/16，H4 成熟 WGSL 13/16；剩余 O(2) 未解决、目标卡未认证；不替换生产尾段，见 [阶段一证据](research/20261225-phase1-physical-rate-baselines.md)。阶段二已完成获批 L0 独立表示研究并与尾段研发解耦，比较完整适用 Pre-BC、原封存 BC Post-BC、固定 H Post-BC，不把离线或预 BC 研究等同产品通过。
-- 阶段二 [实际证据](research/20261225-phase2-scene-shared-physical-fields.md)：H5 六景源级精确共享实包基础净省6.99%、计入作者Mip后5.60%；H6–H8 21个真实开发包及两固定实际 Post-BC 路径仅证明选择性局部收益，未达到场景0.25 bpp。582 次完整适用 Judge、Halo 1,940/1,940，目标 GTX1650 Ti 未认证。保留 L0 严格共享与局部模式的研究价值，不将普通数学低秩/物理因子/Haar 当作通用压缩器；原产品 A/B、生产 ABI 和既有红线保持，后续生产变更待授权。
-- 阶段三 [MIR核心证据](research/20261225-phase3-structured-conditional-material-fields.md)：法线全谱幅值/互谱免费Oracle可替代部分高频相位(2/4)，但无条件局部联合置换0/4，完整全局统计不足。真实4场景开发窗中，联合短FIR/粗场/稀疏anchor的Normal实际0.0428–0.0818 bpp，三低码率候选各0/4完整Pre；其余七通道真实费22.87bpp，不能冒称场景目标。实际有界独立reader/规范Halo通过，统计期望Normal矩可从同一真实描述符局部求取但非原作者/实际Mip或目标硬件认证。当时建议按源空间必要性研究方向谱/确定性结构/随机场；本轮治理将其与L0–L3降为候选，保留实际结论和生产ABI、参考/Judge、BC门，不自动恢复研究。
-- 追加局部谱/作者PS [实证](research/20261225-phase3-structured-conditional-material-fields.md)：WOLA加源Normal锚点在复杂窗Pre过但锚点5.54bpp，原PS50轮两难窗3个固定组合0/6；Zstd成熟精确双窗canonical基包真实证明源信息复杂度不同（directional Normal .10455bpp、complex8.57bpp），全9仍高、原BC尾段独立失门。当时建议按真实率失真与原生源信息判别定向相位/稀疏结构；非现行下一步、自动授权或生产架构变更。未认证目标卡或整个产品。
-- OSP [追加实证](research/20261225-phase3-structured-conditional-material-fields.md)：作者过完备复方向变换的虚部逆响应为零；固定稀疏0/4且低频成本超预算，停止该固定机制。成熟直接OpenJPEG在complex_0同一Pre门获 Normal 1.134247bpp及全base净收益19.13%，metal失败。仅研究证据，不能替代原生产ABI、标准BC尾端、独立随机访问的GPU/有界支撑和全Mip/GTX1650Ti认证。
-- 连续 AMF [实证](research/20261225-phase3-structured-conditional-material-fields.md)：全9真实源只读选模，D固定物理方向/尺度差分界保护两档12/12完整适用Pre，16.95733bpp最佳，仍无全场景/真实付费Mip/运行时结论。源物理差分是编码源控制，不替代Judge/产品ABI或引入新运行时合约；同门Level2未达，原BC及G5/O(2)/Halo/GTX1650Ti约束保持。
-- SGF [实证](research/20261225-phase3-structured-conditional-material-fields.md)：原程序图在独立OpenGL参考中真实0.11847bpp（原图子集），公共库未满足生产静态上限、无WGSL/目标卡认证；既有baked固定逆图、16²真实结构共享无同门净收益。作者语义可证明无用分量裁剪仅源载荷研究；两个开发源normal标签/方向疑点独立记录，不擅改原源或ABI。
-- 当前原 Judge、当前 BC、旧新参考、评测和规则均受保护。不同标准 BC 编码实现仅可经独立方案验证，不得任意变更原封印。批准改变生产尾段或 ABI 时须另立版本、保持原版回归、证明品质与成本；改 Judge/阈值须用户明确决策，当前不允许。
+- V4 的 `benchmarks/v4_inputs.json`、`v4_sources.json` 与原数据冻结。独立 [V4.1 输入](../benchmarks/v41_physical_source_v1/v41_inputs.json)及[来源封印](../benchmarks/v41_physical_source_v1/seal.json)按[物理源报告](archive/v4-20261225/V41_PHYSICAL_SOURCE_REFERENCE_CHECKPOINT_20261225.md)复核。研究源、适配器、高精度参考、当前投影与冻结评测分别定位。
+- 产品 A 分开复核原图自比、仅预处理、仅 BC 和预处理加真实 BC。原 V4.1 封存 A-ready 12/16，产品 B 关闭。独立 Pre 能力、其他编码器同格式 Post、目标卡尾段与整链认证各自出证。
+- 保留原 Judge、BC、源与新旧参考封印。任何替换须明确授权、独立版本、原版回归及完整复验。品质与成本均要按获批合同验收。
+- 历史证据按[物理输出](research/20261225-phase1-physical-rate-baselines.md)、[场景共享](research/20261225-phase2-scene-shared-physical-fields.md)、[结构与物理信息](research/20261225-phase3-structured-conditional-material-fields.md)及[研究历史](RESEARCH_HISTORY.md)定位。现行优先级由[唯一研究路线图](MASTER_EXECUTION_PLAN.md)管理。
 
 ---
 
