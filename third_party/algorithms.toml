@@ -209,3 +209,37 @@ alternatives = "Open-loop float32 fitting ignores 4x4 BC7/BC5 endpoint coupling 
 rationale = "Falsifiably test Gate 0 representation capacity and post-BC closed-loop error compensation on the 4 litmus windows prior to Group C quantization and rANS serialization. Optional P1 S3 shared micro candidate reuses the registered frozen MatSynth v2 posterior encoder and native 8 px prior in the existing 64 B S3 reserve; pending gate evidence, no accepted serialization. Optional P2 source-only S0 candidate search reuses OpenCV Otsu/PCA, existing native 320 B fitting and exact SDF; no new runtime operator or bytes."
 parity_test = "tests/test_gate2_ab_capacity.py"
 evidence = "docs/GATE0_OPERATOR_AND_RATE_CONTRACT.md"
+
+[[algorithm]]
+name = "K2-IC1 MPEG TMC2 harmonic and smoothed push-pull Direct UV controls"
+family = "research-offline"
+paths = ["scripts/research/k2_ic1/prepare_tmc.py", "scripts/research/k2_ic1/tmc_adapter.cpp",
+         "scripts/research/k2_ic1/direct.py", "scripts/research/k2_ic1/inspect_uv.py"]
+entrypoint = "prepare_tmc.prepare; direct.fill; PCCEncoder::dilateSmoothedPushPull / dilateHarmonicBackgroundFill"
+runtime = "Isolated CPU research, MinGW C++ with planar U8 image and occupancy I/O"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/MPEGGroup/mpeg-pcc-tmc2"
+revision = "f891c019fea86e46bed367532248eb25e2c49503"
+upstream_files = "source/lib/PccLibEncoder/source/PCCEncoder.cpp lines 6157-6615; COPYING"
+license = "ISO/IEC BSD terms; source, notice and executable local in artifacts/tmp_probes/k2_ic1_20261227/tmc/"
+differences = "Seven reference function bodies compiled unmodified with data-only adapters. U8 channel groups, geometry mask protected plus outer frame. No point-cloud codec or GPU dependency."
+parity_test = "scripts/research/k2_ic1/direct.py"
+evidence = "docs/research/20261227-k2-ic1-structure-capacity-direct-uv.md"
+
+[[algorithm]]
+name = "K2-IC1 paid structural support and Hex selection attribution"
+family = "research-offline"
+paths = ["scripts/research/k2_ic1/common.py", "scripts/research/k2_ic1/capacity.py",
+         "scripts/research/k2_ic1/study.py", "scripts/research/k2_ic1/measure.py", "scripts/research/k2_ic1/audit.py"]
+entrypoint = "capacity.encode / decode; study.oracles; measure.Reference"
+runtime = "CPU development windows only; requires the archived K2-B, K2-B3, K1-SG, S2A probes and binary tools"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/opencv/opencv"
+revision = "cac7ab5a527250083269441b45d39e90a0dcafabb5d5b524b8c706f3c0b4ae55"
+upstream_files = "Revision is the SHA-256 of the actual cv2 binary. Direct calls to OpenCV 5.1.0.95 findContours/drawContours, libjxl 0.13.0, zstandard 0.26.0, FLIP 1.7 and the archived K2-B3 Hex kernel. See K2-IC1 input manifest."
+license = "OpenCV Apache-2.0, libjxl BSD-3-Clause, python-zstandard BSD-3-Clause, FLIP BSD. Existing research tools only."
+differences = "Joint source band, reversible packet framing, fixed vs paid seed ablation and per-window controls. No trained dictionary. Frozen GGX evaluated with supplemental probe inputs in an independent function namespace."
+parity_test = "scripts/research/k2_ic1/study.py"
+evidence = "docs/research/20261227-k2-ic1-structure-capacity-direct-uv.md"

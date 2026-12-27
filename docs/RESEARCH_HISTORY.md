@@ -196,3 +196,14 @@ master `3d816de` 预注册，[唯一研究记录](research/20261227-k2s2a-uv-mas
 - [SGF 来源诊断](../artifacts/gate_reports/adaptive_phase3_20261225/sgf_author_height/source_handedness_diagnostic.json)与[源方向研究记录](research/20261225-phase3-structured-conditional-material-fields.md)。
 - [官方 RTXNTC 单一 0.25 档补充协议](../artifacts/gate_reports/k2_perceptual_20261226/ntc/lowrate_probe_protocol.md)，原 SHA-256 `3490eb1c6285dc2b9da99ffa4e39cf1396d4b8512e9423d69b14b38a7aac7efd`。见 [K2-A](research/20261226-k2-perceptual-rate-distortion.md)。
 - [K2-B 实际字节匹配澄清](../artifacts/gate_reports/structure_perceptual_20261226/representation/rate_match_protocol.md)，原 SHA-256 `083477e8b6c6f3c7fc9b93349f9653fd31fe0c3dd868c97785e56473e9e237fb`。见 [K2-B](research/20261226-k2b-author-structure-conditioned-microtexture.md)。
+
+
+## K2-IC1（2026-12-27）：烘焙材质结构成本、法线排列归因与 Direct UV 无效域支线
+
+预注册与结果见[唯一研究记录](research/20261227-k2-ic1-structure-capacity-direct-uv.md)。预注册提交 `03d7b7f5fe4449ee3cce2d2d5ff0626e6de740a8`，协议 SHA-256 `39f6ba48776444b7c76e4d0dd8e0b92c6d2a036317ff53dff33300d5946576d6`。本轮 12 个主线窗口、60 份容量包和 24 份 Direct 包通过 SHA、CRC、字段和、独立解码与配对测量。新增研究源码在 `scripts/research/k2_ic1/`，结果在 `artifacts/gate_reports/k2_ic1_20261227/`。
+
+主线结构带平均占 13.31% 纹素，定位字段平均 0.05615 bpp。逐值回填的 `exact` 平均 25.06105 bpp，`band` 5.08263 bpp，`select` 5.22487 bpp。结构位置有视觉价值，但当前结构带加直接残差表示的空间费用过高，按预注册止损停止低率扫描。2×2 法线交换相对 C9 的掠射 FLIP 在 12/12 窗口恶化，平均增加 0.030760。固定到选择种子在 NREF-1 8/8、Bistro 4/4 窗口改善，但选择费用使总包略增。下一步应研究共享结构坐标、横截面参数、实例形变和稀疏例外，不应继续调当前逐值残差。
+
+Direct 支线使用 MPEG TMC2 `f891c019fea86e46bed367532248eb25e2c49503` 的锁定源码。六槽原始 462,256 B，平滑、Smoothed Push-Pull、Harmonic Fill 分别节省 110,494、119,022、119,826 B，对应 S2A 其余账本不变的反事实基础 bpp 0.247320、0.247255、0.247249。原生有效区平均掠射 FLIP 0.068877，三臂 0.068954、0.068937、0.068877。一级 box 过滤掠射 FLIP 0.049231，三臂 0.049798、0.049992、0.049958。保留为局部工程候选，暂不升级为通用机制。
+
+本轮未测完整生产码流、真实冷读硬界、完整 Mip、WGSL、3D 相机运动、VT 页切换、Khronos 五景或独立留出。不改变生产合同、Judge、BC 尾段、冻结参考、第一阶段 `0.18–0.21 bpp` 或长期 `0.025–0.050 bpp` 目标。

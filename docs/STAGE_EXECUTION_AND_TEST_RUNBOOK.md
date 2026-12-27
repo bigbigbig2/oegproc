@@ -119,3 +119,20 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 - `scripts/run_gate2_p0.py` 和 `scripts/run_adaptive_aplus.py` 保留为历史诊断的复现入口；不是新主线自动步骤。失效的原路径由历史标签和 [归档清单](archive/v4-20261225/manifest.json) 恢复。
 - 原 v4/v4.1 清单继续保存在 `benchmarks/`；`datasets/` 只读。冻结参考、历史脚本、源码、模型、实包、BC 页和账本在原 `artifacts/` 路径保持不动。没有证据的产物不能冒充产品资格；已归档证据不能因整理分支而删除。
 - root `master` 保留可验证稳定底座；新的实验在受控提交与唯一结果目录记录，历史用标签恢复。未授权不得全量重跑、增加分支、改基准、调阈值或更新远程。
+
+## K2-IC1 独立研究复核
+
+[冻结协议与结果](research/20261227-k2-ic1-structure-capacity-direct-uv.md)记录样本、假设、裁决和测量范围。研究代码位于 `scripts/research/k2_ic1/`。`common.py` 从 `oegproc.paths` 定位原有工作区并核对协议与输入。`capacity.py` 负责实包编解码，`measure.py` 只用于解码后测量，`tmc_adapter.cpp` 提供 MPEG 函数所需的数据接口。`direct.py`、`study.py` 分别驱动支线与主线。
+
+依赖同一台已恢复工作区的 `.venv`、K2-B、K2-B3、K1-SG 和 S2A 研究代码、NREF 和 Bistro 输入、既有 CPU 编解码工具及实包。版本和 SHA 见 `artifacts/gate_reports/k2_ic1_20261227/inputs.json` 与 `tmc_source.json`。MPEG 准备使用 gh 只读获取锁定版本的源码和 COPYING，并用 MinGW g++ 编译离线可执行文件。所有派生数据位于对应 `artifacts/tmp_probes/` 和 `artifacts/gate_reports/` 子目录。新克隆缺少本机依赖时先核对原始证据。
+
+复现时遵守协议授权和资源边界，在隔离的空输出目录指定本轮路径，保护已归档证据。以下为入口次序，各项均由仓根使用 `.\.venv\Scripts\python.exe -B` 调用，路径相对 `scripts/research/k2_ic1/`，每个模块限时 30 分钟。
+
+| 用途 | 调用顺序 |
+|---|---|
+| 上游准备及测量工具自检 | `prepare_tmc.py` → `direct.py calibrate` |
+| Direct 支线 | `direct.py first` → `direct.py encode` → `direct.py evaluate` → `inspect_uv.py`（有效区辅助图） |
+| 结构与选种 | `study.py first` → `study.py encode` → `study.py evaluate` |
+| 汇总核算 | `audit.py` 校验冻结清单、长度、CRC、SHA、回填闭合和配对统计，生成 `summary.json`、`paired.csv` 与 `manifest.json` |
+
+两线均先锁定全部候选再独立评估。每份 `.ic1` 包含完整基础流，汇总按每个候选单独计费。研究脚本依赖完整帧 JXL，五视角误差差分限定在固定平面上，UV 的一级 box 过滤与硬件 Mip、真实三维运动及产品门分别记录。
