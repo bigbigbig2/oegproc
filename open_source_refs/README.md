@@ -49,7 +49,7 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-lock.txt
 uv pip install --python .venv\Scripts\python.exe --no-build-isolation --no-deps -e .
 ```
 
-> 注：WebGPU `BC7/BC5` 硬件页尾段回读由已追踪的 `probes/run_webgpu_bc_probe.mjs` 驱动（新电脑需安装 Node.js 并在 `probes/` 下执行一次 `npm install`，配合本机 Chrome/Edge WebGPU）；`FLIP 1.7` 由 `flip-evaluator==1.7` 提供。
+> 注：WebGPU `BC7/BC5` 硬件页尾段回读由已追踪的零依赖脚本 `probes/run_webgpu_bc_probe.mjs` 驱动（新电脑只需安装 Node.js 与 Chrome/Edge 即可直接运行，无需 `npm install`）；`FLIP 1.7` 由 `flip-evaluator==1.7` 提供。
 
 ### 第 4 步：一键自检环境、封印哈希与治理护栏
 
