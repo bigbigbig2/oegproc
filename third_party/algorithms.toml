@@ -779,3 +779,19 @@ license = "Original Texton local research code provenance as C13; SciPy/NumPy BS
 differences = "Physical state control of actual scalar Texton kernels. At true rate, flat appearance improves but real authored mesh still misses meso-scale weathering; cheaper same-inner control nearly same C19 real appearance, state bank expensive and worse; explicit stop. No quality/product acceptance."
 parity_test = "scripts/research/k2_intrinsic_relief/state_micro_relief.py"
 evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/mat5/state_micro/summary.json"
+
+[[algorithm]]
+name = "K2-C27 actual sparse marked original source Texton physical carrier experiment"
+family = "research-offline"
+paths = ["scripts/research/k2_intrinsic_relief/marked_micro_relief.py", "scripts/research/k2_intrinsic_relief/prepare_marked_mesh.py", "scripts/research/k2_intrinsic_relief/render_marked_mesh.py", "scripts/research/k2_intrinsic_relief/score_marked.py"]
+entrypoint = "Original bounded Galerne Texton point placement/interpolation with explicitly patched deterministic Bernoulli thinning and signed local marks, true source physical joint density/gain and fixed actual old wavelet/kernel; mature exact source scalar codec and SciPy 5-node bilinear quadrature."
+runtime = "Existing original source CPU sampler, source-independent actual true packet, local 288 nine fields exact, original real Cycles. No product/GTX certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/Pandinosaurus/TextonNoise"
+revision = "992e9be8c61f758722f73d2662513e6742faf9de"
+upstream_files = "Original C13/C19 source and actual recorded sampler patch fingerprint; actual physical source joint code and unchanged actual C25 wavelet and C19 kernel."
+license = "Original Texton local source provenance as C13; NumPy/SciPy BSD, OpenCV Apache-2.0"
+differences = "Source-derived local non-Gaussian physical stochastic mark intensity, actual 120B over experimental individual reference; complete actual near-reference diagnostic, marginal improvement but true real visual confirms false spots and fails relative to simpler control; stop."
+parity_test = "scripts/research/k2_intrinsic_relief/marked_micro_relief.py"
+evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/mat5/marked_micro/summary_near_budget_DIAGNOSTIC_ONLY.json"
