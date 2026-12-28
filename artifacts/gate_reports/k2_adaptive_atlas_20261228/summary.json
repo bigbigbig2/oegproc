@@ -1,0 +1,1548 @@
+{
+  "prereg_commit": "be1fbd4",
+  "prereg_sha256": "0360adbcd8d28113beebbcd717f508f1549ae9122a2579709bede57d8ecc9158",
+  "C3_prereg_commit": "83b945d",
+  "C3_result": {
+    "status": "ACTUAL_FULL_NINE_PLUS_ALPHA_COMPOUND_RESEARCH_NOT_PRODUCT",
+    "packet": {
+      "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_compound_atlas_20261228\\mat207_compound_c3.oegcompound",
+      "packet_bytes": 101883,
+      "bpp": 0.048581600189208984,
+      "sha256": "4c246bb5c64eaa409cf4b5ddb670cfdb80d6ea7a21212d62034d4435d80c9f99",
+      "sections_B": {
+        "density_V2": 21872,
+        "physical_V2": 22197,
+        "stem_paths_V2": 2794,
+        "jxl_compound_dictionary": 54466,
+        "explicit_source_ids_qrot": 530
+      },
+      "header_crc_B": 24,
+      "v2_same_fields_and_stem": true,
+      "v2_source_packet_sha256": "094773949f863dfe529be7af6fdaf6a9a8c1198f651524c15a670245b647a367",
+      "dictionary_actual_B": 54462,
+      "dictionary_budget_B": 55000,
+      "high_resolution_candidate_fees": [
+        {
+          "source_res": 160,
+          "encoded_bytes": 6958,
+          "color_B": 3253,
+          "alpha_B": 349,
+          "normal_rough_B": 3084,
+          "extra_B": 253,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.7171333649738965,
+            1.2662553393450404,
+            3.0237304224015187,
+            10.579971523493118,
+            5.714285714285714,
+            8.951589938300902,
+            0.06786900806834362,
+            0.6108210726150926,
+            0.132890365448505
+          ],
+          "source_grid": [
+            5,
+            17
+          ],
+          "source_density": 0.0823046875,
+          "density_class": "sparse",
+          "cluster_members": 116
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 4170,
+          "color_B": 1768,
+          "alpha_B": 211,
+          "normal_rough_B": 2169,
+          "extra_B": 3,
+          "header_B": 19,
+          "extra_constant": true,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.8519398258115598,
+            1.2066508313539193,
+            2.5961995249406176,
+            4.612034837688045,
+            4.770387965162312,
+            4.806017418844022,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_grid": [
+            6,
+            21
+          ],
+          "source_density": 0.0493359375,
+          "density_class": "sparse",
+          "cluster_members": 156
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 16132,
+          "color_B": 6870,
+          "alpha_B": 1059,
+          "normal_rough_B": 7439,
+          "extra_B": 745,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.7852539802880971,
+            1.2421026029820572,
+            2.4031463229719483,
+            11.082512004043467,
+            5.473780641900429,
+            9.443328278999243,
+            0.09615870609047258,
+            0.6610437199898913,
+            0.24639878695981804
+          ],
+          "source_grid": [
+            3,
+            11
+          ],
+          "source_density": 0.61828125,
+          "density_class": "medium",
+          "cluster_members": 156
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 9978,
+          "color_B": 4551,
+          "alpha_B": 322,
+          "normal_rough_B": 4525,
+          "extra_B": 561,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.9500447481897323,
+            1.209096086567407,
+            2.588398014807583,
+            7.440078105931169,
+            4.502400130176552,
+            7.661866406313563,
+            0.1063379708729965,
+            0.722154421934749,
+            0.25237979009031
+          ],
+          "source_grid": [
+            2,
+            31
+          ],
+          "source_density": 0.4801171875,
+          "density_class": "medium",
+          "cluster_members": 51
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 18876,
+          "color_B": 6966,
+          "alpha_B": 352,
+          "normal_rough_B": 7678,
+          "extra_B": 3861,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.90084962803366,
+            1.3708687345014026,
+            2.340989471116712,
+            9.915565673401359,
+            5.45587218992642,
+            9.954713606244157,
+            1.360299199154437,
+            2.852189113378593,
+            2.6863693646083173
+          ],
+          "source_grid": [
+            18,
+            11
+          ],
+          "source_density": 0.9608984375,
+          "density_class": "dense",
+          "cluster_members": 329
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 18632,
+          "color_B": 7502,
+          "alpha_B": 758,
+          "normal_rough_B": 8720,
+          "extra_B": 1633,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.866400660429279,
+            1.2637589433131535,
+            2.530820033021464,
+            12.217528893780958,
+            6.275820950284351,
+            10.596679508347092,
+            0.3078334250596221,
+            1.3950651256650155,
+            0.6348835076132819
+          ],
+          "source_grid": [
+            8,
+            3
+          ],
+          "source_density": 0.85171875,
+          "density_class": "dense",
+          "cluster_members": 122
+        }
+      ],
+      "used_reduced_resolution_fallback": false,
+      "selected_complete_atom_ids": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "selected_atoms": [
+        {
+          "source_res": 160,
+          "encoded_bytes": 6958,
+          "color_B": 3253,
+          "alpha_B": 349,
+          "normal_rough_B": 3084,
+          "extra_B": 253,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.7171333649738965,
+            1.2662553393450404,
+            3.0237304224015187,
+            10.579971523493118,
+            5.714285714285714,
+            8.951589938300902,
+            0.06786900806834362,
+            0.6108210726150926,
+            0.132890365448505
+          ],
+          "source_grid": [
+            5,
+            17
+          ],
+          "source_density": 0.0823046875,
+          "density_class": "sparse",
+          "cluster_members": 116
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 9978,
+          "color_B": 4551,
+          "alpha_B": 322,
+          "normal_rough_B": 4525,
+          "extra_B": 561,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.9500447481897323,
+            1.209096086567407,
+            2.588398014807583,
+            7.440078105931169,
+            4.502400130176552,
+            7.661866406313563,
+            0.1063379708729965,
+            0.722154421934749,
+            0.25237979009031
+          ],
+          "source_grid": [
+            2,
+            31
+          ],
+          "source_density": 0.4801171875,
+          "density_class": "medium",
+          "cluster_members": 51
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 18876,
+          "color_B": 6966,
+          "alpha_B": 352,
+          "normal_rough_B": 7678,
+          "extra_B": 3861,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.90084962803366,
+            1.3708687345014026,
+            2.340989471116712,
+            9.915565673401359,
+            5.45587218992642,
+            9.954713606244157,
+            1.360299199154437,
+            2.852189113378593,
+            2.6863693646083173
+          ],
+          "source_grid": [
+            18,
+            11
+          ],
+          "source_density": 0.9608984375,
+          "density_class": "dense",
+          "cluster_members": 329
+        },
+        {
+          "source_res": 160,
+          "encoded_bytes": 18632,
+          "color_B": 7502,
+          "alpha_B": 758,
+          "normal_rough_B": 8720,
+          "extra_B": 1633,
+          "header_B": 19,
+          "extra_constant": false,
+          "alpha_exact": true,
+          "visible_channel_MAE": [
+            1.866400660429279,
+            1.2637589433131535,
+            2.530820033021464,
+            12.217528893780958,
+            6.275820950284351,
+            10.596679508347092,
+            0.3078334250596221,
+            1.3950651256650155,
+            0.6348835076132819
+          ],
+          "source_grid": [
+            8,
+            3
+          ],
+          "source_density": 0.85171875,
+          "density_class": "dense",
+          "cluster_members": 122
+        }
+      ],
+      "actual_ids_count": 930,
+      "grid_shape": [
+        32,
+        32
+      ],
+      "grid_symbols": {
+        "0": 94,
+        "1": 63,
+        "2": 74,
+        "3": 73,
+        "4": 56,
+        "5": 44,
+        "6": 23,
+        "7": 32,
+        "8": 32,
+        "9": 65,
+        "10": 60,
+        "11": 51,
+        "12": 62,
+        "13": 62,
+        "14": 66,
+        "15": 87,
+        "16": 80
+      },
+      "source_assignment_error_mean": 25.865906146414442,
+      "source_match_scope": "Actual PBR/coverage low-dimensional patch descriptors, paid 1-byte code per macro core selects exact reconstructed whole compound plus quarter rotation. No random micro-leaf placement.",
+      "jxl_sha256": "20b49ec4a017e0ad02f44606aed488dc5f98a996ff3cbbd23ab8032fae748d97",
+      "djxl_sha256": "81795e834bad0c17db5d707fde1f72520834b36788ea46b54269f3469bc85a5c"
+    },
+    "decode": {
+      "core_tiles": 1024,
+      "author_seam_calls": 353,
+      "seam_cache_B": 9036800,
+      "paid_read_B": 101883,
+      "decoded_rotated_prototypes_B": 4352000,
+      "seam_features_B": 5222400,
+      "actual_cold_jxl_s": 0.7462751000130083,
+      "detail_region_CPU_s": 2.6205943999812007,
+      "stem_paths": 49,
+      "max_stem_raster_B": 287741,
+      "output_B": 167772160,
+      "local_coarse_density_B": 16777216,
+      "local_physical_B": 150994944,
+      "scope": "Full native independent decode explicitly allocated whole output and upsampled coarse density/physical fields; full-frame reference only, not transient/runtime proof. Independent local decodes below use finite neighboring cores and local fields only; all actual compressed packet read and finite prototypes decoded."
+    },
+    "local": [
+      {
+        "core_tiles": 16,
+        "author_seam_calls": 38,
+        "seam_cache_B": 972800,
+        "paid_read_B": 101883,
+        "decoded_rotated_prototypes_B": 4352000,
+        "seam_features_B": 5222400,
+        "actual_cold_jxl_s": 0.6804487000044901,
+        "detail_region_CPU_s": 0.02674730002763681,
+        "stem_paths": 0,
+        "max_stem_raster_B": 0,
+        "output_B": 829440,
+        "local_coarse_density_B": 82944,
+        "local_physical_B": 746496,
+        "scope": "Whole actual packet cold read, all finite codebook atoms decoded and four-way rotations; local 128 stride neighbors only. Source-independent, no full native field or source read. CPU proof not production runtime/Mip/BC certificate.",
+        "name": "foliage",
+        "rect": [
+          2544,
+          1264,
+          2832,
+          1552
+        ],
+        "exact": true,
+        "max_code_delta": 0,
+        "alpha_mismatch_pixels": 0,
+        "local_SHA256": "55ce36b0b35a6648ff12ea8ffa397379b7e5353897ad7f4c65608b65695e9015",
+        "full_crop_SHA256": "55ce36b0b35a6648ff12ea8ffa397379b7e5353897ad7f4c65608b65695e9015"
+      },
+      {
+        "core_tiles": 9,
+        "author_seam_calls": 9,
+        "seam_cache_B": 230400,
+        "paid_read_B": 101883,
+        "decoded_rotated_prototypes_B": 4352000,
+        "seam_features_B": 5222400,
+        "actual_cold_jxl_s": 0.6677563000121154,
+        "detail_region_CPU_s": 0.032289199996739626,
+        "stem_paths": 5,
+        "max_stem_raster_B": 287741,
+        "output_B": 829440,
+        "local_coarse_density_B": 82944,
+        "local_physical_B": 746496,
+        "scope": "Whole actual packet cold read, all finite codebook atoms decoded and four-way rotations; local 128 stride neighbors only. Source-independent, no full native field or source read. CPU proof not production runtime/Mip/BC certificate.",
+        "name": "stem",
+        "rect": [
+          1744,
+          960,
+          2032,
+          1248
+        ],
+        "exact": true,
+        "max_code_delta": 0,
+        "alpha_mismatch_pixels": 0,
+        "local_SHA256": "10a35659235e8d6fd6320b211a39a81f6b7bffd366b74c71a11dcbb6788d3178",
+        "full_crop_SHA256": "10a35659235e8d6fd6320b211a39a81f6b7bffd366b74c71a11dcbb6788d3178"
+      }
+    ],
+    "coverage": {
+      "c3": {
+        "source": 9015266,
+        "reconstructed": 9269391,
+        "relative": 1.0281882974944943,
+        "iou_diagnostic": 0.7096915475322334
+      },
+      "v2": {
+        "source": 9015266,
+        "reconstructed": 9930625,
+        "relative": 1.1015343307673895,
+        "iou_diagnostic": 0.7873600108679963
+      },
+      "per_quadrant_c3": [
+        {
+          "source": 1408187,
+          "reconstructed": 1433219,
+          "relative": 1.0177760482095062,
+          "iou_diagnostic": 0.5495791756718655
+        },
+        {
+          "source": 3729698,
+          "reconstructed": 3816549,
+          "relative": 1.0232863357837552,
+          "iou_diagnostic": 0.8418418303588863
+        },
+        {
+          "source": 1883107,
+          "reconstructed": 1965547,
+          "relative": 1.0437787125213809,
+          "iou_diagnostic": 0.6374923734243729
+        },
+        {
+          "source": 1994274,
+          "reconstructed": 2054076,
+          "relative": 1.0299868523583018,
+          "iou_diagnostic": 0.6773119257008428
+        }
+      ],
+      "visible_normal_source_std": [
+        0.5108019113540649,
+        0.4891231656074524
+      ],
+      "visible_normal_reconstruction_std": [
+        0.5203924775123596,
+        0.5172110795974731
+      ]
+    },
+    "visuals": {
+      "albedo": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_AB_display.png",
+      "ordinary": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_AB_display.png",
+      "grazing82": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_AB_display.png"
+    },
+    "source": {
+      "name": "LMBR_000017b_leaf",
+      "slots": {
+        "bc": 581,
+        "nm": 579
+      },
+      "alpha_cutoff": 0.5
+    },
+    "author_ipol_dll_sha256": "bc04fa60afd6800ea46f3f693ee10fd8058c698c4cee0c4041695d79f19fef93",
+    "ipol_port": "Original DP and path backtracking called directly. Only fixed VLA bound and both author tie RNG seeds reset, mechanical compile shim; paired vertical then horizontal ownership for local, not full sequential quilting; alpha/all PBR copied together.",
+    "product_certified": false,
+    "dists_quality": {
+      "policy": "rendered_visual_equivalence_v1",
+      "visual": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "C3 native-resolution real compound atoms preserve sharper individual leaf facets and some local overlapping leaf groups, and gross total MASK coverage improves. However the fixed grid and only 4 affordable original compounds create conspicuous repeated foliage motifs, rectangular clipped/square canopy margins and repeated regular rows. Original irregular attached branch arrangements and multiscale canopy remain visibly different; dense overhead texture exhibits obvious repeated patches even though the genuine author overlap seam is used. V2 stochastic appearance was less block-repetitive, while the isolated bare stem is retained. This is a scoped matched-view visual observation, not a pixel gate or human certification.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_AB_display.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_AB_display.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_AB_display.png"
+        ]
+      },
+      "primary_perceptual_metric": {
+        "name": "DISTS",
+        "status": "MEASURED",
+        "measurements": [
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "ordinary",
+            "display_scale": "Matched 1024x1024 whole native 4096x4096 render, actual alphaCutoff .5, same gray background, Lanczos display upscale/reduction",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.20160186290740967,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.57907300000079,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_display.png",
+            "reference_sha256": "05b9c6cb7392da9ade93688a72e25d468fce78bcc74568074ec71816316ae468",
+            "reconstruction_sha256": "640650b050941f1d5edd7f5e2b0468379560f68683f122eac2c279af0fd1884d"
+          },
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "grazing82",
+            "display_scale": "Matched 1024x1024 whole native 4096x4096 render, actual alphaCutoff .5, same gray background, Lanczos display upscale/reduction",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.20254260301589966,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.7637266000092495,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_display.png",
+            "reference_sha256": "e1bd684d3bcae3da9a415d074e05133b1d7bd7185d1a2e5fb2dac3d1c78fffe4",
+            "reconstruction_sha256": "e0f4feebd3a3a40d62d98fbe3e67d30cff7cfe15a31301964e3122fcbf1a0973"
+          }
+        ],
+        "threshold": null,
+        "human_verdict_inferred": false
+      },
+      "legacy_diagnostics": {
+        "diagnostic_only": true,
+        "judge_run": false,
+        "supplementary_run": false,
+        "judge_passed_under_old_contract": null,
+        "judge_findings": [],
+        "supplementary_passed_under_old_contract": null,
+        "supplementary_findings": []
+      },
+      "engineering": {
+        "halo_reconstruction_consistency": "NOT_MEASURED",
+        "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+      },
+      "product_certification": "NOT_CERTIFIED"
+    },
+    "v2_compared_DISTS": {
+      "ordinary": {
+        "v2": 0.18576282262802124,
+        "c3": 0.20160186290740967,
+        "delta": 0.015839040279388428
+      },
+      "grazing82": {
+        "v2": 0.22414684295654297,
+        "c3": 0.20254260301589966,
+        "delta": -0.02160423994064331
+      }
+    },
+    "source_provenance": {
+      "prereg_commit": "83b945d",
+      "prereg_sha256": "b1d08e3632892359de818db4eee62091f564f4d670a33483e9c289c0b9b09333",
+      "ipol_original_author_url": "https://www.ipol.im/pub/art/2017/171/",
+      "ipol_source_url": "https://www.ipol.im/pub/art/2017/171/image_quilting_1.0.zip",
+      "ipol_archive_SHA256": "7de9dcf09719e0f5058a207254e7e7fddaf2d836b1c0e57acd48b4108393fe7d",
+      "original_license": "AGPL-3.0-or-later",
+      "original_source": {
+        "boundary_cut.c": "5e712d825907af72930bbf923e1cf03ead7fdd1b26540183b95ec2abf3b27d66",
+        "boundary_cut.h": "6ad69b442c14c2045e35abf3b37f177a0dadea2012c143582314d666e593b45e",
+        "common.h": "286cb755c5b520043b5bc3643e8c72090758204540b6a3d8919156a4e48d573e",
+        "random_number.c": "1aa6f575298778bd190a2d051267abea9fdfd12ee4c0ddeace5de20042832139",
+        "random_number.h": "a7a5ec355dcc876c51e37e09d3fe61989d59b1a92a7740645ece649a071f2ecd",
+        "COPYING": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+      },
+      "port_source": {
+        "boundary_cut.c": "c8307d23c211b27416ac35a4fea0e96360413f6f82b7dbff20f862dfe441e773",
+        "random_number.c": "bf700c4b1ebea773d64ae6d03f94aac6f8c8a7094835874060a207b0df5a353c",
+        "fftw3.h": "b115a7b1c9c4e793381160f7fb3b29bb7425082772c6b558a9a1189a37642df7"
+      },
+      "actual_dll_sha256": "bc04fa60afd6800ea46f3f693ee10fd8058c698c4cee0c4041695d79f19fef93",
+      "cjxl_version": "0.13.0 5a7da83",
+      "cjxl_sha256": "20b49ec4a017e0ad02f44606aed488dc5f98a996ff3cbbd23ab8032fae748d97",
+      "djxl_sha256": "81795e834bad0c17db5d707fde1f72520834b36788ea46b54269f3469bc85a5c",
+      "source_DDS": {
+        "buxus_diff.dds": "bd330fc47217683225d721da675d58e867e11f47b4f8982bdda419df14077311",
+        "buxus_ddna.dds": "4a386eae1c73b06bdc8d407af84fd6466dc2a738e28aa6d6eb6f72d92ec0db57"
+      },
+      "wrapper_code": {
+        "D:\\oegproc\\scripts\\research\\k2_compound_atlas\\compound_codec.py": "d0772e8d1c325b8dc88eb1b7986fe2775c3390a64abb2448b484a52e8fe0dc2f",
+        "D:\\oegproc\\scripts\\research\\k2_compound_atlas\\ipol_seam_adapter.c": "c634fe89635ba06db86f5fc593dd6c635270b0e3bd4363e9854dfcf5143d2844",
+        "D:\\oegproc\\scripts\\research\\k2_compound_atlas\\score_compound.py": "9b2e3be662e7194cd615f59df3e4e3e78dba56ed38ef49721c55e26a44b8a89f"
+      }
+    },
+    "image_sha256": [
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_AB_display.png",
+        "sha256": "537bb4fa5a806bafaa252b9bb3dc823daece9a9fd39e4c9f49bd79d5116d6813",
+        "bytes": 2769181
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_original_display.png",
+        "sha256": "7fdd10f7ec277b528a7e79d2d168c56ebb6ec6d7ead3889f893f95beedb6877a",
+        "bytes": 1406994
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_original_native.png",
+        "sha256": "72b7e3b40deded61ed932be8f6688c062453fc5719a3ec4a5e1f62ed7f348d14",
+        "bytes": 22903447
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_reconstruction_display.png",
+        "sha256": "675cdff839be86de8a475fff7d29ba591a000e8789b593e7959648c36b5686e6",
+        "bytes": 1357244
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_reconstruction_native.png",
+        "sha256": "44458485b319e1ad5120ac3ced60bac5d437a3cf42d09464d4f0164854c169d2",
+        "bytes": 19041159
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_AB_display.png",
+        "sha256": "96e0394a231744d4ed771af636546114344a1ae0b7279dc0d73a5b60d1e2ac0e",
+        "bytes": 546930
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_original_display.png",
+        "sha256": "d46e328c913de29a86e34a975b46ae53525ddf7a8b1a6ff3ea1de80f2c521f7f",
+        "bytes": 335475
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_original_native.png",
+        "sha256": "cc025b166d4256265810529859f704f042c4e416cea331c8765355ad9352cb48",
+        "bytes": 851312
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_reconstruction_display.png",
+        "sha256": "9a70e48868615e1dd69d26d65664d4b8caef308dbe4425d0bdaca9554d4f2517",
+        "bytes": 181374
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_reconstruction_native.png",
+        "sha256": "c98d89d4ccfe2a9e0ea7e84fc5b55bec834899385e7e4c53ac331cc11e2fe95a",
+        "bytes": 753526
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_AB_display.png",
+        "sha256": "c825d96903036a744e993428c8fadaee3280e66008b21547ca234d9adf3d6025",
+        "bytes": 2887619
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_display.png",
+        "sha256": "e1bd684d3bcae3da9a415d074e05133b1d7bd7185d1a2e5fb2dac3d1c78fffe4",
+        "bytes": 1548301
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_native.png",
+        "sha256": "22dc78b4427d4170f04c76846d5062e82c89b5c8b810ec6eabcd151854946556",
+        "bytes": 13956223
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_display.png",
+        "sha256": "e0f4feebd3a3a40d62d98fbe3e67d30cff7cfe15a31301964e3122fcbf1a0973",
+        "bytes": 1332248
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_native.png",
+        "sha256": "c3860bdf065e2a810b6da053a8390987a72b473300155c9959de3f7ab5351c44",
+        "bytes": 13656858
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_AB_display.png",
+        "sha256": "0480310aa0c4785f3e12f37579b8fe235faa0a714c0817bef0d6b48ad3144805",
+        "bytes": 2825200
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_display.png",
+        "sha256": "05b9c6cb7392da9ade93688a72e25d468fce78bcc74568074ec71816316ae468",
+        "bytes": 1452581
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_native.png",
+        "sha256": "52e51285aebd4e0a89d016fd046ec55777ab9251c0acfa8abf4d98a8a0acfa0a",
+        "bytes": 19042278
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_display.png",
+        "sha256": "640650b050941f1d5edd7f5e2b0468379560f68683f122eac2c279af0fd1884d",
+        "bytes": 1366850
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_native.png",
+        "sha256": "912f5a1b76c26375ab1a877f1ae8de6b3ae95b3553878dca3cf0d3bdfdbeee2d",
+        "bytes": 18836844
+      }
+    ],
+    "actual_native_image_paths": [
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_original_native.png",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_reconstruction_native.png",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_original_native.png",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_reconstruction_native.png",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_native.png",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_native.png",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_native.png",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_native.png"
+    ],
+    "alpha_AB_path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_AB_display.png",
+    "decision": "Stop fixed low-cardinality compound codebook mechanism. Achieved actual high-resolution JXL qualification and complete under-budget source-free material with exact local self-consistency, but obvious repetitive grid and lost branch topology do not improve visual objective. No further C3 scan. Do not generalize as impossibility of all semantic hierarchical representations."
+  },
+  "C4": {
+    "8": {
+      "status": "ACTUAL_FULL_NATIVE_ADAPTIVE_TRIANGLE_RESEARCH_NOT_PRODUCT_CERTIFIED",
+      "material": "LMBR_000000e_ornament",
+      "native_wh": [
+        4096,
+        4096
+      ],
+      "source_slots": {
+        "bc": 49,
+        "mr": 51,
+        "nm": 47
+      },
+      "source_hashes": {
+        "bc": "d89223f656c46017fa84bd3e2f4a1fec838829f27121908f3b175f93191535a4",
+        "mr": "1473949aa60cd03b329eeb8af2ec41169f3271ea01fd84ab0ed9567e95af3e13",
+        "nm": "da79920ed4ffac47d633b2e1020388c51988c44fc8ef8a4a7a82f09e7d3f5893"
+      },
+      "author_sources": [
+        {
+          "field": "nx",
+          "cap": 1195,
+          "actual_vertices": 1195,
+          "source_range": [
+            3,
+            252
+          ],
+          "source_sha256": "879b55c6aba9a4d2665c1788c393859a311a42ad947dda062853c8930ab999e9",
+          "original_IR_sha256": "5dcb6267c1764cd1a25333bdb6282d4548905e14599695297de35a86f250b6e6",
+          "triangles": 2384,
+          "initial": 196.2014652014652,
+          "maximum_error": 175.6611266506212,
+          "rms": 62.22214442424002,
+          "seconds": 2.6560171
+        },
+        {
+          "field": "ny",
+          "cap": 1195,
+          "actual_vertices": 1195,
+          "source_range": [
+            3,
+            252
+          ],
+          "source_sha256": "ad542e7329f913c5959e33f118eea83464d7fbc6095f11127eb9c2bc0a121be7",
+          "original_IR_sha256": "c8e81703bd6fdfdd771b729905b2853b01df3f1ce0c9bbb1d5a1833cd0a4b7e0",
+          "triangles": 2379,
+          "initial": 226.40537240537242,
+          "maximum_error": 191.9744027303754,
+          "rms": 67.43912865113948,
+          "seconds": 3.2346123
+        },
+        {
+          "field": "Y",
+          "cap": 718,
+          "actual_vertices": 718,
+          "source_range": [
+            51,
+            177
+          ],
+          "source_sha256": "c5f32d45116980573bea19d8ad86eb574c44964e4a6243e308b66308b6d10c18",
+          "original_IR_sha256": "b77f3ce0940ca4f286ca9257d9636a2152d46bf5a517985d1acfdb185b9cb596",
+          "triangles": 1430,
+          "initial": 65.54578754578755,
+          "maximum_error": 67.14918085794352,
+          "rms": 23.421314299901823,
+          "seconds": 2.0384516
+        },
+        {
+          "field": "Cr",
+          "cap": 337,
+          "actual_vertices": 337,
+          "source_range": [
+            127,
+            163
+          ],
+          "source_sha256": "68adf14f982ef9ce75e77708dd1eda62b1bdd5a88bfc593d197084cd0da6d859",
+          "original_IR_sha256": "b5ebaf9335d4f559ab10bb609e22d38d1eca729d3f746a15d4b9b0de1fba6229",
+          "triangles": 666,
+          "initial": 35.000000000000014,
+          "maximum_error": 29.23416082186199,
+          "rms": 3.4942386840704915,
+          "seconds": 1.1911390000000002
+        },
+        {
+          "field": "Cb",
+          "cap": 337,
+          "actual_vertices": 337,
+          "source_range": [
+            99,
+            129
+          ],
+          "source_sha256": "ef96c3e39240964057a27ddc1b3dfd4ea31eda6693b38062cf3ca6fc3fe07f74",
+          "original_IR_sha256": "0b87453e04b04f1cd06d32ed48052167cceb96ae3b5dc07f34fb0f36655da4b6",
+          "triangles": 667,
+          "initial": 29,
+          "maximum_error": 19.220103986135186,
+          "rms": 3.7395272307854475,
+          "seconds": 1.0597839
+        },
+        {
+          "field": "metal",
+          "cap": 337,
+          "actual_vertices": 337,
+          "source_range": [
+            0,
+            227
+          ],
+          "source_sha256": "abf59746e8238d69259679b78b5a73bfeff6a5944fb2aebf76ea1b8b7f4f304e",
+          "original_IR_sha256": "bd86e9b97bd6d023aa7344cdbbf74691fb1986436ffc5a8fdb0ee90edfe20f46",
+          "triangles": 666,
+          "initial": 227,
+          "maximum_error": 227,
+          "rms": 40.7040644035728,
+          "seconds": 2.0575057
+        }
+      ],
+      "ledger": {
+        "fraction": 1.0,
+        "vertices": 4092,
+        "triangles": 8168,
+        "page_count": 256,
+        "page_triangles_max": 328,
+        "page_triangle_references": 12288,
+        "sections_B": {
+          "xy": 12984,
+          "attributes": 18171,
+          "triangles": 32604,
+          "page_index": 8326
+        },
+        "header_crc_B": 30,
+        "actual_bytes": 72115,
+        "bpp": 0.03438711166381836,
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_adaptive_atlas_20261228\\mat8\\actual.oegatin",
+        "sha256": "9363e84996583f168a7c2dae2a342ad14f53c3d4b15140eaaec55ef021542735",
+        "budget": 104857
+      },
+      "byte_prefix_attempts": [
+        {
+          "fraction": 1.0,
+          "vertices": 4092,
+          "triangles": 8168,
+          "page_count": 256,
+          "page_triangles_max": 328,
+          "page_triangle_references": 12288,
+          "sections_B": {
+            "xy": 12984,
+            "attributes": 18171,
+            "triangles": 32604,
+            "page_index": 8326
+          },
+          "header_crc_B": 30,
+          "actual_bytes": 72115,
+          "bpp": 0.03438711166381836,
+          "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_adaptive_atlas_20261228\\mat8\\actual.oegatin",
+          "sha256": "9363e84996583f168a7c2dae2a342ad14f53c3d4b15140eaaec55ef021542735",
+          "budget": 104857
+        }
+      ],
+      "full_decode": {
+        "actual_paid_read_B": 72115,
+        "decompressed_fields_B": 127292,
+        "pages": 256,
+        "candidate_triangles": 8168,
+        "contributing_triangles": 8168,
+        "max_reported_temporary_array_B": 2090946,
+        "output_B": 150994944,
+        "decode_seconds": 2.683878599986201
+      },
+      "independent_local": [
+        {
+          "actual_paid_read_B": 72115,
+          "decompressed_fields_B": 127292,
+          "pages": 4,
+          "candidate_triangles": 79,
+          "contributing_triangles": 19,
+          "max_reported_temporary_array_B": 429888,
+          "output_B": 746496,
+          "decode_seconds": 0.012680800020461902,
+          "rect": [
+            1911,
+            1927,
+            2199,
+            2215
+          ],
+          "max_code_delta": 0,
+          "same_reconstruction_exact": true
+        },
+        {
+          "actual_paid_read_B": 72115,
+          "decompressed_fields_B": 127292,
+          "pages": 4,
+          "candidate_triangles": 65,
+          "contributing_triangles": 18,
+          "max_reported_temporary_array_B": 438984,
+          "output_B": 746496,
+          "decode_seconds": 0.013254199991934001,
+          "rect": [
+            899,
+            907,
+            1187,
+            1195
+          ],
+          "max_code_delta": 0,
+          "same_reconstruction_exact": true
+        }
+      ],
+      "native_ab": [
+        {
+          "view": "ordinary",
+          "native_wh": [
+            4096,
+            4096
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_reconstruction_display.png",
+          "display_AB": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_AB_display.png"
+        },
+        {
+          "view": "grazing82",
+          "native_wh": [
+            4096,
+            4096
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_reconstruction_display.png",
+          "display_AB": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_AB_display.png"
+        }
+      ],
+      "source_repo": "https://github.com/mapbox/delatin",
+      "author_revision": "9bb2f3455c0435bb66eafd9000a6f3161d8451a4",
+      "author_index_js_sha256": "65943f90d14fb022c7d0bc1eaf2f381dc432c72eb6109013d8b6826cbd1caa27",
+      "product": "NOT_CERTIFIED; actual 9 channels, pre-BC only; no GPU/Mip/Halo/dynamic 3D",
+      "dists_quality": {
+        "policy": "rendered_visual_equivalence_v1",
+        "visual": {
+          "verdict": "VISIBLE_DEGRADATION",
+          "scope": "Actual complete matched ordinary and grazing render observation: original distinct ornament swirls, stripes, material regions and fine flat-facet reflectance are replaced by conspicuous false triangular specular facets and blurred boundaries.",
+          "evidence": [
+            "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_AB_display.png",
+            "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_AB_display.png"
+          ]
+        },
+        "primary_perceptual_metric": {
+          "name": "DISTS",
+          "status": "MEASURED",
+          "measurements": [
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "ordinary",
+              "display_scale": "Whole matched 1024x1024 from complete native [4096, 4096] GGX views, explicit INTER_AREA scale",
+              "size_wh": [
+                1024,
+                1024
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.3430790901184082,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 7.0888697000045795,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_reconstruction_display.png",
+              "reference_sha256": "f33d4b29e709fff85636000384cb6e4437fae5c56cfe4762434545ac203b54a6",
+              "reconstruction_sha256": "0824ce8044f3a3138e5a322bd7549b6b7684de0210bdbb0b6f834ead46481436"
+            },
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "grazing82",
+              "display_scale": "Whole matched 1024x1024 from complete native [4096, 4096] GGX views, explicit INTER_AREA scale",
+              "size_wh": [
+                1024,
+                1024
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.3748852610588074,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 6.676119799987646,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_reconstruction_display.png",
+              "reference_sha256": "b847fbd94855ba304fe86df83819ce6d6ef0ea2557daa706f13f7be005c19344",
+              "reconstruction_sha256": "90620cd4f19d3add4ac82659a7c2681893a98410386a592144376ec6bee100b8"
+            }
+          ],
+          "threshold": null,
+          "human_verdict_inferred": false
+        },
+        "legacy_diagnostics": {
+          "diagnostic_only": true,
+          "judge_run": false,
+          "supplementary_run": false,
+          "judge_passed_under_old_contract": null,
+          "judge_findings": [],
+          "supplementary_passed_under_old_contract": null,
+          "supplementary_findings": []
+        },
+        "engineering": {
+          "halo_reconstruction_consistency": "NOT_MEASURED",
+          "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+        },
+        "product_certification": "NOT_CERTIFIED"
+      },
+      "image_sha256": [
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_AB_display.png",
+          "sha256": "a7b0a426918827ae94f56f4e8754042f9969bc241997a767e7684d0880dd880b"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_native_AB.png",
+          "sha256": "36e9371a79ed24259688d569e87449d24863fe0cfcfab1b90bc65a1ea011557f"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_original_display.png",
+          "sha256": "b847fbd94855ba304fe86df83819ce6d6ef0ea2557daa706f13f7be005c19344"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_original_native.png",
+          "sha256": "cfe4a30c3d265a9ce247c3be1598298454dbc03897d6e8208a91608aebaf5df7"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_reconstruction_display.png",
+          "sha256": "90620cd4f19d3add4ac82659a7c2681893a98410386a592144376ec6bee100b8"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\grazing82_reconstruction_native.png",
+          "sha256": "dd399f45533d6bd4551000c05fba2d7d8aa6c6c945677137b22b3670f04cfc40"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_AB_display.png",
+          "sha256": "c26f4b605a98419c94a7e1695eede5911297e13b21876b5a492f97a91fdbd83b"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_native_AB.png",
+          "sha256": "e37198a61a66d1eeb25c7a01b2683d6619b81a72e9394dae07c878a1c10cee76"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_original_display.png",
+          "sha256": "f33d4b29e709fff85636000384cb6e4437fae5c56cfe4762434545ac203b54a6"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_original_native.png",
+          "sha256": "6fdff246abbfa35cc5d32bf3b4d625f3ccd0191a025f67489ee5b4de70b44005"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_reconstruction_display.png",
+          "sha256": "0824ce8044f3a3138e5a322bd7549b6b7684de0210bdbb0b6f834ead46481436"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat8\\ordinary_reconstruction_native.png",
+          "sha256": "865652f05e59f7cd8581dffa1b5832c7336a6071413880320d7264c94f13fc8f"
+        }
+      ],
+      "decision": "Reject continuous whole-atlas triangular field in tested representation; source discontinuous packed physical domains invalidate free continuous interpolation. Same-reconstruction local equality is actual, not source-pixel rule. No further triangle count/threshold sweep."
+    },
+    "215": {
+      "status": "ACTUAL_FULL_NATIVE_ADAPTIVE_TRIANGLE_RESEARCH_NOT_PRODUCT_CERTIFIED",
+      "material": "LMBR_0000188_metal",
+      "native_wh": [
+        4096,
+        2048
+      ],
+      "source_slots": {
+        "bc": 601,
+        "mr": 603,
+        "nm": 599
+      },
+      "source_hashes": {
+        "bc": "2eae6f68dec289559458f43f48ac9dd2b2786ee0342b0561f1c48ee4aa05fb17",
+        "mr": "b6a6d19ea1952bf9bdb5da196bd2888d79497f5a31159d50f894c6e30d53ef6c",
+        "nm": "ae84d5645dd1288d7529058ac3a70b42dfafd7b560c3c71524bb94f5823b3bae"
+      },
+      "author_sources": [
+        {
+          "field": "nx",
+          "cap": 599,
+          "actual_vertices": 599,
+          "source_range": [
+            3,
+            252
+          ],
+          "source_sha256": "c247a6197c711370c60ecb82b2d0719c72c02d3ba0fc40c7fc534b9cd87cb677",
+          "original_IR_sha256": "c7b489efa7ecc9083220f5c209d91234d2c91751c07d9dd920d8ffa1e305bf4e",
+          "triangles": 1191,
+          "initial": 205.8051282051282,
+          "maximum_error": 195.15888539816964,
+          "rms": 64.27856473931257,
+          "seconds": 1.2816990000000001
+        },
+        {
+          "field": "ny",
+          "cap": 599,
+          "actual_vertices": 599,
+          "source_range": [
+            3,
+            252
+          ],
+          "source_sha256": "8a806d4bb17ebcf4b126cbfd09c2e937927d7a27185e2624deeb69c2f0df3e87",
+          "original_IR_sha256": "1b7041053be2294bb112536cddd25426a26b51d2fb5854269a553a479727249b",
+          "triangles": 1186,
+          "initial": 237.92949281625394,
+          "maximum_error": 193.29210892466708,
+          "rms": 62.23832786683892,
+          "seconds": 1.1812601999999999
+        },
+        {
+          "field": "Y",
+          "cap": 361,
+          "actual_vertices": 361,
+          "source_range": [
+            32,
+            145
+          ],
+          "source_sha256": "03197639900e55b8dc847ff4ba65422801581dcb2ca51bf2e0645f456cb42324",
+          "original_IR_sha256": "8e24f4633501b9a17552c0c6ad5518e5746ae0f77026984b0910b14b00550bd6",
+          "triangles": 713,
+          "initial": 64.13843899139454,
+          "maximum_error": 52.903893805309735,
+          "rms": 20.05373359795255,
+          "seconds": 0.5548557
+        },
+        {
+          "field": "Cr",
+          "cap": 171,
+          "actual_vertices": 171,
+          "source_range": [
+            125,
+            151
+          ],
+          "source_sha256": "0a3786e495713c22fa5dc3b9a9c4f0af05b8b4fd44d39fd3406f10042cf8943a",
+          "original_IR_sha256": "0ba35adef15c89f9b731b865d4a60a1b6fb8568aad39cf6f5be159c39b1635de",
+          "triangles": 329,
+          "initial": 22.417338217338227,
+          "maximum_error": 18.442687747035563,
+          "rms": 5.148559421827844,
+          "seconds": 0.6365316
+        },
+        {
+          "field": "Cb",
+          "cap": 171,
+          "actual_vertices": 171,
+          "source_range": [
+            112,
+            131
+          ],
+          "source_sha256": "415c9fb46fe221da08dbaed9f732bc156ebf53fe1d0f06feedf7faa4e2b56a43",
+          "original_IR_sha256": "0f5addabf7aaaa7ee7916efe806fb978ab7f9ecc05525a13552bed4f8309d0f0",
+          "triangles": 330,
+          "initial": 15.306471306471309,
+          "maximum_error": 14.8012463617589,
+          "rms": 4.987725829933914,
+          "seconds": 0.5636102000000001
+        },
+        {
+          "field": "metal",
+          "cap": 171,
+          "actual_vertices": 171,
+          "source_range": [
+            0,
+            255
+          ],
+          "source_sha256": "06911579a40828442417e52c0467e12794684f2fb54239f0bb8f2c287116faf0",
+          "original_IR_sha256": "4a2f2b8b06b18a3c7bfa89c4f17cfaa197813a86c7e70d27597ee45261cb28fd",
+          "triangles": 330,
+          "initial": 254.48326965874597,
+          "maximum_error": 254.6340144809381,
+          "rms": 116.74905668130933,
+          "seconds": 0.6004366999999999
+        }
+      ],
+      "ledger": {
+        "fraction": 1.0,
+        "vertices": 2050,
+        "triangles": 4066,
+        "page_count": 128,
+        "page_triangles_max": 248,
+        "page_triangle_references": 6047,
+        "sections_B": {
+          "xy": 6375,
+          "attributes": 11394,
+          "triangles": 15798,
+          "page_index": 3908
+        },
+        "header_crc_B": 30,
+        "actual_bytes": 37505,
+        "bpp": 0.035767555236816406,
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_adaptive_atlas_20261228\\mat215\\actual.oegatin",
+        "sha256": "bc4e1c55f133a452849de3af4db2f3f232116b2352a1df64085eaf819e4be4fa",
+        "budget": 52428
+      },
+      "byte_prefix_attempts": [
+        {
+          "fraction": 1.0,
+          "vertices": 2050,
+          "triangles": 4066,
+          "page_count": 128,
+          "page_triangles_max": 248,
+          "page_triangle_references": 6047,
+          "sections_B": {
+            "xy": 6375,
+            "attributes": 11394,
+            "triangles": 15798,
+            "page_index": 3908
+          },
+          "header_crc_B": 30,
+          "actual_bytes": 37505,
+          "bpp": 0.035767555236816406,
+          "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_adaptive_atlas_20261228\\mat215\\actual.oegatin",
+          "sha256": "bc4e1c55f133a452849de3af4db2f3f232116b2352a1df64085eaf819e4be4fa",
+          "budget": 52428
+        }
+      ],
+      "full_decode": {
+        "actual_paid_read_B": 37505,
+        "decompressed_fields_B": 63396,
+        "pages": 128,
+        "candidate_triangles": 4066,
+        "contributing_triangles": 4066,
+        "max_reported_temporary_array_B": 4339744,
+        "output_B": 75497472,
+        "decode_seconds": 1.3509436000022106
+      },
+      "independent_local": [
+        {
+          "actual_paid_read_B": 37505,
+          "decompressed_fields_B": 63396,
+          "pages": 4,
+          "candidate_triangles": 233,
+          "contributing_triangles": 92,
+          "max_reported_temporary_array_B": 391928,
+          "output_B": 746496,
+          "decode_seconds": 0.031071199977304786,
+          "rect": [
+            1911,
+            903,
+            2199,
+            1191
+          ],
+          "max_code_delta": 0,
+          "same_reconstruction_exact": true
+        },
+        {
+          "actual_paid_read_B": 37505,
+          "decompressed_fields_B": 63396,
+          "pages": 4,
+          "candidate_triangles": 92,
+          "contributing_triangles": 46,
+          "max_reported_temporary_array_B": 383920,
+          "output_B": 746496,
+          "decode_seconds": 0.014006799989147112,
+          "rect": [
+            899,
+            395,
+            1187,
+            683
+          ],
+          "max_code_delta": 0,
+          "same_reconstruction_exact": true
+        }
+      ],
+      "native_ab": [
+        {
+          "view": "ordinary",
+          "native_wh": [
+            4096,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            512
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_reconstruction_display.png",
+          "display_AB": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_AB_display.png"
+        },
+        {
+          "view": "grazing82",
+          "native_wh": [
+            4096,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            512
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_reconstruction_display.png",
+          "display_AB": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_AB_display.png"
+        }
+      ],
+      "source_repo": "https://github.com/mapbox/delatin",
+      "author_revision": "9bb2f3455c0435bb66eafd9000a6f3161d8451a4",
+      "author_index_js_sha256": "65943f90d14fb022c7d0bc1eaf2f381dc432c72eb6109013d8b6826cbd1caa27",
+      "product": "NOT_CERTIFIED; actual 9 channels, pre-BC only; no GPU/Mip/Halo/dynamic 3D",
+      "dists_quality": {
+        "policy": "rendered_visual_equivalence_v1",
+        "visual": {
+          "verdict": "VISIBLE_DEGRADATION",
+          "scope": "Actual complete matched ordinary and grazing render observation: original circular parts, long planar strips, narrow ribs and authored reflectance are replaced by false triangular specular facets and lost fine structure.",
+          "evidence": [
+            "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_AB_display.png",
+            "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_AB_display.png"
+          ]
+        },
+        "primary_perceptual_metric": {
+          "name": "DISTS",
+          "status": "MEASURED",
+          "measurements": [
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "ordinary",
+              "display_scale": "Whole matched 1024x512 from complete native [4096, 2048] GGX views, explicit INTER_AREA scale",
+              "size_wh": [
+                1024,
+                512
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.4140958786010742,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 3.5765700999763794,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_reconstruction_display.png",
+              "reference_sha256": "4d6e26fd94ce8fa2571547e614bd12480fe90bcd859efdf32e342fc1a77accdb",
+              "reconstruction_sha256": "8a15375861adc4c6c1eed590ad27caa6026f8dd50752bb57c17e0a37fafacda0"
+            },
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "grazing82",
+              "display_scale": "Whole matched 1024x512 from complete native [4096, 2048] GGX views, explicit INTER_AREA scale",
+              "size_wh": [
+                1024,
+                512
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.4162697196006775,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 4.111146399984136,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_reconstruction_display.png",
+              "reference_sha256": "8420a0bff19e36684c41e82d704892d73aa3e4f36bec89679d141cbcb281071f",
+              "reconstruction_sha256": "304ec11dacacf47437a6c3fd1f086eb8494d504dd8429418637cf4894d816218"
+            }
+          ],
+          "threshold": null,
+          "human_verdict_inferred": false
+        },
+        "legacy_diagnostics": {
+          "diagnostic_only": true,
+          "judge_run": false,
+          "supplementary_run": false,
+          "judge_passed_under_old_contract": null,
+          "judge_findings": [],
+          "supplementary_passed_under_old_contract": null,
+          "supplementary_findings": []
+        },
+        "engineering": {
+          "halo_reconstruction_consistency": "NOT_MEASURED",
+          "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+        },
+        "product_certification": "NOT_CERTIFIED"
+      },
+      "image_sha256": [
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_AB_display.png",
+          "sha256": "f0c812488e8fe221627233869724e7ef18f947c1ac50aa0434f57f19b010dc89"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_native_AB.png",
+          "sha256": "231c9bdce4013df9049cee8eae0103b84779f88314c3598719bd6fd2f11af19a"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_original_display.png",
+          "sha256": "8420a0bff19e36684c41e82d704892d73aa3e4f36bec89679d141cbcb281071f"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_original_native.png",
+          "sha256": "11d13a688dac80fabd96bbdb5c865ebb40fdb488fad8c838b725b4b4c9cc5732"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_reconstruction_display.png",
+          "sha256": "304ec11dacacf47437a6c3fd1f086eb8494d504dd8429418637cf4894d816218"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\grazing82_reconstruction_native.png",
+          "sha256": "b3bc481d2d8734ef88327b53b7028933c13f7451e8e947b6351e12d302122ec1"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_AB_display.png",
+          "sha256": "2518a16819ea2e1ea49207f1d4c0f88e35b28bc8e9e1daaa86673fb633497d7d"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_native_AB.png",
+          "sha256": "35e8f5be15317a3e7c33616bec04d4166ca46bb904872d732991762f6c2ad161"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_original_display.png",
+          "sha256": "4d6e26fd94ce8fa2571547e614bd12480fe90bcd859efdf32e342fc1a77accdb"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_original_native.png",
+          "sha256": "b5ecc7db27ddec21d9dbe09be2052dfccff39a3fb6e6d1df20559ab3c9e1249b"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_reconstruction_display.png",
+          "sha256": "8a15375861adc4c6c1eed590ad27caa6026f8dd50752bb57c17e0a37fafacda0"
+        },
+        {
+          "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_adaptive_atlas_20261228\\mat215\\ordinary_reconstruction_native.png",
+          "sha256": "212c13a4f6408299e3ffd65ba86836847aaea088a8dc713238a49806107add06"
+        }
+      ],
+      "decision": "Reject continuous whole-atlas triangular field in tested representation; source discontinuous packed physical domains invalidate free continuous interpolation. Same-reconstruction local equality is actual, not source-pixel rule. No further triangle count/threshold sweep."
+    }
+  },
+  "decision": "Two mechanisms honestly stopped due to actual complete rendered visible differences. Compound patch improves normal detail but periodic grid breaks author appearance; whole-atlas piecewise-affine optical field crosses unrelated UV parts, false highglights. New research must be meaningfully different, geometry-conditioned chart/anisotropic structure and other true directional mechanisms to be registered before experiments. No product acceptance. No frozen quality numeric veto."
+}

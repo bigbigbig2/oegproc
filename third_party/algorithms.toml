@@ -411,3 +411,35 @@ license = "SAM2 Apache-2.0, OpenCV Apache-2.0, SciPy/NumPy/python-zstandard BSD-
 differences = "Source medoids real nine canonical channels plus alpha, paid fields, shapes and seed; no original dense alpha or complete explicit instance list. One preregistered revision pays real author curve width/PBR and bounded orientation field. Native independent V1/V2 4K decode, local self-consistency, visible author instance/topology/reflectance differences; no Mip/product GPU certification."
 parity_test = "scripts/research/k2_coherent_instances/decode_region_witness.py"
 evidence = "artifacts/gate_reports/k2_coherent_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-RA-C3 original IPOL image quilting and paid native compound source atoms"
+family = "research-offline"
+paths = ["scripts/research/k2_compound_atlas/ipol_seam_adapter.c", "scripts/research/k2_compound_atlas/compound_codec.py", "scripts/research/k2_compound_atlas/score_compound.py"]
+entrypoint = "IPOL boundary_cut.c original minimum-error overlap cut; actual libjxl cjxl/djxl; OpenCV source descriptors; compound local unpack and composite"
+runtime = "Original IPOL C author code compiled MSVC, faithful seam reuse with bounded local pair ownership. Actual libjxl author binary 0.13.0 fixed settings; offline research only"
+priority = "P0"
+status = "pending"
+upstream = "https://www.ipol.im/pub/art/2017/171/"
+revision = "7de9dcf09719e0f5058a207254e7e7fddaf2d836b1c0e57acd48b4108393fe7d"
+upstream_files = "image_quilting_1.0.zip, boundary_cut.c, random_number.c, original error DP/backtrace; fixed MSVC VLA compatibility and deterministic seed adaptation, compiled DLL SHA bc04fa60afd6800ea46f3f693ee10fd8058c698c4cee0c4041695d79f19fef93; libjxl prior exact archived tool."
+license = "IPOL AGPL research isolation; libjxl BSD-3-Clause; no production integration or approval."
+differences = "Pay original native160x160 compound atoms and source grid IDs/rotation, share true overlap seam across 9+alpha, retain prior physical/stem fields. Fixed affordable dictionary causes visible periodic repetition and rectangle artifacts; local exact self-reconstruction witness; no product approval."
+parity_test = "scripts/research/k2_compound_atlas/compound_codec.py"
+evidence = "artifacts/gate_reports/k2_compound_atlas_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-RA-C4 author Delatin adaptive optical field with shared SciPy topology"
+family = "research-offline"
+paths = ["scripts/research/k2_adaptive_atlas/delatin_adapter.mjs", "scripts/research/k2_adaptive_atlas/adaptive_fields.py", "scripts/research/k2_adaptive_atlas/score_fields.py"]
+entrypoint = "Mapbox Delatin 0.2.0 original constructor/refine/getMaxError; SciPy spatial.Delaunay; OpenCV GaussianBlur; integer affine local reconstruction"
+runtime = "Unmodified original author Delatin native-source selection, actual shared explicit Delaunay triangle topology and per-page index. Independent CPU reference only"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/mapbox/delatin"
+revision = "9bb2f3455c0435bb66eafd9000a6f3161d8451a4"
+upstream_files = "index.js unchanged original 0.2.0, original native-field refine/max-error loop; SciPy 1.18.1 Qhull Delaunay and OpenCV GaussianBlur official API. Source author SHA in actual receipt."
+license = "Delatin ISC, SciPy BSD-3-Clause, OpenCV Apache-2.0, Zstandard BSD-3-Clause"
+differences = "Union actual original adaptive point selections across physically relevant source fields, explicit joint triangles and page lists truly charged, integer barycentric nine-channel source-free decoder. Two actual original atlas cases show severe false triangular specular structure. Stop mechanism."
+parity_test = "scripts/research/k2_adaptive_atlas/adaptive_fields.py"
+evidence = "artifacts/gate_reports/k2_adaptive_atlas_20261228/summary.json"

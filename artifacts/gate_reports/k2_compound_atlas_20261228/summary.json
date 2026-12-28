@@ -1,0 +1,748 @@
+{
+  "status": "ACTUAL_FULL_NINE_PLUS_ALPHA_COMPOUND_RESEARCH_NOT_PRODUCT",
+  "packet": {
+    "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_compound_atlas_20261228\\mat207_compound_c3.oegcompound",
+    "packet_bytes": 101883,
+    "bpp": 0.048581600189208984,
+    "sha256": "4c246bb5c64eaa409cf4b5ddb670cfdb80d6ea7a21212d62034d4435d80c9f99",
+    "sections_B": {
+      "density_V2": 21872,
+      "physical_V2": 22197,
+      "stem_paths_V2": 2794,
+      "jxl_compound_dictionary": 54466,
+      "explicit_source_ids_qrot": 530
+    },
+    "header_crc_B": 24,
+    "v2_same_fields_and_stem": true,
+    "v2_source_packet_sha256": "094773949f863dfe529be7af6fdaf6a9a8c1198f651524c15a670245b647a367",
+    "dictionary_actual_B": 54462,
+    "dictionary_budget_B": 55000,
+    "high_resolution_candidate_fees": [
+      {
+        "source_res": 160,
+        "encoded_bytes": 6958,
+        "color_B": 3253,
+        "alpha_B": 349,
+        "normal_rough_B": 3084,
+        "extra_B": 253,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.7171333649738965,
+          1.2662553393450404,
+          3.0237304224015187,
+          10.579971523493118,
+          5.714285714285714,
+          8.951589938300902,
+          0.06786900806834362,
+          0.6108210726150926,
+          0.132890365448505
+        ],
+        "source_grid": [
+          5,
+          17
+        ],
+        "source_density": 0.0823046875,
+        "density_class": "sparse",
+        "cluster_members": 116
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 4170,
+        "color_B": 1768,
+        "alpha_B": 211,
+        "normal_rough_B": 2169,
+        "extra_B": 3,
+        "header_B": 19,
+        "extra_constant": true,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.8519398258115598,
+          1.2066508313539193,
+          2.5961995249406176,
+          4.612034837688045,
+          4.770387965162312,
+          4.806017418844022,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_grid": [
+          6,
+          21
+        ],
+        "source_density": 0.0493359375,
+        "density_class": "sparse",
+        "cluster_members": 156
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 16132,
+        "color_B": 6870,
+        "alpha_B": 1059,
+        "normal_rough_B": 7439,
+        "extra_B": 745,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.7852539802880971,
+          1.2421026029820572,
+          2.4031463229719483,
+          11.082512004043467,
+          5.473780641900429,
+          9.443328278999243,
+          0.09615870609047258,
+          0.6610437199898913,
+          0.24639878695981804
+        ],
+        "source_grid": [
+          3,
+          11
+        ],
+        "source_density": 0.61828125,
+        "density_class": "medium",
+        "cluster_members": 156
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 9978,
+        "color_B": 4551,
+        "alpha_B": 322,
+        "normal_rough_B": 4525,
+        "extra_B": 561,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.9500447481897323,
+          1.209096086567407,
+          2.588398014807583,
+          7.440078105931169,
+          4.502400130176552,
+          7.661866406313563,
+          0.1063379708729965,
+          0.722154421934749,
+          0.25237979009031
+        ],
+        "source_grid": [
+          2,
+          31
+        ],
+        "source_density": 0.4801171875,
+        "density_class": "medium",
+        "cluster_members": 51
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 18876,
+        "color_B": 6966,
+        "alpha_B": 352,
+        "normal_rough_B": 7678,
+        "extra_B": 3861,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.90084962803366,
+          1.3708687345014026,
+          2.340989471116712,
+          9.915565673401359,
+          5.45587218992642,
+          9.954713606244157,
+          1.360299199154437,
+          2.852189113378593,
+          2.6863693646083173
+        ],
+        "source_grid": [
+          18,
+          11
+        ],
+        "source_density": 0.9608984375,
+        "density_class": "dense",
+        "cluster_members": 329
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 18632,
+        "color_B": 7502,
+        "alpha_B": 758,
+        "normal_rough_B": 8720,
+        "extra_B": 1633,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.866400660429279,
+          1.2637589433131535,
+          2.530820033021464,
+          12.217528893780958,
+          6.275820950284351,
+          10.596679508347092,
+          0.3078334250596221,
+          1.3950651256650155,
+          0.6348835076132819
+        ],
+        "source_grid": [
+          8,
+          3
+        ],
+        "source_density": 0.85171875,
+        "density_class": "dense",
+        "cluster_members": 122
+      }
+    ],
+    "used_reduced_resolution_fallback": false,
+    "selected_complete_atom_ids": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "selected_atoms": [
+      {
+        "source_res": 160,
+        "encoded_bytes": 6958,
+        "color_B": 3253,
+        "alpha_B": 349,
+        "normal_rough_B": 3084,
+        "extra_B": 253,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.7171333649738965,
+          1.2662553393450404,
+          3.0237304224015187,
+          10.579971523493118,
+          5.714285714285714,
+          8.951589938300902,
+          0.06786900806834362,
+          0.6108210726150926,
+          0.132890365448505
+        ],
+        "source_grid": [
+          5,
+          17
+        ],
+        "source_density": 0.0823046875,
+        "density_class": "sparse",
+        "cluster_members": 116
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 9978,
+        "color_B": 4551,
+        "alpha_B": 322,
+        "normal_rough_B": 4525,
+        "extra_B": 561,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.9500447481897323,
+          1.209096086567407,
+          2.588398014807583,
+          7.440078105931169,
+          4.502400130176552,
+          7.661866406313563,
+          0.1063379708729965,
+          0.722154421934749,
+          0.25237979009031
+        ],
+        "source_grid": [
+          2,
+          31
+        ],
+        "source_density": 0.4801171875,
+        "density_class": "medium",
+        "cluster_members": 51
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 18876,
+        "color_B": 6966,
+        "alpha_B": 352,
+        "normal_rough_B": 7678,
+        "extra_B": 3861,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.90084962803366,
+          1.3708687345014026,
+          2.340989471116712,
+          9.915565673401359,
+          5.45587218992642,
+          9.954713606244157,
+          1.360299199154437,
+          2.852189113378593,
+          2.6863693646083173
+        ],
+        "source_grid": [
+          18,
+          11
+        ],
+        "source_density": 0.9608984375,
+        "density_class": "dense",
+        "cluster_members": 329
+      },
+      {
+        "source_res": 160,
+        "encoded_bytes": 18632,
+        "color_B": 7502,
+        "alpha_B": 758,
+        "normal_rough_B": 8720,
+        "extra_B": 1633,
+        "header_B": 19,
+        "extra_constant": false,
+        "alpha_exact": true,
+        "visible_channel_MAE": [
+          1.866400660429279,
+          1.2637589433131535,
+          2.530820033021464,
+          12.217528893780958,
+          6.275820950284351,
+          10.596679508347092,
+          0.3078334250596221,
+          1.3950651256650155,
+          0.6348835076132819
+        ],
+        "source_grid": [
+          8,
+          3
+        ],
+        "source_density": 0.85171875,
+        "density_class": "dense",
+        "cluster_members": 122
+      }
+    ],
+    "actual_ids_count": 930,
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_symbols": {
+      "0": 94,
+      "1": 63,
+      "2": 74,
+      "3": 73,
+      "4": 56,
+      "5": 44,
+      "6": 23,
+      "7": 32,
+      "8": 32,
+      "9": 65,
+      "10": 60,
+      "11": 51,
+      "12": 62,
+      "13": 62,
+      "14": 66,
+      "15": 87,
+      "16": 80
+    },
+    "source_assignment_error_mean": 25.865906146414442,
+    "source_match_scope": "Actual PBR/coverage low-dimensional patch descriptors, paid 1-byte code per macro core selects exact reconstructed whole compound plus quarter rotation. No random micro-leaf placement.",
+    "jxl_sha256": "20b49ec4a017e0ad02f44606aed488dc5f98a996ff3cbbd23ab8032fae748d97",
+    "djxl_sha256": "81795e834bad0c17db5d707fde1f72520834b36788ea46b54269f3469bc85a5c"
+  },
+  "decode": {
+    "core_tiles": 1024,
+    "author_seam_calls": 353,
+    "seam_cache_B": 9036800,
+    "paid_read_B": 101883,
+    "decoded_rotated_prototypes_B": 4352000,
+    "seam_features_B": 5222400,
+    "actual_cold_jxl_s": 0.7462751000130083,
+    "detail_region_CPU_s": 2.6205943999812007,
+    "stem_paths": 49,
+    "max_stem_raster_B": 287741,
+    "output_B": 167772160,
+    "local_coarse_density_B": 16777216,
+    "local_physical_B": 150994944,
+    "scope": "Full native independent decode explicitly allocated whole output and upsampled coarse density/physical fields; full-frame reference only, not transient/runtime proof. Independent local decodes below use finite neighboring cores and local fields only; all actual compressed packet read and finite prototypes decoded."
+  },
+  "local": [
+    {
+      "core_tiles": 16,
+      "author_seam_calls": 38,
+      "seam_cache_B": 972800,
+      "paid_read_B": 101883,
+      "decoded_rotated_prototypes_B": 4352000,
+      "seam_features_B": 5222400,
+      "actual_cold_jxl_s": 0.6804487000044901,
+      "detail_region_CPU_s": 0.02674730002763681,
+      "stem_paths": 0,
+      "max_stem_raster_B": 0,
+      "output_B": 829440,
+      "local_coarse_density_B": 82944,
+      "local_physical_B": 746496,
+      "scope": "Whole actual packet cold read, all finite codebook atoms decoded and four-way rotations; local 128 stride neighbors only. Source-independent, no full native field or source read. CPU proof not production runtime/Mip/BC certificate.",
+      "name": "foliage",
+      "rect": [
+        2544,
+        1264,
+        2832,
+        1552
+      ],
+      "exact": true,
+      "max_code_delta": 0,
+      "alpha_mismatch_pixels": 0,
+      "local_SHA256": "55ce36b0b35a6648ff12ea8ffa397379b7e5353897ad7f4c65608b65695e9015",
+      "full_crop_SHA256": "55ce36b0b35a6648ff12ea8ffa397379b7e5353897ad7f4c65608b65695e9015"
+    },
+    {
+      "core_tiles": 9,
+      "author_seam_calls": 9,
+      "seam_cache_B": 230400,
+      "paid_read_B": 101883,
+      "decoded_rotated_prototypes_B": 4352000,
+      "seam_features_B": 5222400,
+      "actual_cold_jxl_s": 0.6677563000121154,
+      "detail_region_CPU_s": 0.032289199996739626,
+      "stem_paths": 5,
+      "max_stem_raster_B": 287741,
+      "output_B": 829440,
+      "local_coarse_density_B": 82944,
+      "local_physical_B": 746496,
+      "scope": "Whole actual packet cold read, all finite codebook atoms decoded and four-way rotations; local 128 stride neighbors only. Source-independent, no full native field or source read. CPU proof not production runtime/Mip/BC certificate.",
+      "name": "stem",
+      "rect": [
+        1744,
+        960,
+        2032,
+        1248
+      ],
+      "exact": true,
+      "max_code_delta": 0,
+      "alpha_mismatch_pixels": 0,
+      "local_SHA256": "10a35659235e8d6fd6320b211a39a81f6b7bffd366b74c71a11dcbb6788d3178",
+      "full_crop_SHA256": "10a35659235e8d6fd6320b211a39a81f6b7bffd366b74c71a11dcbb6788d3178"
+    }
+  ],
+  "coverage": {
+    "c3": {
+      "source": 9015266,
+      "reconstructed": 9269391,
+      "relative": 1.0281882974944943,
+      "iou_diagnostic": 0.7096915475322334
+    },
+    "v2": {
+      "source": 9015266,
+      "reconstructed": 9930625,
+      "relative": 1.1015343307673895,
+      "iou_diagnostic": 0.7873600108679963
+    },
+    "per_quadrant_c3": [
+      {
+        "source": 1408187,
+        "reconstructed": 1433219,
+        "relative": 1.0177760482095062,
+        "iou_diagnostic": 0.5495791756718655
+      },
+      {
+        "source": 3729698,
+        "reconstructed": 3816549,
+        "relative": 1.0232863357837552,
+        "iou_diagnostic": 0.8418418303588863
+      },
+      {
+        "source": 1883107,
+        "reconstructed": 1965547,
+        "relative": 1.0437787125213809,
+        "iou_diagnostic": 0.6374923734243729
+      },
+      {
+        "source": 1994274,
+        "reconstructed": 2054076,
+        "relative": 1.0299868523583018,
+        "iou_diagnostic": 0.6773119257008428
+      }
+    ],
+    "visible_normal_source_std": [
+      0.5108019113540649,
+      0.4891231656074524
+    ],
+    "visible_normal_reconstruction_std": [
+      0.5203924775123596,
+      0.5172110795974731
+    ]
+  },
+  "visuals": {
+    "albedo": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_AB_display.png",
+    "ordinary": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_AB_display.png",
+    "grazing82": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_AB_display.png"
+  },
+  "source": {
+    "name": "LMBR_000017b_leaf",
+    "slots": {
+      "bc": 581,
+      "nm": 579
+    },
+    "alpha_cutoff": 0.5
+  },
+  "author_ipol_dll_sha256": "bc04fa60afd6800ea46f3f693ee10fd8058c698c4cee0c4041695d79f19fef93",
+  "ipol_port": "Original DP and path backtracking called directly. Only fixed VLA bound and both author tie RNG seeds reset, mechanical compile shim; paired vertical then horizontal ownership for local, not full sequential quilting; alpha/all PBR copied together.",
+  "product_certified": false,
+  "dists_quality": {
+    "policy": "rendered_visual_equivalence_v1",
+    "visual": {
+      "verdict": "VISIBLE_DEGRADATION",
+      "scope": "C3 native-resolution real compound atoms preserve sharper individual leaf facets and some local overlapping leaf groups, and gross total MASK coverage improves. However the fixed grid and only 4 affordable original compounds create conspicuous repeated foliage motifs, rectangular clipped/square canopy margins and repeated regular rows. Original irregular attached branch arrangements and multiscale canopy remain visibly different; dense overhead texture exhibits obvious repeated patches even though the genuine author overlap seam is used. V2 stochastic appearance was less block-repetitive, while the isolated bare stem is retained. This is a scoped matched-view visual observation, not a pixel gate or human certification.",
+      "evidence": [
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_AB_display.png",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_AB_display.png",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_AB_display.png"
+      ]
+    },
+    "primary_perceptual_metric": {
+      "name": "DISTS",
+      "status": "MEASURED",
+      "measurements": [
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Matched 1024x1024 whole native 4096x4096 render, actual alphaCutoff .5, same gray background, Lanczos display upscale/reduction",
+          "size_wh": [
+            1024,
+            1024
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.20160186290740967,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 6.57907300000079,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_display.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_display.png",
+          "reference_sha256": "05b9c6cb7392da9ade93688a72e25d468fce78bcc74568074ec71816316ae468",
+          "reconstruction_sha256": "640650b050941f1d5edd7f5e2b0468379560f68683f122eac2c279af0fd1884d"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "grazing82",
+          "display_scale": "Matched 1024x1024 whole native 4096x4096 render, actual alphaCutoff .5, same gray background, Lanczos display upscale/reduction",
+          "size_wh": [
+            1024,
+            1024
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.20254260301589966,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 6.7637266000092495,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_display.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_display.png",
+          "reference_sha256": "e1bd684d3bcae3da9a415d074e05133b1d7bd7185d1a2e5fb2dac3d1c78fffe4",
+          "reconstruction_sha256": "e0f4feebd3a3a40d62d98fbe3e67d30cff7cfe15a31301964e3122fcbf1a0973"
+        }
+      ],
+      "threshold": null,
+      "human_verdict_inferred": false
+    },
+    "legacy_diagnostics": {
+      "diagnostic_only": true,
+      "judge_run": false,
+      "supplementary_run": false,
+      "judge_passed_under_old_contract": null,
+      "judge_findings": [],
+      "supplementary_passed_under_old_contract": null,
+      "supplementary_findings": []
+    },
+    "engineering": {
+      "halo_reconstruction_consistency": "NOT_MEASURED",
+      "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+    },
+    "product_certification": "NOT_CERTIFIED"
+  },
+  "v2_compared_DISTS": {
+    "ordinary": {
+      "v2": 0.18576282262802124,
+      "c3": 0.20160186290740967,
+      "delta": 0.015839040279388428
+    },
+    "grazing82": {
+      "v2": 0.22414684295654297,
+      "c3": 0.20254260301589966,
+      "delta": -0.02160423994064331
+    }
+  },
+  "source_provenance": {
+    "prereg_commit": "83b945d",
+    "prereg_sha256": "b1d08e3632892359de818db4eee62091f564f4d670a33483e9c289c0b9b09333",
+    "ipol_original_author_url": "https://www.ipol.im/pub/art/2017/171/",
+    "ipol_source_url": "https://www.ipol.im/pub/art/2017/171/image_quilting_1.0.zip",
+    "ipol_archive_SHA256": "7de9dcf09719e0f5058a207254e7e7fddaf2d836b1c0e57acd48b4108393fe7d",
+    "original_license": "AGPL-3.0-or-later",
+    "original_source": {
+      "boundary_cut.c": "5e712d825907af72930bbf923e1cf03ead7fdd1b26540183b95ec2abf3b27d66",
+      "boundary_cut.h": "6ad69b442c14c2045e35abf3b37f177a0dadea2012c143582314d666e593b45e",
+      "common.h": "286cb755c5b520043b5bc3643e8c72090758204540b6a3d8919156a4e48d573e",
+      "random_number.c": "1aa6f575298778bd190a2d051267abea9fdfd12ee4c0ddeace5de20042832139",
+      "random_number.h": "a7a5ec355dcc876c51e37e09d3fe61989d59b1a92a7740645ece649a071f2ecd",
+      "COPYING": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    },
+    "port_source": {
+      "boundary_cut.c": "c8307d23c211b27416ac35a4fea0e96360413f6f82b7dbff20f862dfe441e773",
+      "random_number.c": "bf700c4b1ebea773d64ae6d03f94aac6f8c8a7094835874060a207b0df5a353c",
+      "fftw3.h": "b115a7b1c9c4e793381160f7fb3b29bb7425082772c6b558a9a1189a37642df7"
+    },
+    "actual_dll_sha256": "bc04fa60afd6800ea46f3f693ee10fd8058c698c4cee0c4041695d79f19fef93",
+    "cjxl_version": "0.13.0 5a7da83",
+    "cjxl_sha256": "20b49ec4a017e0ad02f44606aed488dc5f98a996ff3cbbd23ab8032fae748d97",
+    "djxl_sha256": "81795e834bad0c17db5d707fde1f72520834b36788ea46b54269f3469bc85a5c",
+    "source_DDS": {
+      "buxus_diff.dds": "bd330fc47217683225d721da675d58e867e11f47b4f8982bdda419df14077311",
+      "buxus_ddna.dds": "4a386eae1c73b06bdc8d407af84fd6466dc2a738e28aa6d6eb6f72d92ec0db57"
+    },
+    "wrapper_code": {
+      "D:\\oegproc\\scripts\\research\\k2_compound_atlas\\compound_codec.py": "d0772e8d1c325b8dc88eb1b7986fe2775c3390a64abb2448b484a52e8fe0dc2f",
+      "D:\\oegproc\\scripts\\research\\k2_compound_atlas\\ipol_seam_adapter.c": "c634fe89635ba06db86f5fc593dd6c635270b0e3bd4363e9854dfcf5143d2844",
+      "D:\\oegproc\\scripts\\research\\k2_compound_atlas\\score_compound.py": "9b2e3be662e7194cd615f59df3e4e3e78dba56ed38ef49721c55e26a44b8a89f"
+    }
+  },
+  "image_sha256": [
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_AB_display.png",
+      "sha256": "537bb4fa5a806bafaa252b9bb3dc823daece9a9fd39e4c9f49bd79d5116d6813",
+      "bytes": 2769181
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_original_display.png",
+      "sha256": "7fdd10f7ec277b528a7e79d2d168c56ebb6ec6d7ead3889f893f95beedb6877a",
+      "bytes": 1406994
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_original_native.png",
+      "sha256": "72b7e3b40deded61ed932be8f6688c062453fc5719a3ec4a5e1f62ed7f348d14",
+      "bytes": 22903447
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_reconstruction_display.png",
+      "sha256": "675cdff839be86de8a475fff7d29ba591a000e8789b593e7959648c36b5686e6",
+      "bytes": 1357244
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_reconstruction_native.png",
+      "sha256": "44458485b319e1ad5120ac3ced60bac5d437a3cf42d09464d4f0164854c169d2",
+      "bytes": 19041159
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_AB_display.png",
+      "sha256": "96e0394a231744d4ed771af636546114344a1ae0b7279dc0d73a5b60d1e2ac0e",
+      "bytes": 546930
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_original_display.png",
+      "sha256": "d46e328c913de29a86e34a975b46ae53525ddf7a8b1a6ff3ea1de80f2c521f7f",
+      "bytes": 335475
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_original_native.png",
+      "sha256": "cc025b166d4256265810529859f704f042c4e416cea331c8765355ad9352cb48",
+      "bytes": 851312
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_reconstruction_display.png",
+      "sha256": "9a70e48868615e1dd69d26d65664d4b8caef308dbe4425d0bdaca9554d4f2517",
+      "bytes": 181374
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_reconstruction_native.png",
+      "sha256": "c98d89d4ccfe2a9e0ea7e84fc5b55bec834899385e7e4c53ac331cc11e2fe95a",
+      "bytes": 753526
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_AB_display.png",
+      "sha256": "c825d96903036a744e993428c8fadaee3280e66008b21547ca234d9adf3d6025",
+      "bytes": 2887619
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_display.png",
+      "sha256": "e1bd684d3bcae3da9a415d074e05133b1d7bd7185d1a2e5fb2dac3d1c78fffe4",
+      "bytes": 1548301
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_native.png",
+      "sha256": "22dc78b4427d4170f04c76846d5062e82c89b5c8b810ec6eabcd151854946556",
+      "bytes": 13956223
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_display.png",
+      "sha256": "e0f4feebd3a3a40d62d98fbe3e67d30cff7cfe15a31301964e3122fcbf1a0973",
+      "bytes": 1332248
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_native.png",
+      "sha256": "c3860bdf065e2a810b6da053a8390987a72b473300155c9959de3f7ab5351c44",
+      "bytes": 13656858
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_AB_display.png",
+      "sha256": "0480310aa0c4785f3e12f37579b8fe235faa0a714c0817bef0d6b48ad3144805",
+      "bytes": 2825200
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_display.png",
+      "sha256": "05b9c6cb7392da9ade93688a72e25d468fce78bcc74568074ec71816316ae468",
+      "bytes": 1452581
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_native.png",
+      "sha256": "52e51285aebd4e0a89d016fd046ec55777ab9251c0acfa8abf4d98a8a0acfa0a",
+      "bytes": 19042278
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_display.png",
+      "sha256": "640650b050941f1d5edd7f5e2b0468379560f68683f122eac2c279af0fd1884d",
+      "bytes": 1366850
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_native.png",
+      "sha256": "912f5a1b76c26375ab1a877f1ae8de6b3ae95b3553878dca3cf0d3bdfdbeee2d",
+      "bytes": 18836844
+    }
+  ],
+  "actual_native_image_paths": [
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_original_native.png",
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\albedo_reconstruction_native.png",
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_original_native.png",
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_reconstruction_native.png",
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_original_native.png",
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\grazing82_reconstruction_native.png",
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_original_native.png",
+    "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\ordinary_reconstruction_native.png"
+  ],
+  "alpha_AB_path": "D:\\oegproc\\artifacts\\gate_reports\\k2_compound_atlas_20261228\\alpha_AB_display.png",
+  "decision": "Stop fixed low-cardinality compound codebook mechanism. Achieved actual high-resolution JXL qualification and complete under-budget source-free material with exact local self-consistency, but obvious repetitive grid and lost branch topology do not improve visual objective. No further C3 scan. Do not generalize as impossibility of all semantic hierarchical representations."
+}
