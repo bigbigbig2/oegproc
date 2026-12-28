@@ -21,3 +21,19 @@
 - 当前 RTX5060 可能有 FunSim 使用；优先 CPU（限制线程/并行编译），CUDA/WebGPU 只在确认空闲且必要时持有既有 gpu_lock，禁止抢占或停外部程序。
 - 只做每机制固定、必要的真实执行。无完整视觉优势或在最终预算下没有真实净收益的，记录反证后转向独立机制，不改门槛、不重复历史试验；新主路线的成立仍需多类覆盖及真实完整场景。
 - 输出 `artifacts/gate_reports/k2_upv_20261228/` 和 `artifacts/tmp_probes/k2_upv_20261228/`；只登记实际测量和证据。实验结果不预设，不改变生产合同、全局静态包限制和零逐材质神经权重。
+
+## 执行结果与停止裁决（实际研究证据）
+
+- **A0：已完成真实原版实验。** 原作者 MapSynth 在固定新树皮资产上自动拟合全部 bark 模板与默认三轮，不是自写简化器；本地实际原版构建、独立 source-free 2K 九通道解码、普通及 82° 掠射完整原生渲染已完成。原 preset 1,521 B，AO/Metal/Aux 共 5,500 B（Metal 真实变化必须付费），头部/CRC 34 B，总 **7,055 B / 0.013456 bpp**；原作者 fit 92.14 s。整幅 1024 同尺度 DISTS 0.281892 / 0.295181，无硬阈。实际观察原作者树皮短片层、窄裂纹变成长粗沟与更平滑纹理，视觉并不等效；停止本 witness 的有限 bark 模板拟合。其全图生成亦未证明有界实时解码/Mip；不能将低字节误称产品突破。
+- **A1：实际源码和环境资格完成，算法实验证据未完成。** 已克隆 MIT VLMaterial `5193dadfdd3d2e9e08f8ad8d970bc7538b2ee3f0` 与 DiffMat `22f7976ce698cb3db2337f84fad7a37bdb9f1ef3`。前者原作者真实 `llava_hf/model.py` / `inference.py` 加载 LLaVA-NeXT 8B、原图生成权重、Flash Attention、Linux Infinigen Blender/X11；本机缺权重与作者运行环境，原始 16-bit 8B 仅权重约 16 GB，超过本机 8 GB。不将 48 GB 微调建议误认为推理硬门；量化/卸载在独立忠实移植后有可能。DiffMat 实际 `test/test_optimizer.py` 要求既有 SBS 图并只优化连续参数，外部节点走 Adobe SAT，不等于自动拓扑搜索。DiffPPTBF 固定 `5a9911bf95a1ef6df57dc917fe57de94dc856698` 使用 TensorFlow H5 与旧 JAX/OpenCL，当前权重/依赖不完备，亦为细胞随机结构非通用程序。没有 A1 私有码流，不宣称成功或机制证伪。详细依赖和源码 SHA 见 `a1_qualification.json`。
+- **B1：实际付费结构替换无净收益。** 使用原始 GDAL 对已存在 4K 门窗图集的 2048² 分类布局图矢量化，256 个 128² 域独立精确解码。旧包 101,574 B，旧布局 81,357 B；全矢量包 213,622 B，新布局 193,405 B；计入模式/索引的按域择小包 **101,708 B / 0.048498 bpp**（私有不含 5,432 B prior），反而多 134 B，仅 13/256 域选矢量（含常量）。5,484 polygon、97,890 vertices。完整四千像素边长九通道独立 CPU 解码 9.31 s、256 macroblocks，实际冷读 P50 23,564.5 B / max 36,096 B；对照旧相同布局/评估器数值一致（记录抽查）。DISTS 0.219098 / 0.168055，整图观察旧图集门框斜面、五金、格栅高光差异仍明显。这是旧表示原有误差，不归咎新无损布局。停止精确分类图多边形存储；不否定视觉等效的实例/语义形状共享。
+- **B2：真实4K叶片轮廓结构容量控制。** 原 `buxus_diff.dds` alphaCutoff 0.5，原生 4K 二值覆盖轮廓，GDAL 1,955 polygon / 374,256 vertices，完整实际包 **709,916 B / 0.338514 bpp**，独立精确回读；仅 mask 已超过 4K 单材质 0.050 bpp 全信息额度 6.77 倍和三研究资产组总额度 3.01 倍。25 连通域，前五域占前景面积 80.73%，是粘连大簇而非独立叶片，不能冒充重复真实叶片原型。停止精确多边形编码，不浪费时间反复扫形状参数。此为结构-only 容量控制，不是九通道压缩候选；主产品容许视觉等效的有损轮廓/可见覆盖，精确位图不是验收标准，也不是理论码率下界。
+
+两件实际基础 PBR 研究包 A0+B1 与一个单次计费旧 prior 合计 114,195 B / 20,971,520 texels = **0.043562 bpp**；这仅为基础研究包账本，因显示明显降质、B1 无净收益、缺生产 Mip/正确性/场景级实包与 GPU 认证，不是成功证据。B2 不混入该九通道组。未改产品 Judge/BC/ABI，未训练新网络；后续不围绕已停止的有限模板/密集精确分类图继续调参。真正开放的自动图生成资格还待原版权重和可运行环境，优先在匹配的 Linux/足量推理内存条件下尝试原作者真实图生成或可信移植；真实语义实例/形状复用只有在能自动区分独立对象、全量计费且不破坏视觉/覆盖时才有资格作为新机制研究。不得将全图高容量源条件作为压缩成果。
+
+## 复现及证据
+
+- `scripts/research/k2_upv/setup_mapsynth.py`：从已克隆的固定 MapSynth revision 用 `git archive` 提取原源，添加独立 I/O wrapper，`cargo build --release --locked -j 2 --bin mapsynth --bin upv_adapter`，Rust 原程序不改。已有隔离 build/fit 默认不覆盖。Rasterio 1.4.4 原官方 Windows wheel SHA256 `9513f4c7a6d93b45098f8dff2421fa9516604e3bfbf35aa144484a88d36a321f`，GDAL 3.10.3。
+- 使用 `.venv\Scripts\python.exe scripts\research\k2_upv\run_a0.py`（已有包可 `--decode-only`）、`run_b1.py --render --device cpu`（已有包可 `--render-only`）、`run_b2_mask.py`、`qualify_a1.py`、`score_existing.py --device cpu` 或 GPU 空闲时 `--device cuda`。输入为实际 Bistro 原始及已有 R2 档案/先验，不代造缺失输入。
+- 实验明细、带 SHA 的实际包、测量、观察证据和未验收项目见 `artifacts/gate_reports/k2_upv_20261228/summary.json`；完整原生 A/B 在 `a0_visual/`、`b1_visual/`，明确左原右重建；`b2_mask/` 仅 mask。所有包原件在 `artifacts/tmp_probes/k2_upv_20261228/`，本地保留，summary 记录各路径/真实大小/SHA，忽略的大文件不强行纳入 Git。
+- DISTS 采用已登记原作者权重与仓库 GPU 锁；用户确认 GPU 空闲可使用后执行 4 对完整 1024 图并退出，之前编译、编码和解码均为限线程 CPU。真实原生图没有缩成 256 代替，1024 为显式观察尺度，范围仅平面普通及掠射渲染。人眼近乎无损必须结合观察，分数无自动阈；动态 3D、Mip、Halo、硬件 BC、生产随机访问、GTX1650Ti 尚未认证。

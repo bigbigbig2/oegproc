@@ -1,0 +1,578 @@
+{
+  "protocol": "K2-UPV",
+  "prereg_commit": "e1ab362",
+  "original_prereg_sha256": "b567d15b80951e379a19da4c498808959086e072779ae0f615d6c2abc22735c4",
+  "target_scene_avg_bpp": [
+    0.025,
+    0.05
+  ],
+  "source_pins": {
+    "MapSynth_commit": "f214b8ba8571c7a2834779e0368d5d0a961302d5",
+    "MapSynth_archive_sha256": "a4c945ca8ca21cd0830a3a21a66902e2d280e6aa3102a5d0967906dbcbe1b800",
+    "rasterio_wheel": "rasterio-1.4.4-cp312-cp312-win_amd64.whl",
+    "rasterio_sha256": "9513f4c7a6d93b45098f8dff2421fa9516604e3bfbf35aa144484a88d36a321f"
+  },
+  "actual_streams": [
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_20261228\\mat105_bark\\mat105.oegupva",
+      "bytes": 7055,
+      "sha256": "b70166620af32b189b7706c353d8f708818ddb74257889a71eaaad7572350a61"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_20261228\\mat019_b1\\vector.oegupvb",
+      "bytes": 213622,
+      "sha256": "8dda08a0e133af54f2d47f0b98c1e82bf130c3137e66f67f29ee572406e213d6"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_20261228\\mat019_b1\\selected.oegupvb",
+      "bytes": 101708,
+      "sha256": "a685b5402d7736906e1d9c4941015aeba74fb1bc38ac2822784839b7e41efc96"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_20261228\\mat207_mask_structure_only.oegupvm",
+      "bytes": 709916,
+      "sha256": "ac6a19a8162d34e9aea7559b1b76c5b2dc204f8a0a30ddbb0659bf09855fb6d9"
+    }
+  ],
+  "A0": {
+    "ledger": {
+      "material": "LMBR_00000ad_Trunk",
+      "native_size": [
+        2048,
+        2048
+      ],
+      "source": [
+        "D:\\oegproc\\datasets\\bistro\\objects\\props\\natural\\linden\\linden_bark_a_ddna.dds bb94acd95653a65f430bb27642f215e963c131a47d9cc5ef3067952f4a1429fe",
+        "D:\\oegproc\\datasets\\bistro\\objects\\props\\natural\\linden\\linden_bark_a_diff.dds ed97e305566be9e2cd98d2f80817b8d258a69e153a31df8d3713d567bdc9626c"
+      ],
+      "measured_scale": {
+        "triangles": 4793,
+        "q05_m": 0.02349445332610555,
+        "median_m": 0.6128002532870988,
+        "q95_m": 1.7469744290247642
+      },
+      "author_grain_angle_rad": -0.053067837,
+      "author_grain_coherence": 0.325878292,
+      "extra_channel_bytes": {
+        "ao": 5,
+        "metal": 5490,
+        "aux": 5
+      },
+      "preset_bytes": 1521,
+      "packet_bytes": 7055,
+      "bpp": 0.013456344604492188,
+      "seconds": 92.1423198999837,
+      "packet_sha256": "b70166620af32b189b7706c353d8f708818ddb74257889a71eaaad7572350a61",
+      "runtime_original_bin_bytes": 2124288,
+      "scope": "A0 source-free author whole bake, full native; product bounded access/Mip NOT VERIFIED"
+    },
+    "native_ab": [
+      {
+        "view": "ordinary",
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "display_wh": [
+          1024,
+          1024
+        ],
+        "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\ordinary_original_native.png",
+        "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\ordinary_reconstruction_native.png",
+        "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\ordinary_native_AB.png",
+        "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\ordinary_original_display.png",
+        "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\ordinary_reconstruction_display.png"
+      },
+      {
+        "view": "grazing82",
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "display_wh": [
+          1024,
+          1024
+        ],
+        "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\grazing82_original_native.png",
+        "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\grazing82_reconstruction_native.png",
+        "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\grazing82_native_AB.png",
+        "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\grazing82_original_display.png",
+        "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\grazing82_reconstruction_display.png"
+      }
+    ],
+    "decision": "STOP_FIXED_BARK_TEMPLATES_ON_THIS_WITNESS; not a rejection of genuinely open graph inference"
+  },
+  "A1": {
+    "python": "3.12.13 (main, Aug  7 2026, 02:26:41) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "local_modules": {
+      "transformers": false,
+      "flash_attn": false,
+      "peft": false,
+      "accelerate": false,
+      "taichi": false,
+      "bpy": false,
+      "jax": false,
+      "tensorflow": false,
+      "pyopencl": false
+    },
+    "local_tools": {
+      "blender": null,
+      "matlab": null,
+      "sbsrender": null,
+      "sbscooker": null
+    },
+    "gpu_observed": "RTX 5060 Windows driver 8151 MiB total; later explicitly allowed by user when idle; no GPU memory claim from an A1 inference run.",
+    "vlmaterial": {
+      "repo": "D:\\oegproc\\open_source_refs\\VLMaterial",
+      "origin": "https://github.com/mit-gfx/VLMaterial.git",
+      "commit": "5193dadfdd3d2e9e08f8ad8d970bc7538b2ee3f0",
+      "source_hashes": {
+        "LICENSE": "cb1ac38453d4141631670ccd70ab7308590fca54c6baaae22549d3e8e99e2d00",
+        "environment.yml": "831a87407580cefea3f5ef7a94d8958ea05a25fc48f03c2d5393c5368482bf2c",
+        "llava_hf/inference.py": "5b91a01172bb77735d3f3e463135b089aaaac146c192b8ca749803a21c1fbba6",
+        "llava_hf/model.py": "9341841a1ffcd9ceeb5969df400db08648d6cb816b41fe847e51965032f2c554",
+        "llava_hf/scripts/eval_sllm_p10.sh": "60572cf8f0b36a774bd5e418451f427074a26294fdf6f00dc97b43c50f5e1540"
+      },
+      "license": "MIT",
+      "actual_model": "LLaVA-NeXT Llama3 8B; from_pretrained(attn_implementation=flash_attention_2, torch_dtype=auto, device_map=device) and local LoRA checkpoint; native author inference calls Linux Infinigen Blender through subprocess and EEVEE display",
+      "author_dependency_source": "environment.yml pins Linux Python3.10 Torch2.4.1 CUDA11.8; eval_sllm_p10.sh 8 CUDA workers; README links pretrained checkpoint to Google Drive, 48GB VRAM recommendation is for fine tuning, not inference",
+      "local_checkpoints": false,
+      "local_infinigen_blender": false,
+      "qualification": "BLOCKED_ORIGINAL_RUNTIME: no checkpoint, no author Blender/Linux runtime; original 8B full 16-bit weights alone approximately 16GB before inference overhead, above local RTX5060 8151MiB. Quantized/offload or Linux build requires separate faithful port and validation; not claimed as impossible."
+    },
+    "diffmat": {
+      "repo": "D:\\oegproc\\open_source_refs\\diffmat",
+      "origin": "https://github.com/mit-gfx/diffmat.git",
+      "commit": "22f7976ce698cb3db2337f84fad7a37bdb9f1ef3",
+      "source_hashes": {
+        "LICENSE": "919437a6714849d7983024db12c3c678e85aaf56d1f4eb01e34ed74c969d1ed5",
+        "environment.yml": "d2b4e044e9cf69efe2a41dd814c1cbfe2b27fb2cfab37d8b1325556298dcf755",
+        "test/test_optimizer.py": "8c9da13eeccdab9d8f933180ec62597ede5b77f4893e1ccf45aecc4576e68e18",
+        "diffmat/translator/external_input.py": "85903b4820f16396aa08a7f231a5b2ae1aaaf3d3bfb2fb152252231b0cc207de"
+      },
+      "license": "Adobe/MIT research license",
+      "actual_input": "test/test_optimizer.py requires input SBS graph; only optimizes continuous parameters; translator ExtInputGenerator calls sbscooker and sbsrender for external noise inputs",
+      "qualification": "NOT_OPEN_GRAPH_SEARCH; no local Adobe SAT path verified, no graph candidate inferred from asset. Eligible as optimizer after graph generation, not replacement for author VLMaterial."
+    },
+    "diffpptbf": {
+      "repo": "D:\\oegproc\\open_source_refs\\DiffPPTBF",
+      "origin": "https://github.com/ASTex-ICube/DiffPPTBF.git",
+      "commit": "5a9911bf95a1ef6df57dc917fe57de94dc856698",
+      "source_hashes": {
+        "LICENSE": "7ffe1954587c77dfba1cf8eb9b2ea743671fa6e63f9e7a2f258119d42e14eefe",
+        "estimation1/predict.py": "5f76e23093d38bfc47cc8df8be329252b6bdf3ad946273158c063e3d697921a8",
+        "estimation2/jax_pptbf_launcher.py": "7343b6aa8ff32ca4772db9e44c86f9bbea6b98ee521841150ebc024c9f0f3f6a",
+        "estimation2/requirements.txt": "d5556fd751e4328e62b41932f79a912e1c06481bfcd3e452e7cba62bcdea0f69"
+      },
+      "actual_weights": [
+        "pix2pix\\models\\cnn.h5"
+      ],
+      "actual_requirements": "estimation1/predict.py Tensorflow loads complete_withoutAlpha.h5 and alpha.h5; estimation2 uses JAX/pyopencl, flax0.6.9 and NumPy1.22.2",
+      "qualification": "BLOCKED_AUTHORS_PIPELINE_DEPENDENCIES_AND_WEIGHTS; cellular binary structure inference, not general PBR open graph search"
+    },
+    "status": "QUALIFIED_SOURCE_AND_ENVIRONMENT_ONLY; NO A1 ACTUAL MATERIAL CODESTREAM OR VISUAL QUALITY RESULT",
+    "next": "Use original pretrained VLMaterial in isolated author-compatible Linux environment with sufficient inference memory (or separately verified quantized/offloaded author code), generate graphs from actual diverse source PBR appearances; serialize complete executable graph/resources, native source-free decode and judge under present budget. Don’t repeat template scans or label unavailable mechanism as disproven."
+  },
+  "B1": {
+    "ledger": {
+      "rasterio": "1.4.4",
+      "gdal": "3.10.3",
+      "source": "D:\\oegproc\\artifacts\\tmp_probes\\k2_r2_ms2_20261228\\mat019_paris_doors_atlas_4K.oegms2",
+      "source_sha256": "887e04f4e17c2430e828e6098abd7eb27453a86dce725c5a8e3cb0449c710885",
+      "source_packet_bytes": 101574,
+      "source_layout_bytes": 81357,
+      "prior_bytes": 5432,
+      "prior_sha256": "5e8e3b31ac3df7218e4e7eb64ebf7016cfc64053d3ecf0067d8fbeee7b181a22",
+      "results": {
+        "vector": {
+          "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_20261228\\mat019_b1\\vector.oegupvb",
+          "packet_bytes": 213622,
+          "sha256": "8dda08a0e133af54f2d47f0b98c1e82bf130c3137e66f67f29ee572406e213d6",
+          "layout_bytes": 193405,
+          "private_bpp": 0.10186290740966797,
+          "paid_sections": [
+            12,
+            18733,
+            193405,
+            1432
+          ],
+          "complete_base_not_product": true
+        },
+        "selected": {
+          "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_20261228\\mat019_b1\\selected.oegupvb",
+          "packet_bytes": 101708,
+          "sha256": "a685b5402d7736906e1d9c4941015aeba74fb1bc38ac2822784839b7e41efc96",
+          "layout_bytes": 81491,
+          "private_bpp": 0.04849815368652344,
+          "paid_sections": [
+            12,
+            18733,
+            81491,
+            1432
+          ],
+          "complete_base_not_product": true
+        }
+      },
+      "exact_label_tiles": 256,
+      "total_polygons": 5484,
+      "total_vertices": 97890,
+      "selected_vector_tiles": 13,
+      "seconds": 5.936266700009583,
+      "scope": "Actual vector structure encoding only, original PBR appearance evaluator unchanged; no Mip/product certification"
+    },
+    "native_ab": {
+      "evidence": [
+        {
+          "view": "ordinary",
+          "native_wh": [
+            4096,
+            4096
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\ordinary_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\ordinary_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\ordinary_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\ordinary_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\ordinary_reconstruction_display.png"
+        },
+        {
+          "view": "grazing82",
+          "native_wh": [
+            4096,
+            4096
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\grazing82_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\grazing82_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\grazing82_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\grazing82_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\grazing82_reconstruction_display.png"
+        }
+      ],
+      "direct_evaluator_parity_max": 0.0,
+      "actual_base_decode_seconds": 9.30674739999813,
+      "device": "cpu",
+      "macroblocks": 256,
+      "cold_read_p50": 23564.5,
+      "cold_read_max": 36096,
+      "scope": "Independent native all-nine Pre-BC reconstruction; prior separately counted, Mip/product unverified"
+    },
+    "decision": "STOP_EXACT_CATEGORICAL_POLYGON_ENCODING; no net byte gain versus existing R2 layout, visual source differences unchanged; not a rejection of lossy semantic instance reuse"
+  },
+  "B2": {
+    "ledger": {
+      "material": "LMBR_000017b_leaf",
+      "alpha_cutoff": 0.5,
+      "alpha_factor": 1.0,
+      "source": "D:\\oegproc\\datasets\\bistro\\objects\\natural\\bushes\\buxus\\buxus_diff.dds",
+      "source_sha256": "bd330fc47217683225d721da675d58e867e11f47b4f8982bdda419df14077311",
+      "mask_size_wh": [
+        4096,
+        4096
+      ],
+      "foreground_texels": 9015266,
+      "foreground_fraction": 0.5373517274856567,
+      "components": 25,
+      "components_ge_64": 12,
+      "top5_area_fraction": 0.8073079596320286,
+      "top20_area_fraction": 0.9999994453851944,
+      "largest_components": [
+        3729108,
+        1069639,
+        889915,
+        864604,
+        724830,
+        596134,
+        411802,
+        321011,
+        316123,
+        91499,
+        402,
+        132,
+        54,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paid_structure_only_bytes": 709916,
+      "bpp_mask_only": 0.3385143280029297,
+      "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_20261228\\mat207_mask_structure_only.oegupvm",
+      "packet_sha256": "ac6a19a8162d34e9aea7559b1b76c5b2dc204f8a0a30ddbb0659bf09855fb6d9",
+      "polygons": 1955,
+      "vertices": 374256,
+      "exact_native_mask": true,
+      "seconds": 2.6217675999796484,
+      "scope": "Structure capacity diagnostic only; NOT nine-channel packet, NOT Mip/alpha coverage product proof",
+      "texture_budget_4k_0p05_bytes": 104857.6,
+      "texture_budget_4k_0p025_bytes": 52428.8,
+      "status": "MASK_ONLY_EXCEEDS_UPPER_TARGET_IF_TRUE"
+    },
+    "decision": "STOP_EXACT_MASK_POLYGON_ENCODING; mask alone exceeds the small group upper allowance and components are large connected clusters; no full material codec or visual verdict"
+  },
+  "perceptual": {
+    "A0": {
+      "policy": "rendered_visual_equivalence_v1",
+      "visual": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant scoped visual inspection of matched full ordinary and grazing planar render previews: short irregular layered bark flakes/fractures become long, broader, smoother vertical grooves; visible appearance change, not a blind human panel or overall product verdict.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_ordinary_preview_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_grazing82_preview_AB.png"
+        ]
+      },
+      "primary_perceptual_metric": {
+        "name": "DISTS",
+        "status": "MEASURED",
+        "measurements": [
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "ordinary",
+            "display_scale": "Whole 1024x1024 observation from native [2048, 2048]; paired Lanczos display reduction",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.28189241886138916,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 4.921571299986681,
+            "device": "cuda",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\ordinary_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\ordinary_reconstruction_display.png",
+            "reference_sha256": "84184585b8f1909299fada9774bce26f0e5c5d1c1ac14d82462eead7fee180f1",
+            "reconstruction_sha256": "4b6fc51716bd88ff9abdf0e90bd23dbfcdf7d2322ac9fa2adff442264317a7ea",
+            "small_preview": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_ordinary_preview_AB.png"
+          },
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "grazing82",
+            "display_scale": "Whole 1024x1024 observation from native [2048, 2048]; paired Lanczos display reduction",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.2951808571815491,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 0.16609479999169707,
+            "device": "cuda",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\grazing82_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_visual\\grazing82_reconstruction_display.png",
+            "reference_sha256": "e2d606dd499ff321c8f32b4ee8b2bd65d34a50dbdbdef5efedeb043c9e2c67bb",
+            "reconstruction_sha256": "70c11470e3b4cd82e8a5013ab2a4148692aa938d10456ae56f9f8aff877e9f3e",
+            "small_preview": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_grazing82_preview_AB.png"
+          }
+        ],
+        "threshold": null,
+        "human_verdict_inferred": false
+      },
+      "legacy_diagnostics": {
+        "diagnostic_only": true,
+        "judge_run": false,
+        "supplementary_run": false,
+        "judge_passed_under_old_contract": null,
+        "judge_findings": [],
+        "supplementary_passed_under_old_contract": null,
+        "supplementary_findings": []
+      },
+      "engineering": {
+        "halo_reconstruction_consistency": "NOT_MEASURED",
+        "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+      },
+      "product_certification": "NOT_CERTIFIED"
+    },
+    "B1": {
+      "policy": "rendered_visual_equivalence_v1",
+      "visual": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant scoped visual inspection of full matched 512-per-side ordinary and grazing planar previews: door bevels and carved recesses, grille and hardware highlights differ visibly from original. The unchanged old R2 appearance is the cause; this exact layout replacement does not introduce those differences. Not a blind human panel or system verdict.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_ordinary_preview_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_grazing82_preview_AB.png"
+        ]
+      },
+      "primary_perceptual_metric": {
+        "name": "DISTS",
+        "status": "MEASURED",
+        "measurements": [
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "ordinary",
+            "display_scale": "Whole 1024x1024 observation from native [4096, 4096]; paired Lanczos display reduction",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.21909791231155396,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 0.15969540001242422,
+            "device": "cuda",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\ordinary_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\ordinary_reconstruction_display.png",
+            "reference_sha256": "c36b0f4185a6beee2d18244c8b770789f81b352381b593913cbb31e7c7202eef",
+            "reconstruction_sha256": "adff19bb570d077095d6ffecadf6852c385cdbbc0fc1d094465aaff506b69fd5",
+            "small_preview": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_ordinary_preview_AB.png"
+          },
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "grazing82",
+            "display_scale": "Whole 1024x1024 observation from native [4096, 4096]; paired Lanczos display reduction",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.16805505752563477,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 0.16965779999736696,
+            "device": "cuda",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\grazing82_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_visual\\grazing82_reconstruction_display.png",
+            "reference_sha256": "3beab29fda1124cd4eff5bfaa97410ccb02759ed164da9c7238548f64d6804ef",
+            "reconstruction_sha256": "0185d2f69fc7e621e34a911e878d7745f86f7a85ebf78ce2652e4218f5abab7c",
+            "small_preview": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_grazing82_preview_AB.png"
+          }
+        ],
+        "threshold": null,
+        "human_verdict_inferred": false
+      },
+      "legacy_diagnostics": {
+        "diagnostic_only": true,
+        "judge_run": false,
+        "supplementary_run": false,
+        "judge_passed_under_old_contract": null,
+        "judge_findings": [],
+        "supplementary_passed_under_old_contract": null,
+        "supplementary_findings": []
+      },
+      "engineering": {
+        "halo_reconstruction_consistency": "NOT_MEASURED",
+        "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+      },
+      "product_certification": "NOT_CERTIFIED"
+    }
+  },
+  "manual_review_receipts": {
+    "A0": {
+      "review": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant scoped visual inspection of matched full ordinary and grazing planar render previews: short irregular layered bark flakes/fractures become long, broader, smoother vertical grooves; visible appearance change, not a blind human panel or overall product verdict.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_ordinary_preview_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_grazing82_preview_AB.png"
+        ]
+      },
+      "observed_previews_sha256": {
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_ordinary_preview_AB.png": "855f0cfb589e0536451e693ccf90e69415f6ee5e04bff123d949288f17346499",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\a0_grazing82_preview_AB.png": "951e12e1b4d89e5ac98c3c9b79ee967bf6cc4657ac5844e604275378cc48d046"
+      }
+    },
+    "B1": {
+      "review": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant scoped visual inspection of full matched 512-per-side ordinary and grazing planar previews: door bevels and carved recesses, grille and hardware highlights differ visibly from original. The unchanged old R2 appearance is the cause; this exact layout replacement does not introduce those differences. Not a blind human panel or system verdict.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_ordinary_preview_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_grazing82_preview_AB.png"
+        ]
+      },
+      "observed_previews_sha256": {
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_ordinary_preview_AB.png": "5ec7e632148158eab4d40c6a794ebd2d6112dd2210cb0caa70e7820ef9a1ea8f",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_20261228\\b1_grazing82_preview_AB.png": "45d294116f3c8056fa1b1ab77b3293a11ed267dba43758ba591036ea6f47708e"
+      }
+    }
+  },
+  "two_material_complete_BASE_RESEARCH_only": {
+    "logical_texels": 20971520,
+    "A0_paid_bytes": 7055,
+    "B1_paid_bytes": 101708,
+    "separate_shared_prior_paid_once_bytes": 5432,
+    "total_bytes": 114195,
+    "bpp": 0.04356193542480469,
+    "upper_budget": 131072.0,
+    "lower_budget": 65536.0,
+    "decision": "NOT_PASS; observed visual differences, B1 net increase, missing production bounded/real Mip, scene representation and runtime certification"
+  },
+  "limitations": [
+    "No whole scene average for proposed mechanisms; B2 is structure-only and not added to full PBR group.",
+    "A0 source-free full author bake, not bounded runtime. B1 independent CPU all-nine macroblock base decode; physical source canonical projection.",
+    "Native full A/B ordinary and grazing planar GGX only; no true 3D dynamic, Mip, alpha coverage, production C++/WGSL/BC/Halo/target hardware certificate.",
+    "DISTS is primary auxiliary measured score, no calibrated hard threshold; actual visual inspection is limited, user review pending.",
+    "GPU idle permission was confirmed later; DISTS ran under existing GPU lock and exited. Other kernels were CPU."
+  ],
+  "product_certification": "NOT_CERTIFIED",
+  "new_architecture_selected": false,
+  "final_status": "A0 and B1 exact mechanisms negative; B2 structure cost negative; A1 unresolved qualification, not experimentally disproved."
+}

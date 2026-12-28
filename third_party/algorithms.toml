@@ -315,3 +315,35 @@ license = "MIT DISTS official distribution; torchvision pretrained VGG16 offline
 differences = "Direct unmodified author forward and verified coefficients, explicit same-size sRGB input, whole-image pixel cap or separately labeled area-weighted tile diagnostics. No trained changes or numeric acceptance threshold."
 parity_test = "scripts/research/validate_dists_anchors.py"
 evidence = "artifacts/gate_reports/dists_visual_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-UPV direct MapSynth automatic bark fit and source-free author preset replay"
+family = "research-offline"
+paths = ["scripts/research/k2_upv/common.py", "scripts/research/k2_upv/run_a0.py", "scripts/research/k2_upv/mapsynth_adapter.rs", "scripts/research/k2_upv/setup_mapsynth.py"]
+entrypoint = "mapsynth fit; mapsynth::preset::Preset::grow; run_a0.decode"
+runtime = "Original pinned Rust author CPU fit and bake; no production integration or bounded client proof"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/xirtus/Mapsynth"
+revision = "f214b8ba8571c7a2834779e0368d5d0a961302d5"
+upstream_files = "src/bin/mapsynth.rs, src/fit.rs, src/preset.rs, src/ab.rs; exact git archive SHA256 a4c945ca8ca21cd0830a3a21a66902e2d280e6aa3102a5d0967906dbcbe1b800; added separate wrapper binary only"
+license = "MPL-2.0 MapSynth; python-zstandard BSD-3-Clause for paid companions"
+differences = "Only source canonical format, physical UV scale, binary wrappers and paid companion attribute data. Author fit/default passes and grow unchanged. Native source-free reconstruction negative visual witness; finite templates not open graph search."
+parity_test = "scripts/research/k2_upv/run_a0.py"
+evidence = "artifacts/gate_reports/k2_upv_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-UPV exact categorical layout and silhouette GDAL polygonization"
+family = "research-offline"
+paths = ["scripts/research/k2_upv/vector_cells.py", "scripts/research/k2_upv/run_b1.py", "scripts/research/k2_upv/run_b2_mask.py", "scripts/research/k2_upv/score_existing.py"]
+entrypoint = "rasterio.features.shapes; rasterio.features.rasterize; vector_cells.encode_poly; vector_cells.decode_vector"
+runtime = "Offline Rasterio 1.4.4 GDAL 3.10.3, Zstd; existing R2 native evaluator reused; DISTS via existing locked evaluator; not production"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/rasterio/rasterio"
+revision = "9513f4c7a6d93b45098f8dff2421fa9516604e3bfbf35aa144484a88d36a321f"
+upstream_files = "Official Rasterio 1.4.4 CP312 Windows x64 wheel with GDAL 3.10.3, SHA-256 pinned; native GDAL polygonize/rasterize called directly. DISTS uses already registered frozen model."
+license = "Rasterio BSD-3-Clause; GDAL MIT/X-style; python-zstandard BSD-3-Clause; existing OpenCV and PyTorch"
+differences = "Per 128-square cell actual categorized rings and IDs, integer-grid vertices, Zstd packed and paid fallback with index and CRC; B1 all categorical cells exactly reconstructed; B2 source thresholded alpha mask exactly reconstructed as structure-only. Exactness only causal control, not source-quality criterion."
+parity_test = "scripts/research/k2_upv/run_b1.py"
+evidence = "artifacts/gate_reports/k2_upv_20261228/summary.json"
