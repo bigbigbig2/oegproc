@@ -1035,3 +1035,19 @@ license = "Actual named public sample CC0, original author metadata includes CC-
 differences = "No claim source graph quality/decoder or training result, actual original public supply for possible new inverse encoder research."
 parity_test = "scripts/research/k2_intrinsic_relief/author_graph_corpus_capacity.py"
 evidence = "artifacts/tmp_probes/k2_intrinsic_relief_20261228/C41_author_corpus/actual_graph_corpus_capacity.json"
+
+[[algorithm]]
+name = "K2-C42 original artist organic shared bark graph"
+family = "research-offline"
+paths = ["scripts/research/k2_intrinsic_relief/artist_bark_base.py", "scripts/research/k2_intrinsic_relief/artist_bark_fit.py", "scripts/research/k2_intrinsic_relief/artist_bark_pair.py", "scripts/research/k2_intrinsic_relief/artist_bark_render.py", "scripts/research/k2_intrinsic_relief/artist_bark_score.py"]
+entrypoint = "Actual original complete CC0 #2087 original Material Maker graph, unmodified original shaders, source-only finite physical fit, exact original preview tint and original source-independent paid physical scalar fields."
+runtime = "Actual unmodified author GPU full graph execution (original recorded device startup compatibility); actual independent native9 two aliases, original real source Cycles, DISTS; no local/product GPU/Mip/BC qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/RodZill4/material-maker"
+revision = "Original Material Maker1.8 commit7d6daae3c74c09720afe4138ce09699ab3591ce1"
+upstream_files = "Actual original CC0 artist graph #2087 file from official public API. True original EXE SHA db80a31620e44c25c1c590c58766ed12bc3efe9ee47bbc6029bc11b6e7789871. Actual fitted original graph SHA7cb34554552d2a4e11a688a5b756ec6aa338f968875e9b5fa9e6fa53e198ae9a."
+license = "Original Material Maker MIT; actual original public graph CC0; SciPy BSD, OpenCV Apache2."
+differences = "True full shared paid original organic program two aliases, source-specific linear palettes and independently paid numeric fields; actual source-like appearance, remaining close difference, conditional review only. Author tool is not qualified product or local runtime."
+parity_test = "scripts/research/k2_intrinsic_relief/artist_bark_score.py"
+evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C42_artist_bark/actual_independent_source_audit.json"
