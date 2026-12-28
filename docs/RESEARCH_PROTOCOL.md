@@ -19,7 +19,7 @@
 
 研究主次按决策价值排序，**R保证实验真实，V决定候选科学方向，D帮助归因与风险，P验证产品化**。独立高容量诊断可以在获批范围内暂不满足生产静态权重/局部访问/目标硬件；完整实际字节与范围必须记录，不能把该参考当上线方案。参与候选选择的只能是源侧固定规则、实际率预算及预定优化；独立视觉/物理评价只输出研究证据，不回流逐样本选型、调参、考卷特判。以NREF-1实际U8和有意可见破坏对照作直观尺度，不能将其单一平均数变成普适JND。若资源有限，预先固定覆盖顺序和时间/容量上限，到点如实报告当前结果，并区分求解未完成、工具限制和机制失效；不人为增加文档/来源/辅助品质门或反复盲扫参数。K2已获用户独立研究授权。
 
-现行评估记录入口：`src/oegproc/judge/visual_quality.py::assess_quality`（简单裁决记录，不实现视觉算法）。独立审阅结论为 `EQUIVALENT`、`VISIBLE_DEGRADATION`、`INCONCLUSIVE` 或未审阅 `NOT_REVIEWED`，附实际 A/B 证据与适用范围；禁止将高 FLIP、低 SlopeCos、旧 Judge 未过自动转换为可见失真。工程一致性单独记录 PASS/FAIL/NOT_MEASURED。未有完整代表场景、码率和运行时证据不得签发现行产品证书。
+现行评估记录入口：`src/oegproc/judge/visual_quality.py::assess_quality`（简单裁决记录，不实现视觉算法）。独立审阅结论为 `EQUIVALENT`、`VISIBLE_DEGRADATION`、`INCONCLUSIVE` 或未审阅 `NOT_REVIEWED`，附实际 A/B 证据与适用范围；禁止将高 FLIP、低 SlopeCos、旧 Judge 未过自动转换为可见失真。旧 Judge 和补充数值诊断参数为可选项（未运行如实标注），仅有具体诊断目的或历史复现才执行；独立视觉审阅无须先跑旧门。工程一致性单独记录 PASS/FAIL/NOT_MEASURED。未有完整代表场景、码率和运行时证据不得签发现行产品证书。
 
 ## 研究前的历史与预注册检查
 

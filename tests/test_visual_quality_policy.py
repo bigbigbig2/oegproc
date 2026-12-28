@@ -86,3 +86,16 @@ def test_actual_gate2_report_keeps_legacy_findings_out_of_visual_verdict(monkeyp
     assert record["legacy_quality_gates_passed"] is False
     assert record["quality"]["visual"]["verdict"] == "EQUIVALENT"
     assert record["quality"]["product_certification"] == "NOT_CERTIFIED"
+
+
+def test_real_visual_review_does_not_require_running_legacy_numeric_metrics():
+    result = assess_quality(
+        visual_review={"verdict": "EQUIVALENT", "scope": "actual reviewed normal views",
+                       "evidence": ["full native A/B reference"]},
+        halo_exact=True,
+    )
+    assert result["visual"]["verdict"] == "EQUIVALENT"
+    assert result["legacy_diagnostics"]["judge_run"] is False
+    assert result["legacy_diagnostics"]["supplementary_run"] is False
+    assert result["legacy_diagnostics"]["judge_passed_under_old_contract"] is None
+    assert result["product_certification"] == "NOT_CERTIFIED"

@@ -10,8 +10,8 @@ _VISUAL_VERDICTS = frozenset({"EQUIVALENT", "VISIBLE_DEGRADATION", "INCONCLUSIVE
 
 def assess_quality(
     *,
-    legacy_judge: Mapping[str, Any],
-    legacy_supplementary: Mapping[str, Any],
+    legacy_judge: Mapping[str, Any] | None = None,
+    legacy_supplementary: Mapping[str, Any] | None = None,
     visual_review: Mapping[str, Any] | None = None,
     halo_exact: bool | None = None,
     hardware_exact: bool | None = None,
@@ -46,15 +46,20 @@ def assess_quality(
             return "FAIL"
         raise TypeError("Exact consistency status must be bool or None")
 
+    # Legacy diagnostics are optional: they are not a mandatory research run.
+    judge = legacy_judge if legacy_judge is not None else {}
+    supplementary = legacy_supplementary if legacy_supplementary is not None else {}
     return {
         "policy": "rendered_visual_equivalence_v1",
         "visual": visual,
         "legacy_diagnostics": {
             "diagnostic_only": True,
-            "judge_passed_under_old_contract": legacy_judge.get("all_gates_passed"),
-            "judge_findings": list(legacy_judge.get("veto_reasons", ())),
-            "supplementary_passed_under_old_contract": legacy_supplementary.get("all_diagnostics_passed"),
-            "supplementary_findings": list(legacy_supplementary.get("veto_reasons", ())),
+            "judge_run": legacy_judge is not None,
+            "supplementary_run": legacy_supplementary is not None,
+            "judge_passed_under_old_contract": judge.get("all_gates_passed"),
+            "judge_findings": list(judge.get("veto_reasons", ())),
+            "supplementary_passed_under_old_contract": supplementary.get("all_diagnostics_passed"),
+            "supplementary_findings": list(supplementary.get("veto_reasons", ())),
         },
         "engineering": {
             "halo_reconstruction_consistency": exact_status(halo_exact),
