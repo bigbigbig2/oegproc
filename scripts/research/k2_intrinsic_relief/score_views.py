@@ -12,7 +12,7 @@ def idle():
         return int(v[0])<=12 and int(v[1])<2500
     except Exception:return False
 def pair(model,a,b,view,scale):
-    with Image.open(a) as im, Image.open(b) as rec: 
+    with Image.open(a) as im, Image.open(b) as rec:
         assert im.size==rec.size
         d=model.compare(im,rec,view=view,display_scale=scale)
     return dict(d,source=str(a),reconstruction=str(b),source_sha256=sha(a),reconstruction_sha256=sha(b))
