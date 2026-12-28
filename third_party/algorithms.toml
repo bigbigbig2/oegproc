@@ -1051,3 +1051,19 @@ license = "Original Material Maker MIT; actual original public graph CC0; SciPy 
 differences = "True full shared paid original organic program two aliases, source-specific linear palettes and independently paid numeric fields; actual source-like appearance, remaining close difference, conditional review only. Author tool is not qualified product or local runtime."
 parity_test = "scripts/research/k2_intrinsic_relief/artist_bark_score.py"
 evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C42_artist_bark/actual_independent_source_audit.json"
+
+[[algorithm]]
+name = "K2-C43 original artist organic used-path bounded GLSL"
+family = "research-offline"
+paths = ["scripts/research/k2_intrinsic_relief/c43_original_local.py"]
+entrypoint = "Actual original author shader_model TreeBark global/instance/code, GLSL macro binding, original normal_map2 complete Sobel body, original Blender export convention, paid source alias decode."
+runtime = "Actual isolated original ModernGL5.12.0 glcontext3.0.0 OpenGL4.3 RTX5060; complete native and independent 288 parity; CPU physical assembly distinct, no production runtime certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/moderngl/moderngl"
+revision = "ModernGL5.12.0/glcontext3.0.0; original Material Maker1.8 7d6daae3c74c09720afe4138ce09699ab3591ce1 and CC0 #2087 full source"
+upstream_files = "Original full executed shader macro wrapper SHA7e009761ddc6a70175aa6dde073dc842b4f401c56bcdc37c9165e0ddf2e28d3e, exact original Sobel wrapper SHA518ba479080402964b4143dff4fe4573dfae488bf58231944fefb7c0030d4a61, original isolated official wheel hashes in research evidence."
+license = "ModernGL MIT/glcontext MIT; Material Maker MIT, original graph CC0."
+differences = "Actual author glued used branch only; paid physical source fields replace unused original blur/AO/etc. Same-backend source-independent page parity exact; original cross-API raw code agreement high but rare differences. Real GPU raw shader timings only."
+parity_test = "scripts/research/k2_intrinsic_relief/c43_original_local.py"
+evidence = "artifacts/tmp_probes/k2_intrinsic_relief_20261228/C43_bark_local_glsl/actual_complete_local_receipt.json"
