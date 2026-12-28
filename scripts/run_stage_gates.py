@@ -278,7 +278,8 @@ def verify_prior_certificates(up_to_stage: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run OEG-PROC v4 stage verification gates.")
+    parser = argparse.ArgumentParser(description="Inspect or explicitly reproduce the historical OEG-PROC v4 foundation gates; not current visual acceptance.")
+    parser.add_argument("--legacy-v4", action="store_true", help="Explicit opt-in to historical V4 checks/certificates, never a new visual verdict.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--status", action="store_true", help="Read local evidence without running tests")
     group.add_argument("--stage", choices=STAGE_ORDER, help="Run a single stage gate and issue its certificate.")
@@ -287,6 +288,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.status:
+        print("Historical V4 foundation evidence (not current visual acceptance)")
         print(f"Workspace: {paths.REPO_ROOT}")
         print(f"Git: {_git_head_info()}")
         for stage in STAGE_ORDER:
@@ -298,13 +300,15 @@ def main() -> int:
             print(f"Registry error: {error}")
         return int(bool(errors))
 
+    if not args.legacy_v4:
+        parser.error("These are historical V4 checks, not current visual acceptance. Use --legacy-v4 only for explicit historical reproduction.")
     if Path(sys.executable).resolve() != paths.VENV_PYTHON.resolve():
         parser.error("Use the repository virtual environment")
     if paths.DATASETS_ROOT.resolve() != paths.REPO_ROOT / "datasets" or paths.ARTIFACTS_ROOT.resolve() != paths.REPO_ROOT / "artifacts":
         parser.error("Stage evidence requires local datasets and artifacts")
     if args.verify_up_to:
         verify_prior_certificates(args.verify_up_to)
-        print(f"Verified PASS certificates for step1..{args.verify_up_to}")
+        print(f"Verified historical V4 PASS certificates for step1..{args.verify_up_to}; no current visual/product certificate issued")
         return 0
 
     errors, _ = check_sources(paths.REPO_ROOT, strict=False)

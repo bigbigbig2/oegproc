@@ -173,7 +173,9 @@ def main():
                     row["prebc"]=evaluate(fx,raw9_float_to_svbrdf_maps(raw))
                     row["postbc"]=evaluate(fx,fit["hw"]["maps"],fit["hw"])
                     wr["Aplus"].append(row)
-                    print(name,fit["method"],"step",fit["selected_step"],"quality",row["postbc"]["all_quality_gates_passed"],flush=True)
+                    print(name,fit["method"],"step",fit["selected_step"],
+                          "visual",row["postbc"]["quality"]["visual"]["verdict"],
+                          "legacy_diagnostics",row["postbc"]["legacy_quality_gates_passed"],flush=True)
                 rp["windows"][name]=wr;save(p,rp)
                 del two
                 torch.cuda.empty_cache()

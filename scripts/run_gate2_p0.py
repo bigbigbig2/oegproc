@@ -189,7 +189,7 @@ def a_baseline_bc(raw, label):
                     decode_macro288_bc_pages_software(p["blocks"])))) for p in rep["items"])}
 
 
-def evaluate(fx, maps, bc=None):
+def evaluate(fx, maps, bc=None, *, visual_review=None):
     from oegproc.judge import (evaluate_svbrdf_judge_v3, evaluate_supplementary_diagnostics,
                                audit_macro288_halo_consistency)
     gt, act = fx["maps"], fx["active"]
@@ -212,12 +212,21 @@ def evaluate(fx, maps, bc=None):
     for channel in ("albedo", "nx", "ny", "ao", "rough", "metal", "aux"):
         state.update(channel.encode("ascii"))
         state.update(np.ascontiguousarray(maps[channel], dtype="<f4").tobytes())
+    from oegproc.judge.visual_quality import assess_quality
+    halo_exact = None if bc is None else all(row["audit"]["passed"] for row in halo)
+    measured_hardware_diff = None if hw_meta is None else hw_meta.get("max_hw_vs_sw_decode_diff")
+    quality = assess_quality(
+        legacy_judge=official, legacy_supplementary=supplementary,
+        visual_review=visual_review, halo_exact=halo_exact,
+        hardware_exact=None if measured_hardware_diff is None else measured_hardware_diff == 0,
+    )
     return {"maps_sha256": state.hexdigest(),
             "judge": official, "supplementary": supplementary, "halo_audits": halo,
             "halo_applicable": bc is not None, "hardware": hw_meta,
             "regional": region_diagnostics(gt, maps, act),
-            "all_quality_gates_passed": bool(official["all_gates_passed"] and supplementary["all_diagnostics_passed"]
-                                             and (bc is None or all(row["audit"]["passed"] for row in halo)))}
+            "quality": quality,
+            "legacy_quality_gates_passed": bool(official["all_gates_passed"]
+                and supplementary["all_diagnostics_passed"] and halo_exact is not False)}
 
 
 def iter_a(fx):
@@ -301,7 +310,7 @@ def main():
     paths.ensure_artifacts_dirs()
     label = "gate2_p1_shared_micro" if args.shared_micro else ("gate2_p2_native_s0" if args.s0_native_search else "gate2_p0")
     output = paths.GATE_REPORTS_DIR / f"{label}_{start:%Y%m%dT%H%M%SZ}_{uuid.uuid4().hex[:8]}.json"
-    ledger = {"schema": 1, "kind": "Gate 2 research ledger only; NOT a stage certificate",
+    ledger = {"schema": 2, "kind": "Historical Gate 2 diagnostics; current visual review separate; NOT a product certificate",
               "status": "incomplete", "started_at": start.isoformat(), "scope": list(names),
               "with_b": args.with_b, "git": git_identity(), "versions": versions,
               "fit_input": "original raw source + source UV validity; internal physical proxy retains configured preprocessing" if args.with_b else None,
