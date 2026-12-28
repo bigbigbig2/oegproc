@@ -343,3 +343,7 @@ Actual source-cell template12,064B and actual 5/16 sparse exceptions25,849B, all
 ### K2 C38 actual all-source crack profile complete rate and category signal (2026-12-29 local)
 
 Actual 37 source components/959 vertices, all16 source cells paid, actual16,872B/.032180786 and 4 local wrap code parities exact. Genuine real normal scene view strong source visual resemblance, actual crack positions restored, true close still smoother and inaccurate fine scratches/edges. Retain specific candidate pending visual review (no scene/product credit). End small mat35 mechanism study, source coverage remains insufficient. Broader physical observation-support audit C39 and independent true representative source-cell material category C40 preregistered.
+
+### K2 C39 actual complete source scene geometry observation support (2026-12-29 local)
+
+Actual 4.209M true instance triangles and329 unique source slot accounting, real world-scale UV singular density audit. Conditional min-axis at .1/.25/.5/1/2/5m cost-weighted ≥2.5tpp area .015/.771/2.211/7.224/50.066/97.458%, all-area old eligible at2m4.64MB, 5m18.20MB; even hypothetical free at5m leaves14.40MB, not .05. Source viewing envelope alone not a robust solution; no new camera restrictions. Actual all source roles cost and coverage math in full research file, actual source graph model availability blockers recorded.
