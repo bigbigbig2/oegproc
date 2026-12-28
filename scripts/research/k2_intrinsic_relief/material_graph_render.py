@@ -11,6 +11,17 @@ src=ROOT/'scripts/research/k2_chart_3d/render_curtain.py';code=src.read_text('ut
 code=code.replace("W=ROOT/'artifacts/tmp_probes/k2_chart_3d_20261228/mat247_scalar';R=ROOT/'artifacts/gate_reports/k2_chart_3d_20261228/mat247_scalar'",f"W=ROOT/{str(W.relative_to(ROOT)).replace(chr(92),'/')!r};R=ROOT/{str(R.relative_to(ROOT)).replace(chr(92),'/')!r}")
 code=code.replace('mid=544;',f'mid={mid};').replace('actual_Bistro_curtain_mesh','actual_Bistro_mesh')
 code=code.replace('detail_only=False',f'views={views!r};detail_only=False')
+reuse=R/'exact_reused_source_views.json'
+if reuse.is_file():
+    previous=json.loads(reuse.read_text('utf8'));assert previous['actual_identical_existing_source_verified']
+    names=set(previous['actual_source_SHA'])
+    import hashlib
+    for nm,d in previous['actual_source_SHA'].items():
+        assert hashlib.file_digest((R/f'{nm}_source.png').open('rb'),'sha256').hexdigest()==d['sha256']
+    needle="ob.data.materials[0]=mats[arm];out=R/f'{name}_{arm}.png';scene.render.filepath"
+    assert code.count(needle)==1
+    code=code.replace(needle,f"ob.data.materials[0]=mats[arm];out=R/f'{{name}}_{{arm}}.png';\n  if arm=='source' and name in {names!r}:continue\n  scene.render.filepath")
+
 code=code.replace("key.location=v['key'];look(key);","key.location=v['key'];look(key,v.get('target',(0,0,0)));")
 if mode!='both':
     code=code.replace("for arm in ('source','reconstruction'):",f'for arm in ({mode!r},):')

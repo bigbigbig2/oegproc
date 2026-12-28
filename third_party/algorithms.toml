@@ -943,7 +943,7 @@ evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C35_source_varia
 [[algorithm]]
 name = "K2-C36 actual original Material Maker full artist graph source fit and paid native decoder"
 family = "research-offline"
-paths = ["scripts/research/k2_intrinsic_relief/material_graph_source.py", "scripts/research/k2_intrinsic_relief/material_graph_packet.py", "scripts/research/k2_intrinsic_relief/material_graph_author_workflow.py", "scripts/research/k2_intrinsic_relief/material_graph_palette_fit.py", "scripts/research/k2_intrinsic_relief/material_graph_wait_device.gd", "scripts/research/k2_intrinsic_relief/material_graph_render.py", "scripts/research/k2_intrinsic_relief/material_graph_score.py"]
+paths = ["scripts/research/k2_intrinsic_relief/material_graph_source.py", "scripts/research/k2_intrinsic_relief/material_graph_packet.py", "scripts/research/k2_intrinsic_relief/material_graph_author_workflow.py", "scripts/research/k2_intrinsic_relief/material_graph_palette_fit.py", "scripts/research/k2_intrinsic_relief/material_graph_mat35_fit.py", "scripts/research/k2_intrinsic_relief/material_graph_wait_device.gd", "scripts/research/k2_intrinsic_relief/material_graph_render.py", "scripts/research/k2_intrinsic_relief/material_graph_score.py"]
 entrypoint = "Original unmodified release Material Maker author CLI, original actual CC0 source shader graph, source-only physical topology/parameter fit and actual original preview expression, Zstd actual paid graph plus source physical base, actual independent full-native author exports and source mesh Cycles."
 runtime = "Original actual GPU offline full graph, actual full program/static dependency explicit; independent random access, target GPU/BC/Mip not qualified."
 priority = "P0"
