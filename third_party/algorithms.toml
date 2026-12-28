@@ -795,3 +795,19 @@ license = "Original Texton local source provenance as C13; NumPy/SciPy BSD, Open
 differences = "Source-derived local non-Gaussian physical stochastic mark intensity, actual 120B over experimental individual reference; complete actual near-reference diagnostic, marginal improvement but true real visual confirms false spots and fails relative to simpler control; stop."
 parity_test = "scripts/research/k2_intrinsic_relief/marked_micro_relief.py"
 evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/mat5/marked_micro/summary_near_budget_DIAGNOSTIC_ONLY.json"
+
+[[algorithm]]
+name = "K2-C28 original ASTex Bi-Layer first RPnoise stage and faithful bounded Torch source-filter port"
+family = "research-offline"
+paths = ["scripts/research/k2_intrinsic_relief/astex_author_structure.py", "scripts/research/k2_intrinsic_relief/astex_structure_port.py"]
+entrypoint = "Official original ASTex Windows executable full native real source first RPnoise stage; faithful original source local spectral FFT, Welch RMS and spectral-guided bilateral six saved passes through mature Torch and bounded exact author dependency halo. Original full author outputs independently compared."
+runtime = "Original author offline bounded CPU and RTX5060 source-analysis GPU port. Native actual source 1024 author S/N parity all within1 codes and independent CPU-vs-full-GPU source tile evidence. No material runtime or GTX product certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/ASTex-ICube/ASTex"
+revision = "3c1e70cb8c916e6dc4ee29480e5888da681d0bf2"
+upstream_files = "Actual original ASTex author source fingerprint blt_synthesis.cpp c0607d7fc9fe80b4b41304f43c005639083df6383d55b977eb21f07e012ed0d8, noise_filter.cpp 0e28eada6e326bb1a5e27bdf5f7e56c5d823f5f465dc0abe3548e541eb9af4e3, actual official author Windows archive SHA256 66b97b48315e5ebe861b9d77a04f89b6208c93b8b157d6d92044cbf9c2365d4b."
+license = "ASTex LGPL2.1, Torch BSD, numerical source filter research"
+differences = "Original author first stage only, preserved source original algorithm including six saved bilateral passes and boundary semantics; batched mature GPU port memory bound, actual original 1K S/N pixel numerical parity within one UInt8; no reduced source or imitation full synthesis."
+parity_test = "scripts/research/k2_intrinsic_relief/astex_structure_port.py"
+evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C28_astex_structure/port_mat125/parity_review.json"
