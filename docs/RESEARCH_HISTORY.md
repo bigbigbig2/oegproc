@@ -329,3 +329,7 @@ Actual original factor4 physical mean+roughness LERC4.1.1 cannot fit104,857/26,2
 ### K2 C35 real complete distinct-live source variant capacity (2026-12-29 local)
 
 [Actual proof and scope](research/20261228-k2-intrinsic-relief.md). All329 actual source slots, 1,839 actual same-role refined relations, only42,838B optimistic exact distinct-ID duplicates; even source correlations .7 at both scales with free replacement yield136,176B direct-star hypothetical old costs (0.42% scene). Three highest nonexact pairs independently serialized actual native lossless source diagnostic residuals exceed their old source costs; no complete material packet. Stop general whole-source affine reuse; primary real artist source author history supports separate complete program topology research C36.
+
+### K2 C36 first genuine original artist graph complete paid research (2026-12-29 local)
+
+[Actual source fit and full original evidence](research/20261228-k2-intrinsic-relief.md). Original MIT Material Maker actual native full 2K graph plus paid source base actual22,452B, exact source-independent original raw output SHA and four numeric physical code parity0. Source topology 12×8 and broad slope statistics fit, but actual genuine authored mesh close shows squared glittery objects rather than original rounded/weathered cobbles; no visual/product/scene credit, stop #2086 source mechanism. Original CLI seconds and complete runtime dependencies explicitly not final product random-access GPU. Independent second true source-aligned authored graph qualification remains active.

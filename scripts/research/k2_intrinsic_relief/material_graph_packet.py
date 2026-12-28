@@ -36,24 +36,25 @@ def graph_refs(x):
         elif isinstance(a,list):
             for v in a:visit(v)
     visit(x);return out
-def pack(mi,graph,shift,gain,offset,flip_y,graph_preview_color):
+def pack(mi,graph,shift,gain,offset,flip_y,graph_preview_color,graph_raw_color):
+    assert not (graph_preview_color and graph_raw_color)
     w=W/f'mat{mi}';r=R/f'mat{mi}';s=json.loads((r/'actual_paid_sevenfield_base.json').read_text('utf8'))
     h,ww=s['native_hw'];cap=math.floor(h*ww*.05/8)
     g=Path(graph).read_bytes();refs=graph_refs(json.loads(g))
     assert not refs,('Graph external assets need explicit paid data',refs)
     encoded=Z.compress(g);assert ZD.decompress(encoded)==g
-    blob=H.pack(MAGIC,mi,h,ww,*shift,*gain,*offset,int(flip_y)|(int(graph_preview_color)<<1));led={}
+    blob=H.pack(MAGIC,mi,h,ww,*shift,*gain,*offset,int(flip_y)|(int(graph_preview_color)<<1)|(int(graph_raw_color)<<2));led={}
     blob=cc.partpack(blob,'original_complete_author_graph_zstd',led,encoded)
     for a in s['actual_fields']:
         p=Path(a['path']);assert sha(p)==a['sha'];blob=cc.partpack(blob,a['name'],led,p.read_bytes())
     blob+=struct.pack('<I',zlib.crc32(blob)&0xffffffff)
     file=w/'actual.oegaut';file.write_bytes(blob)
-    receipt=dict(material=mi,native_wh=[ww,h],actual_budget=cap,actual_bytes=len(blob),actual_bpp=len(blob)*8/(h*ww),actual_packet_sha=sha(file),sections_B=led,header_crc_B=len(blob)-sum(led.values()),actual_graph_source_sha=sha(Path(graph)),actual_graph_raw_B=len(g),external_graph_file_refs=refs,source_normal_transform=dict(shift_yx=list(shift),gain_xy=list(gain),offset_xy=list(offset),flip_y=bool(flip_y)),source_color_mode='ACTUAL_AUTHOR_PREVIEW_TINT' if graph_preview_color else 'PAID_SOURCE_BASE',source_reference_code_read_by_decoder=False,status='ACTUAL_COMPLETE_PACKET_WITHIN_CAP' if len(blob)<=cap else 'ACTUAL_PACKET_OVER_CAP_NO_RENDER')
+    receipt=dict(material=mi,native_wh=[ww,h],actual_budget=cap,actual_bytes=len(blob),actual_bpp=len(blob)*8/(h*ww),actual_packet_sha=sha(file),sections_B=led,header_crc_B=len(blob)-sum(led.values()),actual_graph_source_sha=sha(Path(graph)),actual_graph_raw_B=len(g),external_graph_file_refs=refs,source_normal_transform=dict(shift_yx=list(shift),gain_xy=list(gain),offset_xy=list(offset),flip_y=bool(flip_y)),source_color_mode='ACTUAL_AUTHOR_PREVIEW_TINT' if graph_preview_color else ('ACTUAL_AUTHOR_RAW_ALBEDO' if graph_raw_color else 'PAID_SOURCE_BASE'),source_reference_code_read_by_decoder=False,status='ACTUAL_COMPLETE_PACKET_WITHIN_CAP' if len(blob)<=cap else 'ACTUAL_PACKET_OVER_CAP_NO_RENDER')
     write_json(r/'actual_packet_ledger.json',receipt);print('C36_PACKET',mi,len(blob),cap,led,flush=True)
     return file,receipt
 def unpack(data):
     assert zlib.crc32(data[:-4])&0xffffffff==struct.unpack_from('<I',data,len(data)-4)[0]
-    magic,mi,h,w,dy,dx,gx,gy,ox,oy,flip=H.unpack_from(data);assert magic==MAGIC and flip in (0,1,2,3)
+    magic,mi,h,w,dy,dx,gx,gy,ox,oy,flip=H.unpack_from(data);assert magic==MAGIC and flip in (0,1,2,3,4,5)
     off=H.size;parts=[]
     for _ in range(4):
         n=struct.unpack_from('<I',data,off)[0];off+=4
@@ -82,6 +83,12 @@ def preview_color(graph,work,shift,h,w):
     v=np.clip(a*b,0,1)
     srgb=np.where(v<=.0031308,v*12.92,1.055*np.power(v,1/2.4)-.055)
     return cc.c.rgb8(np.roll(srgb,shift,axis=(0,1)))
+def raw_color(work,shift,h,w):
+    # Actual original native author albedo (all source-directed graph color node parameters paid).
+    a=cv2.imread(str(work/'decoded_albedo.png'),cv2.IMREAD_UNCHANGED)
+    assert a.shape[:2]==(h,w) and a.shape[-1]>=3 and a.dtype in (np.uint8,np.uint16)
+    a=a[:,:,:3][:,:,::-1].astype(np.float32)/np.iinfo(a.dtype).max
+    return cc.c.rgb8(np.roll(a,shift,axis=(0,1)))
 def decode(file):
     start=time.perf_counter();data=Path(file).read_bytes();mi,h,w,shift,gain,offset,flip,graph,parts=unpack(data)
     assert len(data)<=math.floor(h*w*.05/8)
@@ -113,10 +120,10 @@ def decode(file):
     s=s*np.asarray(gain,np.float32)+np.asarray(offset,np.float32);s=np.roll(s,shift,axis=(0,1))
     n=np.sqrt(1+np.sum(s*s,axis=-1))
     base=cc.decode_base(parts,w,h,work);lo=corr.grid_sample(base,(0,0,w,h),w,h)
-    out=np.empty((h,w,9),np.uint8);out[:,:,:3]=preview_color(graph,work,shift,h,w) if flip&2 else lo[:,:,:3];out[:,:,3:5]=cc.c.rgb8(s/n[:,:,None]*.5+.5);out[:,:,5:]=lo[:,:,3:]
+    out=np.empty((h,w,9),np.uint8);out[:,:,:3]=preview_color(graph,work,shift,h,w) if flip&2 else (raw_color(work,shift,h,w) if flip&4 else lo[:,:,:3]);out[:,:,3:5]=cc.c.rgb8(s/n[:,:,None]*.5+.5);out[:,:,5:]=lo[:,:,3:]
     p=W/f'mat{mi}/reconstructed_u8.npy';np.save(p,out)
     shared=[dict(name=p.name,actual_B=p.stat().st_size,sha=sha(p)) for p in (EXE,PORT/'override.cfg',PORT/'c35_wait_device.gd')]
-    result=dict(status='ACTUAL_COMPLETE_FULL_NATIVE_ORIGINAL_GRAPH_RESEARCH_NO_RANDOM_ACCESS_QUALIFICATION',actual_packet_sha=sha(file),actual_B=len(data),actual_native_hw=[h,w],actual_complete_native_nine_sha=sha(p),actual_complete_nine_B=out.nbytes,actual_source_independent_graph_only=True,actual_paid_source_other_seven_fields_exact=not bool(flip&2),actual_paid_source_last_four_numeric_fields_exact=True,source_color_mode='ACTUAL_AUTHOR_PREVIEW_TINT' if flip&2 else 'PAID_SOURCE_BASE',actual_full_generation_seconds=time.perf_counter()-start,actual_shared_original_research_runtime_B=sum(q['actual_B'] for q in shared),actual_shared_runtime_files=shared,product_static_pack_not_built=True,local_random_access='NOT_QUALIFIED: original whole graph CLI renders full materials with global intermediate buffers, no local crop called independent.',scope='Offline original author reference only, no BC/Mip/GTX target or global static runtime certification.')
+    result=dict(status='ACTUAL_COMPLETE_FULL_NATIVE_ORIGINAL_GRAPH_RESEARCH_NO_RANDOM_ACCESS_QUALIFICATION',actual_packet_sha=sha(file),actual_B=len(data),actual_native_hw=[h,w],actual_complete_native_nine_sha=sha(p),actual_complete_nine_B=out.nbytes,actual_source_independent_graph_only=True,actual_paid_source_other_seven_fields_exact=not bool(flip&6),actual_paid_source_last_four_numeric_fields_exact=True,source_color_mode='ACTUAL_AUTHOR_PREVIEW_TINT' if flip&2 else ('ACTUAL_AUTHOR_RAW_ALBEDO' if flip&4 else 'PAID_SOURCE_BASE'),actual_full_generation_seconds=time.perf_counter()-start,actual_shared_original_research_runtime_B=sum(q['actual_B'] for q in shared),actual_shared_runtime_files=shared,product_static_pack_not_built=True,local_random_access='NOT_QUALIFIED: original whole graph CLI renders full materials with global intermediate buffers, no local crop called independent.',scope='Offline original author reference only, no BC/Mip/GTX target or global static runtime certification.')
     write_json(R/f'mat{mi}/actual_decode.json',result)
     print('C36_REAL_COMPLETE_DECODE',mi,len(data),out.nbytes,dt,flush=True)
     return out
@@ -127,8 +134,8 @@ def references(mi):
     export=pm.export(cc.c.to_maps(data),w/'mesh_render','reconstruction')
     write_json(r/'actual_native_and_mesh_reference.json',dict(native_ab=native,actual_reconstruction_sha=sha(p),actual_packet_sha=sha(w/'actual.oegaut'),mesh_texture_exports=export))
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['pack','decode','reference']);p.add_argument('material',type=int);p.add_argument('--graph');p.add_argument('--shift',nargs=2,type=int,default=[0,0]);p.add_argument('--gain',nargs=2,type=float,default=[1.,1.]);p.add_argument('--offset',nargs=2,type=float,default=[0.,0.]);p.add_argument('--flip-y',action='store_true');p.add_argument('--graph-preview-color',action='store_true');args=p.parse_args()
-    if args.mode=='pack':pack(args.material,args.graph,args.shift,args.gain,args.offset,args.flip_y,args.graph_preview_color)
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['pack','decode','reference']);p.add_argument('material',type=int);p.add_argument('--graph');p.add_argument('--shift',nargs=2,type=int,default=[0,0]);p.add_argument('--gain',nargs=2,type=float,default=[1.,1.]);p.add_argument('--offset',nargs=2,type=float,default=[0.,0.]);p.add_argument('--flip-y',action='store_true');p.add_argument('--graph-preview-color',action='store_true');p.add_argument('--graph-raw-color',action='store_true');args=p.parse_args()
+    if args.mode=='pack':pack(args.material,args.graph,args.shift,args.gain,args.offset,args.flip_y,args.graph_preview_color,args.graph_raw_color)
     elif args.mode=='decode':decode(W/f'mat{args.material}/actual.oegaut')
     else:references(args.material)
 if __name__=='__main__':main()
