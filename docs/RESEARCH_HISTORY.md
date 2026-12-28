@@ -339,3 +339,7 @@ C36 independent actual mat35 graph5,640B/.010757446, real author topology14×7 a
 ### K2 C37 actual source short phase cell and sparse true source exceptions (2026-12-29 local)
 
 Actual source-cell template12,064B and actual 5/16 sparse exceptions25,849B, all16 raw residual payload69,920B over budget. Eight real native independent page parities exact; actual real roof source structure/dark seam/albedo much closer vs C36 graph, actual some source crack branches restored, but close missing many source-specific cracks and edge detail. No visual acceptance. Actual physically coherent rare source cracks motivate explicit native contour/physical profile C38, not another source dense residual knob. Actual broad source fold negative for high-cost stone/brick groups limits category coverage.
+
+### K2 C38 actual all-source crack profile complete rate and category signal (2026-12-29 local)
+
+Actual 37 source components/959 vertices, all16 source cells paid, actual16,872B/.032180786 and 4 local wrap code parities exact. Genuine real normal scene view strong source visual resemblance, actual crack positions restored, true close still smoother and inaccurate fine scratches/edges. Retain specific candidate pending visual review (no scene/product credit). End small mat35 mechanism study, source coverage remains insufficient. Broader physical observation-support audit C39 and independent true representative source-cell material category C40 preregistered.
