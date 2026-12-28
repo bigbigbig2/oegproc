@@ -1,0 +1,3521 @@
+{
+  "study": "K2-UPV-G and K2-UPV-GH",
+  "target_scene_avg_bpp": [
+    0.025,
+    0.05
+  ],
+  "preregistered": {
+    "graph_commit": "bd5193b",
+    "graph_sha256": "bc423db474294f9b0157c4f313e84ccf51e46da97d9fc63caf5934cfe348054c",
+    "hybrid_commit": "7281caf",
+    "hybrid_sha256": "3b82b6a5a61bac6d1fcabcc5250f004cab83bc42f0a6be750e68f53dd7cbadd8"
+  },
+  "source_implementation": {
+    "vlmaterial": "Original author checkpoint Google Drive id 1mx66RcGFZIN2f-vDvU1NWtNRBvwHZyDx official direct download and redirect from drive.google.com/uc both returned HTTP404; not claimed executed or disproven.",
+    "shaderagent_commit": "ee84ce7b0304873024e2178a78704884e0861659",
+    "shaderagent_url": "https://github.com/VAST-AI-Research/ShaderAgent",
+    "source_files": {
+      "LICENSE": "3c271a9945a235b907b1cb372545cc138a09dbbff64285a74b0532ae2b337012",
+      "src/shader_agent/prompt.py": "33a9504aab7b3d6f1db01ae99185aaf52ea2fba17129816697ef8d36f366079a",
+      "src/shader_agent/dsl/graph.py": "68add624b8d4617e9b70909e2d702fe18b5af451b792ee3eb40d317bceb52cde",
+      "src/shader_agent/tools.py": "8386630427f29414cfcbd5375569e6e3a6f3270f3642cef4491a0c3e8789dedf",
+      "src/shader_agent/agents/designer.py": "b127fb2bc50a1dd113c7c8de5069a6b5799434084cfecd564024d826fb834e38"
+    },
+    "blender_version": "4.5.3 LTS",
+    "blender_official_archive_bytes": 400100678,
+    "blender_archive_sha256": "6b657c8bdd3a7b65b07b9e1ae17eb4be7dd4aa23121da7f3d3354fc2551330a7",
+    "actual_blender_exe_bytes": 96020624,
+    "opencv_binary_sha256": "cac7ab5a527250083269441b45d39e90a0dcafabb5d5b524b8c706f3c0b4ae55",
+    "opencv_version": "5.1.0",
+    "numpy_version": "2.5.5",
+    "zstandard_version": "0.26.0",
+    "scope": "Author-supported ShaderAgent DSL/MCP graph compiler and genuine Blender Cycles native bake; native visual agents supplied program graph, no external API or claimed original VLMaterial/MatScorer inference."
+  },
+  "author_source_float64_stats_audit": {
+    "105": {
+      "albedo": {
+        "mean": [
+          0.2678271285331135,
+          0.21532213036810788,
+          0.16907708188375103
+        ],
+        "std": [
+          0.035026327116365455,
+          0.03515415209150897,
+          0.03938612683968224
+        ]
+      },
+      "nx": {
+        "mean": 0.008753950517942144,
+        "std": 0.4556106885353833
+      },
+      "ny": {
+        "mean": 0.0071734082677892275,
+        "std": 0.2977402941215961
+      },
+      "rough": {
+        "mean": 0.6700058582705708,
+        "std": 0.00015396039947499429
+      },
+      "ao": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "metal": {
+        "mean": 0.0002823410497256873,
+        "std": 0.01598075054859417
+      },
+      "aux": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "189": {
+      "albedo": {
+        "mean": [
+          0.3188176155090332,
+          0.26137325167655945,
+          0.15324699878692627
+        ],
+        "std": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "nx": {
+        "mean": -0.011335052721534566,
+        "std": 0.011074818548263478
+      },
+      "ny": {
+        "mean": -0.010703754021164968,
+        "std": 0.03832006995389832
+      },
+      "rough": {
+        "mean": 0.20000322755512911,
+        "std": 0.00010235389055555893
+      },
+      "ao": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "metal": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "aux": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "source_stats_note": "Original source ledger retained as actual Designer input. Float32 mean/std accumulation can distort large constant color maps, so authoritative stats recalculated float64 directly from source; empirical quantiles of original source input remain correct. No source samples used by independent graph decode.",
+  "actual_packet_hashes": [
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat105\\initial.oegupvg",
+      "bytes": 1192,
+      "sha256": "587639d844171a4d2aeb383254da41147f9710ab70d16496fc7421737ceed435"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat105\\revised.oegupvg",
+      "bytes": 1517,
+      "sha256": "8aa2b302a0214940b60fb02d8254b8f35354ffbc839b9912c04c0515f73534d9"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat189\\initial.oegupvg",
+      "bytes": 871,
+      "sha256": "cac294e5a8b8744ba82c6741e69b3431db3a414cdccccf833bd860810c0189b3"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat189\\revised.oegupvg",
+      "bytes": 1080,
+      "sha256": "6adda715f8580353ade1a3b55cb2255a89a781cf8469be145a4bed4d15eba536"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_graph_20261228\\source_anchored_bronze\\lower.oegupvh",
+      "bytes": 13105,
+      "sha256": "38c0368fea0afc3a09fac35331b7fca24202342842a0bf6b731439565b483274"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_upv_graph_20261228\\source_anchored_bronze\\upper.oegupvh",
+      "bytes": 26202,
+      "sha256": "d995e8e567639fa786597c1c900b4c099953d876e97ee5ccc9e3bec64387996d"
+    }
+  ],
+  "graphs": {
+    "mat105_initial": {
+      "ledger": {
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat105\\initial.oegupvg",
+        "packet_bytes": 1192,
+        "bpp": 0.0022735595703125,
+        "sha256": "587639d844171a4d2aeb383254da41147f9710ab70d16496fc7421737ceed435",
+        "raw_graph_bytes": 4591,
+        "paid_graph_bytes": 1154,
+        "paid_AO_bytes": 5,
+        "paid_Aux_bytes": 5,
+        "header_crc_bytes": 28,
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "material": 105,
+        "raw_dsl_sha256": "b7449174df1c35abd63d4333da0aae5887ec37b1907da65fad303d35767e52f2"
+      },
+      "designer_receipt": {
+        "source_commit": "ee84ce7b0304873024e2178a78704884e0861659",
+        "designer": "native assistant visual model, independent delegated designer for bark; same assistant direct designer for bronze; exact model identity not asserted; author-supported MCP graph tool route",
+        "source_panel_sha256": "3e91f1cb4f36834bfe8bd8ff52fb786c73edd7145a6803f1ceab5e52ad599669",
+        "raw_dsl_sha256": "b7449174df1c35abd63d4333da0aae5887ec37b1907da65fad303d35767e52f2",
+        "prompt_template_sha256": "33a9504aab7b3d6f1db01ae99185aaf52ea2fba17129816697ef8d36f366079a",
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "node_count": 28
+        },
+        "author_generated_py_sha256": "9ae788c6ec0023cce7c2615e7c5239d2a8db3c2fe71896656670c44b0949482b",
+        "scope": "Actual image conditioned raw open node graph, not VLMaterial trained model or full ShaderAgent MatScorer."
+      },
+      "source_ledger": {
+        "material_index": 105,
+        "material": "LMBR_00000ad_Trunk",
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "actual_source": [
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\natural\\linden\\linden_bark_a_ddna.dds",
+            "sha256": "bb94acd95653a65f430bb27642f215e963c131a47d9cc5ef3067952f4a1429fe"
+          },
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\natural\\linden\\linden_bark_a_diff.dds",
+            "sha256": "ed97e305566be9e2cd98d2f80817b8d258a69e153a31df8d3713d567bdc9626c"
+          }
+        ],
+        "pbr_source_stats": {
+          "albedo": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              [
+                0.15726777911186218,
+                0.13149333000183105,
+                0.047153227031230927
+              ],
+              [
+                0.21197721362113953,
+                0.16560986638069153,
+                0.11762679368257523
+              ],
+              [
+                0.2415708601474762,
+                0.18705707788467407,
+                0.13662946224212646
+              ],
+              [
+                0.26681777834892273,
+                0.21163341403007507,
+                0.16253051161766052
+              ],
+              [
+                0.2933412790298462,
+                0.23956316709518433,
+                0.19602853059768677
+              ],
+              [
+                0.3266324996948242,
+                0.2779760956764221,
+                0.2421240508556366
+              ],
+              [
+                0.39833661913871765,
+                0.35992366075515747,
+                0.33175423741340637
+              ]
+            ],
+            "mean": [
+              0.2675038278102875,
+              0.21566899120807648,
+              0.1690557897090912
+            ],
+            "std": [
+              0.03495039790868759,
+              0.035108909010887146,
+              0.039290670305490494
+            ]
+          },
+          "nx": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.9800000190734863,
+              -0.7568627595901489,
+              -0.32549017667770386,
+              0.019607901573181152,
+              0.3333333730697632,
+              0.7803922891616821,
+              0.9800000190734863
+            ],
+            "mean": 0.008753950707614422,
+            "std": 0.4556106925010681
+          },
+          "ny": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.9800000190734863,
+              -0.498039186000824,
+              -0.16862738132476807,
+              0.011764764785766602,
+              0.18431377410888672,
+              0.5058825016021729,
+              0.9800000190734863
+            ],
+            "mean": 0.007173408288508654,
+            "std": 0.29774031043052673
+          },
+          "rough": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6751764416694641
+            ],
+            "mean": 0.6700059175491333,
+            "std": 0.00015396042726933956
+          },
+          "ao": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "metal": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.9846258163452148
+            ],
+            "mean": 0.00028234103228896856,
+            "std": 0.01598075032234192
+          },
+          "aux": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "source_panel": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat105\\designer_source_panels.png",
+        "source_panel_sha256": "3e91f1cb4f36834bfe8bd8ff52fb786c73edd7145a6803f1ceab5e52ad599669",
+        "design_input_scope": "Only actual source canonical maps and their source statistics; no Judge coordinates, masks or evaluated scores."
+      },
+      "bake": {
+        "blender": "4.5.3 LTS",
+        "engine": "CYCLES",
+        "device": "CPU",
+        "native": [
+          2048,
+          2048
+        ],
+        "region_xywh": [
+          0,
+          0,
+          2048,
+          2048
+        ],
+        "seconds": 42.461611899983836,
+        "bake": {
+          "basecolor": {
+            "seconds": 7.230052800005069,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.0143357552587986,
+            "max": 0.08915969729423523,
+            "mean": [
+              0.06675918826500649,
+              0.04771513795799409,
+              0.03497399918160049
+            ],
+            "std": [
+              0.014962612666596526,
+              0.01467112149503343,
+              0.013713957372851929
+            ]
+          },
+          "roughness": {
+            "seconds": 2.012674400000833,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 0.6700000166893005,
+            "max": 0.6700000166893005,
+            "mean": 0.6700000166893005,
+            "std": 0.0
+          },
+          "metallic": {
+            "seconds": 1.7610904000175651,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "normal": {
+            "seconds": 31.052979900006903,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.12966568768024445,
+            "max": 1.0000100135803223,
+            "mean": [
+              0.5001774917880439,
+              0.4998998535640844,
+              0.908472058378976
+            ],
+            "std": [
+              0.22924985516419433,
+              0.16476086178029897,
+              0.05879697668217402
+            ]
+          }
+        },
+        "graph_nodes": [
+          {
+            "type": "ShaderNodeTexCoord",
+            "label": "UV"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "Stretch"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "Warp"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "WarpAmplitude"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "WarpedCoordinates"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "PlateBoundaries"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "PlateRelief"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "SecondaryFractures"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "FractureRelief"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "FlakeVariation"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "FlakeAmplitude"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "CoarseHeight"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "LayeredHeight"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "FibrousCoordinates"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "FineBark"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "FineBump"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "PlateBump"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "HueVariation"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "HueAmplitude"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "PlateTone"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "ToneSum"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "FineTone"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "BarkTone"
+          },
+          {
+            "type": "ShaderNodeValToRGB",
+            "label": "BarkPalette"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "MossMask"
+          },
+          {
+            "type": "ShaderNodeMix",
+            "label": "MossTint"
+          },
+          {
+            "type": "ShaderNodeBsdfPrincipled",
+            "label": "BSDF"
+          },
+          {
+            "type": "ShaderNodeOutputMaterial",
+            "label": "Output"
+          }
+        ],
+        "graph_links": 35,
+        "independent_total_seconds": 43.32975740000256,
+        "compiler_node_count": 28,
+        "compiled_sha256": "9ae788c6ec0023cce7c2615e7c5239d2a8db3c2fe71896656670c44b0949482b",
+        "normal_unity_before_normalize_max_abs": 3.457069396972656e-05
+      },
+      "native_ab": [
+        {
+          "view": "ordinary",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_reconstruction_display.png"
+        },
+        {
+          "view": "grazing82",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_reconstruction_display.png"
+        }
+      ],
+      "visual_review_preview_sha256": {
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_review_AB.png": "16fe6c280c63e4901d9e163f5ccb7d7b99bb10b8b6253fa6e2659e8c6bb595e3",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_review_AB.png": "0279482dcbd8b6aabc013b16013818cb6dea583ac5700bfb5ff1f7b11d449a1e"
+      }
+    },
+    "mat105_revised": {
+      "ledger": {
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat105\\revised.oegupvg",
+        "packet_bytes": 1517,
+        "bpp": 0.0028934478759765625,
+        "sha256": "8aa2b302a0214940b60fb02d8254b8f35354ffbc839b9912c04c0515f73534d9",
+        "raw_graph_bytes": 7106,
+        "paid_graph_bytes": 1479,
+        "paid_AO_bytes": 5,
+        "paid_Aux_bytes": 5,
+        "header_crc_bytes": 28,
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "material": 105,
+        "raw_dsl_sha256": "165de1b06615941b37c9e0aba84adddca416b587346408d92758f6e8132fa112"
+      },
+      "designer_receipt": {
+        "raw_dsl_sha256": "165de1b06615941b37c9e0aba84adddca416b587346408d92758f6e8132fa112",
+        "source_sha256": "3e91f1cb4f36834bfe8bd8ff52fb786c73edd7145a6803f1ceab5e52ad599669",
+        "structural_critique": "Actual native A/B initial graph yields homogeneous dense small pebble-like cracks instead of source broad irregular vertical ridges and locally smooth raised flake facets with narrow deep fractures. Normal std amplitudes already broadly comparable (source x .4556 y .2977 vs baked x .4585 y .3295), so structure/scale hierarchy is causal target; change heterogeneous broad ridges and plate structure first, localize fine noise to grooves and boundaries, couple relief and palette, do not simply amplify total bumps. No Judge samples, scores or thresholds.",
+        "prior_dsl_sha256": "b7449174df1c35abd63d4333da0aae5887ec37b1907da65fad303d35767e52f2",
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "node_count": 40
+        },
+        "scope": "Independent native visual Designer returned complete DSL, author-supported ShaderAgent validator/compile route; no parameter sweep."
+      },
+      "source_ledger": {
+        "material_index": 105,
+        "material": "LMBR_00000ad_Trunk",
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "actual_source": [
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\natural\\linden\\linden_bark_a_ddna.dds",
+            "sha256": "bb94acd95653a65f430bb27642f215e963c131a47d9cc5ef3067952f4a1429fe"
+          },
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\natural\\linden\\linden_bark_a_diff.dds",
+            "sha256": "ed97e305566be9e2cd98d2f80817b8d258a69e153a31df8d3713d567bdc9626c"
+          }
+        ],
+        "pbr_source_stats": {
+          "albedo": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              [
+                0.15726777911186218,
+                0.13149333000183105,
+                0.047153227031230927
+              ],
+              [
+                0.21197721362113953,
+                0.16560986638069153,
+                0.11762679368257523
+              ],
+              [
+                0.2415708601474762,
+                0.18705707788467407,
+                0.13662946224212646
+              ],
+              [
+                0.26681777834892273,
+                0.21163341403007507,
+                0.16253051161766052
+              ],
+              [
+                0.2933412790298462,
+                0.23956316709518433,
+                0.19602853059768677
+              ],
+              [
+                0.3266324996948242,
+                0.2779760956764221,
+                0.2421240508556366
+              ],
+              [
+                0.39833661913871765,
+                0.35992366075515747,
+                0.33175423741340637
+              ]
+            ],
+            "mean": [
+              0.2675038278102875,
+              0.21566899120807648,
+              0.1690557897090912
+            ],
+            "std": [
+              0.03495039790868759,
+              0.035108909010887146,
+              0.039290670305490494
+            ]
+          },
+          "nx": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.9800000190734863,
+              -0.7568627595901489,
+              -0.32549017667770386,
+              0.019607901573181152,
+              0.3333333730697632,
+              0.7803922891616821,
+              0.9800000190734863
+            ],
+            "mean": 0.008753950707614422,
+            "std": 0.4556106925010681
+          },
+          "ny": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.9800000190734863,
+              -0.498039186000824,
+              -0.16862738132476807,
+              0.011764764785766602,
+              0.18431377410888672,
+              0.5058825016021729,
+              0.9800000190734863
+            ],
+            "mean": 0.007173408288508654,
+            "std": 0.29774031043052673
+          },
+          "rough": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6699999570846558,
+              0.6751764416694641
+            ],
+            "mean": 0.6700059175491333,
+            "std": 0.00015396042726933956
+          },
+          "ao": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "metal": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.9846258163452148
+            ],
+            "mean": 0.00028234103228896856,
+            "std": 0.01598075032234192
+          },
+          "aux": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "source_panel": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat105\\designer_source_panels.png",
+        "source_panel_sha256": "3e91f1cb4f36834bfe8bd8ff52fb786c73edd7145a6803f1ceab5e52ad599669",
+        "design_input_scope": "Only actual source canonical maps and their source statistics; no Judge coordinates, masks or evaluated scores."
+      },
+      "bake": {
+        "blender": "4.5.3 LTS",
+        "engine": "CYCLES",
+        "device": "CPU",
+        "native": [
+          2048,
+          2048
+        ],
+        "region_xywh": [
+          0,
+          0,
+          2048,
+          2048
+        ],
+        "seconds": 48.24720770001295,
+        "bake": {
+          "basecolor": {
+            "seconds": 11.05883970001014,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.011774472892284393,
+            "max": 0.11599999666213989,
+            "mean": [
+              0.06154597485783242,
+              0.04190470516267153,
+              0.02907778546789075
+            ],
+            "std": [
+              0.015022650214434021,
+              0.014285662907022817,
+              0.013137498676856128
+            ]
+          },
+          "roughness": {
+            "seconds": 1.6277814999921247,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 0.6700000166893005,
+            "max": 0.6700000166893005,
+            "mean": 0.6700000166893005,
+            "std": 0.0
+          },
+          "metallic": {
+            "seconds": 1.4952653000073042,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "normal": {
+            "seconds": 33.69848639998236,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.1364946812391281,
+            "max": 1.0000100135803223,
+            "mean": [
+              0.49932272572411307,
+              0.49996588203327263,
+              0.922406207239149
+            ],
+            "std": [
+              0.23321374858898236,
+              0.11553189431260553,
+              0.0620058297639876
+            ]
+          }
+        },
+        "graph_nodes": [
+          {
+            "type": "ShaderNodeTexCoord",
+            "label": "Coordinates"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "VerticalShape"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "SlowBend"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "SlowBendAmount"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "BentCoordinates"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "RaggedEdges"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "RaggedAmount"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "BarkCoordinates"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "MainGrooves"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "RidgeProfile"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "RidgeIdentity"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "RidgeThickness"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "BroadRaisedRidges"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "PlateShape"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "PlateEdges"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "PlateProfile"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "PlateZones"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "PlateZoneAmplitude"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "BrokenFlakes"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "AttachedFlakes"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "SurfaceRelief"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "NearGrooves"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "NearPlateFractures"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "FineReliefMask"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "FibrousCoordinates"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "FineFibers"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "FineBump"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "RidgeBump"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "ColorVariation"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "ColorVariationAmount"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "RidgeColorAmount"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "BroadTone"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "PlateColorAmount"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "LayeredTone"
+          },
+          {
+            "type": "ShaderNodeValToRGB",
+            "label": "BarkPalette"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "SparseMoss"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "MossInGrooves"
+          },
+          {
+            "type": "ShaderNodeMix",
+            "label": "MossTint"
+          },
+          {
+            "type": "ShaderNodeBsdfPrincipled",
+            "label": "BSDF"
+          },
+          {
+            "type": "ShaderNodeOutputMaterial",
+            "label": "Output"
+          }
+        ],
+        "graph_links": 53,
+        "independent_total_seconds": 49.03563060000306,
+        "compiler_node_count": 40,
+        "compiled_sha256": "9934f8f5ac6100ade8b5dee53fa7d864e24f2246de80fc89c5b8e78133d7cbd4",
+        "normal_unity_before_normalize_max_abs": 3.445148468017578e-05
+      },
+      "native_ab": [
+        {
+          "view": "ordinary",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_reconstruction_display.png"
+        },
+        {
+          "view": "grazing82",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_reconstruction_display.png"
+        }
+      ],
+      "visual_review_preview_sha256": {
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_review_AB.png": "513490b9b71d42d8e7705a8c38cb090749f31fef244fb97ec3cbc8af590e67fb",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_review_AB.png": "94da9a1b77b31ccfcd7fd36c4960b036de921f044052723385d4dd40287ef38f"
+      },
+      "local_288": {
+        "actual_receipt": {
+          "blender": "4.5.3 LTS",
+          "engine": "CYCLES",
+          "device": "CPU",
+          "native": [
+            2048,
+            2048
+          ],
+          "region_xywh": [
+            504,
+            504,
+            288,
+            288
+          ],
+          "seconds": 0.9186036000028253,
+          "bake": {
+            "basecolor": {
+              "seconds": 0.20121890000882559,
+              "shape": [
+                288,
+                288,
+                3
+              ],
+              "min": 0.012171290814876556,
+              "max": 0.09734557569026947,
+              "mean": [
+                0.06294440273483849,
+                0.04316885203140519,
+                0.03013779696509938
+              ],
+              "std": [
+                0.014351168891826428,
+                0.013713455165173461,
+                0.012762577879534377
+              ]
+            },
+            "roughness": {
+              "seconds": 0.02674430000479333,
+              "shape": [
+                288,
+                288
+              ],
+              "min": 0.6700000166893005,
+              "max": 0.6700000166893005,
+              "mean": 0.6700000166893005,
+              "std": 0.0
+            },
+            "metallic": {
+              "seconds": 0.024891900015063584,
+              "shape": [
+                288,
+                288
+              ],
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "normal": {
+              "seconds": 0.6586255999864079,
+              "shape": [
+                288,
+                288,
+                3
+              ],
+              "min": 0.1397147923707962,
+              "max": 1.0000098943710327,
+              "mean": [
+                0.4953555966726358,
+                0.4997732385137495,
+                0.9174680636957127
+              ],
+              "std": [
+                0.23547640314412505,
+                0.12806094393089376,
+                0.0621154428628094
+              ]
+            }
+          },
+          "graph_nodes": [
+            {
+              "type": "ShaderNodeTexCoord",
+              "label": "Coordinates"
+            },
+            {
+              "type": "ShaderNodeMapping",
+              "label": "VerticalShape"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "SlowBend"
+            },
+            {
+              "type": "ShaderNodeVectorMath",
+              "label": "SlowBendAmount"
+            },
+            {
+              "type": "ShaderNodeVectorMath",
+              "label": "BentCoordinates"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "RaggedEdges"
+            },
+            {
+              "type": "ShaderNodeVectorMath",
+              "label": "RaggedAmount"
+            },
+            {
+              "type": "ShaderNodeVectorMath",
+              "label": "BarkCoordinates"
+            },
+            {
+              "type": "ShaderNodeTexVoronoi",
+              "label": "MainGrooves"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "RidgeProfile"
+            },
+            {
+              "type": "ShaderNodeTexVoronoi",
+              "label": "RidgeIdentity"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "RidgeThickness"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "BroadRaisedRidges"
+            },
+            {
+              "type": "ShaderNodeMapping",
+              "label": "PlateShape"
+            },
+            {
+              "type": "ShaderNodeTexVoronoi",
+              "label": "PlateEdges"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "PlateProfile"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "PlateZones"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "PlateZoneAmplitude"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "BrokenFlakes"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "AttachedFlakes"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "SurfaceRelief"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "NearGrooves"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "NearPlateFractures"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "FineReliefMask"
+            },
+            {
+              "type": "ShaderNodeMapping",
+              "label": "FibrousCoordinates"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "FineFibers"
+            },
+            {
+              "type": "ShaderNodeBump",
+              "label": "FineBump"
+            },
+            {
+              "type": "ShaderNodeBump",
+              "label": "RidgeBump"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "ColorVariation"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "ColorVariationAmount"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "RidgeColorAmount"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "BroadTone"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "PlateColorAmount"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "LayeredTone"
+            },
+            {
+              "type": "ShaderNodeValToRGB",
+              "label": "BarkPalette"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "SparseMoss"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "MossInGrooves"
+            },
+            {
+              "type": "ShaderNodeMix",
+              "label": "MossTint"
+            },
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "label": "BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "label": "Output"
+            }
+          ],
+          "graph_links": 53,
+          "independent_total_seconds": 1.6470567000214942,
+          "compiler_node_count": 40,
+          "compiled_sha256": "9934f8f5ac6100ade8b5dee53fa7d864e24f2246de80fc89c5b8e78133d7cbd4",
+          "normal_unity_before_normalize_max_abs": 3.4332275390625e-05
+        },
+        "same_reconstruction_comparison": {
+          "basecolor": {
+            "mean": 5.506991318250008e-05,
+            "p95": 0.00020868769206572324,
+            "max": 0.0013194084167480469
+          },
+          "normal": {
+            "mean": 0.0018766297649907393,
+            "p95": 0.006975394673645496,
+            "max": 0.32129496335983276
+          },
+          "roughness": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "metallic": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "full_device": "CPU",
+        "scope": "Actual local native coordinate bake. Copper cross GPU/CPU, bark same CPU; nonzero normal differences. Not a production Halo certificate."
+      }
+    },
+    "mat189_initial": {
+      "ledger": {
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat189\\initial.oegupvg",
+        "packet_bytes": 871,
+        "bpp": 0.0016613006591796875,
+        "sha256": "cac294e5a8b8744ba82c6741e69b3431db3a414cdccccf833bd860810c0189b3",
+        "raw_graph_bytes": 2782,
+        "paid_graph_bytes": 833,
+        "paid_AO_bytes": 5,
+        "paid_Aux_bytes": 5,
+        "header_crc_bytes": 28,
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "material": 189,
+        "raw_dsl_sha256": "dc2955e771668dfe6afeae09f4a168c2cc76090ce82510b33d37ba546a021d60"
+      },
+      "designer_receipt": {
+        "source_commit": "ee84ce7b0304873024e2178a78704884e0861659",
+        "designer": "native assistant visual model, independent delegated designer for bark; same assistant direct designer for bronze; exact model identity not asserted; author-supported MCP graph tool route",
+        "source_panel_sha256": "05016d88a5639dd82905c280ec36f6e34c9e60d6057e4b5e56bf3e77ea8ad835",
+        "raw_dsl_sha256": "dc2955e771668dfe6afeae09f4a168c2cc76090ce82510b33d37ba546a021d60",
+        "prompt_template_sha256": "33a9504aab7b3d6f1db01ae99185aaf52ea2fba17129816697ef8d36f366079a",
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "node_count": 18
+        },
+        "author_generated_py_sha256": "7e7602e645a2976540521ae42cdd810a44989c26870c8652a4c58cf4213e5e98",
+        "scope": "Actual image conditioned raw open node graph, not VLMaterial trained model or full ShaderAgent MatScorer."
+      },
+      "source_ledger": {
+        "material_index": 189,
+        "material": "LMBR_0000158_Metal_Bronze_01",
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "actual_source": [
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\bronze_01\\bronze_01_spec.dds",
+            "sha256": "a0cfd719bb17385245be6dbb1c08b2686a09468e1ca64db14c415e61741210a1"
+          },
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\bronze_01\\bronze_01_diff.dds",
+            "sha256": "3182af9da7da0a0e3ce97a7f448f9f00b723a0a93f31778ced4f8f162809ee95"
+          },
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\bronze_01\\bronze_01_ddna.dds",
+            "sha256": "ac3024252d75ff80995328913af73f3a6d189542628f14ea73550e064ff92a14"
+          }
+        ],
+        "pbr_source_stats": {
+          "albedo": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ]
+            ],
+            "mean": [
+              0.3258620500564575,
+              0.25300854444503784,
+              0.14969965815544128
+            ],
+            "std": [
+              0.007009290158748627,
+              0.008406952023506165,
+              0.0035068632569164038
+            ]
+          },
+          "nx": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.24705874919891357,
+              -0.0196077823638916,
+              -0.01176464557647705,
+              -0.01176464557647705,
+              -0.01176464557647705,
+              -0.0039215087890625,
+              0.18431377410888672
+            ],
+            "mean": -0.01133505254983902,
+            "std": 0.011074818670749664
+          },
+          "ny": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.29411762952804565,
+              -0.07450973987579346,
+              -0.0352940559387207,
+              -0.01176464557647705,
+              0.019607901573181152,
+              0.050980448722839355,
+              0.21568632125854492
+            ],
+            "mean": -0.010703753679990768,
+            "std": 0.03832006826996803
+          },
+          "rough": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.21254897117614746
+            ],
+            "mean": 0.2000032663345337,
+            "std": 0.00010235390800517052
+          },
+          "ao": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "metal": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "aux": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "source_panel": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat189\\designer_source_panels.png",
+        "source_panel_sha256": "05016d88a5639dd82905c280ec36f6e34c9e60d6057e4b5e56bf3e77ea8ad835",
+        "design_input_scope": "Only actual source canonical maps and their source statistics; no Judge coordinates, masks or evaluated scores."
+      },
+      "bake": {
+        "blender": "4.5.3 LTS",
+        "engine": "CYCLES",
+        "device": "GPU",
+        "native": [
+          2048,
+          2048
+        ],
+        "region_xywh": [
+          0,
+          0,
+          2048,
+          2048
+        ],
+        "seconds": 6.461167599976761,
+        "bake": {
+          "basecolor": {
+            "seconds": 1.3827415000123437,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.020424000918865204,
+            "max": 0.08291900157928467,
+            "mean": [
+              0.08291900157928467,
+              0.05554899945855141,
+              0.020424000918865204
+            ],
+            "std": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "roughness": {
+            "seconds": 1.3172336999850813,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 0.20000000298023224,
+            "max": 0.20000000298023224,
+            "mean": 0.20000000298023224,
+            "std": 0.0
+          },
+          "metallic": {
+            "seconds": 1.2089026999892667,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "normal": {
+            "seconds": 2.113605499995174,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.405595600605011,
+            "max": 1.0000100135803223,
+            "mean": [
+              0.5000038604598203,
+              0.4999971122826423,
+              0.9999448361362937
+            ],
+            "std": [
+              0.0018406789384951235,
+              0.007860376550711007,
+              0.00012968950484007992
+            ]
+          }
+        },
+        "graph_nodes": [
+          {
+            "type": "ShaderNodeTexCoord",
+            "label": "Coord"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "BrushMap"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "BrushGrain"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "CrossMap"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "CrossGrain"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "CrossBump"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "BrushBump"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "Warp"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "WarpAmplitude"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "WarpedCoord"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "ScratchCurves"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "NarrowScratch"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "FragmentNoise"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "FragmentMask"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "BrokenScratch"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "ScratchBump"
+          },
+          {
+            "type": "ShaderNodeBsdfPrincipled",
+            "label": "BSDF"
+          },
+          {
+            "type": "ShaderNodeOutputMaterial",
+            "label": "Output"
+          }
+        ],
+        "graph_links": 21,
+        "independent_total_seconds": 10.78189119999297,
+        "compiler_node_count": 18,
+        "compiled_sha256": "7e7602e645a2976540521ae42cdd810a44989c26870c8652a4c58cf4213e5e98",
+        "normal_unity_before_normalize_max_abs": 2.586841583251953e-05
+      },
+      "native_ab": [
+        {
+          "view": "ordinary",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_reconstruction_display.png"
+        },
+        {
+          "view": "grazing82",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_reconstruction_display.png"
+        }
+      ],
+      "visual_review_preview_sha256": {
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_review_AB.png": "863f230fe9ecaa799d3989e1860e250b3f6514610294f65045b6bd1e24345ac5",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_review_AB.png": "1e8ba38566bde5afee07690e5b13c01c6f14fd55e25267d0ec9e33802d291a26"
+      }
+    },
+    "mat189_revised": {
+      "ledger": {
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat189\\revised.oegupvg",
+        "packet_bytes": 1080,
+        "bpp": 0.0020599365234375,
+        "sha256": "6adda715f8580353ade1a3b55cb2255a89a781cf8469be145a4bed4d15eba536",
+        "raw_graph_bytes": 4370,
+        "paid_graph_bytes": 1042,
+        "paid_AO_bytes": 5,
+        "paid_Aux_bytes": 5,
+        "header_crc_bytes": 28,
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "material": 189,
+        "raw_dsl_sha256": "6b7dc540bc8802f722e8b8e631be13c28f43be71440e246d36e2ed6103cada05"
+      },
+      "designer_receipt": {
+        "raw_dsl_sha256": "6b7dc540bc8802f722e8b8e631be13c28f43be71440e246d36e2ed6103cada05",
+        "source_sha256": "05016d88a5639dd82905c280ec36f6e34c9e60d6057e4b5e56bf3e77ea8ad835",
+        "structural_critique": "Actual matching grazing planar A/B shows the initial graph has too few, large connected weak scratches and nearly erased fine horizontal brush lines. Source actual normal slope std Nx 0.01107, Ny 0.03832 and initial baked std Nx 0.00368, Ny 0.01572, with source Ny autocorrelation across x lag128 0.827 and y lag1 -0.4657. Source 512 native normal diagnostic has many narrow, discontinuous curved crossing scratches across the continuous horizontal brushing. Revise actual structural representation into two independently warped, interrupted smaller scratch populations; replace hidden default normal socket with actual NormalMap node and calibrate relief to physical source amplitude, not Judge score. Use original Blender nodes, single Principled, no source textures or displacement.",
+        "prior_dsl_sha256": "dc2955e771668dfe6afeae09f4a168c2cc76090ce82510b33d37ba546a021d60",
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "node_count": 26
+        },
+        "scope": "Native Designer graph revision through pinned ShaderAgent author validator; use complete graph. No numerical acceptance or score feedback."
+      },
+      "source_ledger": {
+        "material_index": 189,
+        "material": "LMBR_0000158_Metal_Bronze_01",
+        "native_wh": [
+          2048,
+          2048
+        ],
+        "actual_source": [
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\bronze_01\\bronze_01_spec.dds",
+            "sha256": "a0cfd719bb17385245be6dbb1c08b2686a09468e1ca64db14c415e61741210a1"
+          },
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\bronze_01\\bronze_01_diff.dds",
+            "sha256": "3182af9da7da0a0e3ce97a7f448f9f00b723a0a93f31778ced4f8f162809ee95"
+          },
+          {
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\bronze_01\\bronze_01_ddna.dds",
+            "sha256": "ac3024252d75ff80995328913af73f3a6d189542628f14ea73550e064ff92a14"
+          }
+        ],
+        "pbr_source_stats": {
+          "albedo": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ],
+              [
+                0.3188176155090332,
+                0.26137325167655945,
+                0.15324699878692627
+              ]
+            ],
+            "mean": [
+              0.3258620500564575,
+              0.25300854444503784,
+              0.14969965815544128
+            ],
+            "std": [
+              0.007009290158748627,
+              0.008406952023506165,
+              0.0035068632569164038
+            ]
+          },
+          "nx": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.24705874919891357,
+              -0.0196077823638916,
+              -0.01176464557647705,
+              -0.01176464557647705,
+              -0.01176464557647705,
+              -0.0039215087890625,
+              0.18431377410888672
+            ],
+            "mean": -0.01133505254983902,
+            "std": 0.011074818670749664
+          },
+          "ny": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              -0.29411762952804565,
+              -0.07450973987579346,
+              -0.0352940559387207,
+              -0.01176464557647705,
+              0.019607901573181152,
+              0.050980448722839355,
+              0.21568632125854492
+            ],
+            "mean": -0.010703753679990768,
+            "std": 0.03832006826996803
+          },
+          "rough": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.19999998807907104,
+              0.21254897117614746
+            ],
+            "mean": 0.2000032663345337,
+            "std": 0.00010235390800517052
+          },
+          "ao": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "metal": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "aux": {
+            "quantiles": [
+              0,
+              5,
+              25,
+              50,
+              75,
+              95,
+              100
+            ],
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "source_panel": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\mat189\\designer_source_panels.png",
+        "source_panel_sha256": "05016d88a5639dd82905c280ec36f6e34c9e60d6057e4b5e56bf3e77ea8ad835",
+        "design_input_scope": "Only actual source canonical maps and their source statistics; no Judge coordinates, masks or evaluated scores."
+      },
+      "bake": {
+        "blender": "4.5.3 LTS",
+        "engine": "CYCLES",
+        "device": "GPU",
+        "native": [
+          2048,
+          2048
+        ],
+        "region_xywh": [
+          0,
+          0,
+          2048,
+          2048
+        ],
+        "seconds": 5.525940799998352,
+        "bake": {
+          "basecolor": {
+            "seconds": 1.3739688999776263,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.020360250025987625,
+            "max": 0.0829043909907341,
+            "mean": [
+              0.0829043909907341,
+              0.05554864928126335,
+              0.020360250025987625
+            ],
+            "std": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "roughness": {
+            "seconds": 1.1210354999930132,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 0.20000000298023224,
+            "max": 0.20000000298023224,
+            "mean": 0.20000000298023224,
+            "std": 0.0
+          },
+          "metallic": {
+            "seconds": 1.1075382999842986,
+            "shape": [
+              2048,
+              2048
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "normal": {
+            "seconds": 1.5600894000090193,
+            "shape": [
+              2048,
+              2048,
+              3
+            ],
+            "min": 0.3010856509208679,
+            "max": 1.0000100135803223,
+            "mean": [
+              0.4943322431993522,
+              0.49463318314801796,
+              0.9994722555215674
+            ],
+            "std": [
+              0.008356238179078794,
+              0.020129911405302046,
+              0.00113635784323706
+            ]
+          }
+        },
+        "graph_nodes": [
+          {
+            "type": "ShaderNodeTexCoord",
+            "label": "Coord"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "BrushMap"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "BrushGrain"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "CrossMap"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "CrossGrain"
+          },
+          {
+            "type": "ShaderNodeNormalMap",
+            "label": "BaseNormal"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "CrossBump"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "BrushBump"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "Warp"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "WarpAmplitude"
+          },
+          {
+            "type": "ShaderNodeVectorMath",
+            "label": "WarpedCoord"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "ScratchCurves"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "NarrowScratch"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "FragmentNoise"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "FragmentMask"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "BrokenScratch"
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "label": "SecondScratchMapping"
+          },
+          {
+            "type": "ShaderNodeTexVoronoi",
+            "label": "SecondCurves"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "SecondNarrow"
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "label": "SecondFragmentNoise"
+          },
+          {
+            "type": "ShaderNodeMapRange",
+            "label": "SecondFragmentMask"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "SecondBrokenScratch"
+          },
+          {
+            "type": "ShaderNodeMath",
+            "label": "MergedScratches"
+          },
+          {
+            "type": "ShaderNodeBump",
+            "label": "ScratchBump"
+          },
+          {
+            "type": "ShaderNodeBsdfPrincipled",
+            "label": "BSDF"
+          },
+          {
+            "type": "ShaderNodeOutputMaterial",
+            "label": "Output"
+          }
+        ],
+        "graph_links": 31,
+        "independent_total_seconds": 6.896467799990205,
+        "compiler_node_count": 26,
+        "compiled_sha256": "dfd15d8da696c812892337454ea4f2ae13a878d95feafaba6813b95313930719",
+        "normal_unity_before_normalize_max_abs": 2.9325485229492188e-05
+      },
+      "native_ab": [
+        {
+          "view": "ordinary",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_reconstruction_display.png"
+        },
+        {
+          "view": "grazing82",
+          "native_wh": [
+            2048,
+            2048
+          ],
+          "display_wh": [
+            1024,
+            1024
+          ],
+          "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_original_native.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_reconstruction_native.png",
+          "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_native_AB.png",
+          "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_original_display.png",
+          "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_reconstruction_display.png"
+        }
+      ],
+      "visual_review_preview_sha256": {
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_review_AB.png": "5703014e8706a6d7b8a7801b53d10f1c8538ce1bf169422a6efcd6132570f276",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_review_AB.png": "0f8e7a0d7efe002fd88ef28d16c0278e7722bcbcb0c2e29f6363df21c561dacc"
+      },
+      "local_288": {
+        "actual_receipt": {
+          "blender": "4.5.3 LTS",
+          "engine": "CYCLES",
+          "device": "CPU",
+          "native": [
+            2048,
+            2048
+          ],
+          "region_xywh": [
+            504,
+            504,
+            288,
+            288
+          ],
+          "seconds": 0.5794425000203773,
+          "bake": {
+            "basecolor": {
+              "seconds": 0.029302400012966245,
+              "shape": [
+                288,
+                288,
+                3
+              ],
+              "min": 0.020360250025987625,
+              "max": 0.0829043909907341,
+              "mean": [
+                0.0829043909907341,
+                0.05554864928126335,
+                0.020360250025987625
+              ],
+              "std": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "roughness": {
+              "seconds": 0.026915099995676428,
+              "shape": [
+                288,
+                288
+              ],
+              "min": 0.20000000298023224,
+              "max": 0.20000000298023224,
+              "mean": 0.20000000298023224,
+              "std": 0.0
+            },
+            "metallic": {
+              "seconds": 0.03450609999708831,
+              "shape": [
+                288,
+                288
+              ],
+              "min": 1.0,
+              "max": 1.0,
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "normal": {
+              "seconds": 0.4819476999982726,
+              "shape": [
+                288,
+                288,
+                3
+              ],
+              "min": 0.32468873262405396,
+              "max": 1.0000100135803223,
+              "mean": [
+                0.4943048946838251,
+                0.49479225511557745,
+                0.9994902993504958
+              ],
+              "std": [
+                0.008857262162730705,
+                0.019493622819146645,
+                0.0011083537711590865
+              ]
+            }
+          },
+          "graph_nodes": [
+            {
+              "type": "ShaderNodeTexCoord",
+              "label": "Coord"
+            },
+            {
+              "type": "ShaderNodeMapping",
+              "label": "BrushMap"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "BrushGrain"
+            },
+            {
+              "type": "ShaderNodeMapping",
+              "label": "CrossMap"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "CrossGrain"
+            },
+            {
+              "type": "ShaderNodeNormalMap",
+              "label": "BaseNormal"
+            },
+            {
+              "type": "ShaderNodeBump",
+              "label": "CrossBump"
+            },
+            {
+              "type": "ShaderNodeBump",
+              "label": "BrushBump"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "Warp"
+            },
+            {
+              "type": "ShaderNodeVectorMath",
+              "label": "WarpAmplitude"
+            },
+            {
+              "type": "ShaderNodeVectorMath",
+              "label": "WarpedCoord"
+            },
+            {
+              "type": "ShaderNodeTexVoronoi",
+              "label": "ScratchCurves"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "NarrowScratch"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "FragmentNoise"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "FragmentMask"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "BrokenScratch"
+            },
+            {
+              "type": "ShaderNodeMapping",
+              "label": "SecondScratchMapping"
+            },
+            {
+              "type": "ShaderNodeTexVoronoi",
+              "label": "SecondCurves"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "SecondNarrow"
+            },
+            {
+              "type": "ShaderNodeTexNoise",
+              "label": "SecondFragmentNoise"
+            },
+            {
+              "type": "ShaderNodeMapRange",
+              "label": "SecondFragmentMask"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "SecondBrokenScratch"
+            },
+            {
+              "type": "ShaderNodeMath",
+              "label": "MergedScratches"
+            },
+            {
+              "type": "ShaderNodeBump",
+              "label": "ScratchBump"
+            },
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "label": "BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "label": "Output"
+            }
+          ],
+          "graph_links": 31,
+          "independent_total_seconds": 1.2854423999961,
+          "compiler_node_count": 26,
+          "compiled_sha256": "dfd15d8da696c812892337454ea4f2ae13a878d95feafaba6813b95313930719",
+          "normal_unity_before_normalize_max_abs": 2.7418136596679688e-05
+        },
+        "same_reconstruction_comparison": {
+          "basecolor": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "normal": {
+            "mean": 0.0015109401230255731,
+            "p95": 0.007269817404448986,
+            "max": 0.05715233087539673
+          },
+          "roughness": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "metallic": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "full_device": "GPU",
+        "scope": "Actual local native coordinate bake. Copper cross GPU/CPU, bark same CPU; nonzero normal differences. Not a production Halo certificate."
+      }
+    }
+  },
+  "dists_quality": {
+    "mat105_initial": {
+      "policy": "rendered_visual_equivalence_v1",
+      "visual": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant full matched ordinary and grazing previews: source has large and heterogeneous vertical bark ridges; generated material is finer homogeneous small pebble-like cracking. Visible degradation; no blind panel.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_review_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_review_AB.png"
+        ]
+      },
+      "primary_perceptual_metric": {
+        "name": "DISTS",
+        "status": "MEASURED",
+        "measurements": [
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "ordinary",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.29360145330429077,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.77343890001066,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\ordinary_reconstruction_display.png",
+            "reference_sha256": "84184585b8f1909299fada9774bce26f0e5c5d1c1ac14d82462eead7fee180f1",
+            "reconstruction_sha256": "899c770c8fe28e50b4f74722fc2df6772e5d501d5af307559c4339bfd9cc48ac"
+          },
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "grazing82",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.32192569971084595,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.365869399975054,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_initial\\grazing82_reconstruction_display.png",
+            "reference_sha256": "e2d606dd499ff321c8f32b4ee8b2bd65d34a50dbdbdef5efedeb043c9e2c67bb",
+            "reconstruction_sha256": "6a7488609d16921bb0c868d7d2f1d90ec0849d168678df6936f83d1cb3d99f38"
+          }
+        ],
+        "threshold": null,
+        "human_verdict_inferred": false
+      },
+      "legacy_diagnostics": {
+        "diagnostic_only": true,
+        "judge_run": false,
+        "supplementary_run": false,
+        "judge_passed_under_old_contract": null,
+        "judge_findings": [],
+        "supplementary_passed_under_old_contract": null,
+        "supplementary_findings": []
+      },
+      "engineering": {
+        "halo_reconstruction_consistency": "NOT_MEASURED",
+        "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+      },
+      "product_certification": "NOT_CERTIFIED"
+    },
+    "mat105_revised": {
+      "policy": "rendered_visual_equivalence_v1",
+      "visual": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant full matched views: large regular pointed synthetic facets, exaggerated ridge profile and missing fine irregular source bark; revised appearance worse than initial. Visible degradation, not phase alignment test.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_review_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_review_AB.png"
+        ]
+      },
+      "primary_perceptual_metric": {
+        "name": "DISTS",
+        "status": "MEASURED",
+        "measurements": [
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "ordinary",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.4468393325805664,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.312444900016999,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\ordinary_reconstruction_display.png",
+            "reference_sha256": "84184585b8f1909299fada9774bce26f0e5c5d1c1ac14d82462eead7fee180f1",
+            "reconstruction_sha256": "c8334cd86bcb2f3dedd73c174f976d123f0b251c005316a04d559dc357f8da6a"
+          },
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "grazing82",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.49945080280303955,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.325197300000582,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat105_revised\\grazing82_reconstruction_display.png",
+            "reference_sha256": "e2d606dd499ff321c8f32b4ee8b2bd65d34a50dbdbdef5efedeb043c9e2c67bb",
+            "reconstruction_sha256": "04d24d11bcec84ccf7ddb88af7243a6f81e5e1edc934f7b71167041c2593244f"
+          }
+        ],
+        "threshold": null,
+        "human_verdict_inferred": false
+      },
+      "legacy_diagnostics": {
+        "diagnostic_only": true,
+        "judge_run": false,
+        "supplementary_run": false,
+        "judge_passed_under_old_contract": null,
+        "judge_findings": [],
+        "supplementary_passed_under_old_contract": null,
+        "supplementary_findings": []
+      },
+      "engineering": {
+        "halo_reconstruction_consistency": "NOT_MEASURED",
+        "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+      },
+      "product_certification": "NOT_CERTIFIED"
+    },
+    "mat189_initial": {
+      "policy": "rendered_visual_equivalence_v1",
+      "visual": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant matched views: ordinary both dark, cannot establish equivalence; grazing source has many horizontal brush lines and independent curved scratches, initial graph largely erased these. Visible degradation.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_review_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_review_AB.png"
+        ]
+      },
+      "primary_perceptual_metric": {
+        "name": "DISTS",
+        "status": "MEASURED",
+        "measurements": [
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "ordinary",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.3252432346343994,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.403627200023038,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\ordinary_reconstruction_display.png",
+            "reference_sha256": "e04acce1c2696bdf2a1bac3aae3d1ca50c17f08df4ef56f928dd8bc62b0b4af8",
+            "reconstruction_sha256": "12a829c9d2a62ab09c346c9824c231f709551c7f65e421f56d4cda8c70370942"
+          },
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "grazing82",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.44336748123168945,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.461344699986512,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_initial\\grazing82_reconstruction_display.png",
+            "reference_sha256": "dfa4c28fd588377a010bb530473eec55bb42b969497e64cb391c4b8123cd55f7",
+            "reconstruction_sha256": "d7a95073f08c7e33e2328cdcffbaeb3017e9dcd116d4ac4fc022d8bceb13d1a5"
+          }
+        ],
+        "threshold": null,
+        "human_verdict_inferred": false
+      },
+      "legacy_diagnostics": {
+        "diagnostic_only": true,
+        "judge_run": false,
+        "supplementary_run": false,
+        "judge_passed_under_old_contract": null,
+        "judge_findings": [],
+        "supplementary_passed_under_old_contract": null,
+        "supplementary_findings": []
+      },
+      "engineering": {
+        "halo_reconstruction_consistency": "NOT_MEASURED",
+        "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+      },
+      "product_certification": "NOT_CERTIFIED"
+    },
+    "mat189_revised": {
+      "policy": "rendered_visual_equivalence_v1",
+      "visual": {
+        "verdict": "VISIBLE_DEGRADATION",
+        "scope": "Assistant matched grazing full preview: pronounced recovery of horizontal brushed appearance and slope magnitude, but synthetic dense connected crack-like scratches differ from original separated author scratches. Ordinary both dark; visible grazing scope difference; no blind panel.",
+        "evidence": [
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_review_AB.png",
+          "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_review_AB.png"
+        ]
+      },
+      "primary_perceptual_metric": {
+        "name": "DISTS",
+        "status": "MEASURED",
+        "measurements": [
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "ordinary",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.2712087631225586,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 8.312656900001457,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\ordinary_reconstruction_display.png",
+            "reference_sha256": "e04acce1c2696bdf2a1bac3aae3d1ca50c17f08df4ef56f928dd8bc62b0b4af8",
+            "reconstruction_sha256": "581e5f69301fb348bbea7d4f8f6f66ff8f419b2afac9790b3015f4645c829797"
+          },
+          {
+            "metric": "DISTS",
+            "status": "MEASURED",
+            "lower_is_better": true,
+            "view": "grazing82",
+            "display_scale": "Whole 1024x1024 matched display render of full native 2048x2048; no automatic model resize",
+            "size_wh": [
+              1024,
+              1024
+            ],
+            "mode": "WHOLE_IMAGE",
+            "tile_side": null,
+            "score": 0.19871783256530762,
+            "tile_scores": [],
+            "tile_max": null,
+            "seconds": 6.404910400015069,
+            "device": "cpu",
+            "provenance": {
+              "package": "DISTS-pytorch==0.1",
+              "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+              "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+              "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+              "vgg16_checkpoint": "vgg16-397923af.pth",
+              "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+              "torch": "2.14.1+cu130",
+              "torchvision": "0.29.1+cu130"
+            },
+            "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+            "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_original_display.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\mat189_revised\\grazing82_reconstruction_display.png",
+            "reference_sha256": "dfa4c28fd588377a010bb530473eec55bb42b969497e64cb391c4b8123cd55f7",
+            "reconstruction_sha256": "20952df636deec814127ae46d2f8fcf03bd84a48d9ba249eba7a1c9e6479e863"
+          }
+        ],
+        "threshold": null,
+        "human_verdict_inferred": false
+      },
+      "legacy_diagnostics": {
+        "diagnostic_only": true,
+        "judge_run": false,
+        "supplementary_run": false,
+        "judge_passed_under_old_contract": null,
+        "judge_findings": [],
+        "supplementary_passed_under_old_contract": null,
+        "supplementary_findings": []
+      },
+      "engineering": {
+        "halo_reconstruction_consistency": "NOT_MEASURED",
+        "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+      },
+      "product_certification": "NOT_CERTIFIED"
+    }
+  },
+  "bronze_source_anchored": {
+    "scope": "Actual directional field plus lossy sparse signed event residual and paid nested graph, complete source-independent native nine channel research decode. No product or whole-scene claim.",
+    "direction": {
+      "source_std": [
+        0.011074818548030956,
+        0.03832006995373703
+      ],
+      "direction_std": [
+        0.0,
+        0.0359198341688702
+      ],
+      "residual_std": [
+        0.011074818548030956,
+        0.012641917920398723
+      ],
+      "actual_paid_field_bytes": 9381,
+      "raw_detected_lines": 3085,
+      "positive_candidates": 2333,
+      "greedy_events": 2329,
+      "encode_seconds": 1.4329687000135891
+    },
+    "streams": {
+      "lower": {
+        "bytes": 13105,
+        "bpp": 0.024995803833007812,
+        "graph": 1080,
+        "paid_direction_field": 9381,
+        "paid_event_stream": 2198,
+        "paid_index": 400,
+        "header_crc": 46,
+        "events": 177,
+        "page_max_events": 10,
+        "page_mean_events": 3.28125,
+        "budget": 13107,
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\source_anchored_bronze\\lower.oegupvh",
+        "sha256": "38c0368fea0afc3a09fac35331b7fca24202342842a0bf6b731439565b483274",
+        "decoded_total_event_count": 177,
+        "local_288_event_count": 30,
+        "local_288_same_reconstruction_max": 0.0,
+        "local_288_same_reconstruction_mean": 0.0,
+        "max_cold_packet_bytes": 13105,
+        "normal_std": [
+          0.0015428137191988971,
+          0.03595207518831636
+        ],
+        "native_ab": [
+          {
+            "view": "ordinary",
+            "native_wh": [
+              2048,
+              2048
+            ],
+            "display_wh": [
+              1024,
+              1024
+            ],
+            "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\ordinary_original_native.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\ordinary_reconstruction_native.png",
+            "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\ordinary_native_AB.png",
+            "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\ordinary_original_display.png",
+            "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\ordinary_reconstruction_display.png"
+          },
+          {
+            "view": "grazing82",
+            "native_wh": [
+              2048,
+              2048
+            ],
+            "display_wh": [
+              1024,
+              1024
+            ],
+            "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_original_native.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_reconstruction_native.png",
+            "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_native_AB.png",
+            "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_original_display.png",
+            "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_reconstruction_display.png"
+          }
+        ],
+        "actual_full_plus_local_normal_decode_seconds": 0.12704420002410188,
+        "actual_one_local_288_normal_reference_decode_seconds": 0.005741800006944686,
+        "local_288_actual_events": 30,
+        "visual_review_sha256": "1f068f61db8a4c58192c00fa069bf4ed7861db8d5774af7d923655e76e108b4b"
+      },
+      "upper": {
+        "bytes": 26202,
+        "bpp": 0.049976348876953125,
+        "graph": 1080,
+        "paid_direction_field": 9381,
+        "paid_event_stream": 13507,
+        "paid_index": 2188,
+        "header_crc": 46,
+        "events": 1129,
+        "page_max_events": 43,
+        "page_mean_events": 21.265625,
+        "budget": 26214,
+        "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_upv_graph_20261228\\source_anchored_bronze\\upper.oegupvh",
+        "sha256": "d995e8e567639fa786597c1c900b4c099953d876e97ee5ccc9e3bec64387996d",
+        "decoded_total_event_count": 1129,
+        "local_288_event_count": 206,
+        "local_288_same_reconstruction_max": 0.0,
+        "local_288_same_reconstruction_mean": 0.0,
+        "max_cold_packet_bytes": 26202,
+        "normal_std": [
+          0.002531113466164409,
+          0.03600605693812819
+        ],
+        "native_ab": [
+          {
+            "view": "ordinary",
+            "native_wh": [
+              2048,
+              2048
+            ],
+            "display_wh": [
+              1024,
+              1024
+            ],
+            "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\ordinary_original_native.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\ordinary_reconstruction_native.png",
+            "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\ordinary_native_AB.png",
+            "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\ordinary_original_display.png",
+            "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\ordinary_reconstruction_display.png"
+          },
+          {
+            "view": "grazing82",
+            "native_wh": [
+              2048,
+              2048
+            ],
+            "display_wh": [
+              1024,
+              1024
+            ],
+            "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_original_native.png",
+            "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_reconstruction_native.png",
+            "comparison": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_native_AB.png",
+            "display_ref": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_original_display.png",
+            "display_rec": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_reconstruction_display.png"
+          }
+        ],
+        "actual_full_plus_local_normal_decode_seconds": 0.16876799997407943,
+        "actual_one_local_288_normal_reference_decode_seconds": 0.008965499990154058,
+        "local_288_actual_events": 206,
+        "visual_review_sha256": "6b88f9c016968c1c70fe7f0b4db440a91b5031bab1a90b509d05b970be6bbdfe"
+      }
+    },
+    "nested_reference_bake": {
+      "blender": "4.5.3 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "native": [
+        2048,
+        2048
+      ],
+      "region_xywh": [
+        0,
+        0,
+        2048,
+        2048
+      ],
+      "seconds": 29.464655000017956,
+      "bake": {
+        "basecolor": {
+          "seconds": 1.611384599993471,
+          "shape": [
+            2048,
+            2048,
+            3
+          ],
+          "min": 0.020360250025987625,
+          "max": 0.0829043909907341,
+          "mean": [
+            0.0829043909907341,
+            0.05554864928126335,
+            0.020360250025987625
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "roughness": {
+          "seconds": 1.4567551000218373,
+          "shape": [
+            2048,
+            2048
+          ],
+          "min": 0.20000000298023224,
+          "max": 0.20000000298023224,
+          "mean": 0.20000000298023224,
+          "std": 0.0
+        },
+        "metallic": {
+          "seconds": 1.4886671999993268,
+          "shape": [
+            2048,
+            2048
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "normal": {
+          "seconds": 24.550565899990033,
+          "shape": [
+            2048,
+            2048,
+            3
+          ],
+          "min": 0.3010856509208679,
+          "max": 1.0000100135803223,
+          "mean": [
+            0.49433224061705516,
+            0.49463318295750014,
+            0.9994722555604199
+          ],
+          "std": [
+            0.008356235402353668,
+            0.020129910517404946,
+            0.0011363553364041182
+          ]
+        }
+      },
+      "graph_nodes": [
+        {
+          "type": "ShaderNodeTexCoord",
+          "label": "Coord"
+        },
+        {
+          "type": "ShaderNodeMapping",
+          "label": "BrushMap"
+        },
+        {
+          "type": "ShaderNodeTexNoise",
+          "label": "BrushGrain"
+        },
+        {
+          "type": "ShaderNodeMapping",
+          "label": "CrossMap"
+        },
+        {
+          "type": "ShaderNodeTexNoise",
+          "label": "CrossGrain"
+        },
+        {
+          "type": "ShaderNodeNormalMap",
+          "label": "BaseNormal"
+        },
+        {
+          "type": "ShaderNodeBump",
+          "label": "CrossBump"
+        },
+        {
+          "type": "ShaderNodeBump",
+          "label": "BrushBump"
+        },
+        {
+          "type": "ShaderNodeTexNoise",
+          "label": "Warp"
+        },
+        {
+          "type": "ShaderNodeVectorMath",
+          "label": "WarpAmplitude"
+        },
+        {
+          "type": "ShaderNodeVectorMath",
+          "label": "WarpedCoord"
+        },
+        {
+          "type": "ShaderNodeTexVoronoi",
+          "label": "ScratchCurves"
+        },
+        {
+          "type": "ShaderNodeMapRange",
+          "label": "NarrowScratch"
+        },
+        {
+          "type": "ShaderNodeTexNoise",
+          "label": "FragmentNoise"
+        },
+        {
+          "type": "ShaderNodeMapRange",
+          "label": "FragmentMask"
+        },
+        {
+          "type": "ShaderNodeMath",
+          "label": "BrokenScratch"
+        },
+        {
+          "type": "ShaderNodeMapping",
+          "label": "SecondScratchMapping"
+        },
+        {
+          "type": "ShaderNodeTexVoronoi",
+          "label": "SecondCurves"
+        },
+        {
+          "type": "ShaderNodeMapRange",
+          "label": "SecondNarrow"
+        },
+        {
+          "type": "ShaderNodeTexNoise",
+          "label": "SecondFragmentNoise"
+        },
+        {
+          "type": "ShaderNodeMapRange",
+          "label": "SecondFragmentMask"
+        },
+        {
+          "type": "ShaderNodeMath",
+          "label": "SecondBrokenScratch"
+        },
+        {
+          "type": "ShaderNodeMath",
+          "label": "MergedScratches"
+        },
+        {
+          "type": "ShaderNodeBump",
+          "label": "ScratchBump"
+        },
+        {
+          "type": "ShaderNodeBsdfPrincipled",
+          "label": "BSDF"
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "label": "Output"
+        }
+      ],
+      "graph_links": 31,
+      "independent_total_seconds": 30.21822099998826,
+      "compiler_node_count": 26,
+      "compiled_sha256": "dfd15d8da696c812892337454ea4f2ae13a878d95feafaba6813b95313930719",
+      "normal_unity_before_normalize_max_abs": 2.944469451904297e-05
+    },
+    "product_certification": "NOT_CERTIFIED",
+    "dists_quality": {
+      "lower": {
+        "policy": "rendered_visual_equivalence_v1",
+        "visual": {
+          "verdict": "VISIBLE_DEGRADATION",
+          "scope": "Assistant visual review of matched full grazing planar previews: horizontal brushing returns and aligns physically; many authored independent curved scratch traces remain missing/fainter. Ordinary view is very dark and cannot establish equivalence. Not a blind human panel or overall product verdict.",
+          "evidence": [
+            "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_review_AB.png"
+          ]
+        },
+        "primary_perceptual_metric": {
+          "name": "DISTS",
+          "status": "MEASURED",
+          "measurements": [
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "ordinary",
+              "display_scale": "Whole 1024x1024 matching display from real native 2048 square; no default resize",
+              "size_wh": [
+                1024,
+                1024
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.2493208646774292,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 6.476448800007347,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\ordinary_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\ordinary_reconstruction_display.png",
+              "reference_sha256": "e04acce1c2696bdf2a1bac3aae3d1ca50c17f08df4ef56f928dd8bc62b0b4af8",
+              "reconstruction_sha256": "48cbfb635dbb4365d41b5ab36870466b700dacd4f2f803b40a6562874aa58d43"
+            },
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "grazing82",
+              "display_scale": "Whole 1024x1024 matching display from real native 2048 square; no default resize",
+              "size_wh": [
+                1024,
+                1024
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.3493177890777588,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 6.376783800020348,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\lower\\grazing82_reconstruction_display.png",
+              "reference_sha256": "dfa4c28fd588377a010bb530473eec55bb42b969497e64cb391c4b8123cd55f7",
+              "reconstruction_sha256": "f30c1559bdcfd666a19b3fd2a344381b55f5b8319a9b14f671dff520deb9445a"
+            }
+          ],
+          "threshold": null,
+          "human_verdict_inferred": false
+        },
+        "legacy_diagnostics": {
+          "diagnostic_only": true,
+          "judge_run": false,
+          "supplementary_run": false,
+          "judge_passed_under_old_contract": null,
+          "judge_findings": [],
+          "supplementary_passed_under_old_contract": null,
+          "supplementary_findings": []
+        },
+        "engineering": {
+          "halo_reconstruction_consistency": "NOT_MEASURED",
+          "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+        },
+        "product_certification": "NOT_CERTIFIED"
+      },
+      "upper": {
+        "policy": "rendered_visual_equivalence_v1",
+        "visual": {
+          "verdict": "VISIBLE_DEGRADATION",
+          "scope": "Assistant visual review of matched full grazing planar previews: horizontal brushing returns and aligns physically; many authored independent curved scratch traces remain missing/fainter. Ordinary view is very dark and cannot establish equivalence. Not a blind human panel or overall product verdict.",
+          "evidence": [
+            "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_review_AB.png"
+          ]
+        },
+        "primary_perceptual_metric": {
+          "name": "DISTS",
+          "status": "MEASURED",
+          "measurements": [
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "ordinary",
+              "display_scale": "Whole 1024x1024 matching display from real native 2048 square; no default resize",
+              "size_wh": [
+                1024,
+                1024
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.24030929803848267,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 6.380578499985859,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\ordinary_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\ordinary_reconstruction_display.png",
+              "reference_sha256": "e04acce1c2696bdf2a1bac3aae3d1ca50c17f08df4ef56f928dd8bc62b0b4af8",
+              "reconstruction_sha256": "ed2fd667d0677a8fab90b685757ebd0047964e691194cd59279ee60218498266"
+            },
+            {
+              "metric": "DISTS",
+              "status": "MEASURED",
+              "lower_is_better": true,
+              "view": "grazing82",
+              "display_scale": "Whole 1024x1024 matching display from real native 2048 square; no default resize",
+              "size_wh": [
+                1024,
+                1024
+              ],
+              "mode": "WHOLE_IMAGE",
+              "tile_side": null,
+              "score": 0.32724517583847046,
+              "tile_scores": [],
+              "tile_max": null,
+              "seconds": 6.422202899993863,
+              "device": "cpu",
+              "provenance": {
+                "package": "DISTS-pytorch==0.1",
+                "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                "vgg16_checkpoint": "vgg16-397923af.pth",
+                "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                "torch": "2.14.1+cu130",
+                "torchvision": "0.29.1+cu130"
+              },
+              "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+              "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_original_display.png",
+              "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_upv_graph_20261228\\source_anchored_bronze\\upper\\grazing82_reconstruction_display.png",
+              "reference_sha256": "dfa4c28fd588377a010bb530473eec55bb42b969497e64cb391c4b8123cd55f7",
+              "reconstruction_sha256": "5e221517159f1de4b5abe95a686f988efd4443882bd11920333cdfacd05f7946"
+            }
+          ],
+          "threshold": null,
+          "human_verdict_inferred": false
+        },
+        "legacy_diagnostics": {
+          "diagnostic_only": true,
+          "judge_run": false,
+          "supplementary_run": false,
+          "judge_passed_under_old_contract": null,
+          "judge_findings": [],
+          "supplementary_passed_under_old_contract": null,
+          "supplementary_findings": []
+        },
+        "engineering": {
+          "halo_reconstruction_consistency": "NOT_MEASURED",
+          "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+        },
+        "product_certification": "NOT_CERTIFIED"
+      }
+    }
+  },
+  "decisions": [
+    "Pure graph-only mechanism generated actual 871–1517-byte programs across two materials but visual differences remain in important appearance views. Bark structural rewrite worsened, bronze improved but synthetic scratch topology differs. Stop blind graph rewriting on these witnesses; not reject all MLLM programs or procedural materials.",
+    "Paid 9381-byte 16x2048 directional field captured source Ny std 0.03592 vs source 0.03832, leaving residual 0.01264 (about 89.1 percent original Ny variance accounted for by source directional field, not visual quality). This is concrete mechanism-specific information evidence.",
+    "Sparse lossy LSD events fit some source residual but miss coherent author curves. Real lower/upper packets exactly within target budgets; physically visible curved scratch traces are still too faint/missing and grazing DISTS worsened versus pure graph rewrite. Stop further sweeps of this LSD-fragment encoding.",
+    "Future priority if authorized: author-specific coherent optical structures rather than maximizing isolated per-fragment residual energy, with existing cheap direction field/reference as independent control. No architecture locked."
+  ],
+  "product_certificate": "NOT_CERTIFIED",
+  "unclosed": [
+    "No inspected 3D dynamic rendering, Mip, global scene average/coverage, C++/WGSL parity, BC/Halo, target hardware frame latency or static package certification. Blender/Cycles is offline reference engine (actual executable ~96MB, archive400MB, plus libs), must not be treated as free ≤4MiB runtime prior.",
+    "Actual GPU graph native bake is desktop RTX5060 reference and CPU controlled others, not GTX1650Ti cold macroblock. Two raw graph page comparisons are not exact; source-anchored normal page tests matched their own full decode but full product not proved.",
+    "DISTS continuous scores with no threshold; scoped assistant visual observation only, no actual human near-lossless certification."
+  ]
+}

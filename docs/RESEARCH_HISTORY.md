@@ -254,3 +254,7 @@ Direct 支线使用 MPEG TMC2 `f891c019fea86e46bed367532248eb25e2c49503` 的锁�
 ### K2-UPV：最终目标预算内的程序/矢量机制竞争（2026-12-28）
 
 [研究协议和真实结果](research/20261228-k2-ultimate-budget-program-vector-competition.md)，预注册 `e1ab362`。原作者 MapSynth 新 2K 树皮实际 7,055 B / 0.013456 bpp，独立全图重建视觉明显失真；停止有限模板。原版 GDAL 4K 门窗分类布局精确矢量化全矢量 213,622 B、择小付费 101,708 B，相比旧 101,574 B 无净收益；旧视觉误差不改善。4K 真叶片 mask-only 709,916 B / 0.338514 bpp，不是完整 PBR 包；停止精确多边形机制，不否定视觉等效真实语义实例。原版 VLMaterial/DiffMat/DiffPPTBF 已做源码和环境资格，开放图推断未运行、不作实验结论。固定 DISTS 真实整图 4 对与原生 A/B 均保留；产品/Mip/实时/完整场景未认证。唯一既定目标不变，未锁定架构、未改 ABI/Judge/BC。实际字节与原件位于 `artifacts/gate_reports/k2_upv_20261228/summary.json`，`artifacts/tmp_probes/k2_upv_20261228/`。
+
+### K2-UPV-G / GH：真实开放图反演及铜方向场、稀疏光学事件（2026-12-28）
+
+[开放图实验](research/20261228-k2-upv-open-graph-inversion.md)，预注册 `bd5193b`；[源锚定方向/事件实验](research/20261228-k2-upv-source-anchored-bronze.md)，预注册 `7281caf`。VLMaterial 作者权重官方入口真实404，未运行该模型；原版 ShaderAgent DSL/编译器+Blender Cycles实际运行，两个2K材质首版/结构重写共四个真实图包871–1517B、独立原生九通道A/B，铜掠射DISTS从0.4434到0.1987且视觉仍有裂网差异，树皮重写更差；停止纯图扫描。铜真实16×2048方向场9381B解释约89.1% Ny源方差，完整含源事件/index/图两实包13,105B（0.0249958）/26,202B（0.0499763），独立局部法线重建与自身整图精确一致；真实刷丝恢复，但原连贯弯划痕仍缺失/太淡，掠射0.3493/0.3272劣于纯图重写，停止当前 **LSD碎片事件**，保留方向场容量证据。没有达标、没有全场景或生产运行时认证；未来不能将离线Blender当免费≤4MiB静态包。完整实际账本 `artifacts/gate_reports/k2_upv_graph_20261228/summary.json`。唯一目标、主分支、冻结合约不变。

@@ -347,3 +347,35 @@ license = "Rasterio BSD-3-Clause; GDAL MIT/X-style; python-zstandard BSD-3-Claus
 differences = "Per 128-square cell actual categorized rings and IDs, integer-grid vertices, Zstd packed and paid fallback with index and CRC; B1 all categorical cells exactly reconstructed; B2 source thresholded alpha mask exactly reconstructed as structure-only. Exactness only causal control, not source-quality criterion."
 parity_test = "scripts/research/k2_upv/run_b1.py"
 evidence = "artifacts/gate_reports/k2_upv_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-UPV-G ShaderAgent author DSL graph compiler and native Blender Cycles PBR bake"
+family = "research-offline"
+paths = ["scripts/research/k2_upv_graph/graph_common.py", "scripts/research/k2_upv_graph/run_graph.py", "scripts/research/k2_upv_graph/blender_bake.py", "scripts/research/k2_upv_graph/score_graph.py", "scripts/research/k2_upv_graph/candidates/mat105_initial.dsl", "scripts/research/k2_upv_graph/candidates/mat105_revised.dsl", "scripts/research/k2_upv_graph/candidates/mat189_initial.dsl", "scripts/research/k2_upv_graph/candidates/mat189_revised.dsl"]
+entrypoint = "shader_agent.tools.validate_dsl; shader_agent.dsl.graph.ShaderGraphParser.to_bpy; bpy.ops.object.bake; run_graph.decode_bake"
+runtime = "Official ShaderAgent direct author compiler and Blender4.5.3 Cycles offline CPU or idle RTX5060; native PBR bake reference only; not production runtime or original MatScorer pipeline"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/VAST-AI-Research/ShaderAgent"
+revision = "ee84ce7b0304873024e2178a78704884e0861659"
+upstream_files = "src/shader_agent/prompt.py, agents/designer.py, tools.py, dsl/graph.py; exact author compiler; official Blender4.5.3 Windows portable archive SHA256 6b657c8bdd3a7b65b07b9e1ae17eb4be7dd4aa23121da7f3d3354fc2551330a7. Native visual agent authored graph in author-supported MCP workflow; no claim of unavailable VLMaterial weights or original MatScorer."
+license = "ShaderAgent code MIT; Blender GPL; optional author's preview scenes not shipped; research only."
+differences = "Actual raw declarative graph serialized with AO/Aux companions; canonical plane, official Blender PBR emission and normal bake, source-free independent graph decode. Full native and local reference results; actual graph quality remains negative, runtime unproven."
+parity_test = "scripts/research/k2_upv_graph/run_graph.py"
+evidence = "artifacts/gate_reports/k2_upv_graph_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-UPV-GH paid anisotropic physical field and OpenCV LSD signed optical events"
+family = "research-offline"
+paths = ["scripts/research/k2_upv_graph/source_anchored_bronze.py", "scripts/research/k2_upv_graph/score_hybrid.py"]
+entrypoint = "cv2.resize / remap / createLineSegmentDetector / line; numpy.linalg.lstsq; source_anchored_bronze.decode_region"
+runtime = "Isolated offline OpenCV/NumPy source field and sparse event encoder and independently indexed CPU partial normal decoder, actual nested ShaderAgent graph reference for other channels"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/opencv/opencv"
+revision = "cac7ab5a527250083269441b45d39e90a0dcafabb5d5b524b8c706f3c0b4ae55"
+upstream_files = "Actual OpenCV5.1.0 binary SHA256; native cv2 INTER_AREA/INTER_LINEAR, LSD_REFINE_ADV and LINE_AA; NumPy2.5.5 least squares; Zstandard0.26.0 lossless framing."
+license = "OpenCV Apache-2.0, NumPy BSD-3-Clause, python-zstandard BSD-3-Clause; nested graph author dependencies registered above."
+differences = "New actual source-specific compact directional field plus lossy two-sided signed linear events and paid index; fixed target packet budgets 0.025/0.050 bpp, no dense exact contour or NCA. Real independent local normal matches full decode; visual scratch deficit remains."
+parity_test = "scripts/research/k2_upv_graph/source_anchored_bronze.py"
+evidence = "artifacts/gate_reports/k2_upv_graph_20261228/summary.json"
