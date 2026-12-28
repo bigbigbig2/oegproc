@@ -827,3 +827,19 @@ license = "ASTex LGPL2.1; PyWavelets MIT, libjxl BSD-3, Zstd BSD dual, Blender G
 differences = "C28 actual paid material and separate raw diagnostic show source filter itself loses visible fine authored weathering. C29 five actual native source material packets offer conditional cost reduction but each misses some real detail, no closed group accepted. No production alterations."
 parity_test = "scripts/research/k2_intrinsic_relief/geometry_family_batch.py"
 evidence = "artifacts/gate_reports/k2_geometry_family_20261229/family_quality_diagnostics.json"
+
+[[algorithm]]
+name = "K2-C30 original SPORCO shared physical source event convolutional sparse coding"
+family = "research-offline"
+paths = ["scripts/research/k2_intrinsic_relief/sparse_event_training_sources.py", "scripts/research/k2_intrinsic_relief/sparse_event_author.py", "scripts/research/k2_intrinsic_relief/sparse_event_codec.py", "scripts/research/k2_intrinsic_relief/prepare_sparse_event_mesh.py", "scripts/research/k2_intrinsic_relief/render_sparse_event_mesh.py", "scripts/research/k2_intrinsic_relief/score_sparse_event.py", "scripts/research/k2_intrinsic_relief/sparse_event_requirements.txt"]
+entrypoint = "Official original SPORCO online ConvBPDN dictionary learning and actual multichannel ADMM ConvBPDN CPU/CuPy solver, verified independent original GL training, actual source event locations and amplitudes, source-free indexed packet and measured author reconstruction parity."
+runtime = "Offline original author CPU/RTX5060 CuPy CUDA13 source training/encoding, CPU independent bounded packet reference, unchanged original Blender and DISTS. No target runtime certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/bwohlberg/sporco"
+revision = "48e672d2ce1c97d0f9731087421e044913a78fd9"
+upstream_files = "Original BSD3 license SHA256 8d8ecf0f51bbc0fe1986c02114a4f70a6bf8f6af597bdfd2046f15d3128ad73a; original onlinecdl.py fea9117525f42d4265f1c327bcb02bc01ca39761b25981e45f8ef227cc3a6ce5; original cbpdn.py 7f1cb068e5610fc5862e98326ac6d08e7864b13acc8cfb5fb2d8145b49eb61a1; original unmodified CUDA dynamic backend. Isolated exact dependency versions supplied."
+license = "SPORCO BSD3; CuPy MIT; ambientCG original CC0; NumPy/SciPy BSD and Zstd BSD dual"
+differences = "Source physical observations and real bounded indexed event stream, actual quantized shared dictionary. At aggregate target both full materials visually fail to preserve dense actual authored detail, explicit stop. No production alterations."
+parity_test = "scripts/research/k2_intrinsic_relief/sparse_event_codec.py"
+evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C30_sparse_events/aggregate_result.json"
