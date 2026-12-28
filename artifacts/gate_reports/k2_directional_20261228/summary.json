@@ -1,0 +1,386 @@
+{
+  "circle": {
+    "hough_512": [
+      [
+        [
+          246.5,
+          253.5,
+          161.6999969482422
+        ]
+      ]
+    ],
+    "fitEllipse": [
+      [
+        1001.7900390625,
+        1006.1390380859375
+      ],
+      [
+        1303.9227294921875,
+        1307.3824462890625
+      ],
+      0.5113157629966736
+    ],
+    "robust_circle": [
+      1001.7332532305795,
+      1005.925059867272,
+      652.3021246113856
+    ],
+    "contour_samples": 14278,
+    "radial_median_abs": 7.284143582358411
+  },
+  "frequencies": [
+    {
+      "seed": [
+        6,
+        -6
+      ],
+      "fit_cycles_per_640": [
+        5.547546700693191,
+        -5.868108386481096
+      ],
+      "period_px": 79.25431823730469,
+      "objective": -0.8700509015651932
+    },
+    {
+      "seed": [
+        6,
+        5
+      ],
+      "fit_cycles_per_640": [
+        5.754850270437311,
+        5.4856096796897615
+      ],
+      "period_px": 80.49822998046875,
+      "objective": -0.5400248175051309
+    }
+  ],
+  "folding": {
+    "folded_samples": 419221,
+    "per_cell_min": 92,
+    "per_cell_median": 102.0,
+    "radial_gate_nonzero": 522
+  },
+  "source_micro_center": [
+    696,
+    1416
+  ],
+  "source_alpha_micro_center": [
+    984,
+    360
+  ],
+  "bytes_by_component": {
+    "radial_and_gate": 15149,
+    "cell_RGB": 287,
+    "cell_NRM": 412,
+    "cell_alpha": 147,
+    "wear_RGB": 1037,
+    "wear_NRM": 477,
+    "wear_alpha": 542,
+    "micro_RGB": 453,
+    "micro_NRM": 265,
+    "micro_alpha": 577,
+    "header_length_CRC": 100
+  },
+  "rough_constant": 0.2,
+  "ao_constant": 1.0,
+  "source_rough_std": 0.000304214539937675,
+  "bytes": 19446,
+  "bpp": 0.037090301513671875,
+  "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_directional_20261228\\mat199_shape_group.oeggrp",
+  "packet_sha256": "20109fb926c9c0a32b1927acfe8c49a9a5b3c5f3bb9a74141ffd87f5c29b9c0d",
+  "target_bytes": 26214,
+  "source": {
+    "alpha_cutoff": 0.5,
+    "alpha_mode": "MASK",
+    "base_factor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "diffuse_factor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "display_hw_all": [
+      2048,
+      2048
+    ],
+    "display_hw_svbrdf": [
+      2048,
+      2048
+    ],
+    "double_sided": true,
+    "emissive_factor": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "glossiness_factor": 0.800000011920929,
+    "mat_index": 199,
+    "metallic_factor": 1.0,
+    "name": "LMBR_0000167_Manhole_Cover",
+    "normal_scale": 1.0,
+    "occlusion_strength": 1.0,
+    "roughness_factor": 1.0,
+    "samplers": {
+      "bc": {},
+      "mr": {},
+      "nm": {}
+    },
+    "slot_sizes": {
+      "bc": [
+        2048,
+        2048
+      ],
+      "mr": [
+        2048,
+        2048
+      ],
+      "nm": [
+        2048,
+        2048
+      ]
+    },
+    "slots": {
+      "bc": 563,
+      "mr": 565,
+      "nm": 561
+    },
+    "specular_factor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "tex_transforms": {},
+    "workflow": "ddna"
+  },
+  "decode": {
+    "cold_parse_s": 0.37715559999924153,
+    "full_decode_s": 0.8771977000287734,
+    "read_bytes": 19446,
+    "finite_shared_array_bytes": 485276
+  },
+  "local": [
+    {
+      "box": [
+        880,
+        880,
+        1168,
+        1168
+      ],
+      "read_bytes": 19446,
+      "cold_parse_s": 0.38004359998740256,
+      "local_decode_s": 0.017174300010083243,
+      "exact_max": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "rough": 0.0,
+        "ao": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    },
+    {
+      "box": [
+        1500,
+        880,
+        1788,
+        1168
+      ],
+      "read_bytes": 19446,
+      "cold_parse_s": 0.35622409998904914,
+      "local_decode_s": 0.0175955000158865,
+      "exact_max": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "rough": 0.0,
+        "ao": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    }
+  ],
+  "mask_quality_diagnostic": {
+    "source": 1336223,
+    "candidate": 1335359,
+    "iou": 0.955707136812577,
+    "area_ratio": 0.9993534013409439
+  },
+  "visible_stats": {
+    "albedo": {
+      "original_mean": 0.32936370372772217,
+      "candidate_mean": 0.3295948803424835,
+      "original_sd": 0.05527252331376076,
+      "candidate_sd": 0.050251636654138565
+    },
+    "nx": {
+      "original_mean": -0.0033931455109268427,
+      "candidate_mean": -0.0028531686402857304,
+      "original_sd": 0.1714373230934143,
+      "candidate_sd": 0.13877403736114502
+    },
+    "ny": {
+      "original_mean": -0.00638113496825099,
+      "candidate_mean": -0.0008327183895744383,
+      "original_sd": 0.17022578418254852,
+      "candidate_sd": 0.13880422711372375
+    },
+    "rough": {
+      "original_mean": 0.20000572502613068,
+      "candidate_mean": 0.20000000298023224,
+      "original_sd": 0.0002126896142726764,
+      "candidate_sd": 0.0
+    },
+    "ao": {
+      "original_mean": 1.0,
+      "candidate_mean": 1.0,
+      "original_sd": 0.0,
+      "candidate_sd": 0.0
+    },
+    "metal": {
+      "original_mean": 0.3723483383655548,
+      "candidate_mean": 0.38431134819984436,
+      "original_sd": 0.23276172578334808,
+      "candidate_sd": 0.20840318500995636
+    },
+    "aux": {
+      "original_mean": 0.972802996635437,
+      "candidate_mean": 0.9721576571464539,
+      "original_sd": 0.09713040292263031,
+      "candidate_sd": 0.09519923478364944
+    }
+  },
+  "provenance": {
+    "prereg": "d36e528",
+    "prereg_sha256": "ed59d81d1788ef53880f99426f44bc8d9f05fa824c5e6dd186bcc6afe4673066",
+    "code_sha256": "1a26994e42b26ebaac718230d40cc106a32437afa9723c4701884f6888b99e3c",
+    "cjxl_sha256": "20b49ec4a017e0ad02f44606aed488dc5f98a996ff3cbbd23ab8032fae748d97",
+    "djxl_sha256": "81795e834bad0c17db5d707fde1f72520834b36788ea46b54269f3469bc85a5c",
+    "opencv": "5.1.0",
+    "source_dds": {
+      "objects/props/street/paris_manholecover_01/paris_manholecover_01b/paris_manholecover_01b_diff.dds": "4904ec37ee8a9c50a6df3f588bdad6251365b7ea4806ef631d3cb589a5eb6838",
+      "objects/props/street/paris_manholecover_01/paris_manholecover_01b/paris_manholecover_01b_spec.dds": "6f50cf65c067b3cc595036b998caff5bcca9805064678738dab8f108fce9d95f",
+      "objects/props/street/paris_manholecover_01/paris_manholecover_01b/paris_manholecover_01b_ddna.dds": "a6c1201ec39230c9b40c57ff530072fddb4d975675ad5660cf7822ae7ef5ae00"
+    },
+    "score_code_sha256": "2c52b48601bda1eddc903388e3c3c45dc74c83ab2457900e2b44f6665ff9005f"
+  },
+  "images": {
+    "alpha_AB_display.png": "260eb53872b06af4cc84f45e5ccb0843e01f838530fa7bd710ac2deabef962d4",
+    "grazing82_AB_display.png": "0de83a5c37b0931b668ff5b04fb7bd414a28762836f1b4700426f4d5414ed35f",
+    "grazing82_original_display.png": "04deb3c99fc7260ec0a94f46401813aa99c4087386020a6850c0d41d56c4411f",
+    "grazing82_original_native.png": "a9acf9aed78f52fa7a1323ba44f6717749485700d3842a691ec29ef215e27f04",
+    "grazing82_reconstruction_display.png": "8ee893f9b9c3e3452ac3d8c6e7c822eeedb67f88e8be5b16b88a274126aa0405",
+    "grazing82_reconstruction_native.png": "70d124c38b307f26d9abad0bdd08e7ad0a3d429ae6ab0895a9b56539b1f00894",
+    "ordinary_AB_display.png": "f4cb373e5ba6aee42f05310fd48716f4ab31554200ddb2c76f2e09084c8c4a65",
+    "ordinary_original_display.png": "e603562f778d7585d0f554dd6c0018248455ce713847ae1033b468a578f24c8c",
+    "ordinary_original_native.png": "3130a1b68a3d5ad991c9aed7820e06114281cee5b86050cffc6df9bd7f41aefc",
+    "ordinary_reconstruction_display.png": "5b54d15f71e98523931a8ad3e47c37d416fb826db0fc31a393509e3c2f8f13ce",
+    "ordinary_reconstruction_native.png": "aa9d57b5a58afb10c0073d8435d2780349097704361807ac064a151e041ced16"
+  },
+  "dists_quality": {
+    "policy": "rendered_visual_equivalence_v1",
+    "visual": {
+      "verdict": "VISIBLE_DEGRADATION",
+      "scope": "The real periodic crossed lattice frequency/phase and roughly circular silhouette are correctly recovered, including genuine thin specular cross-line structures at grazing. However source asymmetric circular-band/grid domain boundaries, sharp double-ring profiles and authored oxidation are materially blurred; the reconstructed flat annular plate acquires obvious periodic dark dimples due to repeated micro exemplar. These defects are visible at matched whole-material normal and grazing scale. No pixel-equality threshold or DISTS numeric pass was used. Stop the tested radial-gate + repeated-micro mechanism, not all shape-coordinate representations.",
+      "evidence": [
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_directional_20261228\\ordinary_AB_display.png",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_directional_20261228\\grazing82_AB_display.png",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_directional_20261228\\alpha_AB_display.png"
+      ]
+    },
+    "primary_perceptual_metric": {
+      "name": "DISTS",
+      "status": "MEASURED",
+      "measurements": [
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Matched whole material 1024x1024 display from native 2048x2048 renders; actual MASK .5 over same background",
+          "size_wh": [
+            1024,
+            1024
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.25135111808776855,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 6.622635799983982,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_directional_20261228\\ordinary_original_display.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_directional_20261228\\ordinary_reconstruction_display.png",
+          "reference_sha256": "e603562f778d7585d0f554dd6c0018248455ce713847ae1033b468a578f24c8c",
+          "reconstruction_sha256": "5b54d15f71e98523931a8ad3e47c37d416fb826db0fc31a393509e3c2f8f13ce"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "grazing82",
+          "display_scale": "Matched whole material 1024x1024 display from native 2048x2048 renders; actual MASK .5 over same background",
+          "size_wh": [
+            1024,
+            1024
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.22670310735702515,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 6.544424899999285,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_directional_20261228\\grazing82_original_display.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_directional_20261228\\grazing82_reconstruction_display.png",
+          "reference_sha256": "04deb3c99fc7260ec0a94f46401813aa99c4087386020a6850c0d41d56c4411f",
+          "reconstruction_sha256": "8ee893f9b9c3e3452ac3d8c6e7c822eeedb67f88e8be5b16b88a274126aa0405"
+        }
+      ],
+      "threshold": null,
+      "human_verdict_inferred": false
+    },
+    "legacy_diagnostics": {
+      "diagnostic_only": true,
+      "judge_run": false,
+      "supplementary_run": false,
+      "judge_passed_under_old_contract": null,
+      "judge_findings": [],
+      "supplementary_passed_under_old_contract": null,
+      "supplementary_findings": []
+    },
+    "engineering": {
+      "halo_reconstruction_consistency": "NOT_MEASURED",
+      "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+    },
+    "product_certification": "NOT_CERTIFIED"
+  },
+  "decision": "Negative visual result at real target budget. Actual source-determined periodic and radial geometry useful, but compact global radial gate and repeated source residual failed actual authored asymmetry/micro quality. Do not tune or iterate C5."
+}
