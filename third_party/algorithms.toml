@@ -297,3 +297,21 @@ license = "MPL-2.0 (Mapsynth), Apache-2.0 (OpenCV), BSD-3-Clause (PyTorch, SciPy
 differences = "Replaces star-convex 64-ray height-watershed blobs on dressed rectangular masonry with SciPy find_peaks + OpenCV LSD + periodic Viterbi DP seam 2D Ashlar joint graphs and masonry.rs rounded-rectangle SDF; ports all 5 tr_granite and 6 tr_sand bands plus calib.rs 72-float 17-quantile tone/roughness calibration without band pruning; adds native 4K zero-slope mirror-cement topcoat coverage (256x256 MED+Zstd when mirror_frac >= 0.03) and upgrades 3D UV atlas partitioning to 2048x2048 trough-seeded scikit-image watershed + CSR RAG merge_hierarchical with smooth zero-slope per-tile local dead-UV background."
 parity_test = "scripts/research/k2_r2_ms2/run_r2_ms2.py"
 evidence = "docs/research/20261228-k2-r2-ms2-ashlar-full-wgsl-mirror-and-2k-rag.md"
+
+[[algorithm]]
+name = "DISTS official pretrained rendered-appearance distance"
+family = "judge-offline"
+paths = ["src/oegproc/judge/dists_metric.py", "scripts/setup_dists.py",
+         "scripts/evaluate_visual_quality.py", "scripts/research/validate_dists_anchors.py",
+         "tests/test_dists_policy.py"]
+entrypoint = "oegproc.judge.dists_metric.dists_evaluator; DISTS_pytorch.DISTS.forward"
+runtime = "Offline PyTorch CPU by default (2 threads), optional explicit CUDA with existing gpu_lock; no runtime codec integration"
+priority = "P0"
+status = "reviewed"
+upstream = "https://github.com/dingkeyan93/DISTS"
+revision = "1267d8cb626c98706db3697422701c56a85ebf2e"
+upstream_files = "DISTS_pytorch/DISTS_pt.py, weights.pt; official PyPI DISTS-pytorch==0.1 wheel SHA256 73e54ce13e7cf3ca962ee8e433d129884ec3dc75e00a27af90525e1da760ac61; alpha/beta SHA256 f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218; VGG16 IMAGENET1K_V1 SHA256 397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0"
+license = "MIT DISTS official distribution; torchvision pretrained VGG16 offline weights via official checkpoint"
+differences = "Direct unmodified author forward and verified coefficients, explicit same-size sRGB input, whole-image pixel cap or separately labeled area-weighted tile diagnostics. No trained changes or numeric acceptance threshold."
+parity_test = "scripts/research/validate_dists_anchors.py"
+evidence = "artifacts/gate_reports/dists_visual_20261228/summary.json"

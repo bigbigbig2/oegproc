@@ -1,0 +1,239 @@
+{
+  "purpose": "Metric qualification only, uncalibrated, no codec reopened",
+  "original_protocol": "R4 archived ordinary PBR render; see original source and packet ledgers",
+  "measurements": [
+    {
+      "metric": "DISTS",
+      "status": "MEASURED",
+      "lower_is_better": true,
+      "view": "Archived ordinary unclamped GGX PBR material-plane render, Pre-BC",
+      "display_scale": "Whole 1024x1024 display preview panels from native 2K/4K render; no additional resize",
+      "size_wh": [
+        1024,
+        1024
+      ],
+      "mode": "WHOLE_IMAGE",
+      "tile_side": null,
+      "score": 0.037249982357025146,
+      "tile_scores": [],
+      "tile_max": null,
+      "seconds": 9.613188099989202,
+      "device": "cpu",
+      "provenance": {
+        "package": "DISTS-pytorch==0.1",
+        "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+        "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+        "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+        "vgg16_checkpoint": "vgg16-397923af.pth",
+        "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130"
+      },
+      "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+      "anchor": "user_liked_wood_capacity_anchor",
+      "archived_pair": "D:\\oegproc\\artifacts\\gate_reports\\k2_r4_synth6k_20261228\\whole_ab\\r4_wood\\render_preview_AB.png",
+      "archived_pair_sha256": "0b0b1d8bb048f1d2d6543307a8e863b5a9e840d3a0e2894cacaf0d74bfa39f75",
+      "packet": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_r4_synth6k_20261228\\conditioned_packets\\r4_wood_s2.zip",
+        "actual_bytes": 18024898,
+        "sha256": "d48662001e5180ab28e703362a857f521df4bb2016fe5c73bb1c9eea3b742ad3",
+        "logical_texels": 4194304,
+        "private_bpp": 34.379764556884766,
+        "scope": "R4 archived research packet only; not product rate, contains per-material weights",
+        "eligible_as_product": false
+      }
+    },
+    {
+      "metric": "DISTS",
+      "status": "MEASURED",
+      "lower_is_better": true,
+      "view": "Archived ordinary unclamped GGX PBR material-plane render, Pre-BC",
+      "display_scale": "Whole 1024x1024 display preview panels from native 2K/4K render; no additional resize",
+      "size_wh": [
+        1024,
+        1024
+      ],
+      "mode": "WHOLE_IMAGE",
+      "tile_side": null,
+      "score": 0.014905035495758057,
+      "tile_scores": [],
+      "tile_max": null,
+      "seconds": 8.445893900003284,
+      "device": "cpu",
+      "provenance": {
+        "package": "DISTS-pytorch==0.1",
+        "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+        "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+        "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+        "vgg16_checkpoint": "vgg16-397923af.pth",
+        "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130"
+      },
+      "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+      "anchor": "user_liked_door_capacity_anchor",
+      "archived_pair": "D:\\oegproc\\artifacts\\gate_reports\\k2_r4_synth6k_20261228\\whole_ab\\r4_door_atlas\\render_preview_AB.png",
+      "archived_pair_sha256": "be5733abbfddb6a723ff94886f048918410509db38ec8cd7a36ae95e64deef46",
+      "packet": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_r4_synth6k_20261228\\conditioned_packets\\r4_door_atlas_s2.zip",
+        "actual_bytes": 58434000,
+        "sha256": "e4cb1df5f8be472dc302b030e688fe972e68305ff1a5c03a478b9251ad5d0c0d",
+        "logical_texels": 16777216,
+        "private_bpp": 27.863502502441406,
+        "scope": "R4 archived research packet only; not product rate, contains per-material weights",
+        "eligible_as_product": false
+      }
+    },
+    {
+      "metric": "DISTS",
+      "status": "MEASURED",
+      "lower_is_better": true,
+      "view": "Archived ordinary unclamped GGX PBR material-plane render, Pre-BC",
+      "display_scale": "Whole 1024x1024 display preview panels from native 2K/4K render; no additional resize",
+      "size_wh": [
+        1024,
+        1024
+      ],
+      "mode": "WHOLE_IMAGE",
+      "tile_side": null,
+      "score": 0.3970159888267517,
+      "tile_scores": [],
+      "tile_max": null,
+      "seconds": 8.919714899995597,
+      "device": "cpu",
+      "provenance": {
+        "package": "DISTS-pytorch==0.1",
+        "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+        "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+        "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+        "vgg16_checkpoint": "vgg16-397923af.pth",
+        "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130"
+      },
+      "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+      "anchor": "source_free_low_rate_reconstruction_anchor",
+      "archived_pair": "D:\\oegproc\\artifacts\\gate_reports\\k2_r4_synth6k_20261228\\whole_ab\\r4_door_atlas\\author_render_AB.png",
+      "archived_pair_sha256": "a20662fb829422a72df224f256668c67f9d06c580236db58fde5401bd3caa526",
+      "packet": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_r4_synth6k_20261228\\nca_packets\\r4_door_atlas.s6k",
+        "actual_bytes": 11422,
+        "sha256": "fcbddd9f3b48e084f8d125ace1526a32116cee49bea22258452cc73a476404e2",
+        "logical_texels": 16777216,
+        "private_bpp": 0.005446434020996094,
+        "scope": "R4 archived research packet only; not product rate, contains per-material weights",
+        "eligible_as_product": false
+      }
+    },
+    {
+      "metric": "DISTS",
+      "status": "MEASURED",
+      "lower_is_better": true,
+      "view": "Archived ordinary unclamped GGX PBR material-plane render, Pre-BC",
+      "display_scale": "512x512 central crop from 1024 display render; no resize, diagnostic only",
+      "size_wh": [
+        512,
+        512
+      ],
+      "mode": "WHOLE_IMAGE",
+      "tile_side": null,
+      "score": -1.1920928955078125e-07,
+      "tile_scores": [],
+      "tile_max": null,
+      "seconds": 2.502666099986527,
+      "device": "cpu",
+      "provenance": {
+        "package": "DISTS-pytorch==0.1",
+        "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+        "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+        "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+        "vgg16_checkpoint": "vgg16-397923af.pth",
+        "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130"
+      },
+      "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+      "anchor": "self_identity",
+      "archived_pair": "D:\\oegproc\\artifacts\\gate_reports\\k2_r4_synth6k_20261228\\whole_ab\\r4_wood\\render_preview_AB.png",
+      "reference_png": "D:\\oegproc\\artifacts\\gate_reports\\dists_visual_20261228\\controls\\wood_reference_512.png",
+      "reconstruction_png": "D:\\oegproc\\artifacts\\gate_reports\\dists_visual_20261228\\controls\\self_identity.png",
+      "packet": null
+    },
+    {
+      "metric": "DISTS",
+      "status": "MEASURED",
+      "lower_is_better": true,
+      "view": "Archived ordinary unclamped GGX PBR material-plane render, Pre-BC",
+      "display_scale": "512x512 central crop from 1024 display render; no resize, diagnostic only",
+      "size_wh": [
+        512,
+        512
+      ],
+      "mode": "WHOLE_IMAGE",
+      "tile_side": null,
+      "score": 0.05351245403289795,
+      "tile_scores": [],
+      "tile_max": null,
+      "seconds": 2.1981780000205617,
+      "device": "cpu",
+      "provenance": {
+        "package": "DISTS-pytorch==0.1",
+        "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+        "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+        "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+        "vgg16_checkpoint": "vgg16-397923af.pth",
+        "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130"
+      },
+      "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+      "anchor": "phase_shift_4px_wrap_control",
+      "archived_pair": "D:\\oegproc\\artifacts\\gate_reports\\k2_r4_synth6k_20261228\\whole_ab\\r4_wood\\render_preview_AB.png",
+      "reference_png": "D:\\oegproc\\artifacts\\gate_reports\\dists_visual_20261228\\controls\\wood_reference_512.png",
+      "reconstruction_png": "D:\\oegproc\\artifacts\\gate_reports\\dists_visual_20261228\\controls\\phase_shift_4px_wrap_control.png",
+      "packet": null
+    },
+    {
+      "metric": "DISTS",
+      "status": "MEASURED",
+      "lower_is_better": true,
+      "view": "Archived ordinary unclamped GGX PBR material-plane render, Pre-BC",
+      "display_scale": "512x512 central crop from 1024 display render; no resize, diagnostic only",
+      "size_wh": [
+        512,
+        512
+      ],
+      "mode": "WHOLE_IMAGE",
+      "tile_side": null,
+      "score": 0.4503623843193054,
+      "tile_scores": [],
+      "tile_max": null,
+      "seconds": 2.2307046999922022,
+      "device": "cpu",
+      "provenance": {
+        "package": "DISTS-pytorch==0.1",
+        "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+        "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+        "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+        "vgg16_checkpoint": "vgg16-397923af.pth",
+        "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130"
+      },
+      "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+      "anchor": "visible_blur_radius8_control",
+      "archived_pair": "D:\\oegproc\\artifacts\\gate_reports\\k2_r4_synth6k_20261228\\whole_ab\\r4_wood\\render_preview_AB.png",
+      "reference_png": "D:\\oegproc\\artifacts\\gate_reports\\dists_visual_20261228\\controls\\wood_reference_512.png",
+      "reconstruction_png": "D:\\oegproc\\artifacts\\gate_reports\\dists_visual_20261228\\controls\\visible_blur_radius8_control.png",
+      "packet": null
+    }
+  ],
+  "visual_status": "NOT_REVIEWED",
+  "certification": "NOT_CERTIFIED",
+  "note": "Previously liked R4 examples are informal anchors, not independent blind human calibration",
+  "adapter_parity": {
+    "author_direct": 0.3842523694038391,
+    "adapter": 0.3842523694038391,
+    "absolute_difference": 0.0
+  }
+}

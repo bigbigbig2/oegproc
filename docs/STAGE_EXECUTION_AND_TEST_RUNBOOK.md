@@ -10,6 +10,19 @@
 
 依据[研究协议](RESEARCH_PROTOCOL.md)的 R/V/D/P 分层：真实成熟实现、完整实包及独立解码、实际费率、完整原生同尺度正常/必要挑战真实 A/B 视觉审阅、物理风险旁证、资源和工程合同。旧 Judge/V4 阈值及 Step 候选仅作历史诊断，不能否决当前视觉等效。未审阅不得自动判定；不要求原图逐像素或逐参数一致、不增设任意阈值；同重建边界/软硬件对拍等工程正确性仍严格。只有实际视觉及完整现行产品合同验证后才可签发现行产品证书。
 
+当前感知评估（单一 DISTS，离线且与产品 ABI 隔离）：
+
+```powershell
+# 在已有 CUDA/PyTorch .venv 中安装固定作者包；不得因此替换现有 torch
+uv pip install --python .venv\Scripts\python.exe --no-deps DISTS-pytorch==0.1
+.\.venv\Scripts\python.exe -B scripts/setup_dists.py
+.\.venv\Scripts\python.exe -B scripts/evaluate_visual_quality.py --ref original.png --recon reconstructed.png --view "Pre-BC ordinary matched camera/light" --display-scale "1024x1024 rendered display" --out artifacts/gate_reports/visual_dists.json
+```
+
+- 输入为同相机、同照明/曝光/过滤/输出颜色空间的同尺寸 RGB 渲染图，不输入法线/粗糙度属性图或有标题的 A/B 拼图。默认 2 线程 CPU，只有用户允许、GPU 空闲时才显式 `--device cuda`，此时使用现有 `gpu_lock`。不强制使用旧 Judge 或运行全部历史诊断。
+- 单幅整图最多 1,048,576 像素以约束特征工作集，超过则明确指定真实显示尺度的同尺寸图，或原生 `--tile 512`（分块面积加权 DISTS，另报逐块/最高分，仅同模式同尺度横比，不等同整图算法）。无隐式 256 缩图、无任意阈值。分辨率/工作集限制是离线工具配置，不是产品验收门。
+- 实包账本可带 `--packet 路径`（可重复）和 `--logical-texels N`，附所有共享/私有/必要元数据实际文件；没有完整账本不得称场景实际 bpp。视觉观察用独立审阅 JSON 或标注未审阅。
+
 ## 基础测试
 
 | 套件 | 覆盖 | 证据范围 |
@@ -97,7 +110,7 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 | 新主线测试 | 必须记录，不可替代 |
 |---|---|
 | 源与尾段可达性 | V4/V4.1 分版本，真实 A0–A3、原封存 BC、独立参考；旧 Judge+Supplementary 数值只作诊断/历史证据，不作当前视觉否决；诊断高质量离线编码不是产品通过 |
-| 表示能力／感知率失真 | 成熟作者原版、来源及关键分支对拍；全9实际文件和独立解析解码、原作者/baked分组、固定实际费率/同源显示与原生分母、典型及挑战视况连续FLIP与实际图、强基准及困难样本，原Judge/物理诊断并列；不以单辅助代理成为新科学否决门。独立Pre可研究，不冒充正式A/B产品验收 |
+| 表示能力／感知率失真 | 成熟作者原版、来源及关键分支对拍；全9实际文件和独立解析解码、原作者/baked分组、固定实际费率/同源显示与原生分母、典型及挑战视况连续DISTS与实际图、强基准及困难样本，原Judge/物理诊断并列；不以单辅助代理成为新科学否决门。独立Pre可研究，不冒充正式A/B产品验收 |
 | 真实自适应码流 | 版本、头、索引、保真例外、共享数据、对齐、完整 payload 哈希；每块实际字节、异常占比、平均/最大/分位、固定分母和独立静态先验 |
 | 安全与随机访问 | 独立无真值/无 PyTorch 解析，截断/篡改/恶意记录拒绝；正序、逆序、乱序请求，冷/热实际读取量、最大共享表访问及有限循环；不能隐式预整图 |
 | 运行时输出 | C++20/WGSL 同构，逐通道、物理矩、真实 BC 页、16 px Halo 字节零差和 O(2)，所有 Mip/实际非对齐逻辑尺寸与变动 Aux 覆盖；无有效样本则明确未覆盖 |
