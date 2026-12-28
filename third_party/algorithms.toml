@@ -379,3 +379,35 @@ license = "OpenCV Apache-2.0, NumPy BSD-3-Clause, python-zstandard BSD-3-Clause;
 differences = "New actual source-specific compact directional field plus lossy two-sided signed linear events and paid index; fixed target packet budgets 0.025/0.050 bpp, no dense exact contour or NCA. Real independent local normal matches full decode; visual scratch deficit remains."
 parity_test = "scripts/research/k2_upv_graph/source_anchored_bronze.py"
 evidence = "artifacts/gate_reports/k2_upv_graph_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-CS-C1 VTracer original LineArt coherent signed optical curves"
+family = "research-offline"
+paths = ["scripts/research/k2_coherent/vtracer_lineart_adapter.rs", "scripts/research/k2_coherent/coherent_bronze.py", "scripts/research/k2_coherent/score_coherent.py"]
+entrypoint = "vtracer::Config::build / Pipeline::run (LineArt); skimage.filters.sato/apply_hysteresis_threshold; scipy.interpolate.BPoly; scipy.spatial.cKDTree; coherent_bronze.decode_region"
+runtime = "Actual VTracer1.1 author CPU centreline and fitted cubic curves, original SciPy Bernstein/KDTree and real physical cross-section least-squares, previous actual packed graph/field; offline CPU normal reference only"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/visioncortex/vtracer"
+revision = "959f15608d97d00c088ff2492d50227800f97d12"
+upstream_files = "crates/vtracer/src/lineart.rs, fitter.rs, compose.rs, config.rs, pipeline.rs, ir/vector.rs; exact archive SHA256 48dbe162486ef00df56c23546073f16538ee7e823cd0cd8a7836ce93bbfc336d; standalone raw IR adapter only. scikit-image0.26 Sato/hysteresis, SciPy BPoly/cKDTree, NumPy float fitting."
+license = "VTracer MIT OR Apache-2.0, SciPy/scikit-image/NumPy BSD-3-Clause, Zstandard BSD-3-Clause; original graph dependencies separately registered."
+differences = "Actual coherent source-centrelines fitted to signed optical physical cross-section shared across curved event (not old dense exact polygon or independently straight fragments); Zstd actual packed graph/field/curves/index, source-only fitting, same-real-reconstruction 288 local equality. Product runtime/visual full scene not certified."
+parity_test = "scripts/research/k2_coherent/coherent_bronze.py"
+evidence = "artifacts/gate_reports/k2_coherent_20261228/summary.json"
+
+[[algorithm]]
+name = "K2-CS-C2 official SAM2.1 semantic source prototypes and coherent branching witness"
+family = "research-offline"
+paths = ["scripts/research/k2_coherent_instances/sam2_instance_witness.py", "scripts/research/k2_coherent_instances/sift_witness.py", "scripts/research/k2_coherent_instances/sprite_codec.py", "scripts/research/k2_coherent_instances/score_sprite.py", "scripts/research/k2_coherent_instances/decode_region_witness.py", "scripts/research/k2_coherent_instances/finalize_evidence.py", "scripts/research/k2_coherent_instances/sprite_structural.py", "scripts/research/k2_coherent_instances/score_structural.py"]
+entrypoint = "sam2.build_sam.build_sam2 / SAM2AutomaticMaskGenerator; OpenCV SIFT/estimateAffinePartial2D/kmeans/minAreaRect/warpAffine/Sobel/polylines; scipy.stats.qmc.PoissonDisk; scipy.interpolate.BPoly; C1 VTracer author LineArt adapter; sprite_codec and sprite_structural.composite"
+runtime = "Actual author SAM2.1 Hiera Tiny GPU offline proposal (locked, not shipped), OpenCV5.1.0, SciPy1.18.1, Zstandard0.26.0 native CPU research material packet/decoder; no production runtime"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/facebookresearch/sam2"
+revision = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+upstream_files = "sam2/build_sam.py, sam2/automatic_mask_generator.py, sam2/utils/amg.py, configs/sam2.1/sam2.1_hiera_t.yaml; actual author checkpoint SHA256 7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69. OpenCV5.1.0 and SciPy1.18.1 real APIs; VTracer separate C1 source pin."
+license = "SAM2 Apache-2.0, OpenCV Apache-2.0, SciPy/NumPy/python-zstandard BSD-3-Clause, VTracer MIT OR Apache-2.0. Offline checkpoint not part of runtime or material packet."
+differences = "Source medoids real nine canonical channels plus alpha, paid fields, shapes and seed; no original dense alpha or complete explicit instance list. One preregistered revision pays real author curve width/PBR and bounded orientation field. Native independent V1/V2 4K decode, local self-consistency, visible author instance/topology/reflectance differences; no Mip/product GPU certification."
+parity_test = "scripts/research/k2_coherent_instances/decode_region_witness.py"
+evidence = "artifacts/gate_reports/k2_coherent_20261228/summary.json"

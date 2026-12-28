@@ -1,0 +1,932 @@
+{
+  "status": "ACTUAL_FULL_9_CHANNEL_PLUS_ALPHA_SOURCE_FREE_RESEARCH_CANDIDATE_NOT_PRODUCT_ACCEPTED",
+  "packet": {
+    "packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_coherent_instances_20261228\\mat207_semantic_sprite_v1.oegsprite",
+    "packet_bytes": 96596,
+    "sha256": "37a2823367a6ef0c9c8d254b4e504ac7f4e85fb105da46724bf5ed78918b1a81",
+    "bpp": 0.04606056213378906,
+    "sections_B": {
+      "density": 22787,
+      "physical": 22197,
+      "stem": 2670,
+      "prototype": 48784
+    },
+    "headers_metadata_crc_B": 158,
+    "stem_source_components": [
+      4
+    ],
+    "source_eligible_leaf_masks": 482,
+    "medoids": [
+      {
+        "prototype": 0,
+        "cluster_count": 24,
+        "selected": {
+          "bbox": [
+            2509.7500610351562,
+            1206.2500305175781,
+            30.16295051574707,
+            53.497474670410156
+          ],
+          "angle": -0.7853981633974483,
+          "source_mask_area": 932
+        }
+      },
+      {
+        "prototype": 1,
+        "cluster_count": 21,
+        "selected": {
+          "bbox": [
+            2801.0943603515625,
+            1731.1697998046875,
+            26.252408981323242,
+            41.63679122924805
+          ],
+          "angle": 0.2782996681230079,
+          "source_mask_area": 593
+        }
+      },
+      {
+        "prototype": 2,
+        "cluster_count": 45,
+        "selected": {
+          "bbox": [
+            2717.4880981445312,
+            1590.9273681640625,
+            38.41866683959961,
+            43.86790084838867
+          ],
+          "angle": 1.086318388924453,
+          "source_mask_area": 1007
+        }
+      },
+      {
+        "prototype": 3,
+        "cluster_count": 40,
+        "selected": {
+          "bbox": [
+            2966.5,
+            1422.5,
+            39.0,
+            55.0
+          ],
+          "angle": -1.5707963267948966,
+          "source_mask_area": 1338
+        }
+      },
+      {
+        "prototype": 4,
+        "cluster_count": 32,
+        "selected": {
+          "bbox": [
+            2432.932861328125,
+            2019.5079345703125,
+            36.115814208984375,
+            60.045738220214844
+          ],
+          "angle": 1.0734536230941754,
+          "source_mask_area": 1201
+        }
+      },
+      {
+        "prototype": 5,
+        "cluster_count": 35,
+        "selected": {
+          "bbox": [
+            2690.0599975585938,
+            1345.4200134277344,
+            27.400001525878906,
+            50.60000228881836
+          ],
+          "angle": -0.9272951812814235,
+          "source_mask_area": 895
+        }
+      },
+      {
+        "prototype": 6,
+        "cluster_count": 31,
+        "selected": {
+          "bbox": [
+            2618.8170776367188,
+            1519.3536376953125,
+            35.508575439453125,
+            54.472984313964844
+          ],
+          "angle": 0.9964914966737071,
+          "source_mask_area": 1166
+        }
+      },
+      {
+        "prototype": 7,
+        "cluster_count": 44,
+        "selected": {
+          "bbox": [
+            2387.303436279297,
+            1655.3413696289062,
+            33.398101806640625,
+            38.29778289794922
+          ],
+          "angle": -0.7266423050056297,
+          "source_mask_area": 803
+        }
+      },
+      {
+        "prototype": 8,
+        "cluster_count": 4,
+        "selected": {
+          "bbox": [
+            2893.9692993164062,
+            1143.7538528442383,
+            20.868722915649414,
+            22.85327911376953
+          ],
+          "angle": -0.1243549921654618,
+          "source_mask_area": 264
+        }
+      },
+      {
+        "prototype": 9,
+        "cluster_count": 29,
+        "selected": {
+          "bbox": [
+            2487.75,
+            1980.7500610351562,
+            32.99137878417969,
+            43.59797668457031
+          ],
+          "angle": 0.7853981633974483,
+          "source_mask_area": 895
+        }
+      },
+      {
+        "prototype": 10,
+        "cluster_count": 17,
+        "selected": {
+          "bbox": [
+            2957.0,
+            1103.5,
+            25.0,
+            38.0
+          ],
+          "angle": -1.5707963267948966,
+          "source_mask_area": 555
+        }
+      },
+      {
+        "prototype": 11,
+        "cluster_count": 28,
+        "selected": {
+          "bbox": [
+            2762.9920654296875,
+            1205.5821075439453,
+            30.278989791870117,
+            51.6880989074707
+          ],
+          "angle": -1.0934509335349305,
+          "source_mask_area": 840
+        }
+      },
+      {
+        "prototype": 12,
+        "cluster_count": 30,
+        "selected": {
+          "bbox": [
+            2564.5624389648438,
+            1836.4088745117188,
+            33.16583061218262,
+            38.99899673461914
+          ],
+          "angle": 1.1410340322055397,
+          "source_mask_area": 743
+        }
+      },
+      {
+        "prototype": 13,
+        "cluster_count": 26,
+        "selected": {
+          "bbox": [
+            2686.7510375976562,
+            1285.9844360351562,
+            28.700538635253906,
+            39.37470245361328
+          ],
+          "angle": -0.7229793932423346,
+          "source_mask_area": 682
+        }
+      },
+      {
+        "prototype": 14,
+        "cluster_count": 39,
+        "selected": {
+          "bbox": [
+            2545.0077209472656,
+            1141.5615310668945,
+            31.56859588623047,
+            53.201908111572266
+          ],
+          "angle": 0.33929258183049305,
+          "source_mask_area": 1036
+        }
+      },
+      {
+        "prototype": 15,
+        "cluster_count": 37,
+        "selected": {
+          "bbox": [
+            2449.5721740722656,
+            1472.5876159667969,
+            30.492650985717773,
+            39.53892517089844
+          ],
+          "angle": -0.36717384778329154,
+          "source_mask_area": 703
+        }
+      }
+    ],
+    "actual_target_budget_0p025": 52429,
+    "actual_target_budget_0p05": 104858,
+    "source_prototype_shape": [
+      16,
+      32,
+      16,
+      10
+    ],
+    "note": "No source mask or source images ship beyond paid low-frequency density/stem/physical fields and 16 actual source medoids. Placements and IDs deterministic per page from paid seed/metadata and fields; no uncharged encoder data."
+  },
+  "decode": {
+    "placements": 22232,
+    "placements_per_page_max": 174,
+    "placements_per_page_median": 90.0,
+    "decode_composite_seconds": 13.91486079999595,
+    "placement_grid": "SciPy PoissonDisk per 256x256 page, 200 candidate cap; finite reach from charged prototype metadata; actual full-frame renderer independent, bounded production page/GPU not claimed."
+  },
+  "coverage": {
+    "source_foreground": 9015266,
+    "reconstructed_foreground": 10039267,
+    "relative_coverage": 1.1135852231093348,
+    "intersection_over_union": 0.7814539507409132,
+    "non_phase_note": "IoU diagnostic only; user visual equivalence on authored silhouette and dense foliage not based on exact alpha.",
+    "source_coverage_by_quadrants": [
+      0.335737943649292,
+      0.8892292976379395,
+      0.44896769523620605,
+      0.47547197341918945
+    ],
+    "rec_coverage_by_quadrants": [
+      0.4192068576812744,
+      0.9364814758300781,
+      0.5056946277618408,
+      0.5321648120880127
+    ]
+  },
+  "visual_paths": {
+    "albedo": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_AB_display.png",
+    "ordinary": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_AB_display.png",
+    "grazing82": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_AB_display.png"
+  },
+  "actual_source": {
+    "name": "LMBR_000017b_leaf",
+    "slots": {
+      "bc": 581,
+      "nm": 579
+    },
+    "alpha_cutoff": 0.5,
+    "diffuse_DDS_SHA256": "bd330fc47217683225d721da675d58e867e11f47b4f8982bdda419df14077311",
+    "normal_DDS_SHA256": "4a386eae1c73b06bdc8d407af84fd6466dc2a738e28aa6d6eb6f72d92ec0db57"
+  },
+  "decoder_data_only": true,
+  "scipy_version": "1.18.1",
+  "opencv_version": "5.1.0",
+  "zstandard_version": "0.26.0",
+  "caveat": "Pure procedural placement field: source instance arrangement not preserved; assess actual visible silhouette and lighting. Whole-frame native independent decode, no runtime ABI/BC Halo/Mip/GTX1650Ti proof.",
+  "dists_quality": {
+    "policy": "rendered_visual_equivalence_v1",
+    "visual": {
+      "verdict": "VISIBLE_DEGRADATION",
+      "scope": "Assistant observed ordinary and 82-degree grazing source vs sprite reconstruction at complete matched view. Dense canopy appears close in gross color, coverage and outline, but source layered irregular leaf facets, directionally attached branches, and thin standalone bare twigs differ visibly: synthesis has smaller clustered/fragmented repeating leaf patterns, fills some source gaps, thickens stems and adds leaves to otherwise bare twig. This is not a global threshold, pixel identity gate, or human-certified product result.",
+      "evidence": [
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_AB_display.png",
+        "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_AB_display.png"
+      ]
+    },
+    "primary_perceptual_metric": {
+      "name": "DISTS",
+      "status": "MEASURED",
+      "measurements": [
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Matched 1024x1024 whole native 4096x4096 render with actual glTF MASK alphaCutoff 0.5 and same gray background; explicit Lanczos display reduction",
+          "size_wh": [
+            1024,
+            1024
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.20324701070785522,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 6.519293799996376,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_original_display.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_reconstruction_display.png",
+          "reference_sha256": "05b9c6cb7392da9ade93688a72e25d468fce78bcc74568074ec71816316ae468",
+          "reconstruction_sha256": "e7407c207097aff441d53606c62300b2e33e7ef08e47aff0f2aae2c29537da77"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "grazing82",
+          "display_scale": "Matched 1024x1024 whole native 4096x4096 render with actual glTF MASK alphaCutoff 0.5 and same gray background; explicit Lanczos display reduction",
+          "size_wh": [
+            1024,
+            1024
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.24027740955352783,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 6.464714600006118,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "reference": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_original_display.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_reconstruction_display.png",
+          "reference_sha256": "e1bd684d3bcae3da9a415d074e05133b1d7bd7185d1a2e5fb2dac3d1c78fffe4",
+          "reconstruction_sha256": "b577d11da83b8669fa21a0fd79fc46b3c3e05843f2becd1feebc415f33802773"
+        }
+      ],
+      "threshold": null,
+      "human_verdict_inferred": false
+    },
+    "legacy_diagnostics": {
+      "diagnostic_only": true,
+      "judge_run": false,
+      "supplementary_run": false,
+      "judge_passed_under_old_contract": null,
+      "judge_findings": [],
+      "supplementary_passed_under_old_contract": null,
+      "supplementary_findings": []
+    },
+    "engineering": {
+      "halo_reconstruction_consistency": "NOT_MEASURED",
+      "same_bc_bytes_hardware_software_consistency": "NOT_MEASURED"
+    },
+    "product_certification": "NOT_CERTIFIED"
+  },
+  "normal_visibility_distribution": {
+    "source": {
+      "nx_mean": -0.002090630354359746,
+      "ny_mean": -0.03333015739917755,
+      "nx_std": 0.5108019113540649,
+      "ny_std": 0.4891231656074524,
+      "xy_length_p50_p95": [
+        0.7051194310188293,
+        0.980941116809845
+      ],
+      "xy_outside_unit_fraction": 0.026280755332122204
+    },
+    "reconstruction": {
+      "nx_mean": -0.0005624629557132721,
+      "ny_mean": 0.00015014284872449934,
+      "nx_std": 0.4416496157646179,
+      "ny_std": 0.4400675296783447,
+      "xy_length_p50_p95": [
+        0.6162979602813721,
+        0.8857017159461975
+      ],
+      "xy_outside_unit_fraction": 6.833168198435204e-05
+    },
+    "scope": "Source and reconstructed visible masks independently; not a paired pixel loss."
+  },
+  "native_files": {
+    "albedo": {
+      "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_original_native.png",
+      "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_reconstruction_native.png"
+    },
+    "ordinary": {
+      "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_original_native.png",
+      "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_reconstruction_native.png"
+    },
+    "grazing82": {
+      "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_original_native.png",
+      "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_reconstruction_native.png"
+    }
+  },
+  "local_decode_witness": {
+    "crop": [
+      2544,
+      1264,
+      288,
+      288
+    ],
+    "read_packet_bytes": 96596,
+    "decompressed_fields_prototypes_bytes": 303104,
+    "density_window_shape": [
+      768,
+      768
+    ],
+    "density_window_bytes": 589824,
+    "output_bytes": 829440,
+    "neighbor_pages": 9,
+    "neighbor_page_rect": [
+      9,
+      4,
+      12,
+      7
+    ],
+    "candidate_count": 1621,
+    "contributing_placements": 242,
+    "charged_metadata_reach_native_px": 61,
+    "elapsed_s": 0.3693850999989081,
+    "scope": "Whole compressed payload read; no native full image or source; local field upsample uses rational alignment. CPU bounded dependency demonstrator, no runtime/GPU certificate.",
+    "packet_sha256": "37a2823367a6ef0c9c8d254b4e504ac7f4e85fb105da46724bf5ed78918b1a81",
+    "self_consistency_exact": true,
+    "max_channel_code_delta": 0,
+    "different_scalar_fraction": 0.0,
+    "max_alpha_delta": 0,
+    "alpha_mismatch_pixels": 0,
+    "local_hash": "d9dff6d16f3ea6ca883967b7c8fca6da51dfb951a4427056fb2280bc88af99b7",
+    "full_crop_hash": "d9dff6d16f3ea6ca883967b7c8fca6da51dfb951a4427056fb2280bc88af99b7"
+  },
+  "alpha_AB": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_AB_display.png",
+  "alpha_native_files": {
+    "original": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_original_native.png",
+    "reconstruction": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_reconstruction_native.png"
+  },
+  "source_provenance": {
+    "pre_registered_commit": "7d15758",
+    "prereg_sha256": "31fe369eb987d91666e632a16b680dbc856c0fbb12507dfce21a96eabab8d04f",
+    "sam2_source": "https://github.com/facebookresearch/sam2.git",
+    "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "checkpoint_source": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt",
+    "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+    "sam2_license": "Apache-2.0 (original author source LICENSE)",
+    "opencv_source": "https://github.com/opencv/opencv",
+    "scipy_source": "https://github.com/scipy/scipy",
+    "additional_isolated_dependencies": {
+      "hydra-core": "1.3.2",
+      "iopath": "0.1.10",
+      "omegaconf": "2.3.0",
+      "antlr4-python3-runtime": "4.9.3",
+      "portalocker": "3.2.0",
+      "PyYAML": "6.0.2",
+      "tqdm": "4.67.1",
+      "colorama": "0.4.6"
+    },
+    "original_encoder_masks_only": [
+      {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_coherent_instances_20261228\\sam2_raw_rle.json",
+        "sha256": "eed79d209df9d0bee4baaa9f6009a2fd6799c5b29e37ba1de2766228c4b22d2c"
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_coherent_instances_20261228\\sam2_raw_rle_multiscale.json",
+        "sha256": "5173d57c8adccef53a55cd09fc8f5dfa3008f4df7b18341b78a16c834def6ba3"
+      },
+      {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_coherent_instances_20261228\\sam2_accepted_masks_multiscale.npz",
+        "sha256": "4c25d6e5ac886235b39405626a10e38128ffc0083b5c873f7decc0099fbbc15f"
+      }
+    ],
+    "local_code": [
+      {
+        "path": "D:\\oegproc\\scripts\\research\\k2_coherent_instances\\decode_region_witness.py",
+        "sha256": "428f8bbb9270bb91683dd656d38ebd8e9166d9c99159be1b2b15a26d0839998d"
+      },
+      {
+        "path": "D:\\oegproc\\scripts\\research\\k2_coherent_instances\\finalize_evidence.py",
+        "sha256": "9dc7379a80cebe96762fdf57928cf90816418256ffef2d2a3006e800d76220f5"
+      },
+      {
+        "path": "D:\\oegproc\\scripts\\research\\k2_coherent_instances\\sam2_instance_witness.py",
+        "sha256": "6019e63977526d4f704da916f235d957e0404fa82c3610f6dc9216f3c30dc919"
+      },
+      {
+        "path": "D:\\oegproc\\scripts\\research\\k2_coherent_instances\\score_sprite.py",
+        "sha256": "0e3ae115e02d5aca2da90a92f9657e89ab296bf51767f1644084ec00f9e92f3d"
+      },
+      {
+        "path": "D:\\oegproc\\scripts\\research\\k2_coherent_instances\\sift_witness.py",
+        "sha256": "f4d419cc06091e4018df842d28e3f244b980b8a1e52bff93c622a7a64ff92970"
+      },
+      {
+        "path": "D:\\oegproc\\scripts\\research\\k2_coherent_instances\\sprite_codec.py",
+        "sha256": "2f898661b80e6597a4ef623d255b7ffe4a90ae022dda093d66bd2b993993caaf"
+      }
+    ]
+  },
+  "image_hashes": [
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_AB_display.png",
+      "sha256": "506d49efd8851596d6e09387957e0df357680c81a2af46d253d412cd28f4cc66",
+      "bytes": 2802615
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_original_display.png",
+      "sha256": "7fdd10f7ec277b528a7e79d2d168c56ebb6ec6d7ead3889f893f95beedb6877a",
+      "bytes": 1406994
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_original_native.png",
+      "sha256": "72b7e3b40deded61ed932be8f6688c062453fc5719a3ec4a5e1f62ed7f348d14",
+      "bytes": 22903447
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_reconstruction_display.png",
+      "sha256": "dd000cafd6590132bc729e4faeb03f5afc20c17f699e0c1603220b5bdc321a29",
+      "bytes": 1395406
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\albedo_reconstruction_native.png",
+      "sha256": "7805da14c43942f06789533af2bfa3e1b2570960696212f3448e9e7aef25883b",
+      "bytes": 20542115
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_AB_display.png",
+      "sha256": "81c2e4b0e3fd01e09ea8b1766e3a5fee9e279ecbb62c1da84b326c09c20e5937",
+      "bytes": 576037
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_original_display.png",
+      "sha256": "d46e328c913de29a86e34a975b46ae53525ddf7a8b1a6ff3ea1de80f2c521f7f",
+      "bytes": 335475
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_original_native.png",
+      "sha256": "cc025b166d4256265810529859f704f042c4e416cea331c8765355ad9352cb48",
+      "bytes": 851312
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_reconstruction_display.png",
+      "sha256": "db45f3183ee19786e49cf91ed34a1b8d23a8f40e980eb2c8f11cd8e5bc7419ae",
+      "bytes": 240914
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\alpha_reconstruction_native.png",
+      "sha256": "790dc882b2dbe99a9d197e1485b24a4628772e1bc762615e43ebe948833bfacb",
+      "bytes": 586580
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\best_branch_affine_AB.png",
+      "sha256": "450e49a7078ce3a9bd36742ca11c21cfe8da9f26c230021d371efc73114b1abe",
+      "bytes": 344703
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_AB_display.png",
+      "sha256": "ed492bcb7d7f27c69ac0135ce6a6df25888f04e6291ff26b58f8f7e945fd8f78",
+      "bytes": 3135576
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_original_display.png",
+      "sha256": "e1bd684d3bcae3da9a415d074e05133b1d7bd7185d1a2e5fb2dac3d1c78fffe4",
+      "bytes": 1548301
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_original_native.png",
+      "sha256": "22dc78b4427d4170f04c76846d5062e82c89b5c8b810ec6eabcd151854946556",
+      "bytes": 13956223
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_reconstruction_display.png",
+      "sha256": "b577d11da83b8669fa21a0fd79fc46b3c3e05843f2becd1feebc415f33802773",
+      "bytes": 1587124
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\grazing82_reconstruction_native.png",
+      "sha256": "3bea081450b29c4f3b9c20c90a42712e569441964dc0f155cbb9eaa4a8a57cc2",
+      "bytes": 15733289
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_AB_display.png",
+      "sha256": "f5d17d2196e4dcc797ace6adccbf2e41b234e16fe510b884932f5e11ea08c015",
+      "bytes": 2906965
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_original_display.png",
+      "sha256": "05b9c6cb7392da9ade93688a72e25d468fce78bcc74568074ec71816316ae468",
+      "bytes": 1452581
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_original_native.png",
+      "sha256": "52e51285aebd4e0a89d016fd046ec55777ab9251c0acfa8abf4d98a8a0acfa0a",
+      "bytes": 19042278
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_reconstruction_display.png",
+      "sha256": "e7407c207097aff441d53606c62300b2e33e7ef08e47aff0f2aae2c29537da77",
+      "bytes": 1453724
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\ordinary_reconstruction_native.png",
+      "sha256": "8427f8df69e94c4ee7aebf85e90c4301d3c9910dfc4226c5b5ebcbe1b5caf785",
+      "bytes": 19628521
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\sam2_leaf_coverage_overlay.png",
+      "sha256": "db614a5c0663f3d43471241d8d6ac92377d680e23ccce96112147de65f199169",
+      "bytes": 278431
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\sam2_leaf_coverage_overlay_multiscale.png",
+      "sha256": "e993077693985d929d39157f8f6f690d25c0b0f9447cf0ea796ebcc4ce4ec613",
+      "bytes": 708541
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\sam2_source_tile.png",
+      "sha256": "df48e73d98ce57e53113d0f82c181705865d43b50cb1b785a5d5fe9083e52ff2",
+      "bytes": 1519145
+    }
+  ],
+  "prior_mechanism_witnesses": {
+    "sift_component_count": 10,
+    "sift_pair_candidates": [
+      {
+        "src": 9,
+        "dst": 3,
+        "source_area": 153300,
+        "target_area": 81241,
+        "matches": 11,
+        "inliers": 4,
+        "inlier_fraction": 0.36363636363636365,
+        "transform": [
+          [
+            0.9142176502537435,
+            -0.14048062454216254,
+            522.658636133212
+          ],
+          [
+            0.14048062454216254,
+            0.9142176502537435,
+            -629.3388936399712
+          ]
+        ],
+        "support_bbox_fraction": 0.1871270388364792,
+        "intersection_texels_at_half": 50012,
+        "source_target_component_iou": 0.4661906448666083,
+        "overlap_fraction_of_target": 0.6156004972858532,
+        "overlap_rgb_MAE": 0.08289356529712677
+      },
+      {
+        "src": 7,
+        "dst": 3,
+        "source_area": 82694,
+        "target_area": 81241,
+        "matches": 10,
+        "inliers": 4,
+        "inlier_fraction": 0.4,
+        "transform": [
+          [
+            0.9052318004346984,
+            0.033747769814001995,
+            13.210203641898524
+          ],
+          [
+            -0.033747769814001995,
+            0.9052318004346984,
+            -491.12478186972817
+          ]
+        ],
+        "support_bbox_fraction": 0.18614166975021362,
+        "intersection_texels_at_half": 38638,
+        "source_target_component_iou": 0.3837131933065197,
+        "overlap_fraction_of_target": 0.4755972969313524,
+        "overlap_rgb_MAE": 0.08632969111204147
+      },
+      {
+        "src": 9,
+        "dst": 7,
+        "source_area": 153300,
+        "target_area": 82694,
+        "matches": 34,
+        "inliers": 9,
+        "inlier_fraction": 0.2647058823529412,
+        "transform": [
+          [
+            0.9991057161346552,
+            0.2543550024249692,
+            88.46678215163867
+          ],
+          [
+            -0.2543550024249692,
+            0.9991057161346552,
+            -621.5113711490882
+          ]
+        ],
+        "support_bbox_fraction": 0.14993900060653687,
+        "intersection_texels_at_half": 40897,
+        "source_target_component_iou": 0.3566028687273837,
+        "overlap_fraction_of_target": 0.4945582509009118,
+        "overlap_rgb_MAE": 0.08674011379480362
+      },
+      {
+        "src": 15,
+        "dst": 14,
+        "source_area": 271094,
+        "target_area": 225827,
+        "matches": 142,
+        "inliers": 34,
+        "inlier_fraction": 0.23943661971830985,
+        "transform": [
+          [
+            0.9978786850969332,
+            6.113617540276186e-05,
+            -955.2755239847246
+          ],
+          [
+            -6.113617540276186e-05,
+            0.9978786850969332,
+            -0.6563596685191386
+          ]
+        ],
+        "support_bbox_fraction": 0.07170570641756058,
+        "intersection_texels_at_half": 159550,
+        "source_target_component_iou": 0.5123207439327481,
+        "overlap_fraction_of_target": 0.7065142786292161,
+        "overlap_rgb_MAE": 0.07955939322710037
+      },
+      {
+        "src": 14,
+        "dst": 12,
+        "source_area": 225827,
+        "target_area": 219578,
+        "matches": 115,
+        "inliers": 43,
+        "inlier_fraction": 0.3739130434782609,
+        "transform": [
+          [
+            0.9495800628839284,
+            -0.00047483039406828384,
+            433.42227456102535
+          ],
+          [
+            0.00047483039406828384,
+            0.9495800628839284,
+            -397.15257100739177
+          ]
+        ],
+        "support_bbox_fraction": 0.05000133439898491,
+        "intersection_texels_at_half": 142059,
+        "source_target_component_iou": 0.521439897810862,
+        "overlap_fraction_of_target": 0.6469637213199865,
+        "overlap_rgb_MAE": 0.08474720269441605
+      },
+      {
+        "src": 15,
+        "dst": 13,
+        "source_area": 271094,
+        "target_area": 184051,
+        "matches": 42,
+        "inliers": 11,
+        "inlier_fraction": 0.2619047619047619,
+        "transform": [
+          [
+            0.9159284183403366,
+            0.24649188826078614,
+            -481.049680835375
+          ],
+          [
+            -0.24649188826078614,
+            0.9159284183403366,
+            10.999377484984624
+          ]
+        ],
+        "support_bbox_fraction": 0.029025226831436157,
+        "intersection_texels_at_half": 99115,
+        "source_target_component_iou": 0.4447510713244038,
+        "overlap_fraction_of_target": 0.5385192147828591,
+        "overlap_rgb_MAE": 0.08404112607240677
+      },
+      {
+        "src": 14,
+        "dst": 13,
+        "source_area": 225827,
+        "target_area": 184051,
+        "matches": 26,
+        "inliers": 10,
+        "inlier_fraction": 0.38461538461538464,
+        "transform": [
+          [
+            0.9515012760596298,
+            -0.0007138385455462795,
+            733.2677936885536
+          ],
+          [
+            0.0007138385455462795,
+            0.9515012760596298,
+            -400.98842294657817
+          ]
+        ],
+        "support_bbox_fraction": 0.034818824380636215,
+        "intersection_texels_at_half": 49797,
+        "source_target_component_iou": 0.24716953973067818,
+        "overlap_fraction_of_target": 0.2705608771481818,
+        "overlap_rgb_MAE": 0.08257491141557693
+      },
+      {
+        "src": 12,
+        "dst": 13,
+        "source_area": 219578,
+        "target_area": 184051,
+        "matches": 31,
+        "inliers": 9,
+        "inlier_fraction": 0.2903225806451613,
+        "transform": [
+          [
+            1.0007234496060706,
+            3.4421879234433376e-05,
+            844.010658384887
+          ],
+          [
+            -3.4421879234433376e-05,
+            1.0007234496060706,
+            -17.370566844381308
+          ]
+        ],
+        "support_bbox_fraction": 0.01536463387310505,
+        "intersection_texels_at_half": 133292,
+        "source_target_component_iou": 0.5109243955167814,
+        "overlap_fraction_of_target": 0.7242123107182249,
+        "overlap_rgb_MAE": 0.08387301117181778
+      }
+    ],
+    "sam2_runs": [
+      {
+        "status": "ACTUAL_SAM2_MASK_WITNESS_NOT_COMPRESSED_CANDIDATE",
+        "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+        "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "checkpoint_bytes": 156008466,
+        "device": "2.14.1+cu130",
+        "crop_origin": [
+          2048,
+          1024
+        ],
+        "crop_resolution": [
+          1024,
+          1024
+        ],
+        "native_foreground": 950871,
+        "masks": 124,
+        "accepted_leaf_scale": 124,
+        "all_precise_union_foreground_fraction": 0.13381731065517824,
+        "leaf_candidate_union_foreground_fraction": 0.13381731065517824,
+        "leaf_false_pixel_fraction": 0.0030009559180731197,
+        "gpu_peak_B": 1174577664,
+        "elapsed_s": 8.123239599983208,
+        "note": "Model output is encoder analysis only; source alpha used for mask precision measurement, never provided to decoder. No claimed compression, visual verdict, or scene-level acceptance."
+      },
+      {
+        "status": "ACTUAL_SAM2_MASK_WITNESS_NOT_COMPRESSED_CANDIDATE",
+        "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+        "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "checkpoint_bytes": 156008466,
+        "device": "2.14.1+cu130",
+        "crop_n_layers": 1,
+        "crop_origin": [
+          2048,
+          1024
+        ],
+        "crop_resolution": [
+          1024,
+          1024
+        ],
+        "native_foreground": 950871,
+        "masks": 485,
+        "accepted_leaf_scale": 482,
+        "all_precise_union_foreground_fraction": 0.38411519543660494,
+        "leaf_candidate_union_foreground_fraction": 0.38411519543660494,
+        "leaf_false_pixel_fraction": 0.0016400432971430446,
+        "gpu_peak_B": 1287208960,
+        "elapsed_s": 14.326441699988209,
+        "note": "Model output is encoder analysis only; source alpha used for mask precision measurement, never provided to decoder. No claimed compression, visual verdict, or scene-level acceptance."
+      }
+    ],
+    "sam2_full_masks_evidence": [
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\sam2_witness.json",
+      "D:\\oegproc\\artifacts\\gate_reports\\k2_coherent_instances_20261228\\sam2_witness_multiscale.json"
+    ]
+  },
+  "decision": "CONTINUE_OPTIONAL_SEMANTIC_SPRITE_RESEARCH_SIGNAL_ONLY; REAL_RATE_AND_FULL_NINE_CHANNEL_PLUS_ALPHA achieved, but scoped visual degradation means NOT visual equivalent / NOT product. Avoid exact-mask conclusion; major errors are semantic branch/leaf attachment, canopy facets/normal distribution and coarse silhouette. No further sweep in this authorized round."
+}
