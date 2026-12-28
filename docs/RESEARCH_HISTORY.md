@@ -325,3 +325,7 @@ Actual original factor4 physical mean+roughness LERC4.1.1 cannot fit104,857/26,2
 ### K2 C34 true mature OpenJPEG reduced-grid source representation (2026-12-29 local)
 
 [Full actual evidence](research/20261228-k2-intrinsic-relief.md). Actual complete original OpenJPEG2.5.4 two-numeric-field tile codec, native mat5/mat105 complete103,927/24,213B aggregate128,140B/.048881531, all six true local 288 parity zero; real own source detail and challenging light fail visually, material characteristic relief and fibrous bark are noticeably smoothed/lost. No visual or scene savings. Stop the direct reduced-grid codec family at this budget. C33 supplemental source chart observations are specialized only, no new packet.
+
+### K2 C35 real complete distinct-live source variant capacity (2026-12-29 local)
+
+[Actual proof and scope](research/20261228-k2-intrinsic-relief.md). All329 actual source slots, 1,839 actual same-role refined relations, only42,838B optimistic exact distinct-ID duplicates; even source correlations .7 at both scales with free replacement yield136,176B direct-star hypothetical old costs (0.42% scene). Three highest nonexact pairs independently serialized actual native lossless source diagnostic residuals exceed their old source costs; no complete material packet. Stop general whole-source affine reuse; primary real artist source author history supports separate complete program topology research C36.
