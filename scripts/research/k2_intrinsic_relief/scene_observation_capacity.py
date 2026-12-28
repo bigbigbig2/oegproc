@@ -134,7 +134,7 @@ for j,name in enumerate(("geo","mx","mn")):
  ar=sorted((r[name]["area_quantile_texels_per_m"][3],r["bytes"]) for r in res if name in r)
  aa=np.array([x[0] for x in ar]);ww=np.cumsum([x[1] for x in ar])
  summ[name]["cost_weighted_quantiles_of_slot_area_medians_texels_per_m"]=[float(aa[np.searchsorted(ww,q*ww[-1])]) for q in qs]
-for r in res: 
+for r in res:
  if "geo" in r and "mx" in r:
   pass
 receipt=dict(source_gltf=str(paths.BISTRO_GLTF_PATH),source_gltf_sha256=sha(paths.BISTRO_GLTF_PATH),c35_inventory_sha256=sha(C35),
