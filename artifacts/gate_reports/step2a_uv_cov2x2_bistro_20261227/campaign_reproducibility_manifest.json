@@ -1,0 +1,18 @@
+{
+  "campaign": "Stage2A_K2S2A_Mesh_Active_UV_and_2x2_Slope_Covariance_Bistro_WholeScene_RD",
+  "preregistered_commit": "3d816de20497450f24c8ab4e2b96105ef1bd4c3b",
+  "preregistered_protocol_sha256": "5b147577c22e73b7ec12c9f735e404a58132d93da6e0dbfa1b5a091cb6e74754",
+  "code_files": {
+    "codec_s2a.py": "f1b403ab9f7621567c1c6293353c5ff6abd02c8e1e1d23d45789ebe9262752f3",
+    "run_step2a_bistro.py": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699",
+    "test_step2a_codec.py": "731b870c50e83d0af89526e8e176d6aa4eeb168bd7d168fb46041f9fbe731b8a"
+  },
+  "final_decision_sha256": "bdf9120044f9895b03c895ec8580787cdec2c2b63c543990d2578749a533d948",
+  "bistro_s2a_slot_directories": {
+    "s2a_uv_only_target": "be00305b789abe55a432954a46d9761a770e0e55aedf7637b23c769e5837e100",
+    "s2a_cov_only_target": "8cb33303d9cfce018a365ea5acf148329c98452915aff8fe198e1e4706cd16f1",
+    "s2a_joint_target": "ebb7df109cd843fc6f8a49ea9d0ab4f6cf24c327dd70618232cf74f98b3a9740",
+    "s2a_uv_only_hq": "d504805b8f2fb8aaa6b8cd9dceb0c77c5e51293ac570e3af5a5ba27d76d11fa3",
+    "s2a_joint_hq": "39d41f155a59a6479e663067ea36cd05bc2a61c9519584587359ea10f0d6972a"
+  }
+}

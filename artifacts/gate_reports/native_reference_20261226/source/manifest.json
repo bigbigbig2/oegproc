@@ -1,0 +1,1015 @@
+{
+  "schema": "NREF-1",
+  "purpose": "Trusted native 1024^2 PBR physical reference (P) and canonical 9-channel U8 projection (C) for perceptual RD research; NOT a compressed bitstream.",
+  "reconstructed_on_workspace": "E:\\oegproc_v4",
+  "asset_order": [
+    "Tiles089",
+    "MetalPlates011",
+    "WoodFloor014",
+    "Plastic015A",
+    "MetalWalkway004",
+    "Rooftop0001",
+    "Fabrics0039",
+    "GreyPlaster"
+  ],
+  "total_logical_texels": 8388608,
+  "total_windows_512": 32,
+  "P_total_file_bytes": 335545344,
+  "C_total_file_bytes": 75498496,
+  "build_seconds": 4.351,
+  "display_contract": {
+    "renderer": "oegproc.judge.judge_v3._render_10probe_ggx",
+    "tone_recovery": "disp_lin = tm^2 (Reinhard l/(1+l))",
+    "alpha_compositing": "alpha * disp_lin + (1 - alpha) * srgb_to_linear(0.5)",
+    "transfer": "IEC 61966-2-1 linear_to_srgb",
+    "metric": "flip_evaluator LDR ppd=67.0",
+    "probe_groups": {
+      "ordinary": [
+        6,
+        7,
+        8
+      ],
+      "specular": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "grazing82": [
+        9
+      ]
+    }
+  },
+  "assets": {
+    "Tiles089": {
+      "asset_id": "Tiles089",
+      "provider": "ambientCG",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint16",
+        "ao": "uint8",
+        "rough": "uint8",
+        "metal": "default_0.0",
+        "aux": "default_1.0"
+      },
+      "defaults": {
+        "metal": 0.0,
+        "aux": 1.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 1.5e-05,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "Tiles089_1K-PNG_Color.png",
+          "bytes": 2235694,
+          "sha256": "7f88592d6a45919d79b5975acce2c921a7e5f1b2322402f53caee53dac882776"
+        },
+        "normal_gl": {
+          "filename": "Tiles089_1K-PNG_NormalGL.png",
+          "bytes": 5429969,
+          "sha256": "ba20b034ead7d243345e2c372b66505ce6adb8e28769c0842f814cbcf3dbdfd2"
+        },
+        "normal_dx": {
+          "filename": "Tiles089_1K-PNG_NormalDX.png",
+          "bytes": 5430740,
+          "sha256": "2aca447f19cb9ffcc9428c638ebfeb124110bc7f6c970da1f606a610f383ce69"
+        },
+        "roughness": {
+          "filename": "Tiles089_1K-PNG_Roughness.png",
+          "bytes": 652078,
+          "sha256": "9fcf94bdef557155cc0b5321a581e0e2c7d770b6cf2eab43a1e5b1e50c06b7c4"
+        },
+        "ao": {
+          "filename": "Tiles089_1K-PNG_AmbientOcclusion.png",
+          "bytes": 513372,
+          "sha256": "2e9e241fe0a558491f03c458e50e3816cb4db8cae8571c2811ff68437428f1af"
+        },
+        "displacement_sidecar": {
+          "filename": "Tiles089_1K-PNG_Displacement.png",
+          "bytes": 1582534,
+          "sha256": "185f70c1329dfda91128b14dde24bc89d5c3e15303867543b1c333e153eb8d59"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/Tiles089_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "3b702fed177341691ec9bd4625a32c51aeddd59f777fd87de37197a052ecfde2",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/Tiles089_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "070413f3ec30e98288848851dfd2da86f72d97bab9fe3beaa836b188a232f0db",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    },
+    "MetalPlates011": {
+      "asset_id": "MetalPlates011",
+      "provider": "ambientCG",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint16",
+        "ao": "uint8",
+        "rough": "uint8",
+        "metal": "uint8",
+        "aux": "default_1.0"
+      },
+      "defaults": {
+        "aux": 1.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 1.5e-05,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "MetalPlates011_1K-PNG_Color.png",
+          "bytes": 1546622,
+          "sha256": "024591e3f2cea79e51f50be186902b010edd8cd050ccb2c277fb076899047a96"
+        },
+        "normal_gl": {
+          "filename": "MetalPlates011_1K-PNG_NormalGL.png",
+          "bytes": 5173176,
+          "sha256": "4e37ea8e01de608e90c510aaced452081ddf84804f47619a5003e1dc94676c07"
+        },
+        "normal_dx": {
+          "filename": "MetalPlates011_1K-PNG_NormalDX.png",
+          "bytes": 5173877,
+          "sha256": "e13d2de80531ca0eb6e0a5413f1b255db8fa1c4adbca09782cf8c8798b2cf679"
+        },
+        "roughness": {
+          "filename": "MetalPlates011_1K-PNG_Roughness.png",
+          "bytes": 599085,
+          "sha256": "b2206071f9b81c9de2a30745b31f1129ffae5a7ca0d94a1badec9f011caa73e9"
+        },
+        "ao": {
+          "filename": "MetalPlates011_1K-PNG_AmbientOcclusion.png",
+          "bytes": 170329,
+          "sha256": "3c429e4bb1ae2fe343dbb4675d662394980cbb4a516fd496e906fa3dac09b486"
+        },
+        "metalness": {
+          "filename": "MetalPlates011_1K-PNG_Metalness.png",
+          "bytes": 23753,
+          "sha256": "22645bab7cd89e6d5c302919edfb2fe7684f51bea5e8632e3d128249a66b0d1e"
+        },
+        "displacement_sidecar": {
+          "filename": "MetalPlates011_1K-PNG_Displacement.png",
+          "bytes": 1550732,
+          "sha256": "813d663084f0c602af3bd7f93691a31bb7f33db5977e78471ab069bec12ec31c"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/MetalPlates011_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "239a36d1f56e8875974cb5dde8aca3f2052ff50c99e02b72809eec66cc921698",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/MetalPlates011_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "bfec186c3deb3973700e14b8341dfe17d976b281362c01429d186ab7d6f43735",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    },
+    "WoodFloor014": {
+      "asset_id": "WoodFloor014",
+      "provider": "ambientCG",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint16",
+        "ao": "uint8",
+        "rough": "uint8",
+        "metal": "default_0.0",
+        "aux": "default_1.0"
+      },
+      "defaults": {
+        "metal": 0.0,
+        "aux": 1.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 1.5e-05,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "WoodFloor014_1K-PNG_Color.png",
+          "bytes": 1256010,
+          "sha256": "543591d5583932ca0c972485d75def42dc9a097094db3aa10256b8fee0f27fc7"
+        },
+        "normal_gl": {
+          "filename": "WoodFloor014_1K-PNG_NormalGL.png",
+          "bytes": 5090415,
+          "sha256": "2a7f09a5750a61f82e55a78461443d8c9204d3291268bab13beedaf6733a951d"
+        },
+        "normal_dx": {
+          "filename": "WoodFloor014_1K-PNG_NormalDX.png",
+          "bytes": 5090396,
+          "sha256": "5fc137a8d557fe150a8a034be8d4c1fba8d29d1f58b9fc40b963a4f84043c67c"
+        },
+        "roughness": {
+          "filename": "WoodFloor014_1K-PNG_Roughness.png",
+          "bytes": 214151,
+          "sha256": "ae6bf2822d9b7672c35d1d4ac631d453f61dfe179ec1bb6060b5cea014b5e9ce"
+        },
+        "ao": {
+          "filename": "WoodFloor014_1K-PNG_AmbientOcclusion.png",
+          "bytes": 4274,
+          "sha256": "492c6ecb3ebc03d0f780cf15527b3eb710e11c1b6ecc5a31c86dc59234632afa"
+        },
+        "displacement_sidecar": {
+          "filename": "WoodFloor014_1K-PNG_Displacement.png",
+          "bytes": 1813690,
+          "sha256": "747edfcbd1e10e95b5c1127af3d8dfb401ac08ace0605f1014bb5ccf891dfe88"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/WoodFloor014_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "1ac4e4ac9b698e7dd48995c79845319c8dae2fa1e1959f8ef0529afda4fc4d6b",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/WoodFloor014_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "9c7c1dbfec6722024064c1fe787ea403af1dace0b2c3009915adf53c6a6f88b2",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    },
+    "Plastic015A": {
+      "asset_id": "Plastic015A",
+      "provider": "ambientCG",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint16",
+        "ao": "default_1.0",
+        "rough": "uint8",
+        "metal": "default_0.0",
+        "aux": "default_1.0"
+      },
+      "defaults": {
+        "ao": 1.0,
+        "metal": 0.0,
+        "aux": 1.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 1.5e-05,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "Plastic015A_1K-PNG_Color.png",
+          "bytes": 509719,
+          "sha256": "0c1f33ec86b7db4d30846049e4bdef2b85263100087ae017e417269de32c5f97"
+        },
+        "normal_gl": {
+          "filename": "Plastic015A_1K-PNG_NormalGL.png",
+          "bytes": 4788849,
+          "sha256": "65d23eb6b6dabcd05316c4f8b5661c3c98b235b34a1aacf6233f2501b7950614"
+        },
+        "normal_dx": {
+          "filename": "Plastic015A_1K-PNG_NormalDX.png",
+          "bytes": 4788616,
+          "sha256": "291031dd82aaaac7e103b355480b264dfad5a7e6ee8e5a166e6ca6f896086d5b"
+        },
+        "roughness": {
+          "filename": "Plastic015A_1K-PNG_Roughness.png",
+          "bytes": 430180,
+          "sha256": "6601e1e08238ef69042eb768c1c7885de5a299edd85d84d91b1b9dfa96b0d913"
+        },
+        "displacement_sidecar": {
+          "filename": "Plastic015A_1K-PNG_Displacement.png",
+          "bytes": 1704820,
+          "sha256": "c25148f55af86600f1d3da56cfcaec70d7053e24806bff8e4e13c73bfe30afaa"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/Plastic015A_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "ac8edd3dfa5c2d49a86cfbc63b58f6a335a2c9181fe3ed386ffbf8570484ca71",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/Plastic015A_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "cc53358c7ad9840593a469d5628f44c9d88d45977db91b253912445db4eb16ad",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    },
+    "MetalWalkway004": {
+      "asset_id": "MetalWalkway004",
+      "provider": "ambientCG",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint16",
+        "ao": "default_1.0",
+        "rough": "uint8",
+        "metal": "uint8",
+        "aux": "uint8"
+      },
+      "defaults": {
+        "ao": 1.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 1.5e-05,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "MetalWalkway004_1K-PNG_Color.png",
+          "bytes": 726347,
+          "sha256": "07e1ce628b0812b3e8a61832b4c9f0ea8ca7cc2778d2b585f4bbbb67e3801302"
+        },
+        "normal_gl": {
+          "filename": "MetalWalkway004_1K-PNG_NormalGL.png",
+          "bytes": 2238286,
+          "sha256": "e6d3855bf689e7def2652d3fedb39c9e9d36c2b091de3e4f3a66553668a9ded7"
+        },
+        "normal_dx": {
+          "filename": "MetalWalkway004_1K-PNG_NormalDX.png",
+          "bytes": 2239180,
+          "sha256": "536cef0b76da1dc5614e8863f837fb2bd3cf25a0fca4bc6ddc5e378bb2d2946c"
+        },
+        "roughness": {
+          "filename": "MetalWalkway004_1K-PNG_Roughness.png",
+          "bytes": 610531,
+          "sha256": "20d4a2f637a8b47c2f0caea2768edc99ddc5911d6da056f6025f72b16510299e"
+        },
+        "metalness": {
+          "filename": "MetalWalkway004_1K-PNG_Metalness.png",
+          "bytes": 180658,
+          "sha256": "761f2219b34b98e866632ea9ab83960715526991577f73b61f8aa79606fccbb7"
+        },
+        "opacity": {
+          "filename": "MetalWalkway004_1K-PNG_Opacity.png",
+          "bytes": 38289,
+          "sha256": "8c6f7688a75efaf26949a13c6d7d82918051e68f09ddb599d7a117520f55a102"
+        },
+        "displacement_sidecar": {
+          "filename": "MetalWalkway004_1K-PNG_Displacement.png",
+          "bytes": 712065,
+          "sha256": "887b5d84f022f6263692dde040b6357fad680890e2dacb18aa11073139c1c8fd"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/MetalWalkway004_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "87370f2316bf2196c4b309c9a3d499e0c08f40fcf1939d1abf3c8020708af2aa",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/MetalWalkway004_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "42f75297455723be90620100fa959ebc74126b25fff06361cfa8e4f9c40154cf",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    },
+    "Rooftop0001": {
+      "asset_id": "Rooftop0001",
+      "provider": "TextureCan",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint16",
+        "ao": "uint8",
+        "rough": "uint8",
+        "metal": "default_0.0",
+        "aux": "default_1.0"
+      },
+      "defaults": {
+        "metal": 0.0,
+        "aux": 1.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 0.0,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "rooftop_0001_color_1k.jpg",
+          "bytes": 208051,
+          "sha256": "95f06e31af72658f3afd1c6738d515a0f12766a16be8b70af2e70166e5677475"
+        },
+        "normal_gl": {
+          "filename": "rooftop_0001_normal_opengl_1k.png",
+          "bytes": 6300276,
+          "sha256": "925f1aeb7032e587629c28cc83360f59213f7ed670afdbdab529d39daa18c367"
+        },
+        "normal_dx": {
+          "filename": "rooftop_0001_normal_directx_1k.png",
+          "bytes": 6299908,
+          "sha256": "d323dc37ccbf0031f387ac56b68daa5704a51a2cc3fdbb064b45a4ad8bad38e2"
+        },
+        "roughness": {
+          "filename": "rooftop_0001_roughness_1k.jpg",
+          "bytes": 63766,
+          "sha256": "eafbadcbf3ab1c63689f1bfd3df93334f16c59dd75ae9d8e316e8b072ac892c8"
+        },
+        "ao": {
+          "filename": "rooftop_0001_ao_1k.jpg",
+          "bytes": 273462,
+          "sha256": "3c6d07c0b4ac7d0e624522f05edbf5df974fcaaee16363c5a8e94c5c69fddbab"
+        },
+        "displacement_sidecar": {
+          "filename": "rooftop_0001_height_1k.png",
+          "bytes": 1335112,
+          "sha256": "f0406f8f8bc608c759d31fa6284bd326504f846ebec236d6b95064566fee5d47"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/Rooftop0001_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "078784b18d6b5bc2bb9792f39e9ff76abdedfa81d010cd244098da975534e7e2",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/Rooftop0001_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "0b9d5b4cc76bd731edc47cd1e97efea662b171f53b636fc0c8bd43c73519d3db",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    },
+    "Fabrics0039": {
+      "asset_id": "Fabrics0039",
+      "provider": "TextureCan",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint16",
+        "ao": "uint8",
+        "rough": "uint8",
+        "metal": "default_0.0",
+        "aux": "uint8"
+      },
+      "defaults": {
+        "metal": 0.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 0.0,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "fabrics_0039_color_1k.jpg",
+          "bytes": 128396,
+          "sha256": "0e535f8f5d6e4061cce129d917a2697b87d60e1f8d7f223fc68b10f553e5b5e8"
+        },
+        "normal_gl": {
+          "filename": "fabrics_0039_normal_opengl_1k.png",
+          "bytes": 3417945,
+          "sha256": "d55d3875ba0029f9bd710b4a4e13239620b5a688ac182db13edc8005267df399"
+        },
+        "normal_dx": {
+          "filename": "fabrics_0039_normal_directx_1k.png",
+          "bytes": 3417779,
+          "sha256": "7f3690f468e82394e1a9169a58132eb728ed5bd1a7928ad565a74cc094720b86"
+        },
+        "roughness": {
+          "filename": "fabrics_0039_roughness_1k.jpg",
+          "bytes": 54533,
+          "sha256": "22839654fdaf527a39fbcddf3c9d0b0ff587d4e1bb3005a7b6d73d864d277726"
+        },
+        "ao": {
+          "filename": "fabrics_0039_ao_1k.jpg",
+          "bytes": 84942,
+          "sha256": "87c4a58255729cfbdce19db234c8a5a4c2cd68a094285cf092cb58551fd210cb"
+        },
+        "opacity": {
+          "filename": "fabrics_0039_opacity_1k.jpg",
+          "bytes": 55450,
+          "sha256": "b723869b0fb1fdabbb0abaaa0a7b6b527042cc4e6e2847d4d35df58e0ef924b4"
+        },
+        "displacement_sidecar": {
+          "filename": "fabrics_0039_height_1k.png",
+          "bytes": 985928,
+          "sha256": "575039f227e8e617c14792dcbf5ab08f50c2aafe33052b97d4ad201f4c1f1a7e"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/Fabrics0039_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "7718dd55a547b55e89f94ca58b9969b46ccdb56990be3a6a2d614bd04445e3ae",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/Fabrics0039_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "93a586d5e0ef1032ec21b9eb8161a19d3edce06d7b9eeb1536e20372f491d242",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    },
+    "GreyPlaster": {
+      "asset_id": "GreyPlaster",
+      "provider": "PolyHaven",
+      "license": "CC0-1.0",
+      "native_shape": [
+        1024,
+        1024
+      ],
+      "windows_512": [
+        {
+          "index": 0,
+          "origin_yx": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "origin_yx": [
+            0,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "origin_yx": [
+            512,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "origin_yx": [
+            512,
+            512
+          ]
+        }
+      ],
+      "dtypes": {
+        "color": "uint8",
+        "normal_gl": "uint8",
+        "ao": "uint8",
+        "rough": "uint8",
+        "metal": "default_0.0",
+        "aux": "default_1.0"
+      },
+      "defaults": {
+        "metal": 0.0,
+        "aux": 1.0
+      },
+      "gl_dx_check": {
+        "g_complement_max_err": 0.0,
+        "rb_max_diff": 0.0
+      },
+      "r0_files": {
+        "color": {
+          "filename": "grey_plaster_diff_1k.png",
+          "bytes": 2410765,
+          "sha256": "e7f7f7fd113cbe3e882fc5d3f5f587216be62db629f1f32dee1fad86f412a3df"
+        },
+        "normal_gl": {
+          "filename": "grey_plaster_nor_gl_1k.png",
+          "bytes": 1237291,
+          "sha256": "7ffd1ed71c202566e3af93c7c4f4a2f0031ddffb9fd22fb8a282e82fe84aeea2"
+        },
+        "normal_dx": {
+          "filename": "grey_plaster_nor_dx_1k.png",
+          "bytes": 1238836,
+          "sha256": "a0ede41128ecde82278f838ab2a295578664c7ae015f8a9b7aa7aefde3aa6db3"
+        },
+        "roughness": {
+          "filename": "grey_plaster_rough_1k.png",
+          "bytes": 898735,
+          "sha256": "944f68a66049ce2c7c809cf33198fdb5049b37e193dd171ae785d48cd938617a"
+        },
+        "ao": {
+          "filename": "grey_plaster_ao_1k.png",
+          "bytes": 592241,
+          "sha256": "58e8d9a77709119d1bbd74534e3926a0392ac7a5efdaaf5368242c2e21af12b2"
+        },
+        "displacement_sidecar": {
+          "filename": "grey_plaster_disp_1k.png",
+          "bytes": 2027830,
+          "sha256": "3c768d0c9f7a915bc5e9a62a3a56f2dee3dc327cc23ca2f9c4f67b311ca5ad92"
+        }
+      },
+      "P_f32": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/P_f32/GreyPlaster_P10_f32.npy",
+        "bytes": 41943168,
+        "sha256": "be7f92f75ccd82ab587c3e6af0d7404646b26f68c038cb7d14a6501eb6b563c4",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl",
+          "NY_gl",
+          "NZ_gl",
+          "AO",
+          "Roughness",
+          "Metallic",
+          "Aux_Opacity"
+        ]
+      },
+      "C_u8": {
+        "path": "artifacts/gate_reports/native_reference_20261226/source/C_u8/GreyPlaster_C9_u8.npy",
+        "bytes": 9437312,
+        "sha256": "36f6c934c5b1108c1dcb7c510d0c858e73a57b4a98d4d4ac52ab164fa031a1b7",
+        "channels": [
+          "R_srgb",
+          "G_srgb",
+          "B_srgb",
+          "NX_gl_u8",
+          "NY_gl_u8",
+          "AO_u8",
+          "Roughness_u8",
+          "Metallic_u8",
+          "Aux_Opacity_u8"
+        ]
+      }
+    }
+  }
+}

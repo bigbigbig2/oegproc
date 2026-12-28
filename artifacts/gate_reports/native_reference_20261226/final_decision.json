@@ -1,0 +1,16 @@
+{
+  "campaign": "NREF-1",
+  "workspace": "E:\\oegproc_v4",
+  "status": "completed_local_reconstruction",
+  "manifest_sha256": "346195cdb55e05fcf3ba230742174c959cb44ec35d2e750b21315b2817f3dcbc",
+  "calibration_sha256": "0121e0fd51cf788504f8e6b578e21df9e01c8f612b1be68db25c98b29f609aaf",
+  "P_total_file_bytes": 335545344,
+  "C_total_file_bytes": 75498496,
+  "total_flip_calls": 1280,
+  "ordinary_96_means": {
+    "identity": 0.0,
+    "C_u8": 0.00463896,
+    "Y_flip": 0.10368575,
+    "half_res": 0.04895222
+  }
+}

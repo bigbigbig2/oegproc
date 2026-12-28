@@ -36,7 +36,7 @@ OEG-PROC 研究如何把已有 glTF/GLB 场景的复杂 PBR 材质压到尽可�
 
 ## 本地入口
 
-在仓根 `master` 工作树使用 Windows x64、Python 3.12 与仓内 `.venv`。数据集只读，`artifacts/` 下的实包和运行账本随工作区保管。新克隆可先查 `docs/research/` 下的研究记录。原生 DLL 构建和安装见[手册](docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md)。
+在仓根 `master` 工作树使用 Windows x64、Python 3.12 与仓内 `.venv`。数据集只读，`artifacts/` 下的大体积缓存随工作区保管，关键实验源码、文字/JSON 账本与开源调研记录已随 Git 同步。换新电脑接手、重建 `.venv` 与一键克隆 `open_source_refs/` 参考仓见[跨机恢复与开源参考索引](open_source_refs/README.md)；原生 DLL 构建见[手册](docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md)。
 
 以下命令只读证书状态和来源登记。`STALE` 表示输入指纹已变化，`pending` 表示人工审阅待完成。
 

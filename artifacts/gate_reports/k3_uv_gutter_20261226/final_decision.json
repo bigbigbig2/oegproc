@@ -1,0 +1,3325 @@
+{
+  "campaign": "K3-GP",
+  "preregistered_commit": "79ddb34",
+  "protocol_sha256": "7736a0ecea455460e7609e58e73bef03f5e4c6f04a180b74d22e7a46d4879a20",
+  "encoding_frozen_sha256": "31d88f8be925411d22d066e4f312da577b29401e153424609f2680960ae694d6",
+  "v41_seal_sha256": "9a71398124e96fef887aeac2451ef2dfa76b4fe77364dce6e2a218ea1a5c9827",
+  "hardware_adapter": {
+    "vendor": "nvidia",
+    "architecture": "turing",
+    "model": "",
+    "description": "",
+    "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Ti (0x00001F95) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "gtx1650ti_sealed_tail_timing": {
+    "has_timestamp_query": true,
+    "cases": [
+      {
+        "name": "timing_m0",
+        "samples_ms": [
+          0.60864,
+          0.604512,
+          0.60432,
+          0.61472,
+          0.61232,
+          0.598944,
+          0.622496,
+          0.609792,
+          0.60992,
+          0.6168,
+          0.621728,
+          0.611744,
+          0.61312,
+          0.611904,
+          0.606208,
+          0.6136,
+          0.617056,
+          0.616448,
+          1.12432,
+          0.61424,
+          0.602144
+        ],
+        "p50_ms": 0.61232,
+        "p90_ms": 0.621728,
+        "p95_ms": 0.622496,
+        "min_ms": 0.598944,
+        "max_ms": 1.12432
+      },
+      {
+        "name": "timing_m1",
+        "samples_ms": [
+          0.611072,
+          0.593472,
+          0.59904,
+          0.600064,
+          0.612512,
+          0.60416,
+          0.605984,
+          0.608256,
+          0.61216,
+          0.607968,
+          0.602272,
+          0.595808,
+          0.612352,
+          0.605088,
+          0.600672,
+          0.609888,
+          0.60816,
+          0.60416,
+          0.598176,
+          0.60416,
+          0.60416
+        ],
+        "p50_ms": 0.60416,
+        "p90_ms": 0.61216,
+        "p95_ms": 0.612352,
+        "min_ms": 0.593472,
+        "max_ms": 0.612512
+      },
+      {
+        "name": "timing_m2",
+        "samples_ms": [
+          0.587264,
+          0.59872,
+          0.597568,
+          0.608256,
+          0.600064,
+          0.591616,
+          0.602112,
+          0.618496,
+          0.59584,
+          0.601952,
+          0.598016,
+          0.600064,
+          0.610624,
+          0.600064,
+          0.610304,
+          0.600064,
+          0.598016,
+          0.593408,
+          0.598016,
+          0.608256,
+          0.600448
+        ],
+        "p50_ms": 0.600064,
+        "p90_ms": 0.610304,
+        "p95_ms": 0.610624,
+        "min_ms": 0.587264,
+        "max_ms": 0.618496
+      },
+      {
+        "name": "timing_m3",
+        "samples_ms": [
+          0.602112,
+          0.610848,
+          0.601536,
+          0.59856,
+          0.606208,
+          0.594592,
+          0.602176,
+          0.592384,
+          0.607104,
+          0.598016,
+          0.601728,
+          0.610304,
+          0.591872,
+          0.59136,
+          0.595808,
+          0.607424,
+          0.604896,
+          0.596608,
+          0.603968,
+          0.614176,
+          0.592352
+        ],
+        "p50_ms": 0.601728,
+        "p90_ms": 0.610304,
+        "p95_ms": 0.610848,
+        "min_ms": 0.59136,
+        "max_ms": 0.614176
+      }
+    ]
+  },
+  "max_hw_vs_sw_decode_diff": 0.0,
+  "distinct_evaluations": 72,
+  "halo_checks": {
+    "passed": 360,
+    "total": 360
+  },
+  "eval_elapsed_seconds": 502.548,
+  "policy_scoreboard": {
+    "sealed_unpadded": {
+      "A2_raw": "9/16",
+      "A3_prep": "12/16",
+      "A_ready": "12/16"
+    },
+    "sealed_geom_padded": {
+      "A2_raw": "6/16",
+      "A3_prep": "9/16",
+      "A_ready": "9/16"
+    },
+    "H_unpadded": {
+      "A2_raw": "12/16",
+      "A3_prep": "15/16",
+      "A_ready": "15/16"
+    },
+    "H_geom_padded": {
+      "A2_raw": "8/16",
+      "A3_prep": "11/16",
+      "A_ready": "11/16"
+    }
+  },
+  "comparisons": {
+    "sealed_geom_padded_vs_sealed_unpadded": {
+      "gained": [],
+      "regressed": [
+        "old_drill_press_0_reflection",
+        "vintage_radio_transceiver_1",
+        "vintage_radio_transceiver_1_reflection"
+      ]
+    },
+    "H_geom_padded_vs_H_unpadded": {
+      "gained": [],
+      "regressed": [
+        "WetFloorSign_01_0",
+        "old_drill_press_0_reflection",
+        "vintage_radio_transceiver_1",
+        "vintage_radio_transceiver_1_reflection"
+      ]
+    },
+    "H_geom_padded_vs_sealed_unpadded": {
+      "gained": [
+        "mud_cracked_dry_03",
+        "vintage_radio_transceiver_0"
+      ],
+      "regressed": [
+        "old_drill_press_0_reflection",
+        "vintage_radio_transceiver_1",
+        "vintage_radio_transceiver_1_reflection"
+      ]
+    }
+  },
+  "vintage_radio_0_reflection_A3_detail": {
+    "sealed_unpadded": {
+      "combo_bc_sha256": "0100357bc36f2c14f7f54d3d909f02d6167d549f5350eafc1c21d04b58d34128",
+      "all_quality_gates_passed": false,
+      "judge_all_passed": true,
+      "judge_vetoes": [],
+      "supplementary_all_passed": false,
+      "supplementary_vetoes": [
+        "DIAG_O2_LAB_DE_P95(2.4191 > 1.2000)",
+        "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.29047 > 0.12000)",
+        "DIAG_O2_LEAN_COV_JUMP(0.55131 > 0.08000)"
+      ],
+      "halo_all_5_passed": true,
+      "key_metrics": {
+        "lock_min_boundary_iou": 0.91358,
+        "lean_eff_cov_rel_err": 0.04004,
+        "dielectric_metal_leak_p99": 0.0,
+        "dedup_seam3d_lab_de_p95": 0.6924,
+        "dedup_seam3d_lean_cov_jump": 0.02212,
+        "o2_lab_de_p95": 2.4191,
+        "o2_slope_mean_jump_p95": 0.29047,
+        "o2_lean_cov_jump": 0.55131,
+        "o2_struct_aniso_jump": 0.01398
+      }
+    },
+    "sealed_geom_padded": {
+      "combo_bc_sha256": "3b0b3b7ec607ee95f9b0a72abdd62f6034d38f547db7ba9ff6f1a095cba27a16",
+      "all_quality_gates_passed": false,
+      "judge_all_passed": true,
+      "judge_vetoes": [],
+      "supplementary_all_passed": false,
+      "supplementary_vetoes": [
+        "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.29051 > 0.12000)",
+        "DIAG_O2_LEAN_COV_JUMP(0.55221 > 0.08000)"
+      ],
+      "halo_all_5_passed": true,
+      "key_metrics": {
+        "lock_min_boundary_iou": 0.89529,
+        "lean_eff_cov_rel_err": 0.13296,
+        "dielectric_metal_leak_p99": 0.0,
+        "dedup_seam3d_lab_de_p95": 0.6566,
+        "dedup_seam3d_lean_cov_jump": 0.03333,
+        "o2_lab_de_p95": 0.3955,
+        "o2_slope_mean_jump_p95": 0.29051,
+        "o2_lean_cov_jump": 0.55221,
+        "o2_struct_aniso_jump": 0.076
+      }
+    },
+    "H_unpadded": {
+      "combo_bc_sha256": "b895c1065860a8d816b8b0741f326fe65564a2b3cc3927675c3aee138fffecdf",
+      "all_quality_gates_passed": false,
+      "judge_all_passed": true,
+      "judge_vetoes": [],
+      "supplementary_all_passed": false,
+      "supplementary_vetoes": [
+        "DIAG_O2_LAB_DE_P95(1.4633 > 1.2000)",
+        "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.13172 > 0.12000)",
+        "DIAG_O2_LEAN_COV_JUMP(0.17501 > 0.08000)"
+      ],
+      "halo_all_5_passed": true,
+      "key_metrics": {
+        "lock_min_boundary_iou": 0.95221,
+        "lean_eff_cov_rel_err": 0.01163,
+        "dielectric_metal_leak_p99": 0.0,
+        "dedup_seam3d_lab_de_p95": 0.6912,
+        "dedup_seam3d_lean_cov_jump": 0.00345,
+        "o2_lab_de_p95": 1.4633,
+        "o2_slope_mean_jump_p95": 0.13172,
+        "o2_lean_cov_jump": 0.17501,
+        "o2_struct_aniso_jump": 0.03814
+      }
+    },
+    "H_geom_padded": {
+      "combo_bc_sha256": "4543a874e7d66aef73eb606f55918fa46a2ce0c8b8e18f5c12ba923852ee7b8b",
+      "all_quality_gates_passed": false,
+      "judge_all_passed": true,
+      "judge_vetoes": [],
+      "supplementary_all_passed": false,
+      "supplementary_vetoes": [
+        "DIAG_O2_LEAN_COV_JUMP(0.22663 > 0.08000)"
+      ],
+      "halo_all_5_passed": true,
+      "key_metrics": {
+        "lock_min_boundary_iou": 0.93103,
+        "lean_eff_cov_rel_err": 0.12992,
+        "dielectric_metal_leak_p99": 0.0,
+        "dedup_seam3d_lab_de_p95": 0.3375,
+        "dedup_seam3d_lean_cov_jump": 0.01478,
+        "o2_lab_de_p95": 0.2235,
+        "o2_slope_mean_jump_p95": 0.10655,
+        "o2_lean_cov_jump": 0.22663,
+        "o2_struct_aniso_jump": 0.06972
+      }
+    }
+  },
+  "geom554_uv_mask_audit_only": {
+    "denim_fabric": {
+      "has_geometry": false,
+      "m_geom_active": 262144,
+      "fixture_active": 262144,
+      "iou_vs_fixture_active": 1.0,
+      "fx_minus_geom_pixels": 0,
+      "geom_minus_fx_pixels": 0
+    },
+    "quatrefoil_jacquard_fabric": {
+      "has_geometry": false,
+      "m_geom_active": 262144,
+      "fixture_active": 262144,
+      "iou_vs_fixture_active": 1.0,
+      "fx_minus_geom_pixels": 0,
+      "geom_minus_fx_pixels": 0
+    },
+    "fine_grained_wood": {
+      "has_geometry": false,
+      "m_geom_active": 262144,
+      "fixture_active": 262144,
+      "iou_vs_fixture_active": 1.0,
+      "fx_minus_geom_pixels": 0,
+      "geom_minus_fx_pixels": 0
+    },
+    "brown_leather": {
+      "has_geometry": false,
+      "m_geom_active": 262144,
+      "fixture_active": 262144,
+      "iou_vs_fixture_active": 1.0,
+      "fx_minus_geom_pixels": 0,
+      "geom_minus_fx_pixels": 0
+    },
+    "mud_cracked_dry_03": {
+      "has_geometry": false,
+      "m_geom_active": 262144,
+      "fixture_active": 262144,
+      "iou_vs_fixture_active": 1.0,
+      "fx_minus_geom_pixels": 0,
+      "geom_minus_fx_pixels": 0
+    },
+    "rock_pitted_mossy": {
+      "has_geometry": false,
+      "m_geom_active": 262144,
+      "fixture_active": 262144,
+      "iou_vs_fixture_active": 1.0,
+      "fx_minus_geom_pixels": 0,
+      "geom_minus_fx_pixels": 0
+    },
+    "rusty_painted_metal": {
+      "has_geometry": false,
+      "m_geom_active": 262144,
+      "fixture_active": 262144,
+      "iou_vs_fixture_active": 1.0,
+      "fx_minus_geom_pixels": 0,
+      "geom_minus_fx_pixels": 0
+    },
+    "WetFloorSign_01_0": {
+      "has_geometry": true,
+      "m_geom_active": 103259,
+      "fixture_active": 103121,
+      "iou_vs_fixture_active": 0.998199,
+      "fx_minus_geom_pixels": 24,
+      "geom_minus_fx_pixels": 162
+    },
+    "can_rusted_0": {
+      "has_geometry": true,
+      "m_geom_active": 202811,
+      "fixture_active": 202812,
+      "iou_vs_fixture_active": 0.999926,
+      "fx_minus_geom_pixels": 8,
+      "geom_minus_fx_pixels": 7
+    },
+    "old_drill_press_0": {
+      "has_geometry": true,
+      "m_geom_active": 168447,
+      "fixture_active": 168307,
+      "iou_vs_fixture_active": 0.998706,
+      "fx_minus_geom_pixels": 39,
+      "geom_minus_fx_pixels": 179
+    },
+    "old_drill_press_0_reflection": {
+      "has_geometry": true,
+      "m_geom_active": 68739,
+      "fixture_active": 69007,
+      "iou_vs_fixture_active": 0.99343,
+      "fx_minus_geom_pixels": 361,
+      "geom_minus_fx_pixels": 93
+    },
+    "retro_multimeter_0": {
+      "has_geometry": true,
+      "m_geom_active": 202937,
+      "fixture_active": 202912,
+      "iou_vs_fixture_active": 0.999857,
+      "fx_minus_geom_pixels": 2,
+      "geom_minus_fx_pixels": 27
+    },
+    "vintage_radio_transceiver_0": {
+      "has_geometry": true,
+      "m_geom_active": 184392,
+      "fixture_active": 184424,
+      "iou_vs_fixture_active": 0.99962,
+      "fx_minus_geom_pixels": 51,
+      "geom_minus_fx_pixels": 19
+    },
+    "vintage_radio_transceiver_0_reflection": {
+      "has_geometry": true,
+      "m_geom_active": 168103,
+      "fixture_active": 167935,
+      "iou_vs_fixture_active": 0.997052,
+      "fx_minus_geom_pixels": 164,
+      "geom_minus_fx_pixels": 332
+    },
+    "vintage_radio_transceiver_1": {
+      "has_geometry": true,
+      "m_geom_active": 185486,
+      "fixture_active": 185424,
+      "iou_vs_fixture_active": 0.99833,
+      "fx_minus_geom_pixels": 124,
+      "geom_minus_fx_pixels": 186
+    },
+    "vintage_radio_transceiver_1_reflection": {
+      "has_geometry": true,
+      "m_geom_active": 158749,
+      "fixture_active": 158727,
+      "iou_vs_fixture_active": 0.998187,
+      "fx_minus_geom_pixels": 133,
+      "geom_minus_fx_pixels": 155
+    }
+  },
+  "policies": {
+    "sealed_unpadded": {
+      "A2_raw_pass": 9,
+      "A3_prep_pass": 12,
+      "A_ready_pass": 12,
+      "windows": {
+        "denim_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "5295858a6482c77c5c47c20a2ea67af61566cdce6085508fdae755ab925172ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0059,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "5295858a6482c77c5c47c20a2ea67af61566cdce6085508fdae755ab925172ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0059,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "quatrefoil_jacquard_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "f9fffad61a21d4ea8adaec392d8dedcae2370d75d692840c3f8b357e879e5677",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0314>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91964,
+              "lean_eff_cov_rel_err": 0.01646,
+              "dielectric_metal_leak_p99": 0.03137,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "e90cb7db4d9d2710380b18a4410eab6224225844abd5b86164d3517b8553f9fd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91892,
+              "lean_eff_cov_rel_err": 0.01643,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "fine_grained_wood": {
+          "A2_raw": {
+            "combo_bc_sha256": "9442794eb90add79eaf9038303d332336c9e9c29758367272a6963ce4ef6c98d",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93036,
+              "lean_eff_cov_rel_err": 0.00248,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "9442794eb90add79eaf9038303d332336c9e9c29758367272a6963ce4ef6c98d",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93036,
+              "lean_eff_cov_rel_err": 0.00248,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "brown_leather": {
+          "A2_raw": {
+            "combo_bc_sha256": "f8ec72ecca70ee12c1d40be430b34f84f7feb8c44258fa25673d22292f212353",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.01362,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "f8ec72ecca70ee12c1d40be430b34f84f7feb8c44258fa25673d22292f212353",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.01362,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "mud_cracked_dry_03": {
+          "A2_raw": {
+            "combo_bc_sha256": "17244ad7cc5cbc39a68f20123a167abaf03f3e9f0dfd1a5e25d7ac3f7950f738",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.2175>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91166,
+              "lean_eff_cov_rel_err": 0.21754,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "17244ad7cc5cbc39a68f20123a167abaf03f3e9f0dfd1a5e25d7ac3f7950f738",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.2175>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91166,
+              "lean_eff_cov_rel_err": 0.21754,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "rock_pitted_mossy": {
+          "A2_raw": {
+            "combo_bc_sha256": "893d1a0857a508f61cd7a72d5e333d9370a79a5c9c99e527be39e1ab09de4759",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91237,
+              "lean_eff_cov_rel_err": 0.04946,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "893d1a0857a508f61cd7a72d5e333d9370a79a5c9c99e527be39e1ab09de4759",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91237,
+              "lean_eff_cov_rel_err": 0.04946,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "rusty_painted_metal": {
+          "A2_raw": {
+            "combo_bc_sha256": "cdabe7b1833f72da80c6dbd0d906915e2856333de88243373422cc4311721ebd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9454,
+              "lean_eff_cov_rel_err": 0.00265,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "cdabe7b1833f72da80c6dbd0d906915e2856333de88243373422cc4311721ebd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9454,
+              "lean_eff_cov_rel_err": 0.00265,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "WetFloorSign_01_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "9f10d74daceec45e49bf0097cfffe5e87e3eb31e2dc334c9280bafc57e1fc86d",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.1802>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.18025,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.008,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "9f10d74daceec45e49bf0097cfffe5e87e3eb31e2dc334c9280bafc57e1fc86d",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.1802>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.18025,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.008,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "can_rusted_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "f0007a4d32e8f00f0d35c6ad8f9ea64b199507a3530500dfc626ce97e1560e1d",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0235>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95673,
+              "lean_eff_cov_rel_err": 0.03791,
+              "dielectric_metal_leak_p99": 0.02353,
+              "dedup_seam3d_lab_de_p95": 0.3943,
+              "dedup_seam3d_lean_cov_jump": 0.00232,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "53a66baf858d083467be9bbfffe3817756fe3a60d03ab6253eea9ffd8d7da4f8",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95449,
+              "lean_eff_cov_rel_err": 0.03808,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3943,
+              "dedup_seam3d_lean_cov_jump": 0.00225,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "6c0e4b0f0da63b1195086f2a7ac92bc032f310235bcfb1a8952185bcbe7ededf",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0118>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.96401,
+              "lean_eff_cov_rel_err": 0.0048,
+              "dielectric_metal_leak_p99": 0.01176,
+              "dedup_seam3d_lab_de_p95": 0.3569,
+              "dedup_seam3d_lean_cov_jump": 0.00198,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "b20fb19fe98a8b75827c5e6a592879045ba177d5604a04c1e5b4926ed143bdaf",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.962,
+              "lean_eff_cov_rel_err": 0.00482,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3569,
+              "dedup_seam3d_lean_cov_jump": 0.00211,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "0d39f411a9c09cf05b8a49d1a33b875e5d64fd1cfe071db756b2d2df08851772",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93524,
+              "lean_eff_cov_rel_err": 0.0078,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.5739,
+              "dedup_seam3d_lean_cov_jump": 0.00389,
+              "o2_lab_de_p95": 0.6593,
+              "o2_slope_mean_jump_p95": 0.00407,
+              "o2_lean_cov_jump": 0.00487,
+              "o2_struct_aniso_jump": 0.00922
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "f8a1dcc70d5996d337f6d3a763123ffa3eaf110f342b3ac39a0dd3d935e41506",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93635,
+              "lean_eff_cov_rel_err": 0.00926,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.5739,
+              "dedup_seam3d_lean_cov_jump": 0.00375,
+              "o2_lab_de_p95": 0.6593,
+              "o2_slope_mean_jump_p95": 0.00407,
+              "o2_lean_cov_jump": 0.00426,
+              "o2_struct_aniso_jump": 0.00972
+            }
+          },
+          "A_ready": true
+        },
+        "retro_multimeter_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "f4e9a3e36653baaa180f2d8e728829bdc00d149c9441b958f81111f95130021b",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.96534,
+              "lean_eff_cov_rel_err": 0.00244,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.2279,
+              "dedup_seam3d_lean_cov_jump": 0.01147,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "f4e9a3e36653baaa180f2d8e728829bdc00d149c9441b958f81111f95130021b",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.96534,
+              "lean_eff_cov_rel_err": 0.00244,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.2279,
+              "dedup_seam3d_lean_cov_jump": 0.01147,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "24ad697cbc62b69ee0e2099bf4937e36c13309bc1c75bb4b32452f93a23b199f",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.8722<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.87218,
+              "lean_eff_cov_rel_err": 0.05273,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3143,
+              "dedup_seam3d_lean_cov_jump": 0.0022,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "24ad697cbc62b69ee0e2099bf4937e36c13309bc1c75bb4b32452f93a23b199f",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.8722<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.87218,
+              "lean_eff_cov_rel_err": 0.05273,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3143,
+              "dedup_seam3d_lean_cov_jump": 0.0022,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "0100357bc36f2c14f7f54d3d909f02d6167d549f5350eafc1c21d04b58d34128",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_LAB_DE_P95(2.4191 > 1.2000)",
+              "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.29047 > 0.12000)",
+              "DIAG_O2_LEAN_COV_JUMP(0.55131 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91358,
+              "lean_eff_cov_rel_err": 0.04004,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6924,
+              "dedup_seam3d_lean_cov_jump": 0.02212,
+              "o2_lab_de_p95": 2.4191,
+              "o2_slope_mean_jump_p95": 0.29047,
+              "o2_lean_cov_jump": 0.55131,
+              "o2_struct_aniso_jump": 0.01398
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "0100357bc36f2c14f7f54d3d909f02d6167d549f5350eafc1c21d04b58d34128",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_LAB_DE_P95(2.4191 > 1.2000)",
+              "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.29047 > 0.12000)",
+              "DIAG_O2_LEAN_COV_JUMP(0.55131 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91358,
+              "lean_eff_cov_rel_err": 0.04004,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6924,
+              "dedup_seam3d_lean_cov_jump": 0.02212,
+              "o2_lab_de_p95": 2.4191,
+              "o2_slope_mean_jump_p95": 0.29047,
+              "o2_lean_cov_jump": 0.55131,
+              "o2_struct_aniso_jump": 0.01398
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_1": {
+          "A2_raw": {
+            "combo_bc_sha256": "73a852e06f4e3b69f33db9d72fef8b7c588b5426cf34072ce80184a237d354e3",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93042,
+              "lean_eff_cov_rel_err": 0.0361,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4781,
+              "dedup_seam3d_lean_cov_jump": 0.00372,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "6a4b084d50912e85443954378602504475c33a70d9974bd8d1f565934a19f3c0",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9316,
+              "lean_eff_cov_rel_err": 0.0361,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4781,
+              "dedup_seam3d_lean_cov_jump": 0.00372,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_1_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "f12b102b33d5949e2a7b29cb6c6e1477b131fb16e15d994f988bebde28b6e6bd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95401,
+              "lean_eff_cov_rel_err": 0.13633,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.384,
+              "dedup_seam3d_lean_cov_jump": 0.00587,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.00137,
+              "o2_lean_cov_jump": 0.00233,
+              "o2_struct_aniso_jump": 0.00668
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "9df8fba2b932f01d4fd3b39e05bba4875ca8e29ed906b6b72bb4fecf455a1c13",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95358,
+              "lean_eff_cov_rel_err": 0.13633,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.384,
+              "dedup_seam3d_lean_cov_jump": 0.00587,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.00137,
+              "o2_lean_cov_jump": 0.00233,
+              "o2_struct_aniso_jump": 0.00668
+            }
+          },
+          "A_ready": true
+        }
+      }
+    },
+    "sealed_geom_padded": {
+      "A2_raw_pass": 6,
+      "A3_prep_pass": 9,
+      "A_ready_pass": 9,
+      "windows": {
+        "denim_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "5295858a6482c77c5c47c20a2ea67af61566cdce6085508fdae755ab925172ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0059,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "5295858a6482c77c5c47c20a2ea67af61566cdce6085508fdae755ab925172ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0059,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "quatrefoil_jacquard_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "f9fffad61a21d4ea8adaec392d8dedcae2370d75d692840c3f8b357e879e5677",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0314>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91964,
+              "lean_eff_cov_rel_err": 0.01646,
+              "dielectric_metal_leak_p99": 0.03137,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "e90cb7db4d9d2710380b18a4410eab6224225844abd5b86164d3517b8553f9fd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91892,
+              "lean_eff_cov_rel_err": 0.01643,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "fine_grained_wood": {
+          "A2_raw": {
+            "combo_bc_sha256": "9442794eb90add79eaf9038303d332336c9e9c29758367272a6963ce4ef6c98d",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93036,
+              "lean_eff_cov_rel_err": 0.00248,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "9442794eb90add79eaf9038303d332336c9e9c29758367272a6963ce4ef6c98d",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93036,
+              "lean_eff_cov_rel_err": 0.00248,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "brown_leather": {
+          "A2_raw": {
+            "combo_bc_sha256": "f8ec72ecca70ee12c1d40be430b34f84f7feb8c44258fa25673d22292f212353",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.01362,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "f8ec72ecca70ee12c1d40be430b34f84f7feb8c44258fa25673d22292f212353",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.01362,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "mud_cracked_dry_03": {
+          "A2_raw": {
+            "combo_bc_sha256": "17244ad7cc5cbc39a68f20123a167abaf03f3e9f0dfd1a5e25d7ac3f7950f738",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.2175>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91166,
+              "lean_eff_cov_rel_err": 0.21754,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "17244ad7cc5cbc39a68f20123a167abaf03f3e9f0dfd1a5e25d7ac3f7950f738",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.2175>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91166,
+              "lean_eff_cov_rel_err": 0.21754,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "rock_pitted_mossy": {
+          "A2_raw": {
+            "combo_bc_sha256": "893d1a0857a508f61cd7a72d5e333d9370a79a5c9c99e527be39e1ab09de4759",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91237,
+              "lean_eff_cov_rel_err": 0.04946,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "893d1a0857a508f61cd7a72d5e333d9370a79a5c9c99e527be39e1ab09de4759",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91237,
+              "lean_eff_cov_rel_err": 0.04946,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "rusty_painted_metal": {
+          "A2_raw": {
+            "combo_bc_sha256": "cdabe7b1833f72da80c6dbd0d906915e2856333de88243373422cc4311721ebd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9454,
+              "lean_eff_cov_rel_err": 0.00265,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "cdabe7b1833f72da80c6dbd0d906915e2856333de88243373422cc4311721ebd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9454,
+              "lean_eff_cov_rel_err": 0.00265,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "WetFloorSign_01_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "45ffc29b295d4210c996684caeb69e4c632b2274c99d4f4db9001ca4ccc70985",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.4383>0.160)",
+              "G3_LEAN_ANISO_COV(0.1183>0.085)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.4383,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.00833,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "45ffc29b295d4210c996684caeb69e4c632b2274c99d4f4db9001ca4ccc70985",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.4383>0.160)",
+              "G3_LEAN_ANISO_COV(0.1183>0.085)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.4383,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.00833,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "can_rusted_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "25c30e3059340d768b8c580d965bbd9367c5fe4cce31d7acfa08436c9d583fe6",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0235>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95344,
+              "lean_eff_cov_rel_err": 0.03803,
+              "dielectric_metal_leak_p99": 0.02353,
+              "dedup_seam3d_lab_de_p95": 0.3631,
+              "dedup_seam3d_lean_cov_jump": 0.00247,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "027ef3f7ad9aa14496e241b252b31bc6f1e89be653fdd49333388357d10c35ac",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95121,
+              "lean_eff_cov_rel_err": 0.03827,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3631,
+              "dedup_seam3d_lean_cov_jump": 0.00235,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "2e677c99f8fe3612b2d6dc9d7d08991db3c8551512266ae08a8d3e219da49f97",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0118>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.92592,
+              "lean_eff_cov_rel_err": 0.03515,
+              "dielectric_metal_leak_p99": 0.01176,
+              "dedup_seam3d_lab_de_p95": 0.3352,
+              "dedup_seam3d_lean_cov_jump": 0.00197,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "4d9bfa5837f47ae2b024bfb97cc9764a0354a75847b7161bce810dee7edce071",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.92393,
+              "lean_eff_cov_rel_err": 0.03526,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3352,
+              "dedup_seam3d_lean_cov_jump": 0.00211,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "ebe071f2b3f8ec7790dff59411e7f0c04769638c5a342cd3a571f9591e8d9823",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7347<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.73471,
+              "lean_eff_cov_rel_err": 0.0905,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.5773,
+              "dedup_seam3d_lean_cov_jump": 0.0038,
+              "o2_lab_de_p95": 0.409,
+              "o2_slope_mean_jump_p95": 0.00435,
+              "o2_lean_cov_jump": 0.00446,
+              "o2_struct_aniso_jump": 0.05918
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "2c9f8a3469f9ea8567b76df8bacf9bbf09d905f6f281353ac0e6c2634deeed6e",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7353<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.73528,
+              "lean_eff_cov_rel_err": 0.0905,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.5773,
+              "dedup_seam3d_lean_cov_jump": 0.00355,
+              "o2_lab_de_p95": 0.409,
+              "o2_slope_mean_jump_p95": 0.00435,
+              "o2_lean_cov_jump": 0.00343,
+              "o2_struct_aniso_jump": 0.05998
+            }
+          },
+          "A_ready": false
+        },
+        "retro_multimeter_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "c8f19ecbded0203f9baebff0e20aa93e31ddd888dd70f6485a4822def4b5e420",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.96534,
+              "lean_eff_cov_rel_err": 0.03946,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.1988,
+              "dedup_seam3d_lean_cov_jump": 0.01148,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "c8f19ecbded0203f9baebff0e20aa93e31ddd888dd70f6485a4822def4b5e420",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.96534,
+              "lean_eff_cov_rel_err": 0.03946,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.1988,
+              "dedup_seam3d_lean_cov_jump": 0.01148,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "e7c79c16118aad965e56ead3bbcc58ed9ae98bb8543c4a5d5c515c8d94809590",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.8722<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.87218,
+              "lean_eff_cov_rel_err": 0.12398,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.2193,
+              "dedup_seam3d_lean_cov_jump": 0.00173,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "e7c79c16118aad965e56ead3bbcc58ed9ae98bb8543c4a5d5c515c8d94809590",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.8722<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.87218,
+              "lean_eff_cov_rel_err": 0.12398,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.2193,
+              "dedup_seam3d_lean_cov_jump": 0.00173,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "3b0b3b7ec607ee95f9b0a72abdd62f6034d38f547db7ba9ff6f1a095cba27a16",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.29051 > 0.12000)",
+              "DIAG_O2_LEAN_COV_JUMP(0.55221 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.89529,
+              "lean_eff_cov_rel_err": 0.13296,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6566,
+              "dedup_seam3d_lean_cov_jump": 0.03333,
+              "o2_lab_de_p95": 0.3955,
+              "o2_slope_mean_jump_p95": 0.29051,
+              "o2_lean_cov_jump": 0.55221,
+              "o2_struct_aniso_jump": 0.076
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "3b0b3b7ec607ee95f9b0a72abdd62f6034d38f547db7ba9ff6f1a095cba27a16",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.29051 > 0.12000)",
+              "DIAG_O2_LEAN_COV_JUMP(0.55221 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.89529,
+              "lean_eff_cov_rel_err": 0.13296,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6566,
+              "dedup_seam3d_lean_cov_jump": 0.03333,
+              "o2_lab_de_p95": 0.3955,
+              "o2_slope_mean_jump_p95": 0.29051,
+              "o2_lean_cov_jump": 0.55221,
+              "o2_struct_aniso_jump": 0.076
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_1": {
+          "A2_raw": {
+            "combo_bc_sha256": "c717eb73a3d1899de45a68fb82723bee3927def9dd06cf41f040abb43b3beda6",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.6848<0.880)",
+              "G1_LOCK_GRAD_COS(0.7284<0.880)",
+              "G3_LEAN_SLOPE_COV_FROB(0.1882>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.68483,
+              "lean_eff_cov_rel_err": 0.18817,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.5158,
+              "dedup_seam3d_lean_cov_jump": 0.02058,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "1ce3ffe2a8f69149afeec89c01cc2463110f052e71a77a60ac97fc10a3245f95",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.6860<0.880)",
+              "G1_LOCK_GRAD_COS(0.7274<0.880)",
+              "G3_LEAN_SLOPE_COV_FROB(0.1882>0.160)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.68602,
+              "lean_eff_cov_rel_err": 0.18817,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.5158,
+              "dedup_seam3d_lean_cov_jump": 0.02058,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_1_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "ef6330b859a60ef587edce63454de9c32dd5eced92ff93bc3d0c89b00d02dbe0",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7451<0.880)",
+              "G1_LOCK_GRAD_COS(0.7853<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.74508,
+              "lean_eff_cov_rel_err": 0.12919,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3895,
+              "dedup_seam3d_lean_cov_jump": 0.01259,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.00159,
+              "o2_lean_cov_jump": 0.0009,
+              "o2_struct_aniso_jump": 0.00511
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "c55ea8a986c99fd9d63805d564ab0131c91341e93ea298b4c38249714b564ad1",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7454<0.880)",
+              "G1_LOCK_GRAD_COS(0.7865<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.74541,
+              "lean_eff_cov_rel_err": 0.12919,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3895,
+              "dedup_seam3d_lean_cov_jump": 0.01259,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.00159,
+              "o2_lean_cov_jump": 0.0009,
+              "o2_struct_aniso_jump": 0.00511
+            }
+          },
+          "A_ready": false
+        }
+      }
+    },
+    "H_unpadded": {
+      "A2_raw_pass": 12,
+      "A3_prep_pass": 15,
+      "A_ready_pass": 15,
+      "windows": {
+        "denim_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "ab80346ac22a7803c51b91257a2fec56aff0080c7aa7d5a49e28087e3a5c9f13",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0055,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "ab80346ac22a7803c51b91257a2fec56aff0080c7aa7d5a49e28087e3a5c9f13",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0055,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "quatrefoil_jacquard_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "b1d908255b5f0940d482ee0402c44fa7586ba8eb5a21205a3eba8c3064a5c16c",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0314>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91071,
+              "lean_eff_cov_rel_err": 0.01405,
+              "dielectric_metal_leak_p99": 0.03137,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "e294988716429bf24232e425eb8351f8c9995051b52f69ea5ac0f1f16e79abb6",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91892,
+              "lean_eff_cov_rel_err": 0.01406,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "fine_grained_wood": {
+          "A2_raw": {
+            "combo_bc_sha256": "f0b8b10c19c92af11e23d91a0b5faca11b8a69f7914699967a3a09500ef4b5ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9522,
+              "lean_eff_cov_rel_err": 0.00246,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "f0b8b10c19c92af11e23d91a0b5faca11b8a69f7914699967a3a09500ef4b5ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9522,
+              "lean_eff_cov_rel_err": 0.00246,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "brown_leather": {
+          "A2_raw": {
+            "combo_bc_sha256": "1b9a06c0e82e50a40b5f00f78acf179dbe30a66ec75a58e7d45cfc199a89eada",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.88889,
+              "lean_eff_cov_rel_err": 0.01101,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "1b9a06c0e82e50a40b5f00f78acf179dbe30a66ec75a58e7d45cfc199a89eada",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.88889,
+              "lean_eff_cov_rel_err": 0.01101,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "mud_cracked_dry_03": {
+          "A2_raw": {
+            "combo_bc_sha256": "7331cfe40ec7851d94ce5ed33d785aced008e2089b34202b42e2a0d1099ac939",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95786,
+              "lean_eff_cov_rel_err": 0.06009,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "7331cfe40ec7851d94ce5ed33d785aced008e2089b34202b42e2a0d1099ac939",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95786,
+              "lean_eff_cov_rel_err": 0.06009,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "rock_pitted_mossy": {
+          "A2_raw": {
+            "combo_bc_sha256": "1d912f5ab95737b03583a280d744529fd48162d0d23b050bfeb358348f50bc30",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93939,
+              "lean_eff_cov_rel_err": 0.01573,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "1d912f5ab95737b03583a280d744529fd48162d0d23b050bfeb358348f50bc30",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93939,
+              "lean_eff_cov_rel_err": 0.01573,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "rusty_painted_metal": {
+          "A2_raw": {
+            "combo_bc_sha256": "a7ac06e244b9d99cec14bfa9905924a81a1d07539515e69e54a8ee915c2e9ca2",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9646,
+              "lean_eff_cov_rel_err": 0.00194,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "a7ac06e244b9d99cec14bfa9905924a81a1d07539515e69e54a8ee915c2e9ca2",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9646,
+              "lean_eff_cov_rel_err": 0.00194,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "WetFloorSign_01_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "8c39801b84c180bd07be9e42775f86700c139cf595d6418fdbf0895c66d8b36e",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.12188,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.00825,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "8c39801b84c180bd07be9e42775f86700c139cf595d6418fdbf0895c66d8b36e",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.12188,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.00825,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "can_rusted_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "3676099d5fcb81c6a34ce048edf373eba69b63ed4b792800cf6687fb77e9c2c0",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0235>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95766,
+              "lean_eff_cov_rel_err": 0.01318,
+              "dielectric_metal_leak_p99": 0.02353,
+              "dedup_seam3d_lab_de_p95": 0.3674,
+              "dedup_seam3d_lean_cov_jump": 0.00256,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "013aa6d2d0287ef78267e3e8d2b174ee05eebb38d6fad150f291c3edc26b39c5",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95614,
+              "lean_eff_cov_rel_err": 0.0133,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3674,
+              "dedup_seam3d_lean_cov_jump": 0.00248,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "b462cc3e45ff972e4009062c2d7f9ca87cfe360170764c89e965bb81932c105f",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0118>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.97614,
+              "lean_eff_cov_rel_err": 0.00503,
+              "dielectric_metal_leak_p99": 0.01176,
+              "dedup_seam3d_lab_de_p95": 0.3673,
+              "dedup_seam3d_lean_cov_jump": 0.00201,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "bb99493efbafb66aa63df2acc00f8ce67ab76e1bad3ba781c15acc3c29e2fcc4",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.97382,
+              "lean_eff_cov_rel_err": 0.00517,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3673,
+              "dedup_seam3d_lean_cov_jump": 0.00216,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "7eb9b5a0dbccf93617c3f2ceaaadd7f0071582f1609bc68a4db8dec861f5589e",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.94236,
+              "lean_eff_cov_rel_err": 0.00629,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4911,
+              "dedup_seam3d_lean_cov_jump": 0.00309,
+              "o2_lab_de_p95": 0.5163,
+              "o2_slope_mean_jump_p95": 0.00259,
+              "o2_lean_cov_jump": 0.00489,
+              "o2_struct_aniso_jump": 0.00591
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "3cb8ff82b9adba513b7df07d6c8a5d605a1d428d219e6032ebc321bf674f7e47",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.94236,
+              "lean_eff_cov_rel_err": 0.00631,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4911,
+              "dedup_seam3d_lean_cov_jump": 0.00296,
+              "o2_lab_de_p95": 0.5163,
+              "o2_slope_mean_jump_p95": 0.00259,
+              "o2_lean_cov_jump": 0.00432,
+              "o2_struct_aniso_jump": 0.00607
+            }
+          },
+          "A_ready": true
+        },
+        "retro_multimeter_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "467c45e1ac19391ec9bbf94c08cf6a8c1b2714663a9d2cd1f09a23b962c3aa5e",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.98382,
+              "lean_eff_cov_rel_err": 0.00536,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.1517,
+              "dedup_seam3d_lean_cov_jump": 0.00266,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "467c45e1ac19391ec9bbf94c08cf6a8c1b2714663a9d2cd1f09a23b962c3aa5e",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.98382,
+              "lean_eff_cov_rel_err": 0.00536,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.1517,
+              "dedup_seam3d_lean_cov_jump": 0.00266,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "c9d757dde38b0c689c75a5c5fc9aa76d5450e6c10288aae983a2c621a6fb045b",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.92593,
+              "lean_eff_cov_rel_err": 0.03071,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3396,
+              "dedup_seam3d_lean_cov_jump": 0.00157,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "c9d757dde38b0c689c75a5c5fc9aa76d5450e6c10288aae983a2c621a6fb045b",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.92593,
+              "lean_eff_cov_rel_err": 0.03071,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3396,
+              "dedup_seam3d_lean_cov_jump": 0.00157,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "b895c1065860a8d816b8b0741f326fe65564a2b3cc3927675c3aee138fffecdf",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_LAB_DE_P95(1.4633 > 1.2000)",
+              "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.13172 > 0.12000)",
+              "DIAG_O2_LEAN_COV_JUMP(0.17501 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95221,
+              "lean_eff_cov_rel_err": 0.01163,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6912,
+              "dedup_seam3d_lean_cov_jump": 0.00345,
+              "o2_lab_de_p95": 1.4633,
+              "o2_slope_mean_jump_p95": 0.13172,
+              "o2_lean_cov_jump": 0.17501,
+              "o2_struct_aniso_jump": 0.03814
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "b895c1065860a8d816b8b0741f326fe65564a2b3cc3927675c3aee138fffecdf",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_LAB_DE_P95(1.4633 > 1.2000)",
+              "DIAG_O2_SLOPE_MEAN_JUMP_P95(0.13172 > 0.12000)",
+              "DIAG_O2_LEAN_COV_JUMP(0.17501 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95221,
+              "lean_eff_cov_rel_err": 0.01163,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6912,
+              "dedup_seam3d_lean_cov_jump": 0.00345,
+              "o2_lab_de_p95": 1.4633,
+              "o2_slope_mean_jump_p95": 0.13172,
+              "o2_lean_cov_jump": 0.17501,
+              "o2_struct_aniso_jump": 0.03814
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_1": {
+          "A2_raw": {
+            "combo_bc_sha256": "5fd28d0548542b4605c749e414c564f16f8f1f24d41c2cfcb0944a66d23a1006",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.94982,
+              "lean_eff_cov_rel_err": 0.02324,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.36,
+              "dedup_seam3d_lean_cov_jump": 0.00755,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "fdfed1cecb2402e5fbe9654738dd0af1705142a8580f79c94ba8f626c0e730df",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.94869,
+              "lean_eff_cov_rel_err": 0.02324,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.36,
+              "dedup_seam3d_lean_cov_jump": 0.00755,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_1_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "8e5c1c3a3d915c372d089219e47dc6f13b4572e9401afd7d91ab98f0d159b674",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95833,
+              "lean_eff_cov_rel_err": 0.06539,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4448,
+              "dedup_seam3d_lean_cov_jump": 0.00453,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.00605,
+              "o2_lean_cov_jump": 0.00134,
+              "o2_struct_aniso_jump": 0.00983
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "515aa420de4aba60b976f5ca72bec8ed7a22880c07f14b10cd7a733feee5fd24",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9579,
+              "lean_eff_cov_rel_err": 0.0654,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4448,
+              "dedup_seam3d_lean_cov_jump": 0.00453,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.00605,
+              "o2_lean_cov_jump": 0.00134,
+              "o2_struct_aniso_jump": 0.00983
+            }
+          },
+          "A_ready": true
+        }
+      }
+    },
+    "H_geom_padded": {
+      "A2_raw_pass": 8,
+      "A3_prep_pass": 11,
+      "A_ready_pass": 11,
+      "windows": {
+        "denim_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "ab80346ac22a7803c51b91257a2fec56aff0080c7aa7d5a49e28087e3a5c9f13",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0055,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "ab80346ac22a7803c51b91257a2fec56aff0080c7aa7d5a49e28087e3a5c9f13",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.0055,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "quatrefoil_jacquard_fabric": {
+          "A2_raw": {
+            "combo_bc_sha256": "b1d908255b5f0940d482ee0402c44fa7586ba8eb5a21205a3eba8c3064a5c16c",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0314>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91071,
+              "lean_eff_cov_rel_err": 0.01405,
+              "dielectric_metal_leak_p99": 0.03137,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "e294988716429bf24232e425eb8351f8c9995051b52f69ea5ac0f1f16e79abb6",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.91892,
+              "lean_eff_cov_rel_err": 0.01406,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "fine_grained_wood": {
+          "A2_raw": {
+            "combo_bc_sha256": "f0b8b10c19c92af11e23d91a0b5faca11b8a69f7914699967a3a09500ef4b5ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9522,
+              "lean_eff_cov_rel_err": 0.00246,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "f0b8b10c19c92af11e23d91a0b5faca11b8a69f7914699967a3a09500ef4b5ae",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9522,
+              "lean_eff_cov_rel_err": 0.00246,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "brown_leather": {
+          "A2_raw": {
+            "combo_bc_sha256": "1b9a06c0e82e50a40b5f00f78acf179dbe30a66ec75a58e7d45cfc199a89eada",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.88889,
+              "lean_eff_cov_rel_err": 0.01101,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "1b9a06c0e82e50a40b5f00f78acf179dbe30a66ec75a58e7d45cfc199a89eada",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.88889,
+              "lean_eff_cov_rel_err": 0.01101,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "mud_cracked_dry_03": {
+          "A2_raw": {
+            "combo_bc_sha256": "7331cfe40ec7851d94ce5ed33d785aced008e2089b34202b42e2a0d1099ac939",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95786,
+              "lean_eff_cov_rel_err": 0.06009,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "7331cfe40ec7851d94ce5ed33d785aced008e2089b34202b42e2a0d1099ac939",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95786,
+              "lean_eff_cov_rel_err": 0.06009,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "rock_pitted_mossy": {
+          "A2_raw": {
+            "combo_bc_sha256": "1d912f5ab95737b03583a280d744529fd48162d0d23b050bfeb358348f50bc30",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93939,
+              "lean_eff_cov_rel_err": 0.01573,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "1d912f5ab95737b03583a280d744529fd48162d0d23b050bfeb358348f50bc30",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93939,
+              "lean_eff_cov_rel_err": 0.01573,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "rusty_painted_metal": {
+          "A2_raw": {
+            "combo_bc_sha256": "a7ac06e244b9d99cec14bfa9905924a81a1d07539515e69e54a8ee915c2e9ca2",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9646,
+              "lean_eff_cov_rel_err": 0.00194,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "a7ac06e244b9d99cec14bfa9905924a81a1d07539515e69e54a8ee915c2e9ca2",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.9646,
+              "lean_eff_cov_rel_err": 0.00194,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0,
+              "dedup_seam3d_lean_cov_jump": 0.0,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "WetFloorSign_01_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "9d4d0bae6f75a71598d7e5fd9bf6fd6536fd5e39f551eb741b0ef82e4177d6e4",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.4382>0.160)",
+              "G3_LEAN_ANISO_COV(0.1160>0.085)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.43819,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.00819,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "9d4d0bae6f75a71598d7e5fd9bf6fd6536fd5e39f551eb741b0ef82e4177d6e4",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_LEAN_SLOPE_COV_FROB(0.4382>0.160)",
+              "G3_LEAN_ANISO_COV(0.1160>0.085)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 1.0,
+              "lean_eff_cov_rel_err": 0.43819,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.0001,
+              "dedup_seam3d_lean_cov_jump": 0.00819,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "can_rusted_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "6de380e94518366f49340c007131ee779b19d210af5ed98d9253ef2b9548d992",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0235>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95416,
+              "lean_eff_cov_rel_err": 0.01331,
+              "dielectric_metal_leak_p99": 0.02353,
+              "dedup_seam3d_lab_de_p95": 0.3079,
+              "dedup_seam3d_lean_cov_jump": 0.00258,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "1e11c7102518baeda01f239521c29f2cffa422ac6e151190b4b42004510354f2",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.95265,
+              "lean_eff_cov_rel_err": 0.01351,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3079,
+              "dedup_seam3d_lean_cov_jump": 0.00252,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "bbd20994c05c888c310cc520ebcc9a2c8e2dc5b3e1c1e37acf453f2538e64622",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G3_DIELECTRIC_METAL_LEAK(0.0118>0.0050)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93693,
+              "lean_eff_cov_rel_err": 0.03491,
+              "dielectric_metal_leak_p99": 0.01176,
+              "dedup_seam3d_lab_de_p95": 0.3374,
+              "dedup_seam3d_lean_cov_jump": 0.002,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "04dbd9d77031e75adde9373a1f50ff86309fb88bc9359b68f4b320f59da98c7b",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93496,
+              "lean_eff_cov_rel_err": 0.03502,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3374,
+              "dedup_seam3d_lean_cov_jump": 0.00217,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "old_drill_press_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "b9924dfb77cec135073964d61cc2fe778392a725e3d2879631ea10eb3c0a899f",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7361<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.73612,
+              "lean_eff_cov_rel_err": 0.0905,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6119,
+              "dedup_seam3d_lean_cov_jump": 0.00296,
+              "o2_lab_de_p95": 0.5759,
+              "o2_slope_mean_jump_p95": 0.00346,
+              "o2_lean_cov_jump": 0.00396,
+              "o2_struct_aniso_jump": 0.05207
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "ad7fdc74be38328a47cbd4e2a0626c70cbba1622fa414930b311a9efcdc47de9",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7361<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.73612,
+              "lean_eff_cov_rel_err": 0.0905,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.6119,
+              "dedup_seam3d_lean_cov_jump": 0.00274,
+              "o2_lab_de_p95": 0.5759,
+              "o2_slope_mean_jump_p95": 0.00346,
+              "o2_lean_cov_jump": 0.00308,
+              "o2_struct_aniso_jump": 0.05287
+            }
+          },
+          "A_ready": false
+        },
+        "retro_multimeter_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "64917ad8434b1f3a59f847a66ccd8c3090f7ac06d7885cd8c079b828884ca843",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.98382,
+              "lean_eff_cov_rel_err": 0.04015,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.1995,
+              "dedup_seam3d_lean_cov_jump": 0.00337,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "64917ad8434b1f3a59f847a66ccd8c3090f7ac06d7885cd8c079b828884ca843",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.98382,
+              "lean_eff_cov_rel_err": 0.04015,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.1995,
+              "dedup_seam3d_lean_cov_jump": 0.00337,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_0": {
+          "A2_raw": {
+            "combo_bc_sha256": "d4d53fccb4966dbd1bf4d7cc585ce1e23242905076cf504a5ebbf0adf942eacd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.90511,
+              "lean_eff_cov_rel_err": 0.11623,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.2911,
+              "dedup_seam3d_lean_cov_jump": 0.0017,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "d4d53fccb4966dbd1bf4d7cc585ce1e23242905076cf504a5ebbf0adf942eacd",
+            "all_quality_gates_passed": true,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.90511,
+              "lean_eff_cov_rel_err": 0.11623,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.2911,
+              "dedup_seam3d_lean_cov_jump": 0.0017,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": true
+        },
+        "vintage_radio_transceiver_0_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "4543a874e7d66aef73eb606f55918fa46a2ce0c8b8e18f5c12ba923852ee7b8b",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_LEAN_COV_JUMP(0.22663 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93103,
+              "lean_eff_cov_rel_err": 0.12992,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3375,
+              "dedup_seam3d_lean_cov_jump": 0.01478,
+              "o2_lab_de_p95": 0.2235,
+              "o2_slope_mean_jump_p95": 0.10655,
+              "o2_lean_cov_jump": 0.22663,
+              "o2_struct_aniso_jump": 0.06972
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "4543a874e7d66aef73eb606f55918fa46a2ce0c8b8e18f5c12ba923852ee7b8b",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": true,
+            "judge_vetoes": [],
+            "supplementary_all_passed": false,
+            "supplementary_vetoes": [
+              "DIAG_O2_LEAN_COV_JUMP(0.22663 > 0.08000)"
+            ],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.93103,
+              "lean_eff_cov_rel_err": 0.12992,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3375,
+              "dedup_seam3d_lean_cov_jump": 0.01478,
+              "o2_lab_de_p95": 0.2235,
+              "o2_slope_mean_jump_p95": 0.10655,
+              "o2_lean_cov_jump": 0.22663,
+              "o2_struct_aniso_jump": 0.06972
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_1": {
+          "A2_raw": {
+            "combo_bc_sha256": "ae000f053daae648c50013565104aec930db0ebdfa20cc1f4cc313dd964f9cec",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.6946<0.880)",
+              "G1_LOCK_GRAD_COS(0.7283<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.69461,
+              "lean_eff_cov_rel_err": 0.14092,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4523,
+              "dedup_seam3d_lean_cov_jump": 0.01957,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "a47d1740ee317d8e398837127faa78ee3e6f61dfb8c7d6019539f41ddae70df6",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.6938<0.880)",
+              "G1_LOCK_GRAD_COS(0.7254<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.69378,
+              "lean_eff_cov_rel_err": 0.14092,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.4523,
+              "dedup_seam3d_lean_cov_jump": 0.01957,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0,
+              "o2_lean_cov_jump": 0.0,
+              "o2_struct_aniso_jump": 0.0
+            }
+          },
+          "A_ready": false
+        },
+        "vintage_radio_transceiver_1_reflection": {
+          "A2_raw": {
+            "combo_bc_sha256": "a0cd9a37a56f2d3d9941930b8c7c93a2133a0491e943fe1e90940b6f51d6beb3",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7487<0.880)",
+              "G1_LOCK_GRAD_COS(0.7839<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.74865,
+              "lean_eff_cov_rel_err": 0.12072,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3603,
+              "dedup_seam3d_lean_cov_jump": 0.01071,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0068,
+              "o2_lean_cov_jump": 0.0002,
+              "o2_struct_aniso_jump": 0.00597
+            }
+          },
+          "A3_prep": {
+            "combo_bc_sha256": "47a1a9ccb1cc55251bdcebc324a0a7d0695ea45225a9a706a32dcce51061135d",
+            "all_quality_gates_passed": false,
+            "judge_all_passed": false,
+            "judge_vetoes": [
+              "G1_LOCK_BOUNDARY_IOU(0.7494<0.880)",
+              "G1_LOCK_GRAD_COS(0.7852<0.880)"
+            ],
+            "supplementary_all_passed": true,
+            "supplementary_vetoes": [],
+            "halo_all_5_passed": true,
+            "key_metrics": {
+              "lock_min_boundary_iou": 0.74944,
+              "lean_eff_cov_rel_err": 0.12072,
+              "dielectric_metal_leak_p99": 0.0,
+              "dedup_seam3d_lab_de_p95": 0.3603,
+              "dedup_seam3d_lean_cov_jump": 0.01071,
+              "o2_lab_de_p95": 0.0,
+              "o2_slope_mean_jump_p95": 0.0068,
+              "o2_lean_cov_jump": 0.0002,
+              "o2_struct_aniso_jump": 0.00597
+            }
+          },
+          "A_ready": false
+        }
+      }
+    }
+  }
+}

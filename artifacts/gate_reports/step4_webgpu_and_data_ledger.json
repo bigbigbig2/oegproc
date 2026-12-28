@@ -1,0 +1,170 @@
+{
+  "sealed_wgsl": {
+    "chars": 14620,
+    "sha256": "557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae",
+    "readonly_enforced": true,
+    "notorch_isolated_ok": true
+  },
+  "webgpu_silicon_0ulp_and_timing": {
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "turing",
+      "model": "",
+      "description": "",
+      "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Ti (0x00001F95) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "encoder_selected_bc7_modes": {
+      "4": 9402,
+      "5": 42058,
+      "6": 10748
+    },
+    "exhaustive_all_rotations_hist": {
+      "total_blocks": 5184,
+      "modes": {
+        "4": 2592,
+        "5": 1296,
+        "6": 1296
+      },
+      "mode4_rotations": {
+        "0": 648,
+        "1": 648,
+        "2": 648,
+        "3": 648
+      },
+      "mode4_idx_modes": {
+        "0": 1296,
+        "1": 1296
+      },
+      "mode5_rotations": {
+        "0": 324,
+        "1": 324,
+        "2": 324,
+        "3": 324
+      }
+    },
+    "exhaustive_ref_bc7_ulp": 0,
+    "exhaustive_ref_bc5_ulp": 0,
+    "cases": {
+      "anticorr_dielectric_control": {
+        "p50_ms": 0.43072,
+        "p95_ms": 0.435104,
+        "bc7_max_ulp": 0,
+        "bc5_max_ulp": 0
+      },
+      "degenerate_and_text_quadrant_normals": {
+        "p50_ms": 0.495616,
+        "p95_ms": 0.506208,
+        "bc7_max_ulp": 0,
+        "bc5_max_ulp": 0
+      },
+      "litmus_denim_fabric": {
+        "p50_ms": 0.598112,
+        "p95_ms": 0.610368,
+        "bc7_max_ulp": 0,
+        "bc5_max_ulp": 0
+      },
+      "litmus_mud_cracked_dry_03": {
+        "p50_ms": 0.60416,
+        "p95_ms": 0.834208,
+        "bc7_max_ulp": 0,
+        "bc5_max_ulp": 0
+      },
+      "litmus_WetFloorSign_01_0": {
+        "p50_ms": 0.522688,
+        "p95_ms": 0.536576,
+        "bc7_max_ulp": 0,
+        "bc5_max_ulp": 0
+      },
+      "litmus_old_drill_press_0": {
+        "p50_ms": 0.606208,
+        "p95_ms": 0.617984,
+        "bc7_max_ulp": 0,
+        "bc5_max_ulp": 0
+      }
+    }
+  },
+  "halo_0byte_and_post_bc_judge_v3": {
+    "denim_fabric": {
+      "shuffle_sha256_identical": true,
+      "halo_max_abs_byte_diff": 0,
+      "dielectric_zero_leaked_texels": 0,
+      "post_bc_lock_csf_flip": 0.0,
+      "post_bc_lock_biou": 1.0,
+      "post_bc_lock_grad_cos": 1.0,
+      "post_bc_openloop_judge_v3_passed": true,
+      "post_bc_openloop_vetoes": [],
+      "post_bc_diagnostics_passed": true
+    },
+    "mud_cracked_dry_03": {
+      "shuffle_sha256_identical": true,
+      "halo_max_abs_byte_diff": 0,
+      "dielectric_zero_leaked_texels": 0,
+      "post_bc_lock_csf_flip": 0.02108,
+      "post_bc_lock_biou": 0.91416,
+      "post_bc_lock_grad_cos": 0.99745,
+      "post_bc_openloop_judge_v3_passed": true,
+      "post_bc_openloop_vetoes": [],
+      "post_bc_diagnostics_passed": true
+    },
+    "WetFloorSign_01_0": {
+      "shuffle_sha256_identical": true,
+      "halo_max_abs_byte_diff": 0,
+      "dielectric_zero_leaked_texels": 0,
+      "post_bc_lock_csf_flip": 0.00525,
+      "post_bc_lock_biou": 0.70135,
+      "post_bc_lock_grad_cos": 0.99356,
+      "post_bc_openloop_judge_v3_passed": false,
+      "post_bc_openloop_vetoes": [
+        "G1_LOCK_BOUNDARY_IOU(0.7013<0.880)",
+        "G3_LEAN_SLOPE_COV_FROB(0.2059>0.160)"
+      ],
+      "post_bc_diagnostics_passed": true
+    },
+    "old_drill_press_0": {
+      "shuffle_sha256_identical": true,
+      "halo_max_abs_byte_diff": 0,
+      "dielectric_zero_leaked_texels": 0,
+      "post_bc_lock_csf_flip": 0.0174,
+      "post_bc_lock_biou": 0.95928,
+      "post_bc_lock_grad_cos": 0.99932,
+      "post_bc_openloop_judge_v3_passed": true,
+      "post_bc_openloop_vetoes": [],
+      "post_bc_diagnostics_passed": true
+    },
+    "old_drill_press_0_reflection": {
+      "shuffle_sha256_identical": true,
+      "halo_max_abs_byte_diff": 0,
+      "dielectric_zero_leaked_texels": 0,
+      "post_bc_lock_csf_flip": 0.01177,
+      "post_bc_lock_biou": 0.97057,
+      "post_bc_lock_grad_cos": 0.99945,
+      "post_bc_openloop_judge_v3_passed": true,
+      "post_bc_openloop_vetoes": [],
+      "post_bc_diagnostics_passed": true
+    }
+  },
+  "gpu_lock_multiprocess_stress": {
+    "dead_pid_reclaim_ms": 20.99,
+    "workers": 4,
+    "rounds_per_worker": 6,
+    "total_exclusive_acquisitions": 24,
+    "overlapping_intervals": 0
+  },
+  "hemisphere_normal_physics": {
+    "theoretical_div_2_over_R": 0.020833,
+    "measured_mean_div_gl": 0.020824,
+    "positive_div_pixel_frac": 1.0,
+    "top_minus_bottom_lambert_gl": 0.57639,
+    "unflipped_poison_top_minus_bottom": -0.57639
+  },
+  "matsynth_4445_exhaust_audit": {
+    "train_crops": 4000,
+    "train_unique_materials": 800,
+    "test_crops": 445,
+    "test_unique_materials": 89,
+    "train_test_overlap": 0,
+    "blacklisted_leaks_found": 0,
+    "obfuscated_aliases_blocked": "25/25",
+    "scan_elapsed_sec": 7.404
+  }
+}

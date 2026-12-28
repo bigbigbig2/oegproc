@@ -1,0 +1,30 @@
+{
+  "campaign": "K1-SG",
+  "tools_provenance_sha256": "bcb309aff6b540d84b59496378c029b7cc56b0605f75ce5a02aa942a1a001515",
+  "files": {
+    "artifacts/gate_reports/bistro_slot_sg2mr_20261226/final_decision.json": {
+      "bytes": 18649,
+      "sha256": "0bf283d83b6a43d8dc7e23df69a09f3b9c7b8a4de2960cfda0fc2e1a0a22b0ad"
+    },
+    "artifacts/gate_reports/bistro_slot_sg2mr_20261226/final_report.md": {
+      "bytes": 8097,
+      "sha256": "1d7e6d5a0b0b419968983202ae9bf3f8dbec43b8fa232fe3f2822192272b49e2"
+    },
+    "artifacts/gate_reports/bistro_slot_sg2mr_20261226/preregistered_protocol.md": {
+      "bytes": 9198,
+      "sha256": "f7b939110ceaa5c8fc0706890b656ed6567f9fe50fd172a1983bb8b9b9f93db7"
+    },
+    "artifacts/tmp_probes/bistro_slot_sg2mr_20261226/run_bistro_sg2mr.py": {
+      "bytes": 67099,
+      "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+    },
+    "artifacts/tmp_probes/bistro_slot_sg2mr_20261226/bistro_254_material_bindings.oegbsg": {
+      "bytes": 15241,
+      "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+    },
+    "docs/research/20261226-k1-bistro-source-slot-online-sg2mr.md": {
+      "bytes": 16675,
+      "sha256": "02cdbe9b9eb16dc0857c083a642f264f9e1372a098d2c4614c3b190ab8de6345"
+    }
+  }
+}

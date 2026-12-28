@@ -1,0 +1,3582 @@
+{
+  "campaign": "Stage2A_K2S2A_Mesh_Active_UV_and_2x2_Slope_Covariance_Bistro_WholeScene_RD",
+  "preregistered_commit": "3d816de20497450f24c8ab4e2b96105ef1bd4c3b",
+  "preregistered_protocol_sha256": "5b147577c22e73b7ec12c9f735e404a58132d93da6e0dbfa1b5a091cb6e74754",
+  "bistro_gltf_sha256": "c0972d6cd032c1aecb1ad609291a60d124975cd405097212c29de806851de2bb",
+  "total_elapsed_seconds": 1867.742,
+  "verdict": {
+    "preregistered_commit": "3d816de20497450f24c8ab4e2b96105ef1bd4c3b",
+    "mat202_cobblestone_grazing82_flip_direct_target": 0.219449,
+    "mat202_cobblestone_grazing82_flip_s2a_uv_only": 0.220035,
+    "mat202_cobblestone_grazing82_flip_s2a_cov_only": 0.367,
+    "mat202_cobblestone_grazing82_flip_s2a_joint": 0.367,
+    "mat202_grazing82_flip_delta_joint_vs_direct_target": 0.147551,
+    "mat202_grazing82_flip_delta_uv_only_vs_direct_target": 0.000586,
+    "mat202_stop_loss_threshold": 0.015,
+    "mode4_slope_cov2x2_stop_loss_triggered": true,
+    "mat8_balcony_active_uv_ord_flip_direct_target": 0.107635,
+    "mat8_balcony_active_uv_ord_flip_s2a_uv_only": 0.117078,
+    "mat8_balcony_active_uv_ord_flip_s2a_joint": 0.134908,
+    "mat8_balcony_active_uv_rswd_direct_target": 0.05569,
+    "mat8_balcony_active_uv_rswd_s2a_uv_only": 0.055781,
+    "mat8_balcony_active_uv_rswd_s2a_joint": 0.00993,
+    "selected_accepted_target_configuration": "s2a_uv_only_target",
+    "accepted_B_total_bytes": 32601747,
+    "accepted_B_total_MB": 32.602,
+    "accepted_bpp_svbrdf_1051M": 0.248161,
+    "accepted_bpp_all_display_1058M": 0.24644,
+    "selected_accepted_hq_configuration": "s2a_uv_only_hq",
+    "accepted_hq_B_total_bytes": 49134379,
+    "accepted_hq_B_total_MB": 49.134,
+    "accepted_hq_bpp_svbrdf_1051M": 0.374005,
+    "accepted_hq_bpp_all_display_1058M": 0.371413,
+    "target_0p25_cap_bytes": 32843392,
+    "meets_le_0p25_bpp_svbrdf": true,
+    "active_uv_12win_rswd_delta_vs_direct_target": 0.00033,
+    "max_metal_leak_p99_f0_guard_accepted_15win": 0.0,
+    "stage_2a_joint_pass_all_criteria": false,
+    "stage_2a_accepted_stop_loss_config_meets_0p25_and_visual_non_inferiority": true
+  },
+  "part0_nref1_and_geom554_parity": {
+    "nref1_packets_verified_on_disk": 32,
+    "nref1_primary_5_non_inferior": "5/5",
+    "nref1_all_8_non_inferior": "8/8",
+    "nref1_primary_5_router_mean_bpp": 0.348151,
+    "bistro_gltf_vs_geom554_uv_mask_parity": [
+      {
+        "slot": "mat8_balcony_4K",
+        "im_i": 49,
+        "resolution": [
+          4096,
+          4096
+        ],
+        "geom554_uv_shift_bits": 12,
+        "gltf_active_frac": 0.560414,
+        "geom554_quantized_active_frac": 0.560591,
+        "exact_mask_iou": 0.987918,
+        "m_safe_6px_covers_gltf_active_ratio": 1.0
+      },
+      {
+        "slot": "mat19_doors_4K",
+        "im_i": 93,
+        "resolution": [
+          4096,
+          4096
+        ],
+        "geom554_uv_shift_bits": 12,
+        "gltf_active_frac": 0.663697,
+        "geom554_quantized_active_frac": 0.663241,
+        "exact_mask_iou": 0.979525,
+        "m_safe_6px_covers_gltf_active_ratio": 1.0
+      },
+      {
+        "slot": "mat0_ceilingfan_1K",
+        "im_i": 5,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "geom554_uv_shift_bits": 10,
+        "gltf_active_frac": 0.717833,
+        "geom554_quantized_active_frac": 0.719789,
+        "exact_mask_iou": 0.985288,
+        "m_safe_6px_covers_gltf_active_ratio": 1.0
+      }
+    ]
+  },
+  "uv_occupancy_population_summary": {
+    "total_svbrdf_slots": 329,
+    "partial_uv_slots_lt_0p98": 224,
+    "mean_uv_occupancy_all_329": 0.74408,
+    "mean_uv_occupancy_partial_slots": 0.624266
+  },
+  "step1_reference_ledgers": {
+    "direct_hq": {
+      "B_total_bytes": 63067863,
+      "B_total_megabytes": 63.068,
+      "bpp_vs_svbrdf_display_1051M": 0.480065,
+      "bpp_vs_all_display_1058M": 0.476737
+    },
+    "mm_hq": {
+      "B_total_bytes": 56004085,
+      "B_total_megabytes": 56.004,
+      "bpp_vs_svbrdf_display_1051M": 0.426296,
+      "bpp_vs_all_display_1058M": 0.423342
+    },
+    "direct_target": {
+      "B_total_bytes": 40498641,
+      "B_total_megabytes": 40.499,
+      "bpp_vs_svbrdf_display_1051M": 0.308271,
+      "bpp_vs_all_display_1058M": 0.306134
+    },
+    "mm_target": {
+      "B_total_bytes": 36735372,
+      "B_total_megabytes": 36.735,
+      "bpp_vs_svbrdf_display_1051M": 0.279625,
+      "bpp_vs_all_display_1058M": 0.277687
+    }
+  },
+  "stage2a_whole_scene_configurations": {
+    "s2a_uv_only_target": {
+      "B_material_bindings_oegbsg_bytes": 15241,
+      "B_slot_directory_oegidx_bytes": 5942,
+      "B_index_and_header_total_bytes": 21183,
+      "B_slot_packets_total_bytes": 32580564,
+      "B_total_bytes": 32601747,
+      "B_total_megabytes": 32.602,
+      "bpp_vs_svbrdf_display_1051M": 0.248161,
+      "bpp_vs_svbrdf_min1_1051M": 0.248175,
+      "bpp_vs_all_display_1058M": 0.24644,
+      "meets_le_0p50_bpp_svbrdf": true,
+      "meets_le_0p25_bpp_svbrdf": true,
+      "margin_below_0p25_bpp_bytes": 241645,
+      "net_savings_vs_same_tier_direct_bytes": 7896894,
+      "net_savings_vs_step1_mm_bytes": 4133625,
+      "reduction_ratio_vs_K1SG_JXL_d1": 5.8009,
+      "reduction_ratio_vs_K1SG_Slot_Zstd3": 39.1661,
+      "reduction_ratio_vs_M9_Expanded_Zstd3": 63.7651,
+      "bytes_by_category": {
+        "objects/props": 12338471,
+        "decals_and_other": 759193,
+        "textures/shared/tiling": 11800255,
+        "objects/structures": 2895478,
+        "objects/natural": 4787167
+      },
+      "bytes_by_slot_role": {
+        "nm": 22261376,
+        "bc": 9117325,
+        "mr": 1201863
+      },
+      "slot_count_by_router_mode": {
+        "mode3_direct_jxl": 234,
+        "mode2_purified_hextile": 60,
+        "mode0_no_micro": 35
+      },
+      "slot_bytes_by_router_mode": {
+        "mode3_direct_jxl": 30581141,
+        "mode2_purified_hextile": 1561163,
+        "mode0_no_micro": 438260
+      },
+      "router_reason_counts": {
+        "phase_locked_structured_normal_relief": 68,
+        "multi_region_nonstationary_atlas": 38,
+        "purified_stationary_interior_hextile": 36,
+        "exact_constant_slot": 24,
+        "uv_purified_multi_island_hextile": 24,
+        "smooth_stationary_surface_zero_micro": 23,
+        "meso_fidelity_guard(p95=9.25>5.5)": 1,
+        "smooth_uv_atlas_half_meso_zero_micro": 12,
+        "non_gaussian_anisotropic_interior": 4,
+        "alpha_cutout_or_translucent": 37,
+        "macro_periodic_lattice_autocorr": 14,
+        "meso_fidelity_guard(p95=6.59>5.5)": 1,
+        "active_uv_1d_streaks": 14,
+        "uv_gutter_or_1d_extruded_streaks": 1,
+        "meso_fidelity_guard(p95=9.58>9.0)": 1,
+        "no_clean_64x64_stationary_interior": 1,
+        "small_dimension_lt_512": 14,
+        "byte_dominance_guard(43>=43)": 5,
+        "no_clean_64x64_active_uv_interior": 4,
+        "meso_fidelity_guard(p95=18.88>5.5)": 1,
+        "meso_fidelity_guard(p95=28.50>5.5)": 1,
+        "meso_fidelity_guard(p95=11.39>9.0)": 1,
+        "byte_dominance_guard(20382>=17639)": 1,
+        "meso_fidelity_guard(p95=16.81>5.5)": 1,
+        "meso_fidelity_guard(p95=14.92>9.0)": 1,
+        "meso_fidelity_guard(p95=16.96>5.5)": 1
+      },
+      "material_whole_slot_cold_read_bytes": {
+        "p50": 65333,
+        "p95": 711025,
+        "max": 4603772
+      }
+    },
+    "s2a_cov_only_target": {
+      "B_material_bindings_oegbsg_bytes": 15241,
+      "B_slot_directory_oegidx_bytes": 5942,
+      "B_index_and_header_total_bytes": 21183,
+      "B_slot_packets_total_bytes": 28148715,
+      "B_total_bytes": 28169898,
+      "B_total_megabytes": 28.17,
+      "bpp_vs_svbrdf_display_1051M": 0.214426,
+      "bpp_vs_svbrdf_min1_1051M": 0.214438,
+      "bpp_vs_all_display_1058M": 0.21294,
+      "meets_le_0p50_bpp_svbrdf": true,
+      "meets_le_0p25_bpp_svbrdf": true,
+      "margin_below_0p25_bpp_bytes": 4673494,
+      "net_savings_vs_same_tier_direct_bytes": 12328743,
+      "net_savings_vs_step1_mm_bytes": 8565474,
+      "reduction_ratio_vs_K1SG_JXL_d1": 6.7135,
+      "reduction_ratio_vs_K1SG_Slot_Zstd3": 45.3279,
+      "reduction_ratio_vs_M9_Expanded_Zstd3": 73.797,
+      "bytes_by_category": {
+        "objects/props": 12849932,
+        "decals_and_other": 759193,
+        "textures/shared/tiling": 6709286,
+        "objects/structures": 3043137,
+        "objects/natural": 4787167
+      },
+      "bytes_by_slot_role": {
+        "nm": 13870979,
+        "bc": 11973955,
+        "mr": 2303781
+      },
+      "slot_count_by_router_mode": {
+        "mode3_direct_jxl": 240,
+        "mode4_structured_nm_cov2x2": 46,
+        "mode2_purified_hextile": 30,
+        "mode0_no_micro": 13
+      },
+      "slot_bytes_by_router_mode": {
+        "mode3_direct_jxl": 21006731,
+        "mode4_structured_nm_cov2x2": 6689338,
+        "mode2_purified_hextile": 447023,
+        "mode0_no_micro": 5623
+      },
+      "router_reason_counts": {
+        "phase_locked_structured_normal_relief": 22,
+        "macro_periodic_lattice_autocorr": 64,
+        "multi_region_nonstationary_atlas": 38,
+        "structured_nm_half_slope_plus_cov2x2": 46,
+        "uv_gutter_or_1d_extruded_streaks": 24,
+        "exact_constant_slot": 24,
+        "meso_fidelity_guard(p95=9.25>5.5)": 1,
+        "purified_stationary_interior_hextile": 30,
+        "smooth_stationary_surface_zero_micro": 13,
+        "alpha_cutout_or_translucent": 37,
+        "meso_fidelity_guard(p95=6.59>5.5)": 1,
+        "meso_fidelity_guard(p95=9.58>9.0)": 1,
+        "no_clean_64x64_stationary_interior": 1,
+        "small_dimension_lt_512": 14,
+        "byte_dominance_guard(43>=43)": 5,
+        "meso_fidelity_guard(p95=18.88>5.5)": 1,
+        "meso_fidelity_guard(p95=28.50>5.5)": 1,
+        "meso_fidelity_guard(p95=11.39>9.0)": 1,
+        "byte_dominance_guard(23817>=17639)": 1,
+        "meso_fidelity_guard(p95=16.84>5.5)": 1,
+        "meso_fidelity_guard(p95=16.96>5.5)": 1,
+        "non_gaussian_anisotropic_interior": 1,
+        "mode4_byte_dominance_guard(56855>=54816)": 1
+      },
+      "material_whole_slot_cold_read_bytes": {
+        "p50": 69504,
+        "p95": 620250,
+        "max": 4603772
+      }
+    },
+    "s2a_joint_target": {
+      "B_material_bindings_oegbsg_bytes": 15241,
+      "B_slot_directory_oegidx_bytes": 5942,
+      "B_index_and_header_total_bytes": 21183,
+      "B_slot_packets_total_bytes": 23552135,
+      "B_total_bytes": 23573318,
+      "B_total_megabytes": 23.573,
+      "bpp_vs_svbrdf_display_1051M": 0.179437,
+      "bpp_vs_svbrdf_min1_1051M": 0.179448,
+      "bpp_vs_all_display_1058M": 0.178194,
+      "meets_le_0p50_bpp_svbrdf": true,
+      "meets_le_0p25_bpp_svbrdf": true,
+      "margin_below_0p25_bpp_bytes": 9270074,
+      "net_savings_vs_same_tier_direct_bytes": 16925323,
+      "net_savings_vs_step1_mm_bytes": 13162054,
+      "reduction_ratio_vs_K1SG_JXL_d1": 8.0226,
+      "reduction_ratio_vs_K1SG_Slot_Zstd3": 54.1664,
+      "reduction_ratio_vs_M9_Expanded_Zstd3": 88.1868,
+      "bytes_by_category": {
+        "objects/props": 9524383,
+        "decals_and_other": 759193,
+        "textures/shared/tiling": 6489476,
+        "objects/structures": 1991916,
+        "objects/natural": 4787167
+      },
+      "bytes_by_slot_role": {
+        "nm": 13232947,
+        "bc": 9117325,
+        "mr": 1201863
+      },
+      "slot_count_by_router_mode": {
+        "mode3_direct_jxl": 189,
+        "mode4_structured_nm_cov2x2": 45,
+        "mode2_purified_hextile": 60,
+        "mode0_no_micro": 35
+      },
+      "slot_bytes_by_router_mode": {
+        "mode3_direct_jxl": 15447811,
+        "mode4_structured_nm_cov2x2": 6104901,
+        "mode2_purified_hextile": 1561163,
+        "mode0_no_micro": 438260
+      },
+      "router_reason_counts": {
+        "phase_locked_structured_normal_relief": 22,
+        "multi_region_nonstationary_atlas": 38,
+        "structured_nm_half_slope_plus_cov2x2": 45,
+        "purified_stationary_interior_hextile": 36,
+        "exact_constant_slot": 24,
+        "uv_purified_multi_island_hextile": 24,
+        "smooth_stationary_surface_zero_micro": 23,
+        "meso_fidelity_guard(p95=9.25>5.5)": 1,
+        "smooth_uv_atlas_half_meso_zero_micro": 12,
+        "non_gaussian_anisotropic_interior": 4,
+        "alpha_cutout_or_translucent": 37,
+        "macro_periodic_lattice_autocorr": 14,
+        "meso_fidelity_guard(p95=6.59>5.5)": 1,
+        "active_uv_1d_streaks": 14,
+        "uv_gutter_or_1d_extruded_streaks": 1,
+        "meso_fidelity_guard(p95=9.58>9.0)": 1,
+        "no_clean_64x64_stationary_interior": 1,
+        "small_dimension_lt_512": 14,
+        "byte_dominance_guard(43>=43)": 5,
+        "no_clean_64x64_active_uv_interior": 4,
+        "meso_fidelity_guard(p95=18.88>5.5)": 1,
+        "meso_fidelity_guard(p95=28.50>5.5)": 1,
+        "meso_fidelity_guard(p95=11.39>9.0)": 1,
+        "byte_dominance_guard(20382>=17639)": 1,
+        "meso_fidelity_guard(p95=16.81>5.5)": 1,
+        "meso_fidelity_guard(p95=14.92>9.0)": 1,
+        "meso_fidelity_guard(p95=16.96>5.5)": 1,
+        "mode4_byte_dominance_guard(56855>=54816)": 1
+      },
+      "material_whole_slot_cold_read_bytes": {
+        "p50": 60618,
+        "p95": 472680,
+        "max": 4603772
+      }
+    },
+    "s2a_uv_only_hq": {
+      "B_material_bindings_oegbsg_bytes": 15241,
+      "B_slot_directory_oegidx_bytes": 5942,
+      "B_index_and_header_total_bytes": 21183,
+      "B_slot_packets_total_bytes": 49113196,
+      "B_total_bytes": 49134379,
+      "B_total_megabytes": 49.134,
+      "bpp_vs_svbrdf_display_1051M": 0.374005,
+      "bpp_vs_svbrdf_min1_1051M": 0.374027,
+      "bpp_vs_all_display_1058M": 0.371413,
+      "meets_le_0p50_bpp_svbrdf": true,
+      "meets_le_0p25_bpp_svbrdf": false,
+      "margin_below_0p25_bpp_bytes": -16290987,
+      "net_savings_vs_same_tier_direct_bytes": 13933484,
+      "net_savings_vs_step1_mm_bytes": 6869706,
+      "reduction_ratio_vs_K1SG_JXL_d1": 3.849,
+      "reduction_ratio_vs_K1SG_Slot_Zstd3": 25.9876,
+      "reduction_ratio_vs_M9_Expanded_Zstd3": 42.3096,
+      "bytes_by_category": {
+        "objects/props": 18429762,
+        "decals_and_other": 1148123,
+        "textures/shared/tiling": 18658313,
+        "objects/structures": 4212161,
+        "objects/natural": 6664837
+      },
+      "bytes_by_slot_role": {
+        "nm": 34973157,
+        "bc": 12471218,
+        "mr": 1668821
+      },
+      "slot_count_by_router_mode": {
+        "mode3_direct_jxl": 232,
+        "mode2_purified_hextile": 61,
+        "mode0_no_micro": 36
+      },
+      "slot_bytes_by_router_mode": {
+        "mode3_direct_jxl": 46588773,
+        "mode2_purified_hextile": 1961514,
+        "mode0_no_micro": 562909
+      },
+      "router_reason_counts": {
+        "phase_locked_structured_normal_relief": 68,
+        "multi_region_nonstationary_atlas": 38,
+        "purified_stationary_interior_hextile": 37,
+        "exact_constant_slot": 24,
+        "uv_purified_multi_island_hextile": 24,
+        "smooth_stationary_surface_zero_micro": 24,
+        "meso_fidelity_guard(p95=8.24>5.5)": 1,
+        "smooth_uv_atlas_half_meso_zero_micro": 12,
+        "non_gaussian_anisotropic_interior": 4,
+        "alpha_cutout_or_translucent": 37,
+        "macro_periodic_lattice_autocorr": 14,
+        "meso_fidelity_guard(p95=5.88>5.5)": 1,
+        "active_uv_1d_streaks": 14,
+        "uv_gutter_or_1d_extruded_streaks": 1,
+        "no_clean_64x64_stationary_interior": 1,
+        "small_dimension_lt_512": 14,
+        "byte_dominance_guard(43>=43)": 5,
+        "no_clean_64x64_active_uv_interior": 4,
+        "meso_fidelity_guard(p95=17.41>5.5)": 1,
+        "meso_fidelity_guard(p95=24.15>5.5)": 1,
+        "meso_fidelity_guard(p95=9.65>9.0)": 1,
+        "meso_fidelity_guard(p95=16.47>5.5)": 1,
+        "meso_fidelity_guard(p95=14.11>9.0)": 1,
+        "meso_fidelity_guard(p95=15.35>5.5)": 1
+      },
+      "material_whole_slot_cold_read_bytes": {
+        "p50": 86344,
+        "p95": 1015493,
+        "max": 6401560
+      }
+    },
+    "s2a_joint_hq": {
+      "B_material_bindings_oegbsg_bytes": 15241,
+      "B_slot_directory_oegidx_bytes": 5942,
+      "B_index_and_header_total_bytes": 21183,
+      "B_slot_packets_total_bytes": 33555368,
+      "B_total_bytes": 33576551,
+      "B_total_megabytes": 33.577,
+      "bpp_vs_svbrdf_display_1051M": 0.255581,
+      "bpp_vs_svbrdf_min1_1051M": 0.255596,
+      "bpp_vs_all_display_1058M": 0.253809,
+      "meets_le_0p50_bpp_svbrdf": true,
+      "meets_le_0p25_bpp_svbrdf": false,
+      "margin_below_0p25_bpp_bytes": -733159,
+      "net_savings_vs_same_tier_direct_bytes": 29491312,
+      "net_savings_vs_step1_mm_bytes": 22427534,
+      "reduction_ratio_vs_K1SG_JXL_d1": 5.6325,
+      "reduction_ratio_vs_K1SG_Slot_Zstd3": 38.029,
+      "reduction_ratio_vs_M9_Expanded_Zstd3": 61.9139,
+      "bytes_by_category": {
+        "objects/props": 13503069,
+        "decals_and_other": 1148123,
+        "textures/shared/tiling": 9628966,
+        "objects/structures": 2610373,
+        "objects/natural": 6664837
+      },
+      "bytes_by_slot_role": {
+        "nm": 19415329,
+        "bc": 12471218,
+        "mr": 1668821
+      },
+      "slot_count_by_router_mode": {
+        "mode3_direct_jxl": 186,
+        "mode4_structured_nm_cov2x2": 46,
+        "mode2_purified_hextile": 61,
+        "mode0_no_micro": 36
+      },
+      "slot_bytes_by_router_mode": {
+        "mode3_direct_jxl": 22284722,
+        "mode4_structured_nm_cov2x2": 8746223,
+        "mode2_purified_hextile": 1961514,
+        "mode0_no_micro": 562909
+      },
+      "router_reason_counts": {
+        "phase_locked_structured_normal_relief": 22,
+        "multi_region_nonstationary_atlas": 38,
+        "structured_nm_half_slope_plus_cov2x2": 46,
+        "purified_stationary_interior_hextile": 37,
+        "exact_constant_slot": 24,
+        "uv_purified_multi_island_hextile": 24,
+        "smooth_stationary_surface_zero_micro": 24,
+        "meso_fidelity_guard(p95=8.24>5.5)": 1,
+        "smooth_uv_atlas_half_meso_zero_micro": 12,
+        "non_gaussian_anisotropic_interior": 4,
+        "alpha_cutout_or_translucent": 37,
+        "macro_periodic_lattice_autocorr": 14,
+        "meso_fidelity_guard(p95=5.88>5.5)": 1,
+        "active_uv_1d_streaks": 14,
+        "uv_gutter_or_1d_extruded_streaks": 1,
+        "no_clean_64x64_stationary_interior": 1,
+        "small_dimension_lt_512": 14,
+        "byte_dominance_guard(43>=43)": 5,
+        "no_clean_64x64_active_uv_interior": 4,
+        "meso_fidelity_guard(p95=17.41>5.5)": 1,
+        "meso_fidelity_guard(p95=24.15>5.5)": 1,
+        "meso_fidelity_guard(p95=9.65>9.0)": 1,
+        "meso_fidelity_guard(p95=16.47>5.5)": 1,
+        "meso_fidelity_guard(p95=14.11>9.0)": 1,
+        "meso_fidelity_guard(p95=15.35>5.5)": 1
+      },
+      "material_whole_slot_cold_read_bytes": {
+        "p50": 78164,
+        "p95": 734219,
+        "max": 6401560
+      }
+    }
+  },
+  "bistro_s2a_halo_288_audit": "2820/2820 (100%, max_abs_diff = 0.0)",
+  "aggregate_window_metrics": {
+    "direct_target": {
+      "whole_scene_bpp_svbrdf": 0.308271,
+      "whole_scene_MB": 40.499,
+      "unmasked_top512_12win_flip_ordinary_mean": 0.072145,
+      "unmasked_top512_12win_flip_grazing82_mean": 0.085858,
+      "unmasked_top512_12win_flip_all10_mean": 0.08718,
+      "unmasked_top512_12win_rswd_mean": 0.015612,
+      "active_uv_12win_flip_ordinary_mean": 0.076417,
+      "active_uv_12win_flip_grazing82_mean": 0.096529,
+      "active_uv_12win_rswd_mean": 0.017067,
+      "active_uv_15win_rswd_mean": 0.027314
+    },
+    "step1_mm_target": {
+      "whole_scene_bpp_svbrdf": 0.279625,
+      "whole_scene_MB": 36.735,
+      "unmasked_top512_12win_flip_ordinary_mean": 0.084089,
+      "unmasked_top512_12win_flip_grazing82_mean": 0.094547,
+      "unmasked_top512_12win_flip_all10_mean": 0.097983,
+      "unmasked_top512_12win_rswd_mean": 0.015856,
+      "active_uv_12win_flip_ordinary_mean": 0.088897,
+      "active_uv_12win_flip_grazing82_mean": 0.105256,
+      "active_uv_12win_rswd_mean": 0.017368,
+      "active_uv_15win_rswd_mean": 0.027555
+    },
+    "s2a_uv_only_target": {
+      "whole_scene_bpp_svbrdf": 0.248161,
+      "whole_scene_MB": 32.602,
+      "unmasked_top512_12win_flip_ordinary_mean": 0.086023,
+      "unmasked_top512_12win_flip_grazing82_mean": 0.094864,
+      "unmasked_top512_12win_flip_all10_mean": 0.099486,
+      "unmasked_top512_12win_rswd_mean": 0.015898,
+      "active_uv_12win_flip_ordinary_mean": 0.090426,
+      "active_uv_12win_flip_grazing82_mean": 0.105374,
+      "active_uv_12win_rswd_mean": 0.017397,
+      "active_uv_15win_rswd_mean": 0.027574,
+      "max_metal_leak_p99_f0_guard_15win": 0.0
+    },
+    "s2a_cov_only_target": {
+      "whole_scene_bpp_svbrdf": 0.214426,
+      "whole_scene_MB": 28.17,
+      "unmasked_top512_12win_flip_ordinary_mean": 0.092112,
+      "unmasked_top512_12win_flip_grazing82_mean": 0.122129,
+      "unmasked_top512_12win_flip_all10_mean": 0.107775,
+      "unmasked_top512_12win_rswd_mean": 0.016541,
+      "active_uv_12win_flip_ordinary_mean": 0.095944,
+      "active_uv_12win_flip_grazing82_mean": 0.132307,
+      "active_uv_12win_rswd_mean": 0.015527,
+      "active_uv_15win_rswd_mean": 0.029223,
+      "max_metal_leak_p99_f0_guard_15win": 0.02006
+    },
+    "s2a_joint_target": {
+      "whole_scene_bpp_svbrdf": 0.179437,
+      "whole_scene_MB": 23.573,
+      "unmasked_top512_12win_flip_ordinary_mean": 0.09716,
+      "unmasked_top512_12win_flip_grazing82_mean": 0.129251,
+      "unmasked_top512_12win_flip_all10_mean": 0.113223,
+      "unmasked_top512_12win_rswd_mean": 0.018594,
+      "active_uv_12win_flip_ordinary_mean": 0.097085,
+      "active_uv_12win_flip_grazing82_mean": 0.132284,
+      "active_uv_12win_rswd_mean": 0.015519,
+      "active_uv_15win_rswd_mean": 0.029242,
+      "max_metal_leak_p99_f0_guard_15win": 0.0
+    },
+    "s2a_uv_only_hq": {
+      "whole_scene_bpp_svbrdf": 0.374005,
+      "whole_scene_MB": 49.134,
+      "unmasked_top512_12win_flip_ordinary_mean": 0.078293,
+      "unmasked_top512_12win_flip_grazing82_mean": 0.078916,
+      "unmasked_top512_12win_flip_all10_mean": 0.089485,
+      "unmasked_top512_12win_rswd_mean": 0.01296,
+      "active_uv_12win_flip_ordinary_mean": 0.081645,
+      "active_uv_12win_flip_grazing82_mean": 0.086737,
+      "active_uv_12win_rswd_mean": 0.013773,
+      "active_uv_15win_rswd_mean": 0.023175,
+      "max_metal_leak_p99_f0_guard_15win": 0.0
+    },
+    "s2a_joint_hq": {
+      "whole_scene_bpp_svbrdf": 0.255581,
+      "whole_scene_MB": 33.577,
+      "unmasked_top512_12win_flip_ordinary_mean": 0.090475,
+      "unmasked_top512_12win_flip_grazing82_mean": 0.11703,
+      "unmasked_top512_12win_flip_all10_mean": 0.105722,
+      "unmasked_top512_12win_rswd_mean": 0.017315,
+      "active_uv_12win_flip_ordinary_mean": 0.088905,
+      "active_uv_12win_flip_grazing82_mean": 0.11746,
+      "active_uv_12win_rswd_mean": 0.014256,
+      "active_uv_15win_rswd_mean": 0.02705,
+      "max_metal_leak_p99_f0_guard_15win": 0.0
+    }
+  },
+  "mat202_cobblestone_mip1_to_mip3_trace_mips_audit": {
+    "mip_1": {
+      "mip_resolution": [
+        2048,
+        2048
+      ],
+      "eval_crop": [
+        512,
+        512
+      ],
+      "with_cov2x2_fold": {
+        "roughness_mae_full_mip": 0.02016,
+        "roughness_mean_bias": 0.01455,
+        "flip_grazing82": 0.230292,
+        "flip_ordinary_mean": 0.079335,
+        "render_10probe_swd": 0.016115
+      },
+      "without_cov2x2_fold": {
+        "roughness_mae_full_mip": 0.009549,
+        "roughness_mean_bias": -0.005923,
+        "flip_grazing82": 0.235361,
+        "flip_ordinary_mean": 0.079459,
+        "render_10probe_swd": 0.017385
+      }
+    },
+    "mip_2": {
+      "mip_resolution": [
+        1024,
+        1024
+      ],
+      "eval_crop": [
+        512,
+        512
+      ],
+      "with_cov2x2_fold": {
+        "roughness_mae_full_mip": 0.017623,
+        "roughness_mean_bias": 0.005954,
+        "flip_grazing82": 0.135037,
+        "flip_ordinary_mean": 0.048214,
+        "render_10probe_swd": 0.01105
+      },
+      "without_cov2x2_fold": {
+        "roughness_mae_full_mip": 0.015619,
+        "roughness_mean_bias": -0.011786,
+        "flip_grazing82": 0.14557,
+        "flip_ordinary_mean": 0.048736,
+        "render_10probe_swd": 0.012729
+      }
+    },
+    "mip_3": {
+      "mip_resolution": [
+        512,
+        512
+      ],
+      "eval_crop": [
+        512,
+        512
+      ],
+      "with_cov2x2_fold": {
+        "roughness_mae_full_mip": 0.013424,
+        "roughness_mean_bias": -0.001508,
+        "flip_grazing82": 0.080694,
+        "flip_ordinary_mean": 0.028361,
+        "render_10probe_swd": 0.004442
+      },
+      "without_cov2x2_fold": {
+        "roughness_mae_full_mip": 0.018001,
+        "roughness_mean_bias": -0.016007,
+        "flip_grazing82": 0.10232,
+        "flip_ordinary_mean": 0.03054,
+        "render_10probe_swd": 0.006383
+      }
+    }
+  },
+  "evaluated_12_primary_windows": [
+    {
+      "stratum": "S1_no_spec_tex_high_f0",
+      "mat_index": 40,
+      "name": "LMBR_000005c_Forge_Metal",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.0,
+      "slot_union_window_active_uv_frac": 0.9198,
+      "slots": {
+        "bc": 81,
+        "nm": 79
+      },
+      "contact_sheet": null,
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "flip_ordinary_mean": 0.012536,
+          "flip_specular_mean": 0.012203,
+          "flip_grazing82": 0.013583,
+          "flip_all10_mean": 0.012441,
+          "render_10probe_swd": 0.004154,
+          "grazing_82_spec_w1": 0.003287,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "flip_ordinary_mean": 0.012536,
+          "flip_specular_mean": 0.012203,
+          "flip_grazing82": 0.013583,
+          "flip_all10_mean": 0.012441,
+          "render_10probe_swd": 0.004154,
+          "grazing_82_spec_w1": 0.003287,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.012536,
+          "flip_specular_mean": 0.012203,
+          "flip_grazing82": 0.013583,
+          "flip_all10_mean": 0.012441,
+          "render_10probe_swd": 0.004154,
+          "grazing_82_spec_w1": 0.003287,
+          "stoch_multiscale_swd": 0.00415,
+          "psd_radial_hf_rolloff_db": 0.6293,
+          "psd_checkerboard_spike_ratio": 6591.6815,
+          "lean_eff_cov_rel_err": 0.25992,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.012536,
+          "flip_specular_mean": 0.012203,
+          "flip_grazing82": 0.013583,
+          "flip_all10_mean": 0.012441,
+          "render_10probe_swd": 0.004154,
+          "grazing_82_spec_w1": 0.003287,
+          "stoch_multiscale_swd": 0.00415,
+          "psd_radial_hf_rolloff_db": 0.6293,
+          "psd_checkerboard_spike_ratio": 6591.6815,
+          "lean_eff_cov_rel_err": 0.25992,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.012536,
+          "flip_specular_mean": 0.012203,
+          "flip_grazing82": 0.013583,
+          "flip_all10_mean": 0.012441,
+          "render_10probe_swd": 0.004154,
+          "grazing_82_spec_w1": 0.003287,
+          "stoch_multiscale_swd": 0.00415,
+          "psd_radial_hf_rolloff_db": 0.6293,
+          "psd_checkerboard_spike_ratio": 6591.6815,
+          "lean_eff_cov_rel_err": 0.25992,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 990911,
+          "material_unshared_bpp": 0.472503,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.009881,
+          "flip_specular_mean": 0.008688,
+          "flip_grazing82": 0.010781,
+          "flip_all10_mean": 0.009255,
+          "render_10probe_swd": 0.003625,
+          "grazing_82_spec_w1": 0.002991,
+          "stoch_multiscale_swd": 0.002706,
+          "psd_radial_hf_rolloff_db": 0.3305,
+          "psd_checkerboard_spike_ratio": 1.0399,
+          "lean_eff_cov_rel_err": 0.19728,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 990911,
+          "material_unshared_bpp": 0.472503,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.009881,
+          "flip_specular_mean": 0.008688,
+          "flip_grazing82": 0.010781,
+          "flip_all10_mean": 0.009255,
+          "render_10probe_swd": 0.003625,
+          "grazing_82_spec_w1": 0.002991,
+          "stoch_multiscale_swd": 0.002706,
+          "psd_radial_hf_rolloff_db": 0.3305,
+          "psd_checkerboard_spike_ratio": 1.0399,
+          "lean_eff_cov_rel_err": 0.19728,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        }
+      }
+    },
+    {
+      "stratum": "S1_no_spec_tex_high_f0",
+      "mat_index": 32,
+      "name": "LMBR_000004a_Concrete_Smooth_03",
+      "workflow": "ddna",
+      "display_hw": [
+        2048,
+        2048
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 1.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 65,
+        "nm": 63
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat032_S1_no_spec_tex_high_f0_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 242510,
+          "material_unshared_bpp": 0.462551,
+          "flip_ordinary_mean": 0.096053,
+          "flip_specular_mean": 0.123747,
+          "flip_grazing82": 0.151407,
+          "flip_all10_mean": 0.118205,
+          "render_10probe_swd": 0.026269,
+          "grazing_82_spec_w1": 0.034942,
+          "active_uv_flip_ordinary_mean": 0.096053,
+          "active_uv_flip_grazing82": 0.151407,
+          "active_uv_render_10probe_swd": 0.026269
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 5371,
+          "material_unshared_bpp": 0.010244,
+          "flip_ordinary_mean": 0.171231,
+          "flip_specular_mean": 0.189808,
+          "flip_grazing82": 0.244975,
+          "flip_all10_mean": 0.189752,
+          "render_10probe_swd": 0.027789,
+          "grazing_82_spec_w1": 0.041341,
+          "active_uv_flip_ordinary_mean": 0.171232,
+          "active_uv_flip_grazing82": 0.244977,
+          "active_uv_render_10probe_swd": 0.027789
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 5371,
+          "material_unshared_bpp": 0.010244,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "purified_hextile"
+          },
+          "flip_ordinary_mean": 0.171231,
+          "flip_specular_mean": 0.189808,
+          "flip_grazing82": 0.244975,
+          "flip_all10_mean": 0.189752,
+          "render_10probe_swd": 0.027789,
+          "grazing_82_spec_w1": 0.041341,
+          "stoch_multiscale_swd": 0.003035,
+          "psd_radial_hf_rolloff_db": 2.3538,
+          "psd_checkerboard_spike_ratio": 10.8484,
+          "lean_eff_cov_rel_err": 0.0609,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.171232,
+          "active_uv_flip_grazing82": 0.244977,
+          "active_uv_render_10probe_swd": 0.027789
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 5371,
+          "material_unshared_bpp": 0.010244,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "purified_hextile"
+          },
+          "flip_ordinary_mean": 0.171231,
+          "flip_specular_mean": 0.189808,
+          "flip_grazing82": 0.244975,
+          "flip_all10_mean": 0.189752,
+          "render_10probe_swd": 0.027789,
+          "grazing_82_spec_w1": 0.041341,
+          "stoch_multiscale_swd": 0.003035,
+          "psd_radial_hf_rolloff_db": 2.3538,
+          "psd_checkerboard_spike_ratio": 10.8484,
+          "lean_eff_cov_rel_err": 0.0609,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.171232,
+          "active_uv_flip_grazing82": 0.244977,
+          "active_uv_render_10probe_swd": 0.027789
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 5371,
+          "material_unshared_bpp": 0.010244,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "purified_hextile"
+          },
+          "flip_ordinary_mean": 0.171231,
+          "flip_specular_mean": 0.189808,
+          "flip_grazing82": 0.244975,
+          "flip_all10_mean": 0.189752,
+          "render_10probe_swd": 0.027789,
+          "grazing_82_spec_w1": 0.041341,
+          "stoch_multiscale_swd": 0.003035,
+          "psd_radial_hf_rolloff_db": 2.3538,
+          "psd_checkerboard_spike_ratio": 10.8484,
+          "lean_eff_cov_rel_err": 0.0609,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.171232,
+          "active_uv_flip_grazing82": 0.244977,
+          "active_uv_render_10probe_swd": 0.027789
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 7140,
+          "material_unshared_bpp": 0.013618,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "purified_hextile"
+          },
+          "flip_ordinary_mean": 0.170804,
+          "flip_specular_mean": 0.190743,
+          "flip_grazing82": 0.244493,
+          "flip_all10_mean": 0.190136,
+          "render_10probe_swd": 0.027771,
+          "grazing_82_spec_w1": 0.043064,
+          "stoch_multiscale_swd": 0.002887,
+          "psd_radial_hf_rolloff_db": 2.3566,
+          "psd_checkerboard_spike_ratio": 10.8964,
+          "lean_eff_cov_rel_err": 0.06047,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.170803,
+          "active_uv_flip_grazing82": 0.244492,
+          "active_uv_render_10probe_swd": 0.027771
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 7140,
+          "material_unshared_bpp": 0.013618,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "purified_hextile"
+          },
+          "flip_ordinary_mean": 0.170804,
+          "flip_specular_mean": 0.190743,
+          "flip_grazing82": 0.244493,
+          "flip_all10_mean": 0.190136,
+          "render_10probe_swd": 0.027771,
+          "grazing_82_spec_w1": 0.043064,
+          "stoch_multiscale_swd": 0.002887,
+          "psd_radial_hf_rolloff_db": 2.3566,
+          "psd_checkerboard_spike_ratio": 10.8964,
+          "lean_eff_cov_rel_err": 0.06047,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.170803,
+          "active_uv_flip_grazing82": 0.244492,
+          "active_uv_render_10probe_swd": 0.027771
+        }
+      }
+    },
+    {
+      "stratum": "S2_full_diff_ddna_spec",
+      "mat_index": 75,
+      "name": "LMBR_0000032_buildings_details",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.0,
+      "slot_union_window_active_uv_frac": 0.0,
+      "slots": {
+        "bc": 215,
+        "mr": 217,
+        "nm": 213
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat075_S2_full_diff_ddna_spec_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 971533,
+          "material_unshared_bpp": 0.463263,
+          "flip_ordinary_mean": 0.068541,
+          "flip_specular_mean": 0.083645,
+          "flip_grazing82": 0.114018,
+          "flip_all10_mean": 0.082151,
+          "render_10probe_swd": 0.007535,
+          "grazing_82_spec_w1": 0.011548,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 971533,
+          "material_unshared_bpp": 0.463263,
+          "flip_ordinary_mean": 0.068541,
+          "flip_specular_mean": 0.083645,
+          "flip_grazing82": 0.114018,
+          "flip_all10_mean": 0.082151,
+          "render_10probe_swd": 0.007535,
+          "grazing_82_spec_w1": 0.011548,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 626423,
+          "material_unshared_bpp": 0.298702,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.076689,
+          "flip_specular_mean": 0.088598,
+          "flip_grazing82": 0.114211,
+          "flip_all10_mean": 0.087586,
+          "render_10probe_swd": 0.008019,
+          "grazing_82_spec_w1": 0.011511,
+          "stoch_multiscale_swd": 0.006034,
+          "psd_radial_hf_rolloff_db": 13.9388,
+          "psd_checkerboard_spike_ratio": 96.9673,
+          "lean_eff_cov_rel_err": 0.16799,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 700413,
+          "material_unshared_bpp": 0.333983,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.08623,
+          "flip_specular_mean": 0.106936,
+          "flip_grazing82": 0.15156,
+          "flip_all10_mean": 0.105187,
+          "render_10probe_swd": 0.005287,
+          "grazing_82_spec_w1": 0.010332,
+          "stoch_multiscale_swd": 0.003967,
+          "psd_radial_hf_rolloff_db": 5.7755,
+          "psd_checkerboard_spike_ratio": 6.0114,
+          "lean_eff_cov_rel_err": 0.26652,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 277307,
+          "material_unshared_bpp": 0.13223,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.120402,
+          "flip_specular_mean": 0.143756,
+          "flip_grazing82": 0.209624,
+          "flip_all10_mean": 0.143337,
+          "render_10probe_swd": 0.02466,
+          "grazing_82_spec_w1": 0.072878,
+          "stoch_multiscale_swd": 0.01189,
+          "psd_radial_hf_rolloff_db": 13.9388,
+          "psd_checkerboard_spike_ratio": 3.4316,
+          "lean_eff_cov_rel_err": 0.58246,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 1015493,
+          "material_unshared_bpp": 0.484225,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.067357,
+          "flip_specular_mean": 0.076608,
+          "flip_grazing82": 0.094643,
+          "flip_all10_mean": 0.075636,
+          "render_10probe_swd": 0.005869,
+          "grazing_82_spec_w1": 0.007173,
+          "stoch_multiscale_swd": 0.00562,
+          "psd_radial_hf_rolloff_db": 14.0186,
+          "psd_checkerboard_spike_ratio": 3.6169,
+          "lean_eff_cov_rel_err": 0.09229,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 374973,
+          "material_unshared_bpp": 0.178801,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.118301,
+          "flip_specular_mean": 0.141393,
+          "flip_grazing82": 0.206433,
+          "flip_all10_mean": 0.14097,
+          "render_10probe_swd": 0.024283,
+          "grazing_82_spec_w1": 0.07058,
+          "stoch_multiscale_swd": 0.011851,
+          "psd_radial_hf_rolloff_db": 14.0186,
+          "psd_checkerboard_spike_ratio": 3.6169,
+          "lean_eff_cov_rel_err": 0.58214,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        }
+      }
+    },
+    {
+      "stratum": "S2_full_diff_ddna_spec",
+      "mat_index": 129,
+      "name": "LMBR_00000e0_main",
+      "workflow": "ddna",
+      "display_hw": [
+        1024,
+        1024
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.5983,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 151,
+        "mr": 153,
+        "nm": 149
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat129_S2_full_diff_ddna_spec_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 66065,
+          "material_unshared_bpp": 0.504036,
+          "flip_ordinary_mean": 0.110727,
+          "flip_specular_mean": 0.107938,
+          "flip_grazing82": 0.041622,
+          "flip_all10_mean": 0.102143,
+          "render_10probe_swd": 0.018159,
+          "grazing_82_spec_w1": 0.007809,
+          "active_uv_flip_ordinary_mean": 0.103235,
+          "active_uv_flip_grazing82": 0.032488,
+          "active_uv_render_10probe_swd": 0.01796
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 66065,
+          "material_unshared_bpp": 0.504036,
+          "flip_ordinary_mean": 0.110727,
+          "flip_specular_mean": 0.107938,
+          "flip_grazing82": 0.041622,
+          "flip_all10_mean": 0.102143,
+          "render_10probe_swd": 0.018159,
+          "grazing_82_spec_w1": 0.007809,
+          "active_uv_flip_ordinary_mean": 0.103235,
+          "active_uv_flip_grazing82": 0.032488,
+          "active_uv_render_10probe_swd": 0.01796
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 66065,
+          "material_unshared_bpp": 0.504036,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.110727,
+          "flip_specular_mean": 0.107938,
+          "flip_grazing82": 0.041622,
+          "flip_all10_mean": 0.102143,
+          "render_10probe_swd": 0.018159,
+          "grazing_82_spec_w1": 0.007809,
+          "stoch_multiscale_swd": 0.001762,
+          "psd_radial_hf_rolloff_db": 1.098,
+          "psd_checkerboard_spike_ratio": 71.8541,
+          "lean_eff_cov_rel_err": 0.29088,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.103235,
+          "active_uv_flip_grazing82": 0.032488,
+          "active_uv_render_10probe_swd": 0.01796
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 66065,
+          "material_unshared_bpp": 0.504036,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.110727,
+          "flip_specular_mean": 0.107938,
+          "flip_grazing82": 0.041622,
+          "flip_all10_mean": 0.102143,
+          "render_10probe_swd": 0.018159,
+          "grazing_82_spec_w1": 0.007809,
+          "stoch_multiscale_swd": 0.001762,
+          "psd_radial_hf_rolloff_db": 1.098,
+          "psd_checkerboard_spike_ratio": 71.8541,
+          "lean_eff_cov_rel_err": 0.29088,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.103235,
+          "active_uv_flip_grazing82": 0.032488,
+          "active_uv_render_10probe_swd": 0.01796
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 66065,
+          "material_unshared_bpp": 0.504036,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.110727,
+          "flip_specular_mean": 0.107938,
+          "flip_grazing82": 0.041622,
+          "flip_all10_mean": 0.102143,
+          "render_10probe_swd": 0.018159,
+          "grazing_82_spec_w1": 0.007809,
+          "stoch_multiscale_swd": 0.001762,
+          "psd_radial_hf_rolloff_db": 1.098,
+          "psd_checkerboard_spike_ratio": 71.8541,
+          "lean_eff_cov_rel_err": 0.29088,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.103235,
+          "active_uv_flip_grazing82": 0.032488,
+          "active_uv_render_10probe_swd": 0.01796
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 93731,
+          "material_unshared_bpp": 0.715111,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.094129,
+          "flip_specular_mean": 0.092469,
+          "flip_grazing82": 0.029424,
+          "flip_all10_mean": 0.086662,
+          "render_10probe_swd": 0.015855,
+          "grazing_82_spec_w1": 0.004729,
+          "stoch_multiscale_swd": 0.001256,
+          "psd_radial_hf_rolloff_db": 0.6412,
+          "psd_checkerboard_spike_ratio": 1.1928,
+          "lean_eff_cov_rel_err": 0.19414,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.085116,
+          "active_uv_flip_grazing82": 0.02232,
+          "active_uv_render_10probe_swd": 0.015975
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 93731,
+          "material_unshared_bpp": 0.715111,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.094129,
+          "flip_specular_mean": 0.092469,
+          "flip_grazing82": 0.029424,
+          "flip_all10_mean": 0.086662,
+          "render_10probe_swd": 0.015855,
+          "grazing_82_spec_w1": 0.004729,
+          "stoch_multiscale_swd": 0.001256,
+          "psd_radial_hf_rolloff_db": 0.6412,
+          "psd_checkerboard_spike_ratio": 1.1928,
+          "lean_eff_cov_rel_err": 0.19414,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.085116,
+          "active_uv_flip_grazing82": 0.02232,
+          "active_uv_render_10probe_swd": 0.015975
+        }
+      }
+    },
+    {
+      "stratum": "S3_mixed_res_slots",
+      "mat_index": 18,
+      "name": "LMBR_000002b_awning_fabric_cian",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 1.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 89,
+        "mr": 15,
+        "nm": 11
+      },
+      "contact_sheet": null,
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 317239,
+          "material_unshared_bpp": 0.151271,
+          "flip_ordinary_mean": 0.048657,
+          "flip_specular_mean": 0.048845,
+          "flip_grazing82": 0.054219,
+          "flip_all10_mean": 0.049326,
+          "render_10probe_swd": 0.004058,
+          "grazing_82_spec_w1": 0.00672,
+          "active_uv_flip_ordinary_mean": 0.048656,
+          "active_uv_flip_grazing82": 0.054218,
+          "active_uv_render_10probe_swd": 0.004058
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 317239,
+          "material_unshared_bpp": 0.151271,
+          "flip_ordinary_mean": 0.048657,
+          "flip_specular_mean": 0.048845,
+          "flip_grazing82": 0.054219,
+          "flip_all10_mean": 0.049326,
+          "render_10probe_swd": 0.004058,
+          "grazing_82_spec_w1": 0.00672,
+          "active_uv_flip_ordinary_mean": 0.048656,
+          "active_uv_flip_grazing82": 0.054218,
+          "active_uv_render_10probe_swd": 0.004058
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 317239,
+          "material_unshared_bpp": 0.151271,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.048657,
+          "flip_specular_mean": 0.048845,
+          "flip_grazing82": 0.054219,
+          "flip_all10_mean": 0.049326,
+          "render_10probe_swd": 0.004058,
+          "grazing_82_spec_w1": 0.00672,
+          "stoch_multiscale_swd": 0.003863,
+          "psd_radial_hf_rolloff_db": 9.9918,
+          "psd_checkerboard_spike_ratio": 834.4568,
+          "lean_eff_cov_rel_err": 0.16677,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.048656,
+          "active_uv_flip_grazing82": 0.054218,
+          "active_uv_render_10probe_swd": 0.004058
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 281687,
+          "material_unshared_bpp": 0.134319,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.058422,
+          "flip_specular_mean": 0.068432,
+          "flip_grazing82": 0.08565,
+          "flip_all10_mean": 0.067151,
+          "render_10probe_swd": 0.008797,
+          "grazing_82_spec_w1": 0.021119,
+          "stoch_multiscale_swd": 0.004144,
+          "psd_radial_hf_rolloff_db": 9.9918,
+          "psd_checkerboard_spike_ratio": 10.1885,
+          "lean_eff_cov_rel_err": 0.21472,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.058422,
+          "active_uv_flip_grazing82": 0.085649,
+          "active_uv_render_10probe_swd": 0.008797
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 281687,
+          "material_unshared_bpp": 0.134319,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.058422,
+          "flip_specular_mean": 0.068432,
+          "flip_grazing82": 0.08565,
+          "flip_all10_mean": 0.067151,
+          "render_10probe_swd": 0.008797,
+          "grazing_82_spec_w1": 0.021119,
+          "stoch_multiscale_swd": 0.004144,
+          "psd_radial_hf_rolloff_db": 9.9918,
+          "psd_checkerboard_spike_ratio": 10.1885,
+          "lean_eff_cov_rel_err": 0.21472,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.058422,
+          "active_uv_flip_grazing82": 0.085649,
+          "active_uv_render_10probe_swd": 0.008797
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 500915,
+          "material_unshared_bpp": 0.238855,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.03609,
+          "flip_specular_mean": 0.036493,
+          "flip_grazing82": 0.039543,
+          "flip_all10_mean": 0.036678,
+          "render_10probe_swd": 0.002872,
+          "grazing_82_spec_w1": 0.003547,
+          "stoch_multiscale_swd": 0.003023,
+          "psd_radial_hf_rolloff_db": 6.3198,
+          "psd_checkerboard_spike_ratio": 11.663,
+          "lean_eff_cov_rel_err": 0.08582,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.036091,
+          "active_uv_flip_grazing82": 0.039544,
+          "active_uv_render_10probe_swd": 0.002872
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 438313,
+          "material_unshared_bpp": 0.209004,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.04815,
+          "flip_specular_mean": 0.057965,
+          "flip_grazing82": 0.074334,
+          "flip_all10_mean": 0.056657,
+          "render_10probe_swd": 0.008374,
+          "grazing_82_spec_w1": 0.02145,
+          "stoch_multiscale_swd": 0.003373,
+          "psd_radial_hf_rolloff_db": 6.3198,
+          "psd_checkerboard_spike_ratio": 11.663,
+          "lean_eff_cov_rel_err": 0.18979,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.04815,
+          "active_uv_flip_grazing82": 0.074335,
+          "active_uv_render_10probe_swd": 0.008374
+        }
+      }
+    },
+    {
+      "stratum": "S3_mixed_res_slots",
+      "mat_index": 241,
+      "name": "LMBR_00001b9_Grid",
+      "workflow": "ddna",
+      "display_hw": [
+        512,
+        512
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 1.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 411,
+        "mr": 653,
+        "nm": 651
+      },
+      "contact_sheet": null,
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 41090,
+          "material_unshared_bpp": 1.253967,
+          "flip_ordinary_mean": 0.04082,
+          "flip_specular_mean": 0.044159,
+          "flip_grazing82": 0.075492,
+          "flip_all10_mean": 0.04629,
+          "render_10probe_swd": 0.003635,
+          "grazing_82_spec_w1": 0.00303,
+          "active_uv_flip_ordinary_mean": 0.04082,
+          "active_uv_flip_grazing82": 0.075499,
+          "active_uv_render_10probe_swd": 0.003635
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 41090,
+          "material_unshared_bpp": 1.253967,
+          "flip_ordinary_mean": 0.04082,
+          "flip_specular_mean": 0.044159,
+          "flip_grazing82": 0.075492,
+          "flip_all10_mean": 0.04629,
+          "render_10probe_swd": 0.003635,
+          "grazing_82_spec_w1": 0.00303,
+          "active_uv_flip_ordinary_mean": 0.04082,
+          "active_uv_flip_grazing82": 0.075499,
+          "active_uv_render_10probe_swd": 0.003635
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 41090,
+          "material_unshared_bpp": 1.253967,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.04082,
+          "flip_specular_mean": 0.044159,
+          "flip_grazing82": 0.075492,
+          "flip_all10_mean": 0.04629,
+          "render_10probe_swd": 0.003635,
+          "grazing_82_spec_w1": 0.00303,
+          "stoch_multiscale_swd": 0.002254,
+          "psd_radial_hf_rolloff_db": 0.0,
+          "psd_checkerboard_spike_ratio": 21.4231,
+          "lean_eff_cov_rel_err": 0.21255,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.04082,
+          "active_uv_flip_grazing82": 0.075499,
+          "active_uv_render_10probe_swd": 0.003635
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 41090,
+          "material_unshared_bpp": 1.253967,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.04082,
+          "flip_specular_mean": 0.044159,
+          "flip_grazing82": 0.075492,
+          "flip_all10_mean": 0.04629,
+          "render_10probe_swd": 0.003635,
+          "grazing_82_spec_w1": 0.00303,
+          "stoch_multiscale_swd": 0.002254,
+          "psd_radial_hf_rolloff_db": 0.0,
+          "psd_checkerboard_spike_ratio": 21.4231,
+          "lean_eff_cov_rel_err": 0.21255,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.04082,
+          "active_uv_flip_grazing82": 0.075499,
+          "active_uv_render_10probe_swd": 0.003635
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 41090,
+          "material_unshared_bpp": 1.253967,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.04082,
+          "flip_specular_mean": 0.044159,
+          "flip_grazing82": 0.075492,
+          "flip_all10_mean": 0.04629,
+          "render_10probe_swd": 0.003635,
+          "grazing_82_spec_w1": 0.00303,
+          "stoch_multiscale_swd": 0.002254,
+          "psd_radial_hf_rolloff_db": 0.0,
+          "psd_checkerboard_spike_ratio": 21.4231,
+          "lean_eff_cov_rel_err": 0.21255,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.04082,
+          "active_uv_flip_grazing82": 0.075499,
+          "active_uv_render_10probe_swd": 0.003635
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 55960,
+          "material_unshared_bpp": 1.707764,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.030253,
+          "flip_specular_mean": 0.03257,
+          "flip_grazing82": 0.058057,
+          "flip_all10_mean": 0.034423,
+          "render_10probe_swd": 0.002447,
+          "grazing_82_spec_w1": 0.002363,
+          "stoch_multiscale_swd": 0.001661,
+          "psd_radial_hf_rolloff_db": 0.0,
+          "psd_checkerboard_spike_ratio": 1.0,
+          "lean_eff_cov_rel_err": 0.17624,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.030253,
+          "active_uv_flip_grazing82": 0.058062,
+          "active_uv_render_10probe_swd": 0.002447
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 55960,
+          "material_unshared_bpp": 1.707764,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.030253,
+          "flip_specular_mean": 0.03257,
+          "flip_grazing82": 0.058057,
+          "flip_all10_mean": 0.034423,
+          "render_10probe_swd": 0.002447,
+          "grazing_82_spec_w1": 0.002363,
+          "stoch_multiscale_swd": 0.001661,
+          "psd_radial_hf_rolloff_db": 0.0,
+          "psd_checkerboard_spike_ratio": 1.0,
+          "lean_eff_cov_rel_err": 0.17624,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.030253,
+          "active_uv_flip_grazing82": 0.058062,
+          "active_uv_render_10probe_swd": 0.002447
+        }
+      }
+    },
+    {
+      "stratum": "S4_alpha_mask_blend",
+      "mat_index": 107,
+      "name": "LMBR_00000ae_Green_Leaves",
+      "workflow": "specular_glossiness",
+      "display_hw": [
+        1024,
+        512
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.5139,
+      "slot_union_window_active_uv_frac": 0.5139,
+      "slots": {
+        "bc": 329
+      },
+      "contact_sheet": null,
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 20415,
+          "material_unshared_bpp": 0.311508,
+          "flip_ordinary_mean": 0.010325,
+          "flip_specular_mean": 0.009806,
+          "flip_grazing82": 0.001879,
+          "flip_all10_mean": 0.009169,
+          "render_10probe_swd": 0.001452,
+          "grazing_82_spec_w1": 8.9e-05,
+          "active_uv_flip_ordinary_mean": 0.01765,
+          "active_uv_flip_grazing82": 0.003166,
+          "active_uv_render_10probe_swd": 0.00156
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 20415,
+          "material_unshared_bpp": 0.311508,
+          "flip_ordinary_mean": 0.010325,
+          "flip_specular_mean": 0.009806,
+          "flip_grazing82": 0.001879,
+          "flip_all10_mean": 0.009169,
+          "render_10probe_swd": 0.001452,
+          "grazing_82_spec_w1": 8.9e-05,
+          "active_uv_flip_ordinary_mean": 0.01765,
+          "active_uv_flip_grazing82": 0.003166,
+          "active_uv_render_10probe_swd": 0.00156
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 20415,
+          "material_unshared_bpp": 0.311508,
+          "slot_modes": {
+            "bc": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.010325,
+          "flip_specular_mean": 0.009806,
+          "flip_grazing82": 0.001879,
+          "flip_all10_mean": 0.009169,
+          "render_10probe_swd": 0.001452,
+          "grazing_82_spec_w1": 8.9e-05,
+          "stoch_multiscale_swd": 0.002316,
+          "psd_radial_hf_rolloff_db": 5.425,
+          "psd_checkerboard_spike_ratio": 6.6525,
+          "lean_eff_cov_rel_err": 0.0,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.01765,
+          "active_uv_flip_grazing82": 0.003166,
+          "active_uv_render_10probe_swd": 0.00156
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 20415,
+          "material_unshared_bpp": 0.311508,
+          "slot_modes": {
+            "bc": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.010325,
+          "flip_specular_mean": 0.009806,
+          "flip_grazing82": 0.001879,
+          "flip_all10_mean": 0.009169,
+          "render_10probe_swd": 0.001452,
+          "grazing_82_spec_w1": 8.9e-05,
+          "stoch_multiscale_swd": 0.002316,
+          "psd_radial_hf_rolloff_db": 5.425,
+          "psd_checkerboard_spike_ratio": 6.6525,
+          "lean_eff_cov_rel_err": 0.0,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.01765,
+          "active_uv_flip_grazing82": 0.003166,
+          "active_uv_render_10probe_swd": 0.00156
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 20415,
+          "material_unshared_bpp": 0.311508,
+          "slot_modes": {
+            "bc": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.010325,
+          "flip_specular_mean": 0.009806,
+          "flip_grazing82": 0.001879,
+          "flip_all10_mean": 0.009169,
+          "render_10probe_swd": 0.001452,
+          "grazing_82_spec_w1": 8.9e-05,
+          "stoch_multiscale_swd": 0.002316,
+          "psd_radial_hf_rolloff_db": 5.425,
+          "psd_checkerboard_spike_ratio": 6.6525,
+          "lean_eff_cov_rel_err": 0.0,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.01765,
+          "active_uv_flip_grazing82": 0.003166,
+          "active_uv_render_10probe_swd": 0.00156
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 26335,
+          "material_unshared_bpp": 0.40184,
+          "slot_modes": {
+            "bc": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.008234,
+          "flip_specular_mean": 0.007839,
+          "flip_grazing82": 0.001482,
+          "flip_all10_mean": 0.007322,
+          "render_10probe_swd": 0.000999,
+          "grazing_82_spec_w1": 5.8e-05,
+          "stoch_multiscale_swd": 0.001364,
+          "psd_radial_hf_rolloff_db": 3.72,
+          "psd_checkerboard_spike_ratio": 3.3823,
+          "lean_eff_cov_rel_err": 0.0,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.013985,
+          "active_uv_flip_grazing82": 0.002487,
+          "active_uv_render_10probe_swd": 0.001155
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 26335,
+          "material_unshared_bpp": 0.40184,
+          "slot_modes": {
+            "bc": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.008234,
+          "flip_specular_mean": 0.007839,
+          "flip_grazing82": 0.001482,
+          "flip_all10_mean": 0.007322,
+          "render_10probe_swd": 0.000999,
+          "grazing_82_spec_w1": 5.8e-05,
+          "stoch_multiscale_swd": 0.001364,
+          "psd_radial_hf_rolloff_db": 3.72,
+          "psd_checkerboard_spike_ratio": 3.3823,
+          "lean_eff_cov_rel_err": 0.0,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.013985,
+          "active_uv_flip_grazing82": 0.002487,
+          "active_uv_render_10probe_swd": 0.001155
+        }
+      }
+    },
+    {
+      "stratum": "S4_alpha_mask_blend",
+      "mat_index": 110,
+      "name": "LMBR_00000b3_Foliage",
+      "workflow": "ddna",
+      "display_hw": [
+        2048,
+        2048
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.7203,
+      "slot_union_window_active_uv_frac": 0.734,
+      "slots": {
+        "bc": 339,
+        "nm": 337
+      },
+      "contact_sheet": null,
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 547869,
+          "material_unshared_bpp": 1.044977,
+          "flip_ordinary_mean": 0.040207,
+          "flip_specular_mean": 0.041121,
+          "flip_grazing82": 0.026556,
+          "flip_all10_mean": 0.03939,
+          "render_10probe_swd": 0.005711,
+          "grazing_82_spec_w1": 0.00453,
+          "active_uv_flip_ordinary_mean": 0.055804,
+          "active_uv_flip_grazing82": 0.036857,
+          "active_uv_render_10probe_swd": 0.006486
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 547869,
+          "material_unshared_bpp": 1.044977,
+          "flip_ordinary_mean": 0.040207,
+          "flip_specular_mean": 0.041121,
+          "flip_grazing82": 0.026556,
+          "flip_all10_mean": 0.03939,
+          "render_10probe_swd": 0.005711,
+          "grazing_82_spec_w1": 0.00453,
+          "active_uv_flip_ordinary_mean": 0.055804,
+          "active_uv_flip_grazing82": 0.036857,
+          "active_uv_render_10probe_swd": 0.006486
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 547869,
+          "material_unshared_bpp": 1.044977,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.040207,
+          "flip_specular_mean": 0.041121,
+          "flip_grazing82": 0.026556,
+          "flip_all10_mean": 0.03939,
+          "render_10probe_swd": 0.005711,
+          "grazing_82_spec_w1": 0.00453,
+          "stoch_multiscale_swd": 0.005032,
+          "psd_radial_hf_rolloff_db": 1.5174,
+          "psd_checkerboard_spike_ratio": 1.5486,
+          "lean_eff_cov_rel_err": 0.34084,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.055804,
+          "active_uv_flip_grazing82": 0.036857,
+          "active_uv_render_10probe_swd": 0.006486
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 547869,
+          "material_unshared_bpp": 1.044977,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.040207,
+          "flip_specular_mean": 0.041121,
+          "flip_grazing82": 0.026556,
+          "flip_all10_mean": 0.03939,
+          "render_10probe_swd": 0.005711,
+          "grazing_82_spec_w1": 0.00453,
+          "stoch_multiscale_swd": 0.005032,
+          "psd_radial_hf_rolloff_db": 1.5174,
+          "psd_checkerboard_spike_ratio": 1.5486,
+          "lean_eff_cov_rel_err": 0.34084,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.055804,
+          "active_uv_flip_grazing82": 0.036857,
+          "active_uv_render_10probe_swd": 0.006486
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 547869,
+          "material_unshared_bpp": 1.044977,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.040207,
+          "flip_specular_mean": 0.041121,
+          "flip_grazing82": 0.026556,
+          "flip_all10_mean": 0.03939,
+          "render_10probe_swd": 0.005711,
+          "grazing_82_spec_w1": 0.00453,
+          "stoch_multiscale_swd": 0.005032,
+          "psd_radial_hf_rolloff_db": 1.5174,
+          "psd_checkerboard_spike_ratio": 1.5486,
+          "lean_eff_cov_rel_err": 0.34084,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.055804,
+          "active_uv_flip_grazing82": 0.036857,
+          "active_uv_render_10probe_swd": 0.006486
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 779625,
+          "material_unshared_bpp": 1.487017,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.037142,
+          "flip_specular_mean": 0.037827,
+          "flip_grazing82": 0.023821,
+          "flip_all10_mean": 0.036221,
+          "render_10probe_swd": 0.004913,
+          "grazing_82_spec_w1": 0.004034,
+          "stoch_multiscale_swd": 0.003364,
+          "psd_radial_hf_rolloff_db": 0.7734,
+          "psd_checkerboard_spike_ratio": 1.2584,
+          "lean_eff_cov_rel_err": 0.21086,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.051549,
+          "active_uv_flip_grazing82": 0.033063,
+          "active_uv_render_10probe_swd": 0.005617
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 779625,
+          "material_unshared_bpp": 1.487017,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.037142,
+          "flip_specular_mean": 0.037827,
+          "flip_grazing82": 0.023821,
+          "flip_all10_mean": 0.036221,
+          "render_10probe_swd": 0.004913,
+          "grazing_82_spec_w1": 0.004034,
+          "stoch_multiscale_swd": 0.003364,
+          "psd_radial_hf_rolloff_db": 0.7734,
+          "psd_checkerboard_spike_ratio": 1.2584,
+          "lean_eff_cov_rel_err": 0.21086,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.051549,
+          "active_uv_flip_grazing82": 0.033063,
+          "active_uv_render_10probe_swd": 0.005617
+        }
+      }
+    },
+    {
+      "stratum": "T5_4K_tiling_brick",
+      "mat_index": 5,
+      "name": "LMBR_000000a_Concrete",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 31,
+        "mr": 33,
+        "nm": 29
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat005_T5_4K_tiling_brick_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 3133375,
+          "material_unshared_bpp": 1.49411,
+          "flip_ordinary_mean": 0.070689,
+          "flip_specular_mean": 0.072503,
+          "flip_grazing82": 0.132737,
+          "flip_all10_mean": 0.077982,
+          "render_10probe_swd": 0.015436,
+          "grazing_82_spec_w1": 0.016553,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 2506619,
+          "material_unshared_bpp": 1.195249,
+          "flip_ordinary_mean": 0.102494,
+          "flip_specular_mean": 0.103991,
+          "flip_grazing82": 0.142845,
+          "flip_all10_mean": 0.107427,
+          "render_10probe_swd": 0.016079,
+          "grazing_82_spec_w1": 0.016888,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 2505495,
+          "material_unshared_bpp": 1.194713,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.101626,
+          "flip_specular_mean": 0.103119,
+          "flip_grazing82": 0.142735,
+          "flip_all10_mean": 0.106633,
+          "render_10probe_swd": 0.015922,
+          "grazing_82_spec_w1": 0.016642,
+          "stoch_multiscale_swd": 0.013098,
+          "psd_radial_hf_rolloff_db": 7.6537,
+          "psd_checkerboard_spike_ratio": 5.1858,
+          "lean_eff_cov_rel_err": 0.25689,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 610307,
+          "material_unshared_bpp": 0.291017,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.13326,
+          "flip_specular_mean": 0.13805,
+          "flip_grazing82": 0.229162,
+          "flip_all10_mean": 0.145724,
+          "render_10probe_swd": 0.046274,
+          "grazing_82_spec_w1": 0.044629,
+          "stoch_multiscale_swd": 0.040008,
+          "psd_radial_hf_rolloff_db": 7.6937,
+          "psd_checkerboard_spike_ratio": 5.0645,
+          "lean_eff_cov_rel_err": 0.85951,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 608639,
+          "material_unshared_bpp": 0.290222,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.132501,
+          "flip_specular_mean": 0.13737,
+          "flip_grazing82": 0.229357,
+          "flip_all10_mean": 0.145108,
+          "render_10probe_swd": 0.046135,
+          "grazing_82_spec_w1": 0.044896,
+          "stoch_multiscale_swd": 0.039987,
+          "psd_radial_hf_rolloff_db": 7.6537,
+          "psd_checkerboard_spike_ratio": 5.1858,
+          "lean_eff_cov_rel_err": 0.85951,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 4165842,
+          "material_unshared_bpp": 1.986428,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.092527,
+          "flip_specular_mean": 0.093343,
+          "flip_grazing82": 0.114169,
+          "flip_all10_mean": 0.095181,
+          "render_10probe_swd": 0.012295,
+          "grazing_82_spec_w1": 0.008365,
+          "stoch_multiscale_swd": 0.009831,
+          "psd_radial_hf_rolloff_db": 7.6551,
+          "psd_checkerboard_spike_ratio": 5.1601,
+          "lean_eff_cov_rel_err": 0.19127,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 1036889,
+          "material_unshared_bpp": 0.494427,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.12457,
+          "flip_specular_mean": 0.128907,
+          "flip_grazing82": 0.210687,
+          "flip_all10_mean": 0.135784,
+          "render_10probe_swd": 0.042727,
+          "grazing_82_spec_w1": 0.039971,
+          "stoch_multiscale_swd": 0.037654,
+          "psd_radial_hf_rolloff_db": 7.6551,
+          "psd_checkerboard_spike_ratio": 5.1601,
+          "lean_eff_cov_rel_err": 0.84748,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": null,
+          "active_uv_flip_grazing82": null,
+          "active_uv_render_10probe_swd": null
+        }
+      }
+    },
+    {
+      "stratum": "T5_4K_tiling_cobblestone",
+      "mat_index": 202,
+      "name": "LMBR_000016a_Cobble_01_Leaves",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 1.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 573,
+        "nm": 571
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat202_T5_4K_tiling_cobblestone_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 1570056,
+          "material_unshared_bpp": 0.748661,
+          "flip_ordinary_mean": 0.061726,
+          "flip_specular_mean": 0.068519,
+          "flip_grazing82": 0.219449,
+          "flip_all10_mean": 0.081574,
+          "render_10probe_swd": 0.013187,
+          "grazing_82_spec_w1": 0.05119,
+          "active_uv_flip_ordinary_mean": 0.061727,
+          "active_uv_flip_grazing82": 0.219458,
+          "active_uv_render_10probe_swd": 0.013187
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 1046217,
+          "material_unshared_bpp": 0.498875,
+          "flip_ordinary_mean": 0.098021,
+          "flip_specular_mean": 0.098002,
+          "flip_grazing82": 0.220039,
+          "flip_all10_mean": 0.110211,
+          "render_10probe_swd": 0.013954,
+          "grazing_82_spec_w1": 0.051184,
+          "active_uv_flip_ordinary_mean": 0.098021,
+          "active_uv_flip_grazing82": 0.220045,
+          "active_uv_render_10probe_swd": 0.013954
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 1046719,
+          "material_unshared_bpp": 0.499115,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.09807,
+          "flip_specular_mean": 0.09804,
+          "flip_grazing82": 0.220035,
+          "flip_all10_mean": 0.110249,
+          "render_10probe_swd": 0.013954,
+          "grazing_82_spec_w1": 0.051184,
+          "stoch_multiscale_swd": 0.005589,
+          "psd_radial_hf_rolloff_db": 3.2309,
+          "psd_checkerboard_spike_ratio": 85.8144,
+          "lean_eff_cov_rel_err": 0.15268,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.09807,
+          "active_uv_flip_grazing82": 0.220041,
+          "active_uv_render_10probe_swd": 0.013954
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 513285,
+          "material_unshared_bpp": 0.244753,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.11487,
+          "flip_specular_mean": 0.115913,
+          "flip_grazing82": 0.367,
+          "flip_all10_mean": 0.140709,
+          "render_10probe_swd": 0.018979,
+          "grazing_82_spec_w1": 0.071568,
+          "stoch_multiscale_swd": 0.006219,
+          "psd_radial_hf_rolloff_db": 3.2309,
+          "psd_checkerboard_spike_ratio": 1.8415,
+          "lean_eff_cov_rel_err": 0.25909,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.114871,
+          "active_uv_flip_grazing82": 0.367011,
+          "active_uv_render_10probe_swd": 0.018979
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 513285,
+          "material_unshared_bpp": 0.244753,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.11487,
+          "flip_specular_mean": 0.115913,
+          "flip_grazing82": 0.367,
+          "flip_all10_mean": 0.140709,
+          "render_10probe_swd": 0.018979,
+          "grazing_82_spec_w1": 0.071568,
+          "stoch_multiscale_swd": 0.006219,
+          "psd_radial_hf_rolloff_db": 3.2309,
+          "psd_checkerboard_spike_ratio": 1.8415,
+          "lean_eff_cov_rel_err": 0.25909,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.114871,
+          "active_uv_flip_grazing82": 0.367011,
+          "active_uv_render_10probe_swd": 0.018979
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 1585772,
+          "material_unshared_bpp": 0.756155,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.090219,
+          "flip_specular_mean": 0.088433,
+          "flip_grazing82": 0.168126,
+          "flip_all10_mean": 0.096938,
+          "render_10probe_swd": 0.01061,
+          "grazing_82_spec_w1": 0.033455,
+          "stoch_multiscale_swd": 0.004977,
+          "psd_radial_hf_rolloff_db": 3.2285,
+          "psd_checkerboard_spike_ratio": 1.9353,
+          "lean_eff_cov_rel_err": 0.12628,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.090219,
+          "active_uv_flip_grazing82": 0.168132,
+          "active_uv_render_10probe_swd": 0.01061
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 741546,
+          "material_unshared_bpp": 0.353597,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.102806,
+          "flip_specular_mean": 0.103282,
+          "flip_grazing82": 0.303319,
+          "flip_all10_mean": 0.123143,
+          "render_10probe_swd": 0.017421,
+          "grazing_82_spec_w1": 0.06022,
+          "stoch_multiscale_swd": 0.005481,
+          "psd_radial_hf_rolloff_db": 3.2285,
+          "psd_checkerboard_spike_ratio": 1.9353,
+          "lean_eff_cov_rel_err": 0.2261,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.102806,
+          "active_uv_flip_grazing82": 0.303325,
+          "active_uv_render_10probe_swd": 0.017421
+        }
+      }
+    },
+    {
+      "stratum": "T6_4K_prop_balcony",
+      "mat_index": 8,
+      "name": "LMBR_000000e_ornament",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.5302,
+      "slot_union_window_active_uv_frac": 0.5302,
+      "slots": {
+        "bc": 49,
+        "mr": 51,
+        "nm": 47
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat008_T6_4K_prop_balcony_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 1349140,
+          "material_unshared_bpp": 0.64332,
+          "flip_ordinary_mean": 0.0834,
+          "flip_specular_mean": 0.150235,
+          "flip_grazing82": 0.167206,
+          "flip_all10_mean": 0.131881,
+          "render_10probe_swd": 0.040105,
+          "grazing_82_spec_w1": 0.071132,
+          "active_uv_flip_ordinary_mean": 0.107635,
+          "active_uv_flip_grazing82": 0.243618,
+          "active_uv_render_10probe_swd": 0.05569
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 1349140,
+          "material_unshared_bpp": 0.64332,
+          "flip_ordinary_mean": 0.0834,
+          "flip_specular_mean": 0.150235,
+          "flip_grazing82": 0.167206,
+          "flip_all10_mean": 0.131881,
+          "render_10probe_swd": 0.040105,
+          "grazing_82_spec_w1": 0.071132,
+          "active_uv_flip_ordinary_mean": 0.107635,
+          "active_uv_flip_grazing82": 0.243618,
+          "active_uv_render_10probe_swd": 0.05569
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 1007389,
+          "material_unshared_bpp": 0.480361,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.099278,
+          "flip_specular_mean": 0.163921,
+          "flip_grazing82": 0.170928,
+          "flip_all10_mean": 0.145229,
+          "render_10probe_swd": 0.040288,
+          "grazing_82_spec_w1": 0.070974,
+          "stoch_multiscale_swd": 0.007481,
+          "psd_radial_hf_rolloff_db": 12.291,
+          "psd_checkerboard_spike_ratio": 89.991,
+          "lean_eff_cov_rel_err": 0.38039,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.117078,
+          "active_uv_flip_grazing82": 0.244542,
+          "active_uv_render_10probe_swd": 0.055781
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 845738,
+          "material_unshared_bpp": 0.403279,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.10461,
+          "flip_specular_mean": 0.14792,
+          "flip_grazing82": 0.195938,
+          "flip_all10_mean": 0.139729,
+          "render_10probe_swd": 0.010618,
+          "grazing_82_spec_w1": 0.016376,
+          "stoch_multiscale_swd": 0.006532,
+          "psd_radial_hf_rolloff_db": 6.1595,
+          "psd_checkerboard_spike_ratio": 5.5149,
+          "lean_eff_cov_rel_err": 0.43925,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.127721,
+          "active_uv_flip_grazing82": 0.256145,
+          "active_uv_render_10probe_swd": 0.010279
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 455304,
+          "material_unshared_bpp": 0.217106,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.131767,
+          "flip_specular_mean": 0.176199,
+          "flip_grazing82": 0.223147,
+          "flip_all10_mean": 0.167564,
+          "render_10probe_swd": 0.01602,
+          "grazing_82_spec_w1": 0.024682,
+          "stoch_multiscale_swd": 0.014088,
+          "psd_radial_hf_rolloff_db": 12.291,
+          "psd_checkerboard_spike_ratio": 1.0,
+          "lean_eff_cov_rel_err": 0.41222,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.134908,
+          "active_uv_flip_grazing82": 0.25514,
+          "active_uv_render_10probe_swd": 0.00993
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 1633350,
+          "material_unshared_bpp": 0.778842,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.085341,
+          "flip_specular_mean": 0.130595,
+          "flip_grazing82": 0.133779,
+          "flip_all10_mean": 0.117337,
+          "render_10probe_swd": 0.023938,
+          "grazing_82_spec_w1": 0.045048,
+          "stoch_multiscale_swd": 0.006109,
+          "psd_radial_hf_rolloff_db": 31.9145,
+          "psd_checkerboard_spike_ratio": 1.3868,
+          "lean_eff_cov_rel_err": 0.31219,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.098624,
+          "active_uv_flip_grazing82": 0.189215,
+          "active_uv_render_10probe_swd": 0.033359
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 620303,
+          "material_unshared_bpp": 0.295784,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.123884,
+          "flip_specular_mean": 0.16933,
+          "flip_grazing82": 0.212864,
+          "flip_all10_mean": 0.16005,
+          "render_10probe_swd": 0.015033,
+          "grazing_82_spec_w1": 0.025307,
+          "stoch_multiscale_swd": 0.01347,
+          "psd_radial_hf_rolloff_db": 11.9661,
+          "psd_checkerboard_spike_ratio": 1.0,
+          "lean_eff_cov_rel_err": 0.37108,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.124573,
+          "active_uv_flip_grazing82": 0.241936,
+          "active_uv_render_10probe_swd": 0.009284
+        }
+      }
+    },
+    {
+      "stratum": "T6_2K_tiling_painted_wood",
+      "mat_index": 12,
+      "name": "LMBR_000001a_wood_painted_green_01",
+      "workflow": "ddna",
+      "display_hw": [
+        2048,
+        2048
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 1.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 69,
+        "nm": 67
+      },
+      "contact_sheet": null,
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 69397,
+          "material_unshared_bpp": 0.132364,
+          "flip_ordinary_mean": 0.222064,
+          "flip_specular_mean": 0.376296,
+          "flip_grazing82": 0.032133,
+          "flip_all10_mean": 0.29561,
+          "render_10probe_swd": 0.047637,
+          "grazing_82_spec_w1": 0.003829,
+          "active_uv_flip_ordinary_mean": 0.222063,
+          "active_uv_flip_grazing82": 0.032133,
+          "active_uv_render_10probe_swd": 0.047637
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 39297,
+          "material_unshared_bpp": 0.074953,
+          "flip_ordinary_mean": 0.222107,
+          "flip_specular_mean": 0.376291,
+          "flip_grazing82": 0.032133,
+          "flip_all10_mean": 0.29562,
+          "render_10probe_swd": 0.047639,
+          "grazing_82_spec_w1": 0.003829,
+          "active_uv_flip_ordinary_mean": 0.222108,
+          "active_uv_flip_grazing82": 0.032133,
+          "active_uv_render_10probe_swd": 0.047639
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 39297,
+          "material_unshared_bpp": 0.074953,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.222107,
+          "flip_specular_mean": 0.376291,
+          "flip_grazing82": 0.032133,
+          "flip_all10_mean": 0.29562,
+          "render_10probe_swd": 0.047639,
+          "grazing_82_spec_w1": 0.003829,
+          "stoch_multiscale_swd": 0.001131,
+          "psd_radial_hf_rolloff_db": 5.949,
+          "psd_checkerboard_spike_ratio": 637.8158,
+          "lean_eff_cov_rel_err": 0.01303,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.222108,
+          "active_uv_flip_grazing82": 0.032133,
+          "active_uv_render_10probe_swd": 0.047639
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 39297,
+          "material_unshared_bpp": 0.074953,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.222107,
+          "flip_specular_mean": 0.376291,
+          "flip_grazing82": 0.032133,
+          "flip_all10_mean": 0.29562,
+          "render_10probe_swd": 0.047639,
+          "grazing_82_spec_w1": 0.003829,
+          "stoch_multiscale_swd": 0.001131,
+          "psd_radial_hf_rolloff_db": 5.949,
+          "psd_checkerboard_spike_ratio": 637.8158,
+          "lean_eff_cov_rel_err": 0.01303,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.222108,
+          "active_uv_flip_grazing82": 0.032133,
+          "active_uv_render_10probe_swd": 0.047639
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 39297,
+          "material_unshared_bpp": 0.074953,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.222107,
+          "flip_specular_mean": 0.376291,
+          "flip_grazing82": 0.032133,
+          "flip_all10_mean": 0.29562,
+          "render_10probe_swd": 0.047639,
+          "grazing_82_spec_w1": 0.003829,
+          "stoch_multiscale_swd": 0.001131,
+          "psd_radial_hf_rolloff_db": 5.949,
+          "psd_checkerboard_spike_ratio": 637.8158,
+          "lean_eff_cov_rel_err": 0.01303,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.222108,
+          "active_uv_flip_grazing82": 0.032133,
+          "active_uv_render_10probe_swd": 0.047639
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 64146,
+          "material_unshared_bpp": 0.122349,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.217543,
+          "flip_specular_mean": 0.366508,
+          "flip_grazing82": 0.02867,
+          "flip_all10_mean": 0.288035,
+          "render_10probe_swd": 0.04433,
+          "grazing_82_spec_w1": 0.003347,
+          "stoch_multiscale_swd": 0.000903,
+          "psd_radial_hf_rolloff_db": 8.4853,
+          "psd_checkerboard_spike_ratio": 2.3815,
+          "lean_eff_cov_rel_err": 0.01193,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.217543,
+          "active_uv_flip_grazing82": 0.02867,
+          "active_uv_render_10probe_swd": 0.04433
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 64146,
+          "material_unshared_bpp": 0.122349,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.217543,
+          "flip_specular_mean": 0.366508,
+          "flip_grazing82": 0.02867,
+          "flip_all10_mean": 0.288035,
+          "render_10probe_swd": 0.04433,
+          "grazing_82_spec_w1": 0.003347,
+          "stoch_multiscale_swd": 0.000903,
+          "psd_radial_hf_rolloff_db": 8.4853,
+          "psd_checkerboard_spike_ratio": 2.3815,
+          "lean_eff_cov_rel_err": 0.01193,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.217543,
+          "active_uv_flip_grazing82": 0.02867,
+          "active_uv_render_10probe_swd": 0.04433
+        }
+      }
+    }
+  ],
+  "evaluated_3_edge_case_windows": [
+    {
+      "stratum": "E1_4K_uv_atlas_doors",
+      "mat_index": 19,
+      "name": "LMBR_0000030_doors",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.2306,
+      "slot_union_window_active_uv_frac": 0.2306,
+      "slots": {
+        "bc": 93,
+        "mr": 95,
+        "nm": 91
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat019_E1_4K_uv_atlas_doors_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 732233,
+          "material_unshared_bpp": 0.349156,
+          "flip_ordinary_mean": 0.155206,
+          "flip_specular_mean": 0.160755,
+          "flip_grazing82": 0.101617,
+          "flip_all10_mean": 0.153176,
+          "render_10probe_swd": 0.027245,
+          "grazing_82_spec_w1": 0.036012,
+          "active_uv_flip_ordinary_mean": 0.195885,
+          "active_uv_flip_grazing82": 0.057388,
+          "active_uv_render_10probe_swd": 0.029655
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 732233,
+          "material_unshared_bpp": 0.349156,
+          "flip_ordinary_mean": 0.155206,
+          "flip_specular_mean": 0.160755,
+          "flip_grazing82": 0.101617,
+          "flip_all10_mean": 0.153176,
+          "render_10probe_swd": 0.027245,
+          "grazing_82_spec_w1": 0.036012,
+          "active_uv_flip_ordinary_mean": 0.195885,
+          "active_uv_flip_grazing82": 0.057388,
+          "active_uv_render_10probe_swd": 0.029655
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 488398,
+          "material_unshared_bpp": 0.232886,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.155952,
+          "flip_specular_mean": 0.16139,
+          "flip_grazing82": 0.102042,
+          "flip_all10_mean": 0.153824,
+          "render_10probe_swd": 0.027265,
+          "grazing_82_spec_w1": 0.036061,
+          "stoch_multiscale_swd": 0.002659,
+          "psd_radial_hf_rolloff_db": 6.5454,
+          "psd_checkerboard_spike_ratio": 172.1322,
+          "lean_eff_cov_rel_err": 0.14774,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.196804,
+          "active_uv_flip_grazing82": 0.057301,
+          "active_uv_render_10probe_swd": 0.029598
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 594583,
+          "material_unshared_bpp": 0.283519,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.159168,
+          "flip_specular_mean": 0.186494,
+          "flip_grazing82": 0.134684,
+          "flip_all10_mean": 0.173115,
+          "render_10probe_swd": 0.051132,
+          "grazing_82_spec_w1": 0.046471,
+          "stoch_multiscale_swd": 0.005875,
+          "psd_radial_hf_rolloff_db": 4.3012,
+          "psd_checkerboard_spike_ratio": 1.3868,
+          "lean_eff_cov_rel_err": 0.54813,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.200036,
+          "active_uv_flip_grazing82": 0.16847,
+          "active_uv_render_10probe_swd": 0.076766
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 330358,
+          "material_unshared_bpp": 0.157527,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.173351,
+          "flip_specular_mean": 0.202569,
+          "flip_grazing82": 0.155429,
+          "flip_all10_mean": 0.18909,
+          "render_10probe_swd": 0.056223,
+          "grazing_82_spec_w1": 0.051988,
+          "stoch_multiscale_swd": 0.012277,
+          "psd_radial_hf_rolloff_db": 6.5454,
+          "psd_checkerboard_spike_ratio": 1.0,
+          "lean_eff_cov_rel_err": 0.54827,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.200582,
+          "active_uv_flip_grazing82": 0.167856,
+          "active_uv_render_10probe_swd": 0.077151
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 681489,
+          "material_unshared_bpp": 0.324959,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.155143,
+          "flip_specular_mean": 0.160501,
+          "flip_grazing82": 0.099557,
+          "flip_all10_mean": 0.152799,
+          "render_10probe_swd": 0.027094,
+          "grazing_82_spec_w1": 0.03568,
+          "stoch_multiscale_swd": 0.002135,
+          "psd_radial_hf_rolloff_db": 6.4858,
+          "psd_checkerboard_spike_ratio": 1.0327,
+          "lean_eff_cov_rel_err": 0.07172,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.196606,
+          "active_uv_flip_grazing82": 0.052047,
+          "active_uv_render_10probe_swd": 0.029645
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 418518,
+          "material_unshared_bpp": 0.199565,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.172765,
+          "flip_specular_mean": 0.203125,
+          "flip_grazing82": 0.155254,
+          "flip_all10_mean": 0.18923,
+          "render_10probe_swd": 0.057795,
+          "grazing_82_spec_w1": 0.051572,
+          "stoch_multiscale_swd": 0.012126,
+          "psd_radial_hf_rolloff_db": 6.4858,
+          "psd_checkerboard_spike_ratio": 1.0,
+          "lean_eff_cov_rel_err": 0.56237,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.19965,
+          "active_uv_flip_grazing82": 0.169669,
+          "active_uv_render_10probe_swd": 0.081972
+        }
+      }
+    },
+    {
+      "stratum": "E2_low_f0_dark_metal",
+      "mat_index": 28,
+      "name": "LMBR_0000057_Grain_Metal_01",
+      "workflow": "ddna",
+      "display_hw": [
+        2048,
+        2048
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 1.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 77,
+        "nm": 75
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat028_E2_low_f0_dark_metal_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 73748,
+          "material_unshared_bpp": 0.140663,
+          "flip_ordinary_mean": 0.218267,
+          "flip_specular_mean": 0.420541,
+          "flip_grazing82": 0.306574,
+          "flip_all10_mean": 0.348462,
+          "render_10probe_swd": 0.12499,
+          "grazing_82_spec_w1": 0.119608,
+          "active_uv_flip_ordinary_mean": 0.218267,
+          "active_uv_flip_grazing82": 0.306574,
+          "active_uv_render_10probe_swd": 0.12499
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 73748,
+          "material_unshared_bpp": 0.140663,
+          "flip_ordinary_mean": 0.218267,
+          "flip_specular_mean": 0.420541,
+          "flip_grazing82": 0.306574,
+          "flip_all10_mean": 0.348462,
+          "render_10probe_swd": 0.12499,
+          "grazing_82_spec_w1": 0.119608,
+          "active_uv_flip_ordinary_mean": 0.218267,
+          "active_uv_flip_grazing82": 0.306574,
+          "active_uv_render_10probe_swd": 0.12499
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 73748,
+          "material_unshared_bpp": 0.140663,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.218267,
+          "flip_specular_mean": 0.420541,
+          "flip_grazing82": 0.306574,
+          "flip_all10_mean": 0.348462,
+          "render_10probe_swd": 0.12499,
+          "grazing_82_spec_w1": 0.119608,
+          "stoch_multiscale_swd": 0.006875,
+          "psd_radial_hf_rolloff_db": 20.2131,
+          "psd_checkerboard_spike_ratio": 2582649.201,
+          "lean_eff_cov_rel_err": 0.21443,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.218267,
+          "active_uv_flip_grazing82": 0.306574,
+          "active_uv_render_10probe_swd": 0.12499
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 73748,
+          "material_unshared_bpp": 0.140663,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.218267,
+          "flip_specular_mean": 0.420541,
+          "flip_grazing82": 0.306574,
+          "flip_all10_mean": 0.348462,
+          "render_10probe_swd": 0.12499,
+          "grazing_82_spec_w1": 0.119608,
+          "stoch_multiscale_swd": 0.006875,
+          "psd_radial_hf_rolloff_db": 20.2131,
+          "psd_checkerboard_spike_ratio": 2582649.201,
+          "lean_eff_cov_rel_err": 0.21443,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.218267,
+          "active_uv_flip_grazing82": 0.306574,
+          "active_uv_render_10probe_swd": 0.12499
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 73748,
+          "material_unshared_bpp": 0.140663,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.218267,
+          "flip_specular_mean": 0.420541,
+          "flip_grazing82": 0.306574,
+          "flip_all10_mean": 0.348462,
+          "render_10probe_swd": 0.12499,
+          "grazing_82_spec_w1": 0.119608,
+          "stoch_multiscale_swd": 0.006875,
+          "psd_radial_hf_rolloff_db": 20.2131,
+          "psd_checkerboard_spike_ratio": 2582649.201,
+          "lean_eff_cov_rel_err": 0.21443,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.218267,
+          "active_uv_flip_grazing82": 0.306574,
+          "active_uv_render_10probe_swd": 0.12499
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 139334,
+          "material_unshared_bpp": 0.265759,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.197984,
+          "flip_specular_mean": 0.382251,
+          "flip_grazing82": 0.279427,
+          "flip_all10_mean": 0.316688,
+          "render_10probe_swd": 0.105321,
+          "grazing_82_spec_w1": 0.105145,
+          "stoch_multiscale_swd": 0.005722,
+          "psd_radial_hf_rolloff_db": 10.8088,
+          "psd_checkerboard_spike_ratio": 19.3172,
+          "lean_eff_cov_rel_err": 0.19641,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.197982,
+          "active_uv_flip_grazing82": 0.279429,
+          "active_uv_render_10probe_swd": 0.105321
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 139334,
+          "material_unshared_bpp": 0.265759,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.197984,
+          "flip_specular_mean": 0.382251,
+          "flip_grazing82": 0.279427,
+          "flip_all10_mean": 0.316688,
+          "render_10probe_swd": 0.105321,
+          "grazing_82_spec_w1": 0.105145,
+          "stoch_multiscale_swd": 0.005722,
+          "psd_radial_hf_rolloff_db": 10.8088,
+          "psd_checkerboard_spike_ratio": 19.3172,
+          "lean_eff_cov_rel_err": 0.19641,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.197982,
+          "active_uv_flip_grazing82": 0.279429,
+          "active_uv_render_10probe_swd": 0.105321
+        }
+      }
+    },
+    {
+      "stratum": "E3_uv_atlas_ceilingfan",
+      "mat_index": 0,
+      "name": "LMBR_0000002_Mesh",
+      "workflow": "ddna",
+      "display_hw": [
+        1024,
+        1024
+      ],
+      "crop_origin_yx": [
+        0,
+        0
+      ],
+      "window_active_uv_frac": 0.5594,
+      "slot_union_window_active_uv_frac": 0.8292,
+      "slots": {
+        "bc": 5,
+        "em": 1,
+        "mr": 7,
+        "nm": 3
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat000_E3_uv_atlas_ceilingfan_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 87793,
+          "material_unshared_bpp": 0.669807,
+          "flip_ordinary_mean": 0.171399,
+          "flip_specular_mean": 0.247269,
+          "flip_grazing82": 0.065952,
+          "flip_all10_mean": 0.206376,
+          "render_10probe_swd": 0.038161,
+          "grazing_82_spec_w1": 0.008795,
+          "active_uv_flip_ordinary_mean": 0.209184,
+          "active_uv_flip_grazing82": 0.039258,
+          "active_uv_render_10probe_swd": 0.050262
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 87793,
+          "material_unshared_bpp": 0.669807,
+          "flip_ordinary_mean": 0.171399,
+          "flip_specular_mean": 0.247269,
+          "flip_grazing82": 0.065952,
+          "flip_all10_mean": 0.206376,
+          "render_10probe_swd": 0.038161,
+          "grazing_82_spec_w1": 0.008795,
+          "active_uv_flip_ordinary_mean": 0.209184,
+          "active_uv_flip_grazing82": 0.039258,
+          "active_uv_render_10probe_swd": 0.050262
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 87793,
+          "material_unshared_bpp": 0.669807,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.171399,
+          "flip_specular_mean": 0.247269,
+          "flip_grazing82": 0.065952,
+          "flip_all10_mean": 0.206376,
+          "render_10probe_swd": 0.038161,
+          "grazing_82_spec_w1": 0.008795,
+          "stoch_multiscale_swd": 0.002221,
+          "psd_radial_hf_rolloff_db": 4.3969,
+          "psd_checkerboard_spike_ratio": 864.9482,
+          "lean_eff_cov_rel_err": 0.08623,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.209184,
+          "active_uv_flip_grazing82": 0.039258,
+          "active_uv_render_10probe_swd": 0.050262
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 87793,
+          "material_unshared_bpp": 0.669807,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.171399,
+          "flip_specular_mean": 0.247269,
+          "flip_grazing82": 0.065952,
+          "flip_all10_mean": 0.206376,
+          "render_10probe_swd": 0.038161,
+          "grazing_82_spec_w1": 0.008795,
+          "stoch_multiscale_swd": 0.002221,
+          "psd_radial_hf_rolloff_db": 4.3969,
+          "psd_checkerboard_spike_ratio": 864.9482,
+          "lean_eff_cov_rel_err": 0.08623,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.209184,
+          "active_uv_flip_grazing82": 0.039258,
+          "active_uv_render_10probe_swd": 0.050262
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 87793,
+          "material_unshared_bpp": 0.669807,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.171399,
+          "flip_specular_mean": 0.247269,
+          "flip_grazing82": 0.065952,
+          "flip_all10_mean": 0.206376,
+          "render_10probe_swd": 0.038161,
+          "grazing_82_spec_w1": 0.008795,
+          "stoch_multiscale_swd": 0.002221,
+          "psd_radial_hf_rolloff_db": 4.3969,
+          "psd_checkerboard_spike_ratio": 864.9482,
+          "lean_eff_cov_rel_err": 0.08623,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.209184,
+          "active_uv_flip_grazing82": 0.039258,
+          "active_uv_render_10probe_swd": 0.050262
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 124926,
+          "material_unshared_bpp": 0.95311,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.163044,
+          "flip_specular_mean": 0.231801,
+          "flip_grazing82": 0.053223,
+          "flip_all10_mean": 0.193316,
+          "render_10probe_swd": 0.036439,
+          "grazing_82_spec_w1": 0.005675,
+          "stoch_multiscale_swd": 0.001589,
+          "psd_radial_hf_rolloff_db": 60.5968,
+          "psd_checkerboard_spike_ratio": 2.4586,
+          "lean_eff_cov_rel_err": 0.05831,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.204771,
+          "active_uv_flip_grazing82": 0.030761,
+          "active_uv_render_10probe_swd": 0.047383
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 124926,
+          "material_unshared_bpp": 0.95311,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.163044,
+          "flip_specular_mean": 0.231801,
+          "flip_grazing82": 0.053223,
+          "flip_all10_mean": 0.193316,
+          "render_10probe_swd": 0.036439,
+          "grazing_82_spec_w1": 0.005675,
+          "stoch_multiscale_swd": 0.001589,
+          "psd_radial_hf_rolloff_db": 60.5968,
+          "psd_checkerboard_spike_ratio": 2.4586,
+          "lean_eff_cov_rel_err": 0.05831,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.204771,
+          "active_uv_flip_grazing82": 0.030761,
+          "active_uv_render_10probe_swd": 0.047383
+        }
+      }
+    }
+  ],
+  "active_uv_tile_supplements": [
+    {
+      "stratum": "S1_no_spec_tex_high_f0_max_active_uv_tile",
+      "mat_index": 40,
+      "name": "LMBR_000005c_Forge_Metal",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        2560,
+        512
+      ],
+      "window_active_uv_frac": 0.9961,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 81,
+        "nm": 79
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat040_active_uv_y2560_x512_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "flip_ordinary_mean": 0.032633,
+          "flip_specular_mean": 0.029679,
+          "flip_grazing82": 0.032493,
+          "flip_all10_mean": 0.030847,
+          "render_10probe_swd": 0.004514,
+          "grazing_82_spec_w1": 0.004302,
+          "active_uv_flip_ordinary_mean": 0.032737,
+          "active_uv_flip_grazing82": 0.032601,
+          "active_uv_render_10probe_swd": 0.004535
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "flip_ordinary_mean": 0.032633,
+          "flip_specular_mean": 0.029679,
+          "flip_grazing82": 0.032493,
+          "flip_all10_mean": 0.030847,
+          "render_10probe_swd": 0.004514,
+          "grazing_82_spec_w1": 0.004302,
+          "active_uv_flip_ordinary_mean": 0.032737,
+          "active_uv_flip_grazing82": 0.032601,
+          "active_uv_render_10probe_swd": 0.004535
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.032633,
+          "flip_specular_mean": 0.029679,
+          "flip_grazing82": 0.032493,
+          "flip_all10_mean": 0.030847,
+          "render_10probe_swd": 0.004514,
+          "grazing_82_spec_w1": 0.004302,
+          "stoch_multiscale_swd": 0.004829,
+          "psd_radial_hf_rolloff_db": 0.6479,
+          "psd_checkerboard_spike_ratio": 9463.5131,
+          "lean_eff_cov_rel_err": 0.27862,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.032737,
+          "active_uv_flip_grazing82": 0.032601,
+          "active_uv_render_10probe_swd": 0.004535
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.032633,
+          "flip_specular_mean": 0.029679,
+          "flip_grazing82": 0.032493,
+          "flip_all10_mean": 0.030847,
+          "render_10probe_swd": 0.004514,
+          "grazing_82_spec_w1": 0.004302,
+          "stoch_multiscale_swd": 0.004829,
+          "psd_radial_hf_rolloff_db": 0.6479,
+          "psd_checkerboard_spike_ratio": 9463.5131,
+          "lean_eff_cov_rel_err": 0.27862,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.032737,
+          "active_uv_flip_grazing82": 0.032601,
+          "active_uv_render_10probe_swd": 0.004535
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 755886,
+          "material_unshared_bpp": 0.360435,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.032633,
+          "flip_specular_mean": 0.029679,
+          "flip_grazing82": 0.032493,
+          "flip_all10_mean": 0.030847,
+          "render_10probe_swd": 0.004514,
+          "grazing_82_spec_w1": 0.004302,
+          "stoch_multiscale_swd": 0.004829,
+          "psd_radial_hf_rolloff_db": 0.6479,
+          "psd_checkerboard_spike_ratio": 9463.5131,
+          "lean_eff_cov_rel_err": 0.27862,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.032737,
+          "active_uv_flip_grazing82": 0.032601,
+          "active_uv_render_10probe_swd": 0.004535
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 990911,
+          "material_unshared_bpp": 0.472503,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.025315,
+          "flip_specular_mean": 0.021466,
+          "flip_grazing82": 0.024284,
+          "flip_all10_mean": 0.022902,
+          "render_10probe_swd": 0.003428,
+          "grazing_82_spec_w1": 0.003113,
+          "stoch_multiscale_swd": 0.00345,
+          "psd_radial_hf_rolloff_db": 0.4331,
+          "psd_checkerboard_spike_ratio": 1.1422,
+          "lean_eff_cov_rel_err": 0.21008,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.025403,
+          "active_uv_flip_grazing82": 0.024371,
+          "active_uv_render_10probe_swd": 0.003458
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 990911,
+          "material_unshared_bpp": 0.472503,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.025315,
+          "flip_specular_mean": 0.021466,
+          "flip_grazing82": 0.024284,
+          "flip_all10_mean": 0.022902,
+          "render_10probe_swd": 0.003428,
+          "grazing_82_spec_w1": 0.003113,
+          "stoch_multiscale_swd": 0.00345,
+          "psd_radial_hf_rolloff_db": 0.4331,
+          "psd_checkerboard_spike_ratio": 1.1422,
+          "lean_eff_cov_rel_err": 0.21008,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.025403,
+          "active_uv_flip_grazing82": 0.024371,
+          "active_uv_render_10probe_swd": 0.003458
+        }
+      }
+    },
+    {
+      "stratum": "S2_full_diff_ddna_spec_max_active_uv_tile",
+      "mat_index": 75,
+      "name": "LMBR_0000032_buildings_details",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        0,
+        1536
+      ],
+      "window_active_uv_frac": 0.7402,
+      "slot_union_window_active_uv_frac": 0.7402,
+      "slots": {
+        "bc": 215,
+        "mr": 217,
+        "nm": 213
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat075_active_uv_y0_x1536_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 971533,
+          "material_unshared_bpp": 0.463263,
+          "flip_ordinary_mean": 0.063905,
+          "flip_specular_mean": 0.071216,
+          "flip_grazing82": 0.147154,
+          "flip_all10_mean": 0.076617,
+          "render_10probe_swd": 0.009465,
+          "grazing_82_spec_w1": 0.023949,
+          "active_uv_flip_ordinary_mean": 0.063358,
+          "active_uv_flip_grazing82": 0.149528,
+          "active_uv_render_10probe_swd": 0.009518
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 971533,
+          "material_unshared_bpp": 0.463263,
+          "flip_ordinary_mean": 0.063905,
+          "flip_specular_mean": 0.071216,
+          "flip_grazing82": 0.147154,
+          "flip_all10_mean": 0.076617,
+          "render_10probe_swd": 0.009465,
+          "grazing_82_spec_w1": 0.023949,
+          "active_uv_flip_ordinary_mean": 0.063358,
+          "active_uv_flip_grazing82": 0.149528,
+          "active_uv_render_10probe_swd": 0.009518
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 626423,
+          "material_unshared_bpp": 0.298702,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.074905,
+          "flip_specular_mean": 0.08176,
+          "flip_grazing82": 0.147428,
+          "flip_all10_mean": 0.08627,
+          "render_10probe_swd": 0.009973,
+          "grazing_82_spec_w1": 0.02389,
+          "stoch_multiscale_swd": 0.006777,
+          "psd_radial_hf_rolloff_db": 7.5114,
+          "psd_checkerboard_spike_ratio": 341.5401,
+          "lean_eff_cov_rel_err": 0.16124,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.07279,
+          "active_uv_flip_grazing82": 0.149887,
+          "active_uv_render_10probe_swd": 0.009945
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 700413,
+          "material_unshared_bpp": 0.333983,
+          "slot_modes": {
+            "bc": "direct_jxl",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.080469,
+          "flip_specular_mean": 0.089986,
+          "flip_grazing82": 0.194187,
+          "flip_all10_mean": 0.097551,
+          "render_10probe_swd": 0.005521,
+          "grazing_82_spec_w1": 0.009978,
+          "stoch_multiscale_swd": 0.005017,
+          "psd_radial_hf_rolloff_db": 5.9093,
+          "psd_checkerboard_spike_ratio": 6.2691,
+          "lean_eff_cov_rel_err": 0.31331,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.079433,
+          "active_uv_flip_grazing82": 0.19691,
+          "active_uv_render_10probe_swd": 0.004984
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 277307,
+          "material_unshared_bpp": 0.13223,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.095034,
+          "flip_specular_mean": 0.10702,
+          "flip_grazing82": 0.210496,
+          "flip_all10_mean": 0.113772,
+          "render_10probe_swd": 0.013966,
+          "grazing_82_spec_w1": 0.040447,
+          "stoch_multiscale_swd": 0.008087,
+          "psd_radial_hf_rolloff_db": 7.5114,
+          "psd_checkerboard_spike_ratio": 3.4131,
+          "lean_eff_cov_rel_err": 0.30891,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.086522,
+          "active_uv_flip_grazing82": 0.197312,
+          "active_uv_render_10probe_swd": 0.005394
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 1015493,
+          "material_unshared_bpp": 0.484225,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.063223,
+          "flip_specular_mean": 0.068214,
+          "flip_grazing82": 0.115491,
+          "flip_all10_mean": 0.071445,
+          "render_10probe_swd": 0.007046,
+          "grazing_82_spec_w1": 0.016338,
+          "stoch_multiscale_swd": 0.006044,
+          "psd_radial_hf_rolloff_db": 62.9818,
+          "psd_checkerboard_spike_ratio": 2.7626,
+          "lean_eff_cov_rel_err": 0.11131,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.060489,
+          "active_uv_flip_grazing82": 0.117398,
+          "active_uv_render_10probe_swd": 0.00689
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 374973,
+          "material_unshared_bpp": 0.178801,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.085944,
+          "flip_specular_mean": 0.0974,
+          "flip_grazing82": 0.190084,
+          "flip_all10_mean": 0.103231,
+          "render_10probe_swd": 0.013756,
+          "grazing_82_spec_w1": 0.039588,
+          "stoch_multiscale_swd": 0.007817,
+          "psd_radial_hf_rolloff_db": 7.6056,
+          "psd_checkerboard_spike_ratio": 2.7626,
+          "lean_eff_cov_rel_err": 0.27156,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.075518,
+          "active_uv_flip_grazing82": 0.171417,
+          "active_uv_render_10probe_swd": 0.004642
+        }
+      }
+    },
+    {
+      "stratum": "T5_4K_tiling_brick_max_active_uv_tile",
+      "mat_index": 5,
+      "name": "LMBR_000000a_Concrete",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "crop_origin_yx": [
+        1024,
+        1536
+      ],
+      "window_active_uv_frac": 1.0,
+      "slot_union_window_active_uv_frac": 1.0,
+      "slots": {
+        "bc": 31,
+        "mr": 33,
+        "nm": 29
+      },
+      "contact_sheet": "artifacts/gate_reports/step2a_uv_cov2x2_bistro_20261227/contact_sheets_bistro_s2a/bistro_s2a_mat005_active_uv_y1024_x1536_comparison.png",
+      "evaluations": {
+        "direct_target": {
+          "bound_slot_packets_bytes": 3133375,
+          "material_unshared_bpp": 1.49411,
+          "flip_ordinary_mean": 0.06727,
+          "flip_specular_mean": 0.070135,
+          "flip_grazing82": 0.127372,
+          "flip_all10_mean": 0.074999,
+          "render_10probe_swd": 0.014275,
+          "grazing_82_spec_w1": 0.012575,
+          "active_uv_flip_ordinary_mean": 0.06727,
+          "active_uv_flip_grazing82": 0.127373,
+          "active_uv_render_10probe_swd": 0.014275
+        },
+        "step1_mm_target": {
+          "bound_slot_packets_bytes": 2506619,
+          "material_unshared_bpp": 1.195249,
+          "flip_ordinary_mean": 0.105505,
+          "flip_specular_mean": 0.107785,
+          "flip_grazing82": 0.137941,
+          "flip_all10_mean": 0.110116,
+          "render_10probe_swd": 0.015593,
+          "grazing_82_spec_w1": 0.01236,
+          "active_uv_flip_ordinary_mean": 0.105505,
+          "active_uv_flip_grazing82": 0.137942,
+          "active_uv_render_10probe_swd": 0.015593
+        },
+        "s2a_uv_only_target": {
+          "bound_slot_packets_bytes": 2505495,
+          "material_unshared_bpp": 1.194713,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.104934,
+          "flip_specular_mean": 0.107216,
+          "flip_grazing82": 0.138077,
+          "flip_all10_mean": 0.109617,
+          "render_10probe_swd": 0.015423,
+          "grazing_82_spec_w1": 0.012463,
+          "stoch_multiscale_swd": 0.013423,
+          "psd_radial_hf_rolloff_db": 5.6789,
+          "psd_checkerboard_spike_ratio": 2.5112,
+          "lean_eff_cov_rel_err": 0.44517,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.104935,
+          "active_uv_flip_grazing82": 0.138077,
+          "active_uv_render_10probe_swd": 0.015423
+        },
+        "s2a_cov_only_target": {
+          "bound_slot_packets_bytes": 610307,
+          "material_unshared_bpp": 0.291017,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "direct_jxl",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.127293,
+          "flip_specular_mean": 0.131941,
+          "flip_grazing82": 0.224252,
+          "flip_all10_mean": 0.139778,
+          "render_10probe_swd": 0.033684,
+          "grazing_82_spec_w1": 0.041707,
+          "stoch_multiscale_swd": 0.028165,
+          "psd_radial_hf_rolloff_db": 6.4091,
+          "psd_checkerboard_spike_ratio": 3.006,
+          "lean_eff_cov_rel_err": 0.74126,
+          "dielectric_metal_leak_p99_f0_guard": 0.02006,
+          "active_uv_flip_ordinary_mean": 0.127293,
+          "active_uv_flip_grazing82": 0.224252,
+          "active_uv_render_10probe_swd": 0.033684
+        },
+        "s2a_joint_target": {
+          "bound_slot_packets_bytes": 608639,
+          "material_unshared_bpp": 0.290222,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.126705,
+          "flip_specular_mean": 0.131429,
+          "flip_grazing82": 0.22458,
+          "flip_all10_mean": 0.139327,
+          "render_10probe_swd": 0.033526,
+          "grazing_82_spec_w1": 0.042016,
+          "stoch_multiscale_swd": 0.028135,
+          "psd_radial_hf_rolloff_db": 6.4091,
+          "psd_checkerboard_spike_ratio": 3.006,
+          "lean_eff_cov_rel_err": 0.74126,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.126705,
+          "active_uv_flip_grazing82": 0.22458,
+          "active_uv_render_10probe_swd": 0.033526
+        },
+        "s2a_uv_only_hq": {
+          "bound_slot_packets_bytes": 4165842,
+          "material_unshared_bpp": 1.986428,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "direct_jxl"
+          },
+          "flip_ordinary_mean": 0.099671,
+          "flip_specular_mean": 0.101152,
+          "flip_grazing82": 0.113086,
+          "flip_all10_mean": 0.101901,
+          "render_10probe_swd": 0.010786,
+          "grazing_82_spec_w1": 0.007903,
+          "stoch_multiscale_swd": 0.009523,
+          "psd_radial_hf_rolloff_db": 5.6797,
+          "psd_checkerboard_spike_ratio": 2.572,
+          "lean_eff_cov_rel_err": 0.291,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.099671,
+          "active_uv_flip_grazing82": 0.113085,
+          "active_uv_render_10probe_swd": 0.010786
+        },
+        "s2a_joint_hq": {
+          "bound_slot_packets_bytes": 1036889,
+          "material_unshared_bpp": 0.494427,
+          "slot_modes": {
+            "bc": "purified_hextile",
+            "mr": "no_micro",
+            "nm": "structured_nm_cov2x2"
+          },
+          "flip_ordinary_mean": 0.121163,
+          "flip_specular_mean": 0.12484,
+          "flip_grazing82": 0.20504,
+          "flip_all10_mean": 0.131757,
+          "render_10probe_swd": 0.030603,
+          "grazing_82_spec_w1": 0.03719,
+          "stoch_multiscale_swd": 0.026909,
+          "psd_radial_hf_rolloff_db": 5.6797,
+          "psd_checkerboard_spike_ratio": 7.1024,
+          "lean_eff_cov_rel_err": 0.705,
+          "dielectric_metal_leak_p99_f0_guard": 0.0,
+          "active_uv_flip_ordinary_mean": 0.121164,
+          "active_uv_flip_grazing82": 0.20504,
+          "active_uv_render_10probe_swd": 0.030603
+        }
+      }
+    }
+  ]
+}

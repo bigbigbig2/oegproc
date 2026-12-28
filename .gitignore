@@ -1,7 +1,54 @@
-# Local unified virtual environment, read-only datasets, and build/eval outputs
+# Local unified virtual environment and read-only raw datasets
 .venv/
 datasets/
-artifacts/
+
+# Cloned 3rd-party reference repos under open_source_refs/ stay local; keep survey & index docs tracked
+open_source_refs/*
+!open_source_refs/*.md
+!open_source_refs/*.toml
+
+# Ignore heavy runtime caches/images under artifacts/, whitelist lightweight research scripts,
+# frozen certificates/ledgers, static micro-priors, and compact Route-2 reference packets
+artifacts/*
+!artifacts/static_bundles/
+artifacts/static_bundles/*
+!artifacts/static_bundles/*.oegprior
+
+!artifacts/gate_reports/
+artifacts/gate_reports/*
+!artifacts/gate_reports/*.json
+!artifacts/gate_reports/*.md
+!artifacts/gate_reports/*/
+artifacts/gate_reports/*/*
+!artifacts/gate_reports/*/*.md
+!artifacts/gate_reports/*/final_decision.json
+!artifacts/gate_reports/*/summary.json
+!artifacts/gate_reports/*/perceptual_calibration.json
+!artifacts/gate_reports/*/campaign_reproducibility_manifest.json
+!artifacts/gate_reports/*/uv_atlas_post_audit_ablation.json
+!artifacts/gate_reports/*/representation/
+artifacts/gate_reports/*/representation/*
+!artifacts/gate_reports/*/representation/*.md
+!artifacts/gate_reports/*/source/
+artifacts/gate_reports/*/source/*
+!artifacts/gate_reports/*/source/manifest.json
+
+!artifacts/tmp_probes/
+artifacts/tmp_probes/*
+!artifacts/tmp_probes/*/
+artifacts/tmp_probes/*/*
+!artifacts/tmp_probes/*/*.py
+!artifacts/tmp_probes/*/*.oegbsg
+!artifacts/tmp_probes/*/*.oegprior
+!artifacts/tmp_probes/*/*.oegr2
+!artifacts/tmp_probes/*/*.oegms1
+!artifacts/tmp_probes/*/*.oegms2
+!artifacts/tmp_probes/*/bistro_slots/
+artifacts/tmp_probes/*/bistro_slots/*
+!artifacts/tmp_probes/*/bistro_slots/*.oegidx
+!artifacts/tmp_probes/*/bistro_slots_s2a/
+artifacts/tmp_probes/*/bistro_slots_s2a/*
+!artifacts/tmp_probes/*/bistro_slots_s2a/*.oegidx
 
 # Python & C99 build artifacts
 __pycache__/

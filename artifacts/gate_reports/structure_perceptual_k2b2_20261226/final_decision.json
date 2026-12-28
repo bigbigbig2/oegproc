@@ -1,0 +1,2001 @@
+{
+  "campaign": "K2-B2",
+  "preregistered_commit": "68341fabcaf425f375e734cabd68a7b40d0cc47c",
+  "protocol_sha256": "bb3cdc7e74009e5e34145c8a6f4f2c73bfad057564b98a7a6cac7002e462e6cd",
+  "nref1_manifest_sha256": "346195cdb55e05fcf3ba230742174c959cb44ec35d2e750b21315b2817f3dcbc",
+  "tools_provenance_sha256": "bcb309aff6b540d84b59496378c029b7cc56b0605f75ce5a02aa942a1a001515",
+  "micro_prior_v2_bundle_sha256": "78940c5f38b083d3dc50c145efb279d0a2b4388e7fb220a88cdf02c5ff652d7a",
+  "total_elapsed_seconds": 258.956,
+  "double_decode_determinism_proof": {
+    "asset": "Tiles089",
+    "candidate": "b2_hextile",
+    "packet_sha256": "a6cc1ef780685af5c0f946c28ed4af101b968f0b896c19783eba6ebfcb7f9fc5",
+    "decode1_sha256": "6991e1c3516c00061100a301ce18eb8672ed9071a9f67a82e707a6672af19caf",
+    "decode2_sha256": "6991e1c3516c00061100a301ce18eb8672ed9071a9f67a82e707a6672af19caf",
+    "exact_match": true
+  },
+  "malformed_packet_rejection_proof": {
+    "tested": 17,
+    "rejected": 17,
+    "passed": true
+  },
+  "aggregate_5_materials": {
+    "k2b_prev_paid_main_mean_bpp": 1.842932,
+    "b2_no_micro_mean_bytes": 14978.2,
+    "b2_no_micro_mean_bpp": 0.457098,
+    "b2_no_micro_ordinary_flip_mean": 0.086052,
+    "b2_no_micro_render_swd_mean": 0.018422,
+    "b2_microprior_v2_mean_bytes": 15057.2,
+    "b2_microprior_v2_mean_bpp": 0.459509,
+    "b2_microprior_v2_ordinary_flip_mean": 0.130134,
+    "b2_microprior_v2_render_swd_mean": 0.039055,
+    "b2_microprior_v2_psd_rolloff_db_mean": 0.58682,
+    "direct_vs_microprior_v2_budget_hits": 4,
+    "direct_vs_microprior_v2_mean_bpp": 0.437604,
+    "direct_vs_microprior_v2_ordinary_flip_mean": 0.065325,
+    "direct_vs_microprior_v2_render_swd_mean": 0.014687,
+    "direct_vs_microprior_v2_psd_rolloff_db_mean": 14.01054,
+    "b2_hextile_mean_bytes": 16288.4,
+    "b2_hextile_mean_bpp": 0.497083,
+    "b2_hextile_ordinary_flip_mean": 0.117576,
+    "b2_hextile_render_swd_mean": 0.01608,
+    "b2_hextile_psd_rolloff_db_mean": 4.38502,
+    "direct_vs_hextile_budget_hits": 5,
+    "direct_vs_hextile_mean_bpp": 0.471308,
+    "direct_vs_hextile_ordinary_flip_mean": 0.063842,
+    "direct_vs_hextile_render_swd_mean": 0.013284,
+    "direct_vs_hextile_psd_rolloff_db_mean": 13.75752,
+    "halo_288_checks_passed": "50/50 (100%, max_abs_diff = 0.0)"
+  },
+  "materials": {
+    "Tiles089": {
+      "asset": "Tiles089",
+      "elapsed_seconds": 50.186,
+      "dimensionless_mask_stats": {
+        "median_G": 0.016981,
+        "p99_Z": 9.1885,
+        "pre_prune_pixels": 39148,
+        "post_prune_pixels": 39091,
+        "core_pixels": 13108,
+        "core_frac": 0.050003,
+        "band_pixels": 25574,
+        "band_frac": 0.097557,
+        "judge_eval_only_lock_frac": 0.04077
+      },
+      "k2b_prev_paid_main_bpp": 2.114563,
+      "paid_candidates": {
+        "b2_no_micro": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_b2_no_micro.oegk2b2",
+          "packet_sha256": "dbcb17e48cad3740e3fecb77d4d8d41cab42f9235e147366ab0e25ffa55fe54d",
+          "decoded_sha256": "19e46409fa83036504ad68b0bc4bd4bfab5017c80ace71f241d920d828eae9c6",
+          "ledger": {
+            "total_bytes": 19044,
+            "bpp": 0.581177,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 3218,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 1286,
+            "structure_residual_bytes": 14498,
+            "micro_bytes": 0
+          },
+          "decode_meta": {
+            "decode_ms": 270.876,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 0,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.125024,
+            "flip_specular_mean": 0.150633,
+            "flip_grazing82": 0.298074,
+            "flip_all10_mean": 0.157694,
+            "flip_ordinary_locked_region": 0.180032,
+            "flip_ordinary_unlocked_region": 0.122686,
+            "probe_means": [
+              0.150777,
+              0.150259,
+              0.149973,
+              0.150271,
+              0.151115,
+              0.151404,
+              0.126358,
+              0.127826,
+              0.120888,
+              0.298074
+            ],
+            "render_10probe_swd": 0.028846,
+            "grazing_82_spec_w1": 0.068251,
+            "source_c9_u8_mse": 157.749217,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.029848,
+              "psd_radial_hf_rolloff_db": 18.6125,
+              "psd_checkerboard_spike_ratio": 16.0281,
+              "psd_azimuthal_aniso_l1": 0.258,
+              "lean_mean_slope_rmse": 0.00588,
+              "lean_eff_cov_rel_err": 0.49809,
+              "lean_aniso_err": 0.10681,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0832>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.1772<0.880)",
+                "G1_LOCK_GRAD_COS(0.6620<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(18.61dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(16.028>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2580>0.085)",
+                "G2_MACRO_LAB_W1(4.119>2.60)",
+                "G3_LEAN_SLOPE_COV_FROB(0.4981>0.160)",
+                "G3_LEAN_ANISO_COV(0.1068>0.085)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0645>0.040)"
+              ]
+            }
+          }
+        },
+        "b2_microprior_v2": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_b2_microprior_v2.oegk2b2",
+          "packet_sha256": "8ecc8e3f96c4a4ae26b010c6a0b4c7d6eeabd77c6ccc4061eb69efe6558b215c",
+          "decoded_sha256": "631ce0784ae271f1515fbf89601f456a8b7526d6b4a6b297d6db63e65f5c758e",
+          "ledger": {
+            "total_bytes": 19123,
+            "bpp": 0.583588,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 3218,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 1286,
+            "structure_residual_bytes": 14498,
+            "micro_bytes": 79
+          },
+          "decode_meta": {
+            "decode_ms": 6542.19,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 8,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.183846,
+            "flip_specular_mean": 0.256342,
+            "flip_grazing82": 0.455421,
+            "flip_all10_mean": 0.254501,
+            "flip_ordinary_locked_region": 0.171517,
+            "flip_ordinary_unlocked_region": 0.18437,
+            "probe_means": [
+              0.255873,
+              0.255003,
+              0.255664,
+              0.257246,
+              0.257462,
+              0.256802,
+              0.213308,
+              0.155173,
+              0.183058,
+              0.455421
+            ],
+            "render_10probe_swd": 0.079389,
+            "grazing_82_spec_w1": 0.235582,
+            "source_c9_u8_mse": 390.170131,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.016334,
+              "psd_radial_hf_rolloff_db": 1.7494,
+              "psd_checkerboard_spike_ratio": 1.1562,
+              "psd_azimuthal_aniso_l1": 0.274,
+              "lean_mean_slope_rmse": 0.00561,
+              "lean_eff_cov_rel_err": 0.63492,
+              "lean_aniso_err": 0.302,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0895>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.2515<0.880)",
+                "G1_LOCK_GRAD_COS(0.5642<0.880)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2740>0.085)",
+                "G2_MACRO_LAB_W1(3.541>2.60)",
+                "G3_LEAN_SLOPE_COV_FROB(0.6349>0.160)",
+                "G3_LEAN_ANISO_COV(0.3020>0.085)",
+                "G3_RENDER_10PROBE_SWD(0.0939>0.038)",
+                "G3_GRAZING_82_SPECULAR_W1(0.2389>0.040)"
+              ]
+            }
+          }
+        },
+        "b2_hextile": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_b2_hextile.oegk2b2",
+          "packet_sha256": "a6cc1ef780685af5c0f946c28ed4af101b968f0b896c19783eba6ebfcb7f9fc5",
+          "decoded_sha256": "6991e1c3516c00061100a301ce18eb8672ed9071a9f67a82e707a6672af19caf",
+          "ledger": {
+            "total_bytes": 20994,
+            "bpp": 0.640686,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 3218,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 1286,
+            "structure_residual_bytes": 14498,
+            "micro_bytes": 1950
+          },
+          "decode_meta": {
+            "decode_ms": 479.232,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.134497,
+            "flip_specular_mean": 0.153452,
+            "flip_grazing82": 0.300399,
+            "flip_all10_mean": 0.16246,
+            "flip_ordinary_locked_region": 0.179955,
+            "flip_ordinary_unlocked_region": 0.132565,
+            "probe_means": [
+              0.153425,
+              0.152884,
+              0.152777,
+              0.153222,
+              0.154125,
+              0.154278,
+              0.133133,
+              0.138827,
+              0.13153,
+              0.300399
+            ],
+            "render_10probe_swd": 0.020704,
+            "grazing_82_spec_w1": 0.047914,
+            "source_c9_u8_mse": 204.387043,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.015591,
+              "psd_radial_hf_rolloff_db": 4.4938,
+              "psd_checkerboard_spike_ratio": 2.9241,
+              "psd_azimuthal_aniso_l1": 0.1192,
+              "lean_mean_slope_rmse": 0.00631,
+              "lean_eff_cov_rel_err": 0.4904,
+              "lean_aniso_err": 0.10705,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0851>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.2202<0.880)",
+                "G1_LOCK_GRAD_COS(0.5513<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(4.49dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(2.924>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.1192>0.085)",
+                "G2_MACRO_LAB_W1(2.640>2.60)",
+                "G3_LEAN_SLOPE_COV_FROB(0.4904>0.160)",
+                "G3_LEAN_ANISO_COV(0.1071>0.085)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0465>0.040)"
+              ]
+            }
+          }
+        }
+      },
+      "same_byte_direct_jxl": {
+        "extended_menu_floor_d50_bytes": 10053,
+        "extended_menu_floor_d50_bpp": 0.306793,
+        "vs_microprior_v2": {
+          "cap_bytes": 19123,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": true,
+          "midpoints_tried": [
+            {
+              "distance": 12.0,
+              "bytes": 23152,
+              "bpp": 0.706543,
+              "source_u8_mse": 99.428026,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_microprior_v2_s0_d12p0000.oegjxl",
+              "pack_sha256": "6b7861ddbfbcccd2b162f93dd0c9a452b009b2c9e6de9a4806cd383c30c8f965",
+              "decoded_sha256": "7007d3eade60f2196d506406083774eab1c3c6f463e502dd1fb4d333c8a90050"
+            },
+            {
+              "distance": 14.0,
+              "bytes": 19371,
+              "bpp": 0.591156,
+              "source_u8_mse": 106.477274,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_microprior_v2_s1_d14p0000.oegjxl",
+              "pack_sha256": "b7921202423e5657fc44fa6e889d50d8bd97e14b71bbe820e379696d516c5b83",
+              "decoded_sha256": "7b9ddaf37509eb29b313e7018f028ba4b5bb773ab985bd26061b4e9978021ee1"
+            },
+            {
+              "distance": 15.0,
+              "bytes": 17758,
+              "bpp": 0.541931,
+              "source_u8_mse": 111.777583,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_microprior_v2_s2_d15p0000.oegjxl",
+              "pack_sha256": "75370beb31e693635494ebe4aae15d92e1c1f785b8dd1e39ce5af4fc1727fa6a",
+              "decoded_sha256": "8e2ea1fdd6a8915903e73ee82d55593d29cf23f413a69ca782cc9da0c2fdc0e9"
+            }
+          ],
+          "final_selected": {
+            "distance": 15.0,
+            "bytes": 17758,
+            "bpp": 0.541931,
+            "source_u8_mse": 111.777583,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_microprior_v2_s2_d15p0000.oegjxl",
+            "pack_sha256": "75370beb31e693635494ebe4aae15d92e1c1f785b8dd1e39ce5af4fc1727fa6a",
+            "decoded_sha256": "8e2ea1fdd6a8915903e73ee82d55593d29cf23f413a69ca782cc9da0c2fdc0e9"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.10217,
+            "flip_specular_mean": 0.124803,
+            "flip_grazing82": 0.238178,
+            "flip_all10_mean": 0.129351,
+            "flip_ordinary_locked_region": 0.129028,
+            "flip_ordinary_unlocked_region": 0.101029,
+            "probe_means": [
+              0.12526,
+              0.12575,
+              0.125071,
+              0.124035,
+              0.123954,
+              0.124751,
+              0.103148,
+              0.10126,
+              0.102103,
+              0.238178
+            ],
+            "render_10probe_swd": 0.027701,
+            "grazing_82_spec_w1": 0.067576,
+            "source_c9_u8_mse": 111.777583,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.02062,
+              "psd_radial_hf_rolloff_db": 10.4914,
+              "psd_checkerboard_spike_ratio": 34.2717,
+              "psd_azimuthal_aniso_l1": 0.2425,
+              "lean_mean_slope_rmse": 0.00682,
+              "lean_eff_cov_rel_err": 0.42352,
+              "lean_aniso_err": 0.08612,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0878>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.2221<0.880)",
+                "G1_LOCK_GRAD_COS(0.6741<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(10.49dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(34.272>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2425>0.085)",
+                "G2_MACRO_LAB_W1(2.807>2.60)",
+                "G3_LEAN_SLOPE_COV_FROB(0.4235>0.160)",
+                "G3_LEAN_ANISO_COV(0.0861>0.085)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0684>0.040)"
+              ]
+            }
+          }
+        },
+        "vs_hextile": {
+          "cap_bytes": 20994,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": true,
+          "midpoints_tried": [
+            {
+              "distance": 12.0,
+              "bytes": 23152,
+              "bpp": 0.706543,
+              "source_u8_mse": 99.428026,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_hextile_s0_d12p0000.oegjxl",
+              "pack_sha256": "6b7861ddbfbcccd2b162f93dd0c9a452b009b2c9e6de9a4806cd383c30c8f965",
+              "decoded_sha256": "7007d3eade60f2196d506406083774eab1c3c6f463e502dd1fb4d333c8a90050"
+            },
+            {
+              "distance": 14.0,
+              "bytes": 19371,
+              "bpp": 0.591156,
+              "source_u8_mse": 106.477274,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_hextile_s1_d14p0000.oegjxl",
+              "pack_sha256": "b7921202423e5657fc44fa6e889d50d8bd97e14b71bbe820e379696d516c5b83",
+              "decoded_sha256": "7b9ddaf37509eb29b313e7018f028ba4b5bb773ab985bd26061b4e9978021ee1"
+            },
+            {
+              "distance": 13.0,
+              "bytes": 21104,
+              "bpp": 0.644043,
+              "source_u8_mse": 103.015124,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_hextile_s2_d13p0000.oegjxl",
+              "pack_sha256": "cd9b00064c62d91a3992364f64010596c06bc82bdcd653695b3d6579be6f10ec",
+              "decoded_sha256": "0e888901e7342b734066fb27dd93115ac7b3622ec5194d6eb75865e2a2c446ad"
+            }
+          ],
+          "final_selected": {
+            "distance": 14.0,
+            "bytes": 19371,
+            "bpp": 0.591156,
+            "source_u8_mse": 106.477274,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_hextile_s1_d14p0000.oegjxl",
+            "pack_sha256": "b7921202423e5657fc44fa6e889d50d8bd97e14b71bbe820e379696d516c5b83",
+            "decoded_sha256": "7b9ddaf37509eb29b313e7018f028ba4b5bb773ab985bd26061b4e9978021ee1"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.102913,
+            "flip_specular_mean": 0.123009,
+            "flip_grazing82": 0.234405,
+            "flip_all10_mean": 0.12812,
+            "flip_ordinary_locked_region": 0.123626,
+            "flip_ordinary_unlocked_region": 0.102033,
+            "probe_means": [
+              0.12333,
+              0.123822,
+              0.123248,
+              0.12236,
+              0.122317,
+              0.122975,
+              0.104565,
+              0.101122,
+              0.103051,
+              0.234405
+            ],
+            "render_10probe_swd": 0.022211,
+            "grazing_82_spec_w1": 0.051074,
+            "source_c9_u8_mse": 106.477274,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.017247,
+              "psd_radial_hf_rolloff_db": 9.8277,
+              "psd_checkerboard_spike_ratio": 36.16,
+              "psd_azimuthal_aniso_l1": 0.2325,
+              "lean_mean_slope_rmse": 0.00667,
+              "lean_eff_cov_rel_err": 0.40886,
+              "lean_aniso_err": 0.08373,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0858>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.3045<0.880)",
+                "G1_LOCK_GRAD_COS(0.7251<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(9.83dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(36.160>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2325>0.085)",
+                "G3_LEAN_SLOPE_COV_FROB(0.4089>0.160)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0506>0.040)"
+              ]
+            }
+          }
+        }
+      },
+      "contact_sheet": "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/Tiles089_k2b2_comparison.png"
+    },
+    "GreyPlaster": {
+      "asset": "GreyPlaster",
+      "elapsed_seconds": 58.85,
+      "dimensionless_mask_stats": {
+        "median_G": 0.015652,
+        "p99_Z": 2.6289,
+        "pre_prune_pixels": 517,
+        "post_prune_pixels": 202,
+        "core_pixels": 202,
+        "core_frac": 0.000771,
+        "band_pixels": 771,
+        "band_frac": 0.002941,
+        "judge_eval_only_lock_frac": 0.00026
+      },
+      "k2b_prev_paid_main_bpp": 2.608978,
+      "paid_candidates": {
+        "b2_no_micro": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_b2_no_micro.oegk2b2",
+          "packet_sha256": "8276fa1469677e6e2ad1e70d10d7fb1206fb3269e68a5721a59396f3ca626e45",
+          "decoded_sha256": "add5b7b2f2443db9eefb9905f6758326a037655bfa8574744183adfcca5f2db5",
+          "ledger": {
+            "total_bytes": 3878,
+            "bpp": 0.118347,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 1635,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 153,
+            "structure_residual_bytes": 2048,
+            "micro_bytes": 0
+          },
+          "decode_meta": {
+            "decode_ms": 441.637,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 0,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.089966,
+            "flip_specular_mean": 0.075425,
+            "flip_grazing82": 0.198079,
+            "flip_all10_mean": 0.092053,
+            "flip_ordinary_locked_region": 0.165522,
+            "flip_ordinary_unlocked_region": 0.089947,
+            "probe_means": [
+              0.075625,
+              0.073957,
+              0.073832,
+              0.075314,
+              0.076815,
+              0.077006,
+              0.091619,
+              0.092614,
+              0.085664,
+              0.198079
+            ],
+            "render_10probe_swd": 0.028038,
+            "grazing_82_spec_w1": 0.070219,
+            "source_c9_u8_mse": 165.783481,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.036052,
+              "psd_radial_hf_rolloff_db": 32.2109,
+              "psd_checkerboard_spike_ratio": 12.5844,
+              "psd_azimuthal_aniso_l1": 0.3476,
+              "lean_mean_slope_rmse": 0.00089,
+              "lean_eff_cov_rel_err": 0.11441,
+              "lean_aniso_err": 0.00214,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.1112>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.0000<0.880)",
+                "G1_LOCK_GRAD_COS(0.2619<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(32.21dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(12.584>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.3476>0.085)",
+                "G2_MACRO_LAB_W1(5.081>2.60)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0724>0.040)"
+              ]
+            }
+          }
+        },
+        "b2_microprior_v2": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_b2_microprior_v2.oegk2b2",
+          "packet_sha256": "ffeaa43b4412c4978ee39db5a3c36e54f48214a0028f2b7fec7957683379dc36",
+          "decoded_sha256": "de4b38bda6aa3582eb7dc02b66ce021679a5d0d274e6621b291ff1fbb28b7ef6",
+          "ledger": {
+            "total_bytes": 3957,
+            "bpp": 0.120758,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 1635,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 153,
+            "structure_residual_bytes": 2048,
+            "micro_bytes": 79
+          },
+          "decode_meta": {
+            "decode_ms": 7407.772,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.104315,
+            "flip_specular_mean": 0.095802,
+            "flip_grazing82": 0.233531,
+            "flip_all10_mean": 0.112129,
+            "flip_ordinary_locked_region": 0.165921,
+            "flip_ordinary_unlocked_region": 0.104299,
+            "probe_means": [
+              0.096529,
+              0.095811,
+              0.095149,
+              0.095169,
+              0.095711,
+              0.096442,
+              0.106541,
+              0.105777,
+              0.100626,
+              0.233531
+            ],
+            "render_10probe_swd": 0.015558,
+            "grazing_82_spec_w1": 0.036475,
+            "source_c9_u8_mse": 331.571551,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.013721,
+              "psd_radial_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike_ratio": 1.0,
+              "psd_azimuthal_aniso_l1": 0.1949,
+              "lean_mean_slope_rmse": 0.0009,
+              "lean_eff_cov_rel_err": 0.06753,
+              "lean_aniso_err": 0.00362,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.1250>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.0000<0.880)",
+                "G1_LOCK_GRAD_COS(0.1970<0.880)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.1949>0.085)",
+                "G2_MACRO_LAB_W1(3.493>2.60)"
+              ]
+            }
+          }
+        },
+        "b2_hextile": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_b2_hextile.oegk2b2",
+          "packet_sha256": "14dab9743f0f1cefbe41f49353c93c577e1398e06ba4137377a484ec25a661b6",
+          "decoded_sha256": "8b543ab2d1bfb724f3cb25ac02635de6bfcecac0c87b80db7713f7efd294c406",
+          "ledger": {
+            "total_bytes": 5767,
+            "bpp": 0.175995,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 1635,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 153,
+            "structure_residual_bytes": 2048,
+            "micro_bytes": 1889
+          },
+          "decode_meta": {
+            "decode_ms": 564.411,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.103853,
+            "flip_specular_mean": 0.084793,
+            "flip_grazing82": 0.233283,
+            "flip_all10_mean": 0.10536,
+            "flip_ordinary_locked_region": 0.174195,
+            "flip_ordinary_unlocked_region": 0.103835,
+            "probe_means": [
+              0.084188,
+              0.082729,
+              0.083474,
+              0.085854,
+              0.086711,
+              0.085803,
+              0.105343,
+              0.106019,
+              0.100196,
+              0.233283
+            ],
+            "render_10probe_swd": 0.009419,
+            "grazing_82_spec_w1": 0.022253,
+            "source_c9_u8_mse": 271.194369,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.01114,
+              "psd_radial_hf_rolloff_db": 1.5717,
+              "psd_checkerboard_spike_ratio": 4.8888,
+              "psd_azimuthal_aniso_l1": 0.1459,
+              "lean_mean_slope_rmse": 0.00135,
+              "lean_eff_cov_rel_err": 0.06584,
+              "lean_aniso_err": 0.00124,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.1163>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.0000<0.880)",
+                "G1_LOCK_GRAD_COS(0.0386<0.880)",
+                "G2_PSD_CHECKERBOARD_SPIKE(4.889>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.1459>0.085)",
+                "G2_MACRO_LAB_W1(2.986>2.60)"
+              ]
+            }
+          }
+        }
+      },
+      "same_byte_direct_jxl": {
+        "extended_menu_floor_d50_bytes": 3984,
+        "extended_menu_floor_d50_bpp": 0.121582,
+        "vs_microprior_v2": {
+          "cap_bytes": 3957,
+          "budget_hit": false,
+          "fixed_menu_hit": false,
+          "rate_matched_triggered": false,
+          "midpoints_tried": [],
+          "final_selected": {
+            "distance": 25.0,
+            "bytes": 3984,
+            "bpp": 0.121582,
+            "source_u8_mse": 160.908223,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d25p0.oegjxl",
+            "pack_sha256": "962a246ae8b0aabc60f01786816684fc85cd3bf49f80571f1ca9537da3eb101f",
+            "decoded_sha256": "a2bea478da723f84802d1307006e3012e16ded67a5de6baec4c9ada0f46e7b42"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.088035,
+            "flip_specular_mean": 0.07643,
+            "flip_grazing82": 0.193812,
+            "flip_all10_mean": 0.09165,
+            "flip_ordinary_locked_region": 0.155169,
+            "flip_ordinary_unlocked_region": 0.088018,
+            "probe_means": [
+              0.07637,
+              0.075167,
+              0.075274,
+              0.076592,
+              0.077651,
+              0.077527,
+              0.089761,
+              0.090164,
+              0.084179,
+              0.193812
+            ],
+            "render_10probe_swd": 0.025989,
+            "grazing_82_spec_w1": 0.067193,
+            "source_c9_u8_mse": 160.908223,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.034185,
+              "psd_radial_hf_rolloff_db": 33.54,
+              "psd_checkerboard_spike_ratio": 11.7712,
+              "psd_azimuthal_aniso_l1": 0.3272,
+              "lean_mean_slope_rmse": 0.00134,
+              "lean_eff_cov_rel_err": 0.1154,
+              "lean_aniso_err": 0.00212,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.1152>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.0000<0.880)",
+                "G1_LOCK_GRAD_COS(0.6276<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(33.54dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(11.771>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.3272>0.085)",
+                "G2_MACRO_LAB_W1(4.751>2.60)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0695>0.040)"
+              ]
+            }
+          }
+        },
+        "vs_hextile": {
+          "cap_bytes": 5767,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": true,
+          "midpoints_tried": [
+            {
+              "distance": 20.5,
+              "bytes": 5761,
+              "bpp": 0.175812,
+              "source_u8_mse": 155.143252,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_direct_rm_b2_vs_hextile_s0_d20p5000.oegjxl",
+              "pack_sha256": "6419e452031c466e6726ecfc6542e5c02218af40dd2c09dbb4d91b9813950c08",
+              "decoded_sha256": "5d9b8889f71fe0f30dbe8bc5dcbc5f5d8afee8ae6cd21f0185b82cb697a6542c"
+            },
+            {
+              "distance": 18.25,
+              "bytes": 7085,
+              "bpp": 0.216217,
+              "source_u8_mse": 150.900525,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_direct_rm_b2_vs_hextile_s1_d18p2500.oegjxl",
+              "pack_sha256": "616ef82ff8e286dddf151ae2c66072ce5921187b646f39470224c30d87320390",
+              "decoded_sha256": "df980dd5f3e0bddc39d1cb8adb812751b81c6de843434b3731b3ebf64aaee9ff"
+            },
+            {
+              "distance": 19.375,
+              "bytes": 6315,
+              "bpp": 0.192719,
+              "source_u8_mse": 154.039374,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_direct_rm_b2_vs_hextile_s2_d19p3750.oegjxl",
+              "pack_sha256": "34964c3c44857bf13a62c47e2277968b94a8829da32fec18b118fffb4805ebe8",
+              "decoded_sha256": "3d8c7538148c0359afb82fe151a7ce03d3f9a8e927d9a645b10358b773d8c96e"
+            }
+          ],
+          "final_selected": {
+            "distance": 20.5,
+            "bytes": 5761,
+            "bpp": 0.175812,
+            "source_u8_mse": 155.143252,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_direct_rm_b2_vs_hextile_s0_d20p5000.oegjxl",
+            "pack_sha256": "6419e452031c466e6726ecfc6542e5c02218af40dd2c09dbb4d91b9813950c08",
+            "decoded_sha256": "5d9b8889f71fe0f30dbe8bc5dcbc5f5d8afee8ae6cd21f0185b82cb697a6542c"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.082181,
+            "flip_specular_mean": 0.072364,
+            "flip_grazing82": 0.190052,
+            "flip_all10_mean": 0.087078,
+            "flip_ordinary_locked_region": 0.142484,
+            "flip_ordinary_unlocked_region": 0.082166,
+            "probe_means": [
+              0.072403,
+              0.071177,
+              0.071193,
+              0.072413,
+              0.073494,
+              0.073501,
+              0.083618,
+              0.084378,
+              0.078547,
+              0.190052
+            ],
+            "render_10probe_swd": 0.024848,
+            "grazing_82_spec_w1": 0.066275,
+            "source_c9_u8_mse": 155.143252,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.03247,
+              "psd_radial_hf_rolloff_db": 33.3509,
+              "psd_checkerboard_spike_ratio": 36.1726,
+              "psd_azimuthal_aniso_l1": 0.3326,
+              "lean_mean_slope_rmse": 0.00092,
+              "lean_eff_cov_rel_err": 0.11324,
+              "lean_aniso_err": 0.00211,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.1128>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.0000<0.880)",
+                "G1_LOCK_GRAD_COS(0.7617<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(33.35dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(36.173>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.3326>0.085)",
+                "G2_MACRO_LAB_W1(4.336>2.60)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0686>0.040)"
+              ]
+            }
+          }
+        }
+      },
+      "contact_sheet": "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/GreyPlaster_k2b2_comparison.png"
+    },
+    "Fabrics0039": {
+      "asset": "Fabrics0039",
+      "elapsed_seconds": 55.331,
+      "dimensionless_mask_stats": {
+        "median_G": 0.03325,
+        "p99_Z": 4.7641,
+        "pre_prune_pixels": 35051,
+        "post_prune_pixels": 35051,
+        "core_pixels": 13108,
+        "core_frac": 0.050003,
+        "band_pixels": 36486,
+        "band_frac": 0.139183,
+        "judge_eval_only_lock_frac": 0.14697
+      },
+      "k2b_prev_paid_main_bpp": 2.234467,
+      "paid_candidates": {
+        "b2_no_micro": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_b2_no_micro.oegk2b2",
+          "packet_sha256": "37da7839bcdea1c68d9a93718f34a851670bea68b0ec5678db2b1d93355bf0cb",
+          "decoded_sha256": "ab89c412f27f96e11b8f7b1576d256ef9cfc5a0b7933652e990c1840911976df",
+          "ledger": {
+            "total_bytes": 35115,
+            "bpp": 1.071625,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 3627,
+            "ma_bytes": 9831,
+            "structure_mask_bytes": 1572,
+            "structure_residual_bytes": 20045,
+            "micro_bytes": 0
+          },
+          "decode_meta": {
+            "decode_ms": 621.514,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 0,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.097997,
+            "flip_specular_mean": 0.105189,
+            "flip_grazing82": 0.130035,
+            "flip_all10_mean": 0.105516,
+            "flip_ordinary_locked_region": 0.168209,
+            "flip_ordinary_unlocked_region": 0.085906,
+            "probe_means": [
+              0.104739,
+              0.104867,
+              0.106886,
+              0.105475,
+              0.10544,
+              0.103725,
+              0.096321,
+              0.097199,
+              0.100472,
+              0.130035
+            ],
+            "render_10probe_swd": 0.017129,
+            "grazing_82_spec_w1": 0.022497,
+            "source_c9_u8_mse": 66.517939,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.167385,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.011232,
+              "psd_radial_hf_rolloff_db": 4.596,
+              "psd_checkerboard_spike_ratio": 1.8133,
+              "psd_azimuthal_aniso_l1": 0.0618,
+              "lean_mean_slope_rmse": 0.00875,
+              "lean_eff_cov_rel_err": 0.67178,
+              "lean_aniso_err": 0.18603,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0570>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.6611<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(4.60dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(1.813>1.45)",
+                "G3_LEAN_SLOPE_COV_FROB(0.6718>0.160)",
+                "G3_LEAN_ANISO_COV(0.1860>0.085)"
+              ]
+            }
+          }
+        },
+        "b2_microprior_v2": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_b2_microprior_v2.oegk2b2",
+          "packet_sha256": "84a1d26773c3b3fe3f00e34a73077185345d11d12722f15366b85f919f9074f8",
+          "decoded_sha256": "d7c13961da4bc6ed54bd235c54177c00d85ccf07d72f661175998147d0587788",
+          "ledger": {
+            "total_bytes": 35194,
+            "bpp": 1.074036,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 3627,
+            "ma_bytes": 9831,
+            "structure_mask_bytes": 1572,
+            "structure_residual_bytes": 20045,
+            "micro_bytes": 79
+          },
+          "decode_meta": {
+            "decode_ms": 7399.399,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 9045,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.212817,
+            "flip_specular_mean": 0.221349,
+            "flip_grazing82": 0.277753,
+            "flip_all10_mean": 0.22443,
+            "flip_ordinary_locked_region": 0.190351,
+            "flip_ordinary_unlocked_region": 0.216702,
+            "probe_means": [
+              0.223444,
+              0.219455,
+              0.221459,
+              0.226155,
+              0.220183,
+              0.217396,
+              0.21255,
+              0.207685,
+              0.218217,
+              0.277753
+            ],
+            "render_10probe_swd": 0.078526,
+            "grazing_82_spec_w1": 0.179548,
+            "source_c9_u8_mse": 824.712993,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.167385,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.116396,
+              "psd_radial_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike_ratio": 1.0,
+              "psd_azimuthal_aniso_l1": 0.5584,
+              "lean_mean_slope_rmse": 0.01124,
+              "lean_eff_cov_rel_err": 5.56444,
+              "lean_aniso_err": 0.58944,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0753>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.6565<0.880)",
+                "G2_STOCH_SWD(0.1164>0.045)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.5584>0.085)",
+                "G3_LEAN_SLOPE_COV_FROB(5.5644>0.160)",
+                "G3_LEAN_ANISO_COV(0.5894>0.085)",
+                "G3_RENDER_10PROBE_SWD(0.1143>0.038)",
+                "G3_GRAZING_82_SPECULAR_W1(0.2091>0.040)"
+              ]
+            }
+          }
+        },
+        "b2_hextile": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_b2_hextile.oegk2b2",
+          "packet_sha256": "220eb544004c38a70ebfa6553ff876d71540fe141ce38991ee4dc31f3178ae15",
+          "decoded_sha256": "fbed53c9ae99964b05afa9ead4eca2012a0b5e20f7342147ae55716837e9ec97",
+          "ledger": {
+            "total_bytes": 36487,
+            "bpp": 1.113495,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 3627,
+            "ma_bytes": 9831,
+            "structure_mask_bytes": 1572,
+            "structure_residual_bytes": 20045,
+            "micro_bytes": 1372
+          },
+          "decode_meta": {
+            "decode_ms": 694.732,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 2283,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.172452,
+            "flip_specular_mean": 0.185062,
+            "flip_grazing82": 0.253153,
+            "flip_all10_mean": 0.188088,
+            "flip_ordinary_locked_region": 0.179311,
+            "flip_ordinary_unlocked_region": 0.171285,
+            "probe_means": [
+              0.186011,
+              0.184433,
+              0.184,
+              0.188436,
+              0.187048,
+              0.180442,
+              0.170761,
+              0.170507,
+              0.176088,
+              0.253153
+            ],
+            "render_10probe_swd": 0.030044,
+            "grazing_82_spec_w1": 0.080902,
+            "source_c9_u8_mse": 362.670486,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.167385,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.036517,
+              "psd_radial_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike_ratio": 1.0,
+              "psd_azimuthal_aniso_l1": 0.2675,
+              "lean_mean_slope_rmse": 0.02812,
+              "lean_eff_cov_rel_err": 0.51852,
+              "lean_aniso_err": 0.11736,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0660>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.6245<0.880)",
+                "G1_LOCK_GRAD_COS(0.8724<0.880)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2675>0.085)",
+                "G2_MACRO_LAB_W1(3.289>2.60)",
+                "G3_LEAN_SLOPE_COV_FROB(0.5185>0.160)",
+                "G3_LEAN_ANISO_COV(0.1174>0.085)",
+                "G3_RENDER_10PROBE_SWD(0.0440>0.038)",
+                "G3_GRAZING_82_SPECULAR_W1(0.0926>0.040)"
+              ]
+            }
+          }
+        }
+      },
+      "same_byte_direct_jxl": {
+        "extended_menu_floor_d50_bytes": 15169,
+        "extended_menu_floor_d50_bpp": 0.462921,
+        "vs_microprior_v2": {
+          "cap_bytes": 35194,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": true,
+          "midpoints_tried": [
+            {
+              "distance": 6.0,
+              "bytes": 31591,
+              "bpp": 0.964081,
+              "source_u8_mse": 11.775095,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_microprior_v2_s0_d6p0000.oegjxl",
+              "pack_sha256": "fb11c1daf1a425c2ff546ef638d371d188406b89c56261737676dc85725a3869",
+              "decoded_sha256": "67279793ae047650ad5ee162070c88a8287f66338e00c4693543bd7c42766214"
+            },
+            {
+              "distance": 5.0,
+              "bytes": 35318,
+              "bpp": 1.07782,
+              "source_u8_mse": 9.351884,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_microprior_v2_s1_d5p0000.oegjxl",
+              "pack_sha256": "c92f3e4572a0b4b14a1bd8d59582e5a7a3a8a6113f8ea0ee48b3f43c5104a45b",
+              "decoded_sha256": "4dab265c99515e5786a399aa1e3cd860133a4ff9865a9356f50f01267030e6a3"
+            },
+            {
+              "distance": 5.5,
+              "bytes": 33186,
+              "bpp": 1.012756,
+              "source_u8_mse": 10.589514,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_microprior_v2_s2_d5p5000.oegjxl",
+              "pack_sha256": "b466d99ab8bdbbe195ddcc7daa80da9fe7e7feab7e511fd02f564f5cbaa6616f",
+              "decoded_sha256": "7941ef41925cb23884f323a595cfc3daef86970a6ba60f51ad76530876969335"
+            }
+          ],
+          "final_selected": {
+            "distance": 5.5,
+            "bytes": 33186,
+            "bpp": 1.012756,
+            "source_u8_mse": 10.589514,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_microprior_v2_s2_d5p5000.oegjxl",
+            "pack_sha256": "b466d99ab8bdbbe195ddcc7daa80da9fe7e7feab7e511fd02f564f5cbaa6616f",
+            "decoded_sha256": "7941ef41925cb23884f323a595cfc3daef86970a6ba60f51ad76530876969335"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.04336,
+            "flip_specular_mean": 0.04813,
+            "flip_grazing82": 0.06836,
+            "flip_all10_mean": 0.048722,
+            "flip_ordinary_locked_region": 0.054962,
+            "flip_ordinary_unlocked_region": 0.041366,
+            "probe_means": [
+              0.049235,
+              0.047962,
+              0.047952,
+              0.048473,
+              0.047656,
+              0.047502,
+              0.044605,
+              0.042192,
+              0.043285,
+              0.06836
+            ],
+            "render_10probe_swd": 0.004433,
+            "grazing_82_spec_w1": 0.00815,
+            "source_c9_u8_mse": 10.589514,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.547821,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.003369,
+              "psd_radial_hf_rolloff_db": 2.3378,
+              "psd_checkerboard_spike_ratio": 1.233,
+              "psd_azimuthal_aniso_l1": 0.0172,
+              "lean_mean_slope_rmse": 0.02078,
+              "lean_eff_cov_rel_err": 0.21662,
+              "lean_aniso_err": 0.04441,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G3_LEAN_SLOPE_COV_FROB(0.2166>0.160)"
+              ]
+            }
+          }
+        },
+        "vs_hextile": {
+          "cap_bytes": 36487,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": true,
+          "midpoints_tried": [
+            {
+              "distance": 6.0,
+              "bytes": 31591,
+              "bpp": 0.964081,
+              "source_u8_mse": 11.775095,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_hextile_s0_d6p0000.oegjxl",
+              "pack_sha256": "fb11c1daf1a425c2ff546ef638d371d188406b89c56261737676dc85725a3869",
+              "decoded_sha256": "67279793ae047650ad5ee162070c88a8287f66338e00c4693543bd7c42766214"
+            },
+            {
+              "distance": 5.0,
+              "bytes": 35318,
+              "bpp": 1.07782,
+              "source_u8_mse": 9.351884,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_hextile_s1_d5p0000.oegjxl",
+              "pack_sha256": "c92f3e4572a0b4b14a1bd8d59582e5a7a3a8a6113f8ea0ee48b3f43c5104a45b",
+              "decoded_sha256": "4dab265c99515e5786a399aa1e3cd860133a4ff9865a9356f50f01267030e6a3"
+            },
+            {
+              "distance": 4.5,
+              "bytes": 37528,
+              "bpp": 1.145264,
+              "source_u8_mse": 8.091568,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_hextile_s2_d4p5000.oegjxl",
+              "pack_sha256": "cb97e9405052073297b6ea0419671f8e57a6af7f0e2c02d3c6942c23092e057c",
+              "decoded_sha256": "59b5b255f2487d3cd720e71bbbb4be471a30b23148a110fb46190a83069f0351"
+            }
+          ],
+          "final_selected": {
+            "distance": 5.0,
+            "bytes": 35318,
+            "bpp": 1.07782,
+            "source_u8_mse": 9.351884,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_hextile_s1_d5p0000.oegjxl",
+            "pack_sha256": "c92f3e4572a0b4b14a1bd8d59582e5a7a3a8a6113f8ea0ee48b3f43c5104a45b",
+            "decoded_sha256": "4dab265c99515e5786a399aa1e3cd860133a4ff9865a9356f50f01267030e6a3"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.041057,
+            "flip_specular_mean": 0.04526,
+            "flip_grazing82": 0.0654,
+            "flip_all10_mean": 0.046013,
+            "flip_ordinary_locked_region": 0.050519,
+            "flip_ordinary_unlocked_region": 0.039431,
+            "probe_means": [
+              0.046698,
+              0.045273,
+              0.045036,
+              0.045296,
+              0.044421,
+              0.044834,
+              0.042048,
+              0.040379,
+              0.040744,
+              0.0654
+            ],
+            "render_10probe_swd": 0.004047,
+            "grazing_82_spec_w1": 0.00611,
+            "source_c9_u8_mse": 9.351884,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.540932,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.003008,
+              "psd_radial_hf_rolloff_db": 1.9255,
+              "psd_checkerboard_spike_ratio": 1.2788,
+              "psd_azimuthal_aniso_l1": 0.0133,
+              "lean_mean_slope_rmse": 0.0185,
+              "lean_eff_cov_rel_err": 0.21596,
+              "lean_aniso_err": 0.03887,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G3_LEAN_SLOPE_COV_FROB(0.2160>0.160)"
+              ]
+            }
+          }
+        }
+      },
+      "contact_sheet": "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/Fabrics0039_k2b2_comparison.png"
+    },
+    "MetalPlates011": {
+      "asset": "MetalPlates011",
+      "elapsed_seconds": 49.653,
+      "dimensionless_mask_stats": {
+        "median_G": 0.020999,
+        "p99_Z": 4.2386,
+        "pre_prune_pixels": 11043,
+        "post_prune_pixels": 10812,
+        "core_pixels": 10812,
+        "core_frac": 0.041245,
+        "band_pixels": 19569,
+        "band_frac": 0.07465,
+        "judge_eval_only_lock_frac": 0.02996
+      },
+      "k2b_prev_paid_main_bpp": 1.713593,
+      "paid_candidates": {
+        "b2_no_micro": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_b2_no_micro.oegk2b2",
+          "packet_sha256": "c0586c8cbe617502a4acef07705d8a16f6d6a397c6928a016e67e139e38c5b80",
+          "decoded_sha256": "d90137276c341e34adf11b51fb91aaa37dfd87d8865e814bec6d711f075381d1",
+          "ledger": {
+            "total_bytes": 15793,
+            "bpp": 0.481964,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 2885,
+            "ma_bytes": 3384,
+            "structure_mask_bytes": 1232,
+            "structure_residual_bytes": 8252,
+            "micro_bytes": 0
+          },
+          "decode_meta": {
+            "decode_ms": 306.64,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 0,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.072326,
+            "flip_specular_mean": 0.082196,
+            "flip_grazing82": 0.196917,
+            "flip_all10_mean": 0.090707,
+            "flip_ordinary_locked_region": 0.101334,
+            "flip_ordinary_unlocked_region": 0.07143,
+            "probe_means": [
+              0.082148,
+              0.082416,
+              0.082327,
+              0.081922,
+              0.082121,
+              0.08224,
+              0.075994,
+              0.069952,
+              0.071031,
+              0.196917
+            ],
+            "render_10probe_swd": 0.011547,
+            "grazing_82_spec_w1": 0.025835,
+            "source_c9_u8_mse": 48.099735,
+            "metal_u8_mae": 0.01395,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.013233,
+              "psd_radial_hf_rolloff_db": 17.4122,
+              "psd_checkerboard_spike_ratio": 2.5595,
+              "psd_azimuthal_aniso_l1": 0.2636,
+              "lean_mean_slope_rmse": 0.00357,
+              "lean_eff_cov_rel_err": 0.08581,
+              "lean_aniso_err": 0.00997,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_BOUNDARY_IOU(0.2980<0.880)",
+                "G1_LOCK_GRAD_COS(0.8395<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(17.41dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(2.559>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2636>0.085)",
+                "G2_MACRO_LAB_W1(2.605>2.60)"
+              ]
+            }
+          }
+        },
+        "b2_microprior_v2": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_b2_microprior_v2.oegk2b2",
+          "packet_sha256": "af56fd561c97be1c5022572dbe2c08cbd26f0b65a9eabcd48dd248e71d93913c",
+          "decoded_sha256": "7a0b06c7256a54790380e82fd96d8437b9e8cacb79bf2ad630160b6247bbe8a4",
+          "ledger": {
+            "total_bytes": 15872,
+            "bpp": 0.484375,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 2885,
+            "ma_bytes": 3384,
+            "structure_mask_bytes": 1232,
+            "structure_residual_bytes": 8252,
+            "micro_bytes": 79
+          },
+          "decode_meta": {
+            "decode_ms": 6542.477,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.106056,
+            "flip_specular_mean": 0.113129,
+            "flip_grazing82": 0.213817,
+            "flip_all10_mean": 0.121076,
+            "flip_ordinary_locked_region": 0.10597,
+            "flip_ordinary_unlocked_region": 0.106059,
+            "probe_means": [
+              0.113089,
+              0.113064,
+              0.113006,
+              0.112975,
+              0.113282,
+              0.113359,
+              0.112734,
+              0.102323,
+              0.103112,
+              0.213817
+            ],
+            "render_10probe_swd": 0.012732,
+            "grazing_82_spec_w1": 0.011274,
+            "source_c9_u8_mse": 202.485275,
+            "metal_u8_mae": 0.01395,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.025644,
+              "psd_radial_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike_ratio": 1.0,
+              "psd_azimuthal_aniso_l1": 0.2629,
+              "lean_mean_slope_rmse": 0.0035,
+              "lean_eff_cov_rel_err": 0.07768,
+              "lean_aniso_err": 0.01012,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0720>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.4695<0.880)",
+                "G1_LOCK_GRAD_COS(0.7779<0.880)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2629>0.085)",
+                "G2_MACRO_LAB_W1(9.274>2.60)"
+              ]
+            }
+          }
+        },
+        "b2_hextile": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_b2_hextile.oegk2b2",
+          "packet_sha256": "64821e5eb710430f7f7eb16b8441d462a4f6e052032ebfc3664217cd1e24eab8",
+          "decoded_sha256": "e626a483ed14cb4562640744889f938ffd3bda8af9830e016a5212b8edda89ef",
+          "ledger": {
+            "total_bytes": 17069,
+            "bpp": 0.520905,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 2885,
+            "ma_bytes": 3384,
+            "structure_mask_bytes": 1232,
+            "structure_residual_bytes": 8252,
+            "micro_bytes": 1276
+          },
+          "decode_meta": {
+            "decode_ms": 499.289,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.132146,
+            "flip_specular_mean": 0.145019,
+            "flip_grazing82": 0.247892,
+            "flip_all10_mean": 0.151444,
+            "flip_ordinary_locked_region": 0.120282,
+            "flip_ordinary_unlocked_region": 0.132513,
+            "probe_means": [
+              0.144891,
+              0.144712,
+              0.144857,
+              0.145163,
+              0.145297,
+              0.145192,
+              0.140616,
+              0.126266,
+              0.129558,
+              0.247892
+            ],
+            "render_10probe_swd": 0.013866,
+            "grazing_82_spec_w1": 0.013269,
+            "source_c9_u8_mse": 164.264178,
+            "metal_u8_mae": 0.01395,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.013954,
+              "psd_radial_hf_rolloff_db": 1.0271,
+              "psd_checkerboard_spike_ratio": 2.0444,
+              "psd_azimuthal_aniso_l1": 0.2317,
+              "lean_mean_slope_rmse": 0.00471,
+              "lean_eff_cov_rel_err": 0.06346,
+              "lean_aniso_err": 0.01123,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_FLIP(0.0597>0.055)",
+                "G1_LOCK_BOUNDARY_IOU(0.3911<0.880)",
+                "G1_LOCK_GRAD_COS(0.7709<0.880)",
+                "G2_PSD_CHECKERBOARD_SPIKE(2.044>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2317>0.085)",
+                "G2_MACRO_LAB_W1(2.780>2.60)"
+              ]
+            }
+          }
+        }
+      },
+      "same_byte_direct_jxl": {
+        "extended_menu_floor_d50_bytes": 7793,
+        "extended_menu_floor_d50_bpp": 0.237823,
+        "vs_microprior_v2": {
+          "cap_bytes": 15872,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": true,
+          "midpoints_tried": [
+            {
+              "distance": 12.0,
+              "bytes": 14431,
+              "bpp": 0.440399,
+              "source_u8_mse": 31.449161,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_microprior_v2_s0_d12p0000.oegjxl",
+              "pack_sha256": "b4e710b76147d6eee6d7fec7b43cffbef1a78003253975b0294eed7903af768f",
+              "decoded_sha256": "92fcef828dba6feb9f05bc8145d1112740dd11ca3b7276ea6d6e5f0c3a629e2b"
+            },
+            {
+              "distance": 10.0,
+              "bytes": 17105,
+              "bpp": 0.522003,
+              "source_u8_mse": 28.636817,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_microprior_v2_s1_d10p0000.oegjxl",
+              "pack_sha256": "6436c0e8696b30ba72bd3c8e0019cc5085edd1399f269f9a0f796bf5494dda11",
+              "decoded_sha256": "c2fafe300ffbda28ca8029a7a66aa77550fd024b7857d40c20225c41ba9564ef"
+            },
+            {
+              "distance": 11.0,
+              "bytes": 15715,
+              "bpp": 0.479584,
+              "source_u8_mse": 29.866471,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_microprior_v2_s2_d11p0000.oegjxl",
+              "pack_sha256": "253ea294acd922bd5f57b110b84ed6ede4ec32bad52977767c8ee50956a3ae0d",
+              "decoded_sha256": "1128f2ae3242c7a7b2e59354b57a0098a59496ff4a3de95448bb4d1175fac384"
+            }
+          ],
+          "final_selected": {
+            "distance": 11.0,
+            "bytes": 15715,
+            "bpp": 0.479584,
+            "source_u8_mse": 29.866471,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_microprior_v2_s2_d11p0000.oegjxl",
+            "pack_sha256": "253ea294acd922bd5f57b110b84ed6ede4ec32bad52977767c8ee50956a3ae0d",
+            "decoded_sha256": "1128f2ae3242c7a7b2e59354b57a0098a59496ff4a3de95448bb4d1175fac384"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.05392,
+            "flip_specular_mean": 0.059736,
+            "flip_grazing82": 0.134552,
+            "flip_all10_mean": 0.065473,
+            "flip_ordinary_locked_region": 0.092049,
+            "flip_ordinary_unlocked_region": 0.052742,
+            "probe_means": [
+              0.059404,
+              0.059478,
+              0.059319,
+              0.059123,
+              0.060462,
+              0.060631,
+              0.055984,
+              0.053215,
+              0.05256,
+              0.134552
+            ],
+            "render_10probe_swd": 0.007615,
+            "grazing_82_spec_w1": 0.011852,
+            "source_c9_u8_mse": 29.866471,
+            "metal_u8_mae": 0.145908,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.007794,
+              "psd_radial_hf_rolloff_db": 10.8319,
+              "psd_checkerboard_spike_ratio": 32.7985,
+              "psd_azimuthal_aniso_l1": 0.2357,
+              "lean_mean_slope_rmse": 0.00175,
+              "lean_eff_cov_rel_err": 0.08438,
+              "lean_aniso_err": 0.01214,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_BOUNDARY_IOU(0.4610<0.880)",
+                "G1_LOCK_GRAD_COS(0.8745<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(10.83dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(32.798>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2357>0.085)"
+              ]
+            }
+          }
+        },
+        "vs_hextile": {
+          "cap_bytes": 17069,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": true,
+          "midpoints_tried": [
+            {
+              "distance": 12.0,
+              "bytes": 14431,
+              "bpp": 0.440399,
+              "source_u8_mse": 31.449161,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_hextile_s0_d12p0000.oegjxl",
+              "pack_sha256": "b4e710b76147d6eee6d7fec7b43cffbef1a78003253975b0294eed7903af768f",
+              "decoded_sha256": "92fcef828dba6feb9f05bc8145d1112740dd11ca3b7276ea6d6e5f0c3a629e2b"
+            },
+            {
+              "distance": 10.0,
+              "bytes": 17105,
+              "bpp": 0.522003,
+              "source_u8_mse": 28.636817,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_hextile_s1_d10p0000.oegjxl",
+              "pack_sha256": "6436c0e8696b30ba72bd3c8e0019cc5085edd1399f269f9a0f796bf5494dda11",
+              "decoded_sha256": "c2fafe300ffbda28ca8029a7a66aa77550fd024b7857d40c20225c41ba9564ef"
+            },
+            {
+              "distance": 11.0,
+              "bytes": 15715,
+              "bpp": 0.479584,
+              "source_u8_mse": 29.866471,
+              "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_hextile_s2_d11p0000.oegjxl",
+              "pack_sha256": "253ea294acd922bd5f57b110b84ed6ede4ec32bad52977767c8ee50956a3ae0d",
+              "decoded_sha256": "1128f2ae3242c7a7b2e59354b57a0098a59496ff4a3de95448bb4d1175fac384"
+            }
+          ],
+          "final_selected": {
+            "distance": 11.0,
+            "bytes": 15715,
+            "bpp": 0.479584,
+            "source_u8_mse": 29.866471,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_hextile_s2_d11p0000.oegjxl",
+            "pack_sha256": "253ea294acd922bd5f57b110b84ed6ede4ec32bad52977767c8ee50956a3ae0d",
+            "decoded_sha256": "1128f2ae3242c7a7b2e59354b57a0098a59496ff4a3de95448bb4d1175fac384"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.05392,
+            "flip_specular_mean": 0.059736,
+            "flip_grazing82": 0.134552,
+            "flip_all10_mean": 0.065473,
+            "flip_ordinary_locked_region": 0.092049,
+            "flip_ordinary_unlocked_region": 0.052742,
+            "probe_means": [
+              0.059404,
+              0.059478,
+              0.059319,
+              0.059123,
+              0.060462,
+              0.060631,
+              0.055984,
+              0.053215,
+              0.05256,
+              0.134552
+            ],
+            "render_10probe_swd": 0.007615,
+            "grazing_82_spec_w1": 0.011852,
+            "source_c9_u8_mse": 29.866471,
+            "metal_u8_mae": 0.145908,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.007794,
+              "psd_radial_hf_rolloff_db": 10.8319,
+              "psd_checkerboard_spike_ratio": 32.7985,
+              "psd_azimuthal_aniso_l1": 0.2357,
+              "lean_mean_slope_rmse": 0.00175,
+              "lean_eff_cov_rel_err": 0.08438,
+              "lean_aniso_err": 0.01214,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G1_LOCK_BOUNDARY_IOU(0.4610<0.880)",
+                "G1_LOCK_GRAD_COS(0.8745<0.880)",
+                "G2_RADIAL_PSD_HF_ROLLOFF(10.83dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(32.798>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2357>0.085)"
+              ]
+            }
+          }
+        }
+      },
+      "contact_sheet": "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/MetalPlates011_k2b2_comparison.png"
+    },
+    "Plastic015A": {
+      "asset": "Plastic015A",
+      "elapsed_seconds": 44.667,
+      "dimensionless_mask_stats": {
+        "median_G": 0.000811,
+        "p99_Z": 1.1334,
+        "pre_prune_pixels": 70,
+        "post_prune_pixels": 50,
+        "core_pixels": 50,
+        "core_frac": 0.000191,
+        "band_pixels": 192,
+        "band_frac": 0.000732,
+        "judge_eval_only_lock_frac": 0.00119
+      },
+      "k2b_prev_paid_main_bpp": 0.54306,
+      "paid_candidates": {
+        "b2_no_micro": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Plastic015A_b2_no_micro.oegk2b2",
+          "packet_sha256": "7d4f53e5559f6bf8becedc333955c31145961c64d328e32e4e8481e3140cc7cf",
+          "decoded_sha256": "544813e06221165f57a936b5b776bc9f5615ffcef89d435741a6005618bd775a",
+          "ledger": {
+            "total_bytes": 1061,
+            "bpp": 0.032379,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 438,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 56,
+            "structure_residual_bytes": 525,
+            "micro_bytes": 0
+          },
+          "decode_meta": {
+            "decode_ms": 163.101,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 0,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.044949,
+            "flip_specular_mean": 0.049274,
+            "flip_grazing82": 0.011681,
+            "flip_all10_mean": 0.044217,
+            "flip_ordinary_locked_region": 0.053921,
+            "flip_ordinary_unlocked_region": 0.044938,
+            "probe_means": [
+              0.049543,
+              0.049659,
+              0.049376,
+              0.048992,
+              0.048904,
+              0.049172,
+              0.084196,
+              0.023187,
+              0.027464,
+              0.011681
+            ],
+            "render_10probe_swd": 0.006552,
+            "grazing_82_spec_w1": 0.001709,
+            "source_c9_u8_mse": 1.417439,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.002055,
+              "psd_radial_hf_rolloff_db": 17.4908,
+              "psd_checkerboard_spike_ratio": 16.3743,
+              "psd_azimuthal_aniso_l1": 0.2773,
+              "lean_mean_slope_rmse": 0.00027,
+              "lean_eff_cov_rel_err": 0.00731,
+              "lean_aniso_err": 0.00132,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G2_RADIAL_PSD_HF_ROLLOFF(17.49dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(16.374>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2773>0.085)"
+              ]
+            }
+          }
+        },
+        "b2_microprior_v2": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Plastic015A_b2_microprior_v2.oegk2b2",
+          "packet_sha256": "df206d66342d5e1c314e5a330a1a5d8c0dea44aa439b9b17218d1597e41fab3b",
+          "decoded_sha256": "60c8d2d5fde450faf71af4e619cfbb85ff0593ff5c61f34ec0de0fb61605e9b1",
+          "ledger": {
+            "total_bytes": 1140,
+            "bpp": 0.03479,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 438,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 56,
+            "structure_residual_bytes": 525,
+            "micro_bytes": 79
+          },
+          "decode_meta": {
+            "decode_ms": 6403.746,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.043636,
+            "flip_specular_mean": 0.065206,
+            "flip_grazing82": 0.017882,
+            "flip_all10_mean": 0.054003,
+            "flip_ordinary_locked_region": 0.051407,
+            "flip_ordinary_unlocked_region": 0.043627,
+            "probe_means": [
+              0.065358,
+              0.065431,
+              0.065214,
+              0.065057,
+              0.065046,
+              0.065132,
+              0.077134,
+              0.024717,
+              0.029057,
+              0.017882
+            ],
+            "render_10probe_swd": 0.009071,
+            "grazing_82_spec_w1": 0.001922,
+            "source_c9_u8_mse": 2.091873,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.001046,
+              "psd_radial_hf_rolloff_db": 1.1847,
+              "psd_checkerboard_spike_ratio": 2.2727,
+              "psd_azimuthal_aniso_l1": 0.1361,
+              "lean_mean_slope_rmse": 0.00028,
+              "lean_eff_cov_rel_err": 0.00518,
+              "lean_aniso_err": 0.00221,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G2_PSD_CHECKERBOARD_SPIKE(2.273>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.1361>0.085)"
+              ]
+            }
+          }
+        },
+        "b2_hextile": {
+          "packet_path": "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Plastic015A_b2_hextile.oegk2b2",
+          "packet_sha256": "a96742b83b18256db44eba26060cfb3d94122c88b7e0d9d045e6e7d2f33feb01",
+          "decoded_sha256": "58184f307e2b9b8e2465e9c941c183e1fb761c5221d14e83b247baa063c36170",
+          "ledger": {
+            "total_bytes": 1125,
+            "bpp": 0.034332,
+            "framing_header_index_crc_bytes": 40,
+            "base_b7_bytes": 438,
+            "ma_bytes": 2,
+            "structure_mask_bytes": 56,
+            "structure_residual_bytes": 525,
+            "micro_bytes": 64
+          },
+          "decode_meta": {
+            "decode_ms": 302.671,
+            "halo_audit": {
+              "passed": true,
+              "seams_checked": 5,
+              "max_halo_abs_diff": 0.0
+            },
+            "clamp_stats": {
+              "pre_clamp_over_noncore": 0,
+              "post_clamp_over_noncore": 0
+            }
+          },
+          "metrics": {
+            "flip_ordinary_mean": 0.04493,
+            "flip_specular_mean": 0.049255,
+            "flip_grazing82": 0.011715,
+            "flip_all10_mean": 0.044204,
+            "flip_ordinary_locked_region": 0.053951,
+            "flip_ordinary_unlocked_region": 0.044919,
+            "probe_means": [
+              0.049515,
+              0.049638,
+              0.049323,
+              0.048994,
+              0.048927,
+              0.049133,
+              0.084165,
+              0.023184,
+              0.027442,
+              0.011715
+            ],
+            "render_10probe_swd": 0.006365,
+            "grazing_82_spec_w1": 0.001641,
+            "source_c9_u8_mse": 1.427171,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.00199,
+              "psd_radial_hf_rolloff_db": 14.8325,
+              "psd_checkerboard_spike_ratio": 16.3743,
+              "psd_azimuthal_aniso_l1": 0.2773,
+              "lean_mean_slope_rmse": 0.00027,
+              "lean_eff_cov_rel_err": 0.00686,
+              "lean_aniso_err": 0.00132,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G2_RADIAL_PSD_HF_ROLLOFF(14.83dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(16.374>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2773>0.085)"
+              ]
+            }
+          }
+        }
+      },
+      "same_byte_direct_jxl": {
+        "extended_menu_floor_d50_bytes": 911,
+        "extended_menu_floor_d50_bpp": 0.027802,
+        "vs_microprior_v2": {
+          "cap_bytes": 1140,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": false,
+          "midpoints_tried": [],
+          "final_selected": {
+            "distance": 16.0,
+            "bytes": 1054,
+            "bpp": 0.032166,
+            "source_u8_mse": 1.122302,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d16p0.oegjxl",
+            "pack_sha256": "462dca9871a4da186c59e76ff914d76fa7278e23888ab71e4ac51f301dbcaf8d",
+            "decoded_sha256": "2eb97b80ce84a75c69271b9e7b69621685638c2742374233360a6adbc2fc5d43"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.039138,
+            "flip_specular_mean": 0.04505,
+            "flip_grazing82": 0.010456,
+            "flip_all10_mean": 0.039817,
+            "flip_ordinary_locked_region": 0.054146,
+            "flip_ordinary_unlocked_region": 0.03912,
+            "probe_means": [
+              0.045428,
+              0.045614,
+              0.045131,
+              0.044674,
+              0.044592,
+              0.044864,
+              0.069848,
+              0.021841,
+              0.025725,
+              0.010456
+            ],
+            "render_10probe_swd": 0.007699,
+            "grazing_82_spec_w1": 0.001594,
+            "source_c9_u8_mse": 1.122302,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.001879,
+              "psd_radial_hf_rolloff_db": 12.8516,
+              "psd_checkerboard_spike_ratio": 5505.5138,
+              "psd_azimuthal_aniso_l1": 0.2759,
+              "lean_mean_slope_rmse": 0.00312,
+              "lean_eff_cov_rel_err": 0.00572,
+              "lean_aniso_err": 0.00084,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G2_RADIAL_PSD_HF_ROLLOFF(12.85dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(5505.514>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2759>0.085)"
+              ]
+            }
+          }
+        },
+        "vs_hextile": {
+          "cap_bytes": 1125,
+          "budget_hit": true,
+          "fixed_menu_hit": true,
+          "rate_matched_triggered": false,
+          "midpoints_tried": [],
+          "final_selected": {
+            "distance": 16.0,
+            "bytes": 1054,
+            "bpp": 0.032166,
+            "source_u8_mse": 1.122302,
+            "pack_path": "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d16p0.oegjxl",
+            "pack_sha256": "462dca9871a4da186c59e76ff914d76fa7278e23888ab71e4ac51f301dbcaf8d",
+            "decoded_sha256": "2eb97b80ce84a75c69271b9e7b69621685638c2742374233360a6adbc2fc5d43"
+          },
+          "final_metrics": {
+            "flip_ordinary_mean": 0.039138,
+            "flip_specular_mean": 0.04505,
+            "flip_grazing82": 0.010456,
+            "flip_all10_mean": 0.039817,
+            "flip_ordinary_locked_region": 0.054146,
+            "flip_ordinary_unlocked_region": 0.03912,
+            "probe_means": [
+              0.045428,
+              0.045614,
+              0.045131,
+              0.044674,
+              0.044592,
+              0.044864,
+              0.069848,
+              0.021841,
+              0.025725,
+              0.010456
+            ],
+            "render_10probe_swd": 0.007699,
+            "grazing_82_spec_w1": 0.001594,
+            "source_c9_u8_mse": 1.122302,
+            "metal_u8_mae": 0.0,
+            "aux_u8_mae": 0.0,
+            "physical_diagnostics": {
+              "stoch_multiscale_swd": 0.001879,
+              "psd_radial_hf_rolloff_db": 12.8516,
+              "psd_checkerboard_spike_ratio": 5505.5138,
+              "psd_azimuthal_aniso_l1": 0.2759,
+              "lean_mean_slope_rmse": 0.00312,
+              "lean_eff_cov_rel_err": 0.00572,
+              "lean_aniso_err": 0.00084,
+              "judge_v3_all_passed_diagnostic": false,
+              "judge_v3_vetoes_diagnostic": [
+                "G2_RADIAL_PSD_HF_ROLLOFF(12.85dB>2.80dB)",
+                "G2_PSD_CHECKERBOARD_SPIKE(5505.514>1.45)",
+                "G2_AZIMUTHAL_PSD_ANISO(0.2759>0.085)"
+              ]
+            }
+          }
+        }
+      },
+      "contact_sheet": "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/Plastic015A_k2b2_comparison.png"
+    }
+  }
+}

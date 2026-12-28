@@ -1,0 +1,870 @@
+{
+  "campaign": "K2-R2-POC",
+  "preregistered_commit": "49a0aa64112f4350e44e3419768a80ce11a66550",
+  "preregistered_protocol_sha256": "f1886eb0c95a725f8a9611161fa8288076b8dbf268991954c1fe9435f19c5abe",
+  "gpu_device": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_total_vram_mb": 4095.7,
+  "total_wall_clock_seconds": 265.56,
+  "shared_static_prior": {
+    "path": "artifacts/tmp_probes/k2_r2_gpu_poc_20261228/r2_micro_filter_bank_v1.oegprior",
+    "bytes": 5432,
+    "sha256": "5e8e3b31ac3df7218e4e7eb64ebf7016cfc64053d3ecf0067d8fbeee7b181a22",
+    "per_material_neural_weights_bytes": 0,
+    "pixel_dct_bytes": 0
+  },
+  "three_4k_materials_aggregate_ledger": {
+    "total_logical_texels": 50331648,
+    "direct_jxl_target_total_bytes": 5435664,
+    "direct_jxl_target_mean_bpp": 0.863976,
+    "s2a_uv_only_target_total_bytes": 4040612,
+    "s2a_uv_only_target_mean_bpp": 0.642238,
+    "route2_oegr2_total_bytes": 127252,
+    "route2_oegr2_mean_bpp": 0.020226,
+    "route2_plus_unamortized_static_prior_bpp": 0.02109,
+    "aggregate_compression_vs_s2a_x": 31.75,
+    "aggregate_compression_vs_direct_x": 42.72,
+    "aggregate_compression_vs_24bpp_bc_x": 1186.6
+  },
+  "halo_and_security_summary": {
+    "total_288x288_float32_seams_checked": 72,
+    "max_pre_bc_float32_seam_diff": 0.0,
+    "total_post_bc_webgpu_halo_diff_bytes": 0,
+    "all_tamper_tests_rejected": true
+  },
+  "materials": [
+    {
+      "mat_index": 202,
+      "name": "LMBR_000016a_Cobble_01_Leaves",
+      "workflow": "ddna",
+      "resolution_4k": [
+        4096,
+        4096
+      ],
+      "packet_path": "artifacts/tmp_probes/k2_r2_gpu_poc_20261228/mat202_cobblestone_4K.oegr2",
+      "packet_sha256": "0eaa8fcb7dc634fda20f3d48351e9dddc12a078bc37809a6019ae2e384cf6f55",
+      "peak_cuda_vram_mb": 766.07,
+      "byte_comparison_full_4k": {
+        "direct_jxl_target_bytes": 1570056,
+        "direct_jxl_target_bpp": 0.748661,
+        "s2a_uv_only_target_bytes": 1046719,
+        "s2a_uv_only_target_bpp": 0.499115,
+        "route2_oegr2_bytes": 43260,
+        "route2_oegr2_bpp": 0.020628,
+        "compression_vs_direct_x": 36.29,
+        "compression_vs_s2a_x": 24.2,
+        "compression_vs_24bpp_bc_x": 1163.5
+      },
+      "encoder_ledger": {
+        "family": "Family-T",
+        "total_bytes": 43260,
+        "bpp_4k": 0.020628,
+        "header_and_crc_bytes": 36,
+        "theta_params_bytes": 104,
+        "wavy_lattice_bytes": 663,
+        "macro_128_5ch_grid_bytes": 38351,
+        "seed_gain_64_bytes": 4106,
+        "lattice_courses_ky": 14,
+        "lattice_cols_kx": 8,
+        "estimated_mortar_half_width_px": 18.0,
+        "cuda_fit_loss_start": 2.625011,
+        "cuda_fit_loss_end": 1.906111,
+        "cuda_encode_seconds": 32.062,
+        "routing": {
+          "family": 1,
+          "family_name": "Family-T (Causal Periodic Masonry)",
+          "union_uv_occupancy": 1.0,
+          "autocorr_peak": 0.502348
+        }
+      },
+      "security_tamper_audit": {
+        "malicious_cases_tested": 4,
+        "malicious_cases_rejected": 4
+      },
+      "halo_and_webgpu_bc_audit": {
+        "seam_pairs_checked": 24,
+        "pre_bc_float32_max_abs_diff": 0.0,
+        "post_bc_webgpu_halo_diff_bytes": 0,
+        "webgpu_bc_tail_median_ms": 0.5885,
+        "webgpu_bc_timing_raw": {
+          "has_timestamp_query": true,
+          "cases": [
+            {
+              "name": "mb_0",
+              "samples_ms": [
+                0.597344,
+                0.601888,
+                0.598016,
+                0.597216,
+                0.595968,
+                0.583968
+              ],
+              "p50_ms": 0.597216,
+              "p90_ms": 0.601888,
+              "p95_ms": 0.601888,
+              "min_ms": 0.583968,
+              "max_ms": 0.601888
+            },
+            {
+              "name": "mb_1",
+              "samples_ms": [
+                0.581536,
+                0.595392,
+                0.58,
+                0.58368,
+                0.588288,
+                0.592896
+              ],
+              "p50_ms": 0.58368,
+              "p90_ms": 0.595392,
+              "p95_ms": 0.595392,
+              "min_ms": 0.58,
+              "max_ms": 0.595392
+            },
+            {
+              "name": "mb_2",
+              "samples_ms": [
+                0.587456,
+                1.077248,
+                0.58688,
+                0.589824,
+                0.595968,
+                0.591872
+              ],
+              "p50_ms": 0.589824,
+              "p90_ms": 1.077248,
+              "p95_ms": 1.077248,
+              "min_ms": 0.58688,
+              "max_ms": 1.077248
+            },
+            {
+              "name": "mb_3",
+              "samples_ms": [
+                0.578432,
+                0.588768,
+                0.588832,
+                0.585696,
+                0.587776,
+                0.587168
+              ],
+              "p50_ms": 0.587168,
+              "p90_ms": 0.588832,
+              "p95_ms": 0.588832,
+              "min_ms": 0.578432,
+              "max_ms": 0.588832
+            }
+          ]
+        },
+        "cold_read_bytes_p50": 1559,
+        "cold_read_bytes_max": 1559
+      },
+      "evaluated_windows": [
+        {
+          "window_tag": "frozen_top_left_0_0",
+          "origin_yx": [
+            0,
+            0
+          ],
+          "mat_uv_active_frac": 1.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet": "artifacts/gate_reports/k2_r2_gpu_poc_20261228/visuals/mat202_cobblestone_4K_frozen_top_left_0_0.png",
+          "window_macroblock_cold_reads_bytes": [
+            1559,
+            1559,
+            1559,
+            1559
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.061726,
+              "flip_full_specular": 0.068519,
+              "flip_full_grazing82": 0.219449,
+              "flip_active_ordinary": 0.061727,
+              "flip_active_specular": 0.068519,
+              "flip_active_grazing82": 0.219458,
+              "rswd_10probe": 0.013187,
+              "stoch_multiscale_swd": 0.004196,
+              "psd_hf_rolloff_db": 4.055,
+              "psd_checkerboard_spike": 87716.7206,
+              "psd_azimuthal_aniso_l1": 0.1386,
+              "unclamped_g82_spec_w1": 0.032651,
+              "unclamped_g82_peak_contrast_ratio": 0.7949,
+              "offaxis_5angle_motion_diff": 0.001314,
+              "strong_slope_cos_sim": 0.9954,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.09807,
+              "flip_full_specular": 0.09804,
+              "flip_full_grazing82": 0.220035,
+              "flip_active_ordinary": 0.09807,
+              "flip_active_specular": 0.09804,
+              "flip_active_grazing82": 0.220041,
+              "rswd_10probe": 0.013954,
+              "stoch_multiscale_swd": 0.006005,
+              "psd_hf_rolloff_db": 4.055,
+              "psd_checkerboard_spike": 87716.7206,
+              "psd_azimuthal_aniso_l1": 0.1386,
+              "unclamped_g82_spec_w1": 0.032821,
+              "unclamped_g82_peak_contrast_ratio": 0.7947,
+              "offaxis_5angle_motion_diff": 0.001318,
+              "strong_slope_cos_sim": 0.9954,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "route2_gpu_oegr2": {
+              "flip_full_ordinary": 0.202494,
+              "flip_full_specular": 0.235905,
+              "flip_full_grazing82": 0.650907,
+              "flip_active_ordinary": 0.202492,
+              "flip_active_specular": 0.235905,
+              "flip_active_grazing82": 0.650883,
+              "rswd_10probe": 0.056192,
+              "stoch_multiscale_swd": 0.024277,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 28.2691,
+              "psd_azimuthal_aniso_l1": 0.2371,
+              "unclamped_g82_spec_w1": 0.128878,
+              "unclamped_g82_peak_contrast_ratio": 0.442,
+              "offaxis_5angle_motion_diff": 0.007506,
+              "strong_slope_cos_sim": 0.261,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        },
+        {
+          "window_tag": "active_peak_2560_512",
+          "origin_yx": [
+            2560,
+            512
+          ],
+          "mat_uv_active_frac": 1.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet": "artifacts/gate_reports/k2_r2_gpu_poc_20261228/visuals/mat202_cobblestone_4K_active_peak_2560_512.png",
+          "window_macroblock_cold_reads_bytes": [
+            1559,
+            1559,
+            1559,
+            1559
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.062793,
+              "flip_full_specular": 0.06941,
+              "flip_full_grazing82": 0.213485,
+              "flip_active_ordinary": 0.062793,
+              "flip_active_specular": 0.06941,
+              "flip_active_grazing82": 0.213501,
+              "rswd_10probe": 0.013043,
+              "stoch_multiscale_swd": 0.004229,
+              "psd_hf_rolloff_db": 7.5224,
+              "psd_checkerboard_spike": 143597.2253,
+              "psd_azimuthal_aniso_l1": 0.1266,
+              "unclamped_g82_spec_w1": 0.032867,
+              "unclamped_g82_peak_contrast_ratio": 0.8046,
+              "offaxis_5angle_motion_diff": 0.001435,
+              "strong_slope_cos_sim": 0.995,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.098734,
+              "flip_full_specular": 0.098249,
+              "flip_full_grazing82": 0.214084,
+              "flip_active_ordinary": 0.098734,
+              "flip_active_specular": 0.098249,
+              "flip_active_grazing82": 0.21411,
+              "rswd_10probe": 0.013892,
+              "stoch_multiscale_swd": 0.005823,
+              "psd_hf_rolloff_db": 7.5224,
+              "psd_checkerboard_spike": 143597.2253,
+              "psd_azimuthal_aniso_l1": 0.1266,
+              "unclamped_g82_spec_w1": 0.033034,
+              "unclamped_g82_peak_contrast_ratio": 0.7991,
+              "offaxis_5angle_motion_diff": 0.001439,
+              "strong_slope_cos_sim": 0.995,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "route2_gpu_oegr2": {
+              "flip_full_ordinary": 0.208063,
+              "flip_full_specular": 0.241535,
+              "flip_full_grazing82": 0.647285,
+              "flip_active_ordinary": 0.208062,
+              "flip_active_specular": 0.241535,
+              "flip_active_grazing82": 0.647278,
+              "rswd_10probe": 0.052785,
+              "stoch_multiscale_swd": 0.025493,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 62.8881,
+              "psd_azimuthal_aniso_l1": 0.18,
+              "unclamped_g82_spec_w1": 0.117666,
+              "unclamped_g82_peak_contrast_ratio": 0.5032,
+              "offaxis_5angle_motion_diff": 0.007713,
+              "strong_slope_cos_sim": 0.2134,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mat_index": 5,
+      "name": "LMBR_000000a_Concrete",
+      "workflow": "ddna",
+      "resolution_4k": [
+        4096,
+        4096
+      ],
+      "packet_path": "artifacts/tmp_probes/k2_r2_gpu_poc_20261228/mat005_concrete_brick_4K.oegr2",
+      "packet_sha256": "561905685f60809ab2a11954489134f4463d989f960b39d9495e073b6e030b37",
+      "peak_cuda_vram_mb": 766.5,
+      "byte_comparison_full_4k": {
+        "direct_jxl_target_bytes": 3133375,
+        "direct_jxl_target_bpp": 1.49411,
+        "s2a_uv_only_target_bytes": 2505495,
+        "s2a_uv_only_target_bpp": 1.194713,
+        "route2_oegr2_bytes": 36557,
+        "route2_oegr2_bpp": 0.017432,
+        "compression_vs_direct_x": 85.71,
+        "compression_vs_s2a_x": 68.54,
+        "compression_vs_24bpp_bc_x": 1376.8
+      },
+      "encoder_ledger": {
+        "family": "Family-T",
+        "total_bytes": 36557,
+        "bpp_4k": 0.017432,
+        "header_and_crc_bytes": 36,
+        "theta_params_bytes": 104,
+        "wavy_lattice_bytes": 234,
+        "macro_128_5ch_grid_bytes": 32077,
+        "seed_gain_64_bytes": 4106,
+        "lattice_courses_ky": 10,
+        "lattice_cols_kx": 5,
+        "estimated_mortar_half_width_px": 18.0,
+        "cuda_fit_loss_start": 2.187789,
+        "cuda_fit_loss_end": 1.312112,
+        "cuda_encode_seconds": 26.407,
+        "routing": {
+          "family": 1,
+          "family_name": "Family-T (Causal Periodic Masonry)",
+          "union_uv_occupancy": 1.0,
+          "autocorr_peak": 0.809972
+        }
+      },
+      "security_tamper_audit": {
+        "malicious_cases_tested": 4,
+        "malicious_cases_rejected": 4
+      },
+      "halo_and_webgpu_bc_audit": {
+        "seam_pairs_checked": 24,
+        "pre_bc_float32_max_abs_diff": 0.0,
+        "post_bc_webgpu_halo_diff_bytes": 0,
+        "webgpu_bc_tail_median_ms": 0.5977,
+        "webgpu_bc_timing_raw": {
+          "has_timestamp_query": true,
+          "cases": [
+            {
+              "name": "mb_0",
+              "samples_ms": [
+                0.608832,
+                0.588,
+                0.60416,
+                0.601504,
+                0.599136,
+                0.602112
+              ],
+              "p50_ms": 0.601504,
+              "p90_ms": 0.608832,
+              "p95_ms": 0.608832,
+              "min_ms": 0.588,
+              "max_ms": 0.608832
+            },
+            {
+              "name": "mb_1",
+              "samples_ms": [
+                0.6024,
+                0.597088,
+                1.222656,
+                0.601824,
+                0.599104,
+                0.602112
+              ],
+              "p50_ms": 0.601824,
+              "p90_ms": 1.222656,
+              "p95_ms": 1.222656,
+              "min_ms": 0.597088,
+              "max_ms": 1.222656
+            },
+            {
+              "name": "mb_2",
+              "samples_ms": [
+                0.600064,
+                0.602592,
+                0.593376,
+                0.583296,
+                0.59392,
+                0.59728
+              ],
+              "p50_ms": 0.59392,
+              "p90_ms": 0.602592,
+              "p95_ms": 0.602592,
+              "min_ms": 0.583296,
+              "max_ms": 0.602592
+            },
+            {
+              "name": "mb_3",
+              "samples_ms": [
+                0.585792,
+                0.589824,
+                0.585664,
+                0.59584,
+                0.594944,
+                0.602048
+              ],
+              "p50_ms": 0.589824,
+              "p90_ms": 0.602048,
+              "p95_ms": 0.602048,
+              "min_ms": 0.585664,
+              "max_ms": 0.602048
+            }
+          ]
+        },
+        "cold_read_bytes_p50": 1130,
+        "cold_read_bytes_max": 1130
+      },
+      "evaluated_windows": [
+        {
+          "window_tag": "frozen_top_left_0_0",
+          "origin_yx": [
+            0,
+            0
+          ],
+          "mat_uv_active_frac": 0.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet": "artifacts/gate_reports/k2_r2_gpu_poc_20261228/visuals/mat005_concrete_brick_4K_frozen_top_left_0_0.png",
+          "window_macroblock_cold_reads_bytes": [
+            1130,
+            1130,
+            1130,
+            1130
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.070689,
+              "flip_full_specular": 0.072503,
+              "flip_full_grazing82": 0.132737,
+              "flip_active_ordinary": 0.070689,
+              "flip_active_specular": 0.072504,
+              "flip_active_grazing82": 0.132734,
+              "rswd_10probe": 0.015436,
+              "stoch_multiscale_swd": 0.011969,
+              "psd_hf_rolloff_db": 6.2948,
+              "psd_checkerboard_spike": 6.9665,
+              "psd_azimuthal_aniso_l1": 0.0504,
+              "unclamped_g82_spec_w1": 0.018119,
+              "unclamped_g82_peak_contrast_ratio": 0.9855,
+              "offaxis_5angle_motion_diff": 0.001922,
+              "strong_slope_cos_sim": 0.9805,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.027643
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.101626,
+              "flip_full_specular": 0.103119,
+              "flip_full_grazing82": 0.142735,
+              "flip_active_ordinary": 0.101626,
+              "flip_active_specular": 0.103119,
+              "flip_active_grazing82": 0.142735,
+              "rswd_10probe": 0.015922,
+              "stoch_multiscale_swd": 0.012765,
+              "psd_hf_rolloff_db": 7.6764,
+              "psd_checkerboard_spike": 5.3712,
+              "psd_azimuthal_aniso_l1": 0.1817,
+              "unclamped_g82_spec_w1": 0.017959,
+              "unclamped_g82_peak_contrast_ratio": 0.9851,
+              "offaxis_5angle_motion_diff": 0.001924,
+              "strong_slope_cos_sim": 0.9805,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "route2_gpu_oegr2": {
+              "flip_full_ordinary": 0.173549,
+              "flip_full_specular": 0.176809,
+              "flip_full_grazing82": 0.256484,
+              "flip_active_ordinary": 0.17355,
+              "flip_active_specular": 0.176808,
+              "flip_active_grazing82": 0.256485,
+              "rswd_10probe": 0.047889,
+              "stoch_multiscale_swd": 0.043492,
+              "psd_hf_rolloff_db": 2.1962,
+              "psd_checkerboard_spike": 74.1102,
+              "psd_azimuthal_aniso_l1": 0.3584,
+              "unclamped_g82_spec_w1": 0.062885,
+              "unclamped_g82_peak_contrast_ratio": 0.7228,
+              "offaxis_5angle_motion_diff": 0.003199,
+              "strong_slope_cos_sim": 0.0099,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        },
+        {
+          "window_tag": "active_peak_2560_2048",
+          "origin_yx": [
+            2560,
+            2048
+          ],
+          "mat_uv_active_frac": 1.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet": "artifacts/gate_reports/k2_r2_gpu_poc_20261228/visuals/mat005_concrete_brick_4K_active_peak_2560_2048.png",
+          "window_macroblock_cold_reads_bytes": [
+            1130,
+            1130,
+            1130,
+            1130
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.066916,
+              "flip_full_specular": 0.069404,
+              "flip_full_grazing82": 0.136237,
+              "flip_active_ordinary": 0.066916,
+              "flip_active_specular": 0.069404,
+              "flip_active_grazing82": 0.136237,
+              "rswd_10probe": 0.013182,
+              "stoch_multiscale_swd": 0.011151,
+              "psd_hf_rolloff_db": 5.1764,
+              "psd_checkerboard_spike": 10.2548,
+              "psd_azimuthal_aniso_l1": 0.065,
+              "unclamped_g82_spec_w1": 0.017345,
+              "unclamped_g82_peak_contrast_ratio": 0.9888,
+              "offaxis_5angle_motion_diff": 0.002857,
+              "strong_slope_cos_sim": 0.9676,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.030181
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.103049,
+              "flip_full_specular": 0.10484,
+              "flip_full_grazing82": 0.144815,
+              "flip_active_ordinary": 0.103048,
+              "flip_active_specular": 0.104841,
+              "flip_active_grazing82": 0.144814,
+              "rswd_10probe": 0.01408,
+              "stoch_multiscale_swd": 0.012075,
+              "psd_hf_rolloff_db": 3.7233,
+              "psd_checkerboard_spike": 1.6806,
+              "psd_azimuthal_aniso_l1": 0.1994,
+              "unclamped_g82_spec_w1": 0.017433,
+              "unclamped_g82_peak_contrast_ratio": 0.9884,
+              "offaxis_5angle_motion_diff": 0.002856,
+              "strong_slope_cos_sim": 0.9676,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "route2_gpu_oegr2": {
+              "flip_full_ordinary": 0.154705,
+              "flip_full_specular": 0.160611,
+              "flip_full_grazing82": 0.239029,
+              "flip_active_ordinary": 0.154705,
+              "flip_active_specular": 0.160612,
+              "flip_active_grazing82": 0.239028,
+              "rswd_10probe": 0.033411,
+              "stoch_multiscale_swd": 0.04255,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 51.6933,
+              "psd_azimuthal_aniso_l1": 0.2813,
+              "unclamped_g82_spec_w1": 0.045814,
+              "unclamped_g82_peak_contrast_ratio": 0.9274,
+              "offaxis_5angle_motion_diff": 0.003282,
+              "strong_slope_cos_sim": 0.0217,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mat_index": 19,
+      "name": "LMBR_0000030_doors",
+      "workflow": "ddna",
+      "resolution_4k": [
+        4096,
+        4096
+      ],
+      "packet_path": "artifacts/tmp_probes/k2_r2_gpu_poc_20261228/mat019_paris_doors_atlas_4K.oegr2",
+      "packet_sha256": "c69d0adab9076bc38ad97b382536d5d027eca1a25a2d289d9d490269a11ac22b",
+      "peak_cuda_vram_mb": 577.26,
+      "byte_comparison_full_4k": {
+        "direct_jxl_target_bytes": 732233,
+        "direct_jxl_target_bpp": 0.349156,
+        "s2a_uv_only_target_bytes": 488398,
+        "s2a_uv_only_target_bpp": 0.232886,
+        "route2_oegr2_bytes": 47435,
+        "route2_oegr2_bpp": 0.022619,
+        "compression_vs_direct_x": 15.44,
+        "compression_vs_s2a_x": 10.3,
+        "compression_vs_24bpp_bc_x": 1061.1
+      },
+      "encoder_ledger": {
+        "family": "Family-A",
+        "total_bytes": 47435,
+        "bpp_4k": 0.022619,
+        "header_and_crc_bytes": 36,
+        "bristle_params_bytes": 16,
+        "harmonic_base_128_bytes": 28058,
+        "vector_bevels_and_polygons_bytes": 17042,
+        "bristle_orient_64_bytes": 2283,
+        "num_bevel_facet_polygons": 220,
+        "num_hardware_cutout_polygons": 57,
+        "num_bevel_segments": 650,
+        "cuda_fit_loss_start": 15.536942,
+        "cuda_fit_loss_end": 14.50428,
+        "cuda_encode_seconds": 6.957,
+        "routing": {
+          "family": 2,
+          "family_name": "Family-A (3D Mesh-Locked Atlas)",
+          "union_uv_occupancy": 0.663697,
+          "autocorr_peak": 0.539198
+        }
+      },
+      "security_tamper_audit": {
+        "malicious_cases_tested": 4,
+        "malicious_cases_rejected": 4
+      },
+      "halo_and_webgpu_bc_audit": {
+        "seam_pairs_checked": 24,
+        "pre_bc_float32_max_abs_diff": 0.0,
+        "post_bc_webgpu_halo_diff_bytes": 0,
+        "webgpu_bc_tail_median_ms": 0.577,
+        "webgpu_bc_timing_raw": {
+          "has_timestamp_query": true,
+          "cases": [
+            {
+              "name": "mb_0",
+              "samples_ms": [
+                0.572672,
+                0.58368,
+                1.077728,
+                0.585728,
+                0.593824,
+                0.585728
+              ],
+              "p50_ms": 0.585728,
+              "p90_ms": 1.077728,
+              "p95_ms": 1.077728,
+              "min_ms": 0.572672,
+              "max_ms": 1.077728
+            },
+            {
+              "name": "mb_1",
+              "samples_ms": [
+                0.577216,
+                1.209216,
+                0.577536,
+                0.577952,
+                0.593664,
+                0.581984
+              ],
+              "p50_ms": 0.577952,
+              "p90_ms": 1.209216,
+              "p95_ms": 1.209216,
+              "min_ms": 0.577216,
+              "max_ms": 1.209216
+            },
+            {
+              "name": "mb_2",
+              "samples_ms": [
+                0.570112,
+                0.580896,
+                0.573696,
+                0.583264,
+                1.195968,
+                0.576096
+              ],
+              "p50_ms": 0.576096,
+              "p90_ms": 1.195968,
+              "p95_ms": 1.195968,
+              "min_ms": 0.570112,
+              "max_ms": 1.195968
+            },
+            {
+              "name": "mb_3",
+              "samples_ms": [
+                0.56768,
+                0.57296,
+                0.579552,
+                0.592992,
+                0.57968,
+                0.559296
+              ],
+              "p50_ms": 0.57296,
+              "p90_ms": 0.592992,
+              "p95_ms": 0.592992,
+              "min_ms": 0.559296,
+              "max_ms": 0.592992
+            }
+          ]
+        },
+        "cold_read_bytes_p50": 1452,
+        "cold_read_bytes_max": 2086
+      },
+      "evaluated_windows": [
+        {
+          "window_tag": "frozen_top_left_0_0",
+          "origin_yx": [
+            0,
+            0
+          ],
+          "mat_uv_active_frac": 0.230602,
+          "union_uv_active_frac": 0.230602,
+          "contact_sheet": "artifacts/gate_reports/k2_r2_gpu_poc_20261228/visuals/mat019_paris_doors_atlas_4K_frozen_top_left_0_0.png",
+          "window_macroblock_cold_reads_bytes": [
+            1935,
+            1917,
+            1352,
+            1352
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.155206,
+              "flip_full_specular": 0.160755,
+              "flip_full_grazing82": 0.101617,
+              "flip_active_ordinary": 0.195885,
+              "flip_active_specular": 0.221101,
+              "flip_active_grazing82": 0.057388,
+              "rswd_10probe": 0.029655,
+              "stoch_multiscale_swd": 0.002236,
+              "psd_hf_rolloff_db": 2.7984,
+              "psd_checkerboard_spike": 2848.8855,
+              "psd_azimuthal_aniso_l1": 0.4502,
+              "unclamped_g82_spec_w1": 0.007405,
+              "unclamped_g82_peak_contrast_ratio": 0.9808,
+              "offaxis_5angle_motion_diff": 0.000503,
+              "strong_slope_cos_sim": 0.9998,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.155952,
+              "flip_full_specular": 0.16139,
+              "flip_full_grazing82": 0.102042,
+              "flip_active_ordinary": 0.196804,
+              "flip_active_specular": 0.221621,
+              "flip_active_grazing82": 0.057301,
+              "rswd_10probe": 0.029598,
+              "stoch_multiscale_swd": 0.00273,
+              "psd_hf_rolloff_db": 2.8631,
+              "psd_checkerboard_spike": 2848.8855,
+              "psd_azimuthal_aniso_l1": 0.4502,
+              "unclamped_g82_spec_w1": 0.007401,
+              "unclamped_g82_peak_contrast_ratio": 0.9811,
+              "offaxis_5angle_motion_diff": 0.000501,
+              "strong_slope_cos_sim": 0.9998,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "route2_gpu_oegr2": {
+              "flip_full_ordinary": 0.285955,
+              "flip_full_specular": 0.432349,
+              "flip_full_grazing82": 0.423464,
+              "flip_active_ordinary": 0.195185,
+              "flip_active_specular": 0.275224,
+              "flip_active_grazing82": 0.246813,
+              "rswd_10probe": 0.058669,
+              "stoch_multiscale_swd": 0.021879,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 4.0203,
+              "psd_azimuthal_aniso_l1": 0.3737,
+              "unclamped_g82_spec_w1": 0.043666,
+              "unclamped_g82_peak_contrast_ratio": 1.0791,
+              "offaxis_5angle_motion_diff": 0.00267,
+              "strong_slope_cos_sim": 0.992,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        },
+        {
+          "window_tag": "active_peak_0_3584",
+          "origin_yx": [
+            0,
+            3584
+          ],
+          "mat_uv_active_frac": 0.966499,
+          "union_uv_active_frac": 0.966499,
+          "contact_sheet": "artifacts/gate_reports/k2_r2_gpu_poc_20261228/visuals/mat019_paris_doors_atlas_4K_active_peak_0_3584.png",
+          "window_macroblock_cold_reads_bytes": [
+            1552,
+            2086,
+            952,
+            1352
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.209243,
+              "flip_full_specular": 0.261076,
+              "flip_full_grazing82": 0.015575,
+              "flip_active_ordinary": 0.213133,
+              "flip_active_specular": 0.266547,
+              "flip_active_grazing82": 0.015626,
+              "rswd_10probe": 0.027434,
+              "stoch_multiscale_swd": 0.001508,
+              "psd_hf_rolloff_db": 10.8577,
+              "psd_checkerboard_spike": 2721992.0984,
+              "psd_azimuthal_aniso_l1": 0.543,
+              "unclamped_g82_spec_w1": 0.001497,
+              "unclamped_g82_peak_contrast_ratio": 0.8793,
+              "offaxis_5angle_motion_diff": 0.001075,
+              "strong_slope_cos_sim": 0.9996,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.210003,
+              "flip_full_specular": 0.261015,
+              "flip_full_grazing82": 0.015584,
+              "flip_active_ordinary": 0.213874,
+              "flip_active_specular": 0.266441,
+              "flip_active_grazing82": 0.01563,
+              "rswd_10probe": 0.027434,
+              "stoch_multiscale_swd": 0.001632,
+              "psd_hf_rolloff_db": 8.5936,
+              "psd_checkerboard_spike": 2721992.0984,
+              "psd_azimuthal_aniso_l1": 0.543,
+              "unclamped_g82_spec_w1": 0.001498,
+              "unclamped_g82_peak_contrast_ratio": 0.8793,
+              "offaxis_5angle_motion_diff": 0.00108,
+              "strong_slope_cos_sim": 0.9996,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "route2_gpu_oegr2": {
+              "flip_full_ordinary": 0.218423,
+              "flip_full_specular": 0.281839,
+              "flip_full_grazing82": 0.064789,
+              "flip_active_ordinary": 0.212226,
+              "flip_active_specular": 0.269383,
+              "flip_active_grazing82": 0.043137,
+              "rswd_10probe": 0.037904,
+              "stoch_multiscale_swd": 0.009607,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 1025.7239,
+              "psd_azimuthal_aniso_l1": 0.4827,
+              "unclamped_g82_spec_w1": 0.008983,
+              "unclamped_g82_peak_contrast_ratio": 3.4025,
+              "offaxis_5angle_motion_diff": 0.003268,
+              "strong_slope_cos_sim": 0.9924,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

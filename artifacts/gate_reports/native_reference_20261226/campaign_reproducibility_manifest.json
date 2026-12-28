@@ -1,0 +1,53 @@
+{
+  "campaign": "NREF-1",
+  "files": {
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/Fabrics0039_w0_calibration.png": {
+      "bytes": 1249674,
+      "sha256": "d6e14300b8a5d519012d673bb4842e0987e953293b7acad5499f5a72b03cee2e"
+    },
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/GreyPlaster_w0_calibration.png": {
+      "bytes": 2421358,
+      "sha256": "715e5d2c39ba33438ef6ecb277d8a3fce8b137b1f9a8a1f3005f7940e5a16292"
+    },
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/MetalPlates011_w0_calibration.png": {
+      "bytes": 2038524,
+      "sha256": "cce92d05a18962ab0f0740dce11cb042c739e3998942b89b354de62df491ae75"
+    },
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/MetalWalkway004_w0_calibration.png": {
+      "bytes": 1462790,
+      "sha256": "eeb2cc06b0bff957cb6de4dca1761cbb373311325a440d89525e3da6e277fdf1"
+    },
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/Plastic015A_w0_calibration.png": {
+      "bytes": 2102825,
+      "sha256": "bf86a6d5904a2879c443248341ab0d50581b93a94dddf00c93692a810d52aa32"
+    },
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/Rooftop0001_w0_calibration.png": {
+      "bytes": 2834455,
+      "sha256": "f0bd9dcdeb01669936d9b2302976130ee616e45757423ffc808ca2c9a1eabc40"
+    },
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/Tiles089_w0_calibration.png": {
+      "bytes": 2939418,
+      "sha256": "a31f6a5d9e295552f9ebfecf3a9d5a1996a8afaf3dcbe95d11f660a3ffd4572a"
+    },
+    "artifacts/gate_reports/native_reference_20261226/contact_sheets/WoodFloor014_w0_calibration.png": {
+      "bytes": 2881237,
+      "sha256": "05826a147623f52fbc2df13bbf42c88ff0a81d3d959ed8deb8f748e2dbb90e3b"
+    },
+    "artifacts/gate_reports/native_reference_20261226/final_decision.json": {
+      "bytes": 512,
+      "sha256": "e9cd327e0b4cff4d54fdda6814c623a1af5ac5c37493b9bcdcdba8454259cdcd"
+    },
+    "artifacts/gate_reports/native_reference_20261226/final_report.md": {
+      "bytes": 796,
+      "sha256": "5dbbf9ab156dcadf01dfa5c8a42f35aa9ca0774c106aa176ddb36a6b8361c80f"
+    },
+    "artifacts/gate_reports/native_reference_20261226/perceptual_calibration.json": {
+      "bytes": 77467,
+      "sha256": "0121e0fd51cf788504f8e6b578e21df9e01c8f612b1be68db25c98b29f609aaf"
+    },
+    "artifacts/gate_reports/native_reference_20261226/source/manifest.json": {
+      "bytes": 27330,
+      "sha256": "346195cdb55e05fcf3ba230742174c959cb44ec35d2e750b21315b2817f3dcbc"
+    }
+  }
+}

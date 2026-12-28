@@ -1,0 +1,663 @@
+{
+  "campaign": "K1-SG",
+  "preregistered_commit": "79ddb34",
+  "protocol_sha256": "f7b939110ceaa5c8fc0706890b656ed6567f9fe50fd172a1983bb8b9b9f93db7",
+  "total_elapsed_seconds": 702.05,
+  "scene_scope": {
+    "scene": "Bistro (datasets/bistro/bistro.gltf)",
+    "active_materials": 254,
+    "workflow_breakdown": {
+      "ddna": 199,
+      "specular_glossiness": 35,
+      "metallic_roughness": 20
+    },
+    "unique_svbrdf_images": 329,
+    "unique_emissive_only_images": 9,
+    "total_unique_bound_dds_images": 338,
+    "logical_display_texels_svbrdf_default64": 1050988544,
+    "logical_display_texels_all_default64": 1058324480,
+    "logical_display_texels_svbrdf_min1": 1050927119,
+    "m9_expanded_total_channel_texels_9ch": 9458896896,
+    "m9_expanded_nonconstant_channel_texels": 6488621056,
+    "unique_live_source_slot_channel_texels": 4438430720,
+    "channel_texel_reduction_ratio_vs_9ch": 2.1311,
+    "channel_texel_reduction_ratio_vs_m9_nonconst": 1.4619,
+    "synthetic_nonconstant_metallic_materials_total": 175,
+    "synthetic_nonconstant_metallic_materials_without_any_spec_texture": 80,
+    "dead_channels_eliminated": {
+      "ddna_dead_B": 119,
+      "mr_only_nm_dead_A": 2,
+      "opaque_diff_dead_A": 117,
+      "spec_dead_A": 71,
+      "spec_greyscale_RGB_to_L": 23
+    }
+  },
+  "whole_scene_svbrdf_base_byte_ledgers": {
+    "M9_Expanded_Zstd3": {
+      "B_index_and_header": 474640,
+      "B_local_payload": 2078380571,
+      "B_total_bytes": 2078855211,
+      "bpp_vs_svbrdf_display": 15.823999,
+      "bpp_vs_all_display_1058M": 15.714313
+    },
+    "M9_Dedup_Zstd3": {
+      "B_index_and_header": 474640,
+      "B_scene_shared_payload": 1625034543,
+      "deduplicated_256_tile_hits": 19948,
+      "unique_256_tiles_stored": 69809,
+      "B_total_bytes": 1625509183,
+      "bpp_vs_svbrdf_display": 12.373183,
+      "bpp_vs_all_display_1058M": 12.287416
+    },
+    "Slot_Online_SG2MR_Zstd3": {
+      "B_material_binding_table_bytes": 15241,
+      "B_index_and_header_total": 317657,
+      "B_scene_shared_slot_payload": 1276564595,
+      "B_total_bytes": 1276882252,
+      "bpp_vs_svbrdf_display": 9.719476,
+      "bpp_vs_all_display_1058M": 9.652104,
+      "savings_ratio_vs_M9_Expanded_Zstd3": 1.6281,
+      "savings_pct_vs_M9_Expanded_Zstd3": 38.58,
+      "savings_ratio_vs_M9_Dedup_Zstd3": 1.273,
+      "savings_pct_vs_M9_Dedup_Zstd3": 21.45
+    },
+    "Slot_Online_SG2MR_LibJXL_d1": {
+      "B_material_binding_table_bytes": 15241,
+      "B_index_and_header_total": 22124,
+      "B_scene_shared_slot_payload": 189096532,
+      "B_total_bytes": 189118656,
+      "bpp_vs_svbrdf_display": 1.439549,
+      "bpp_vs_all_display_1058M": 1.42957,
+      "compression_ratio_vs_M9_Expanded_Zstd3": 10.9923,
+      "compression_ratio_vs_authored_DDS_base": 8.0263
+    },
+    "Hardware_BC_Block_Footprint": {
+      "M9_Expanded_3Plane_BC7_BC5_BC7_bytes": 3152965632,
+      "Slot_Online_SG2MR_Live_BC_bytes": 1724510208,
+      "authored_DDS_base_BC7_bytes": 1517925376,
+      "vram_reduction_ratio_vs_M9_Expanded_BC": 1.8283,
+      "vram_savings_pct_vs_M9_Expanded_BC": 45.31
+    }
+  },
+  "separate_non_core9_sidecar_ledgers": {
+    "dedicated_emissive_9_images_zstd3_bytes": 4766459,
+    "authored_dds_headers_338_bytes": 50024,
+    "authored_dds_lower_mips_338_bytes": 505984752
+  },
+  "material_cold_read_zstd3_slot_bundle_stats_bytes": {
+    "p50": 4777290,
+    "p95": 32157813,
+    "max": 63979664,
+    "note": "Whole-image upper bound per material; 256^2 tile-addressed cold read reads only 3 slot tiles (bc+nm+mr) <= ~280 KB."
+  },
+  "tamper_rejection_unit_test": {
+    "tested": 8,
+    "rejected": 8,
+    "passed": true
+  },
+  "stratified_8_window_parity_and_perceptual_audit": [
+    {
+      "stratum": "S1_no_spec_tex_high_f0",
+      "mat_index": 40,
+      "name": "LMBR_000005c_Forge_Metal",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "slot_sizes": {
+        "bc": [
+          4096,
+          4096
+        ],
+        "nm": [
+          4096,
+          4096
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 1.2e-07,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.000664,
+        "specular_mean": 0.000608,
+        "grazing82": 0.000196,
+        "all10_mean": 0.000584
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.005668,
+        "specular_mean": 0.004899,
+        "grazing82": 0.005531,
+        "all10_mean": 0.005193
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G2_AZIMUTHAL_PSD_ANISO(0.1945>0.085)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.0,
+      "m9_expanded_jxl_d1_512_bytes": 35584,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.005819,
+        "specular_mean": 0.004973,
+        "grazing82": 0.005591,
+        "all10_mean": 0.005288
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G2_PSD_CHECKERBOARD_SPIKE(2492.221>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.1607>0.085)",
+        "G3_LEAN_MEAN_SLOPE(0.1037>0.045)",
+        "G3_LEAN_SLOPE_COV_FROB(0.2624>0.160)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.0
+    },
+    {
+      "stratum": "S1_no_spec_tex_high_f0",
+      "mat_index": 32,
+      "name": "LMBR_000004a_Concrete_Smooth_03",
+      "workflow": "ddna",
+      "display_hw": [
+        2048,
+        2048
+      ],
+      "slot_sizes": {
+        "bc": [
+          2048,
+          2048
+        ],
+        "nm": [
+          2048,
+          2048
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 1e-07,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.005147,
+        "specular_mean": 0.004839,
+        "grazing82": 0.000369,
+        "all10_mean": 0.004485
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.033463,
+        "specular_mean": 0.040841,
+        "grazing82": 0.048802,
+        "all10_mean": 0.039424
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G1_LOCK_BOUNDARY_IOU(0.5185<0.880)",
+        "G2_PSD_CHECKERBOARD_SPIKE(2.757>1.45)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.0,
+      "m9_expanded_jxl_d1_512_bytes": 115175,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.034151,
+        "specular_mean": 0.040924,
+        "grazing82": 0.048462,
+        "all10_mean": 0.039646
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G1_LOCK_BOUNDARY_IOU(0.4688<0.880)",
+        "G2_PSD_CHECKERBOARD_SPIKE(29813.960>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.1466>0.085)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.0
+    },
+    {
+      "stratum": "S2_full_diff_ddna_spec",
+      "mat_index": 75,
+      "name": "LMBR_0000032_buildings_details",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "slot_sizes": {
+        "bc": [
+          4096,
+          4096
+        ],
+        "mr": [
+          4096,
+          4096
+        ],
+        "nm": [
+          4096,
+          4096
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 2.8e-07,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.004108,
+        "specular_mean": 0.003753,
+        "grazing82": 0.000441,
+        "all10_mean": 0.003528
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.029408,
+        "specular_mean": 0.036049,
+        "grazing82": 0.046893,
+        "all10_mean": 0.035141
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G1_LOCK_BOUNDARY_IOU(0.8395<0.880)",
+        "G2_PSD_CHECKERBOARD_SPIKE(8.968>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.1143>0.085)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.00491,
+      "m9_expanded_jxl_d1_512_bytes": 112073,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.029897,
+        "specular_mean": 0.036442,
+        "grazing82": 0.046936,
+        "all10_mean": 0.035528
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G2_PSD_CHECKERBOARD_SPIKE(61.146>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.0967>0.085)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.00392
+    },
+    {
+      "stratum": "S2_full_diff_ddna_spec",
+      "mat_index": 129,
+      "name": "LMBR_00000e0_main",
+      "workflow": "ddna",
+      "display_hw": [
+        1024,
+        1024
+      ],
+      "slot_sizes": {
+        "bc": [
+          1024,
+          1024
+        ],
+        "mr": [
+          1024,
+          1024
+        ],
+        "nm": [
+          1024,
+          1024
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 4.8e-07,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.01532,
+        "specular_mean": 0.022028,
+        "grazing82": 0.009798,
+        "all10_mean": 0.018793
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.029717,
+        "specular_mean": 0.023106,
+        "grazing82": 0.012206,
+        "all10_mean": 0.024
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G3_DIELECTRIC_METAL_LEAK(0.1144>0.0050)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.11442,
+      "m9_expanded_jxl_d1_512_bytes": 65690,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.031851,
+        "specular_mean": 0.030087,
+        "grazing82": 0.01523,
+        "all10_mean": 0.02913
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G2_PSD_CHECKERBOARD_SPIKE(43.671>1.45)",
+        "G3_DIELECTRIC_METAL_LEAK(0.0196>0.0050)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.01961
+    },
+    {
+      "stratum": "S3_mixed_res_slots",
+      "mat_index": 18,
+      "name": "LMBR_000002b_awning_fabric_cian",
+      "workflow": "ddna",
+      "display_hw": [
+        4096,
+        4096
+      ],
+      "slot_sizes": {
+        "bc": [
+          4096,
+          4096
+        ],
+        "mr": [
+          32,
+          32
+        ],
+        "nm": [
+          4096,
+          4096
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 1.2e-07,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.005451,
+        "specular_mean": 0.00383,
+        "grazing82": 0.000347,
+        "all10_mean": 0.003968
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.020986,
+        "specular_mean": 0.020242,
+        "grazing82": 0.020974,
+        "all10_mean": 0.020538
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G1_LOCK_BOUNDARY_IOU(0.8322<0.880)",
+        "G2_PSD_CHECKERBOARD_SPIKE(22.936>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.1694>0.085)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.0,
+      "m9_expanded_jxl_d1_512_bytes": 71734,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.02147,
+        "specular_mean": 0.021315,
+        "grazing82": 0.021464,
+        "all10_mean": 0.021377
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G2_PSD_CHECKERBOARD_SPIKE(549.253>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.1469>0.085)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.00392
+    },
+    {
+      "stratum": "S3_mixed_res_slots",
+      "mat_index": 241,
+      "name": "LMBR_00001b9_Grid",
+      "workflow": "ddna",
+      "display_hw": [
+        512,
+        512
+      ],
+      "slot_sizes": {
+        "bc": [
+          64,
+          64
+        ],
+        "mr": [
+          512,
+          512
+        ],
+        "nm": [
+          512,
+          512
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 4.2e-07,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.005347,
+        "specular_mean": 0.005351,
+        "grazing82": 0.001278,
+        "all10_mean": 0.004942
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.015088,
+        "specular_mean": 0.015975,
+        "grazing82": 0.030976,
+        "all10_mean": 0.017209
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G2_PSD_CHECKERBOARD_SPIKE(1.467>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.1300>0.085)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.0,
+      "m9_expanded_jxl_d1_512_bytes": 202141,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.017032,
+        "specular_mean": 0.017936,
+        "grazing82": 0.031238,
+        "all10_mean": 0.018995
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G2_PSD_CHECKERBOARD_SPIKE(21.131>1.45)",
+        "G2_AZIMUTHAL_PSD_ANISO(0.1183>0.085)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.00392
+    },
+    {
+      "stratum": "S4_alpha_mask_blend",
+      "mat_index": 107,
+      "name": "LMBR_00000ae_Green_Leaves",
+      "workflow": "specular_glossiness",
+      "display_hw": [
+        1024,
+        512
+      ],
+      "slot_sizes": {
+        "bc": [
+          512,
+          1024
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 0.0,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.002198,
+        "specular_mean": 0.002746,
+        "grazing82": 0.010806,
+        "all10_mean": 0.003388
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.004939,
+        "specular_mean": 0.004714,
+        "grazing82": 0.000941,
+        "all10_mean": 0.004405
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G1_LOCK_BOUNDARY_IOU(0.8292<0.880)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.0,
+      "m9_expanded_jxl_d1_512_bytes": 29609,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.005482,
+        "specular_mean": 0.005391,
+        "grazing82": 0.010892,
+        "all10_mean": 0.005969
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G1_LOCK_BOUNDARY_IOU(0.8341<0.880)",
+        "G2_PSD_CHECKERBOARD_SPIKE(1.478>1.45)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.0
+    },
+    {
+      "stratum": "S4_alpha_mask_blend",
+      "mat_index": 110,
+      "name": "LMBR_00000b3_Foliage",
+      "workflow": "ddna",
+      "display_hw": [
+        2048,
+        2048
+      ],
+      "slot_sizes": {
+        "bc": [
+          2048,
+          2048
+        ],
+        "nm": [
+          2048,
+          2048
+        ]
+      },
+      "lossless_online_vs_canonical_f32_max_abs_diff": 1.4e-06,
+      "offline_u8_m9_quantization_flip": {
+        "ordinary_mean": 0.002274,
+        "specular_mean": 0.002336,
+        "grazing82": 0.001628,
+        "all10_mean": 0.002247
+      },
+      "slot_online_jxl_d1_flip": {
+        "ordinary_mean": 0.010382,
+        "specular_mean": 0.010705,
+        "grazing82": 0.009539,
+        "all10_mean": 0.010491
+      },
+      "slot_online_jxl_d1_judge_passed": false,
+      "slot_online_jxl_d1_judge_vetoes": [
+        "G3_DIELECTRIC_METAL_LEAK(0.0163>0.0050)"
+      ],
+      "slot_online_jxl_d1_metal_leak_p99": 0.01629,
+      "m9_expanded_jxl_d1_512_bytes": 198481,
+      "m9_expanded_jxl_d1_flip": {
+        "ordinary_mean": 0.011067,
+        "specular_mean": 0.011421,
+        "grazing82": 0.009727,
+        "all10_mean": 0.011145
+      },
+      "m9_expanded_jxl_d1_judge_passed": false,
+      "m9_expanded_jxl_d1_judge_vetoes": [
+        "G3_DIELECTRIC_METAL_LEAK(0.0118>0.0050)"
+      ],
+      "m9_expanded_jxl_d1_metal_leak_p99": 0.01176
+    }
+  ],
+  "multi_workflow_edge_case_zstd3_roundtrip_audit": [
+    {
+      "mat_index": 14,
+      "name": "LMBR_000001c_metal_grain_01",
+      "workflow": "metallic_roughness",
+      "crop_hw": [
+        512,
+        512
+      ],
+      "slots": {
+        "nm": 75
+      },
+      "zero_source_zstd3_vs_canonical_f32_max_abs_diff": 0.0,
+      "per_channel_max_abs_diff": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "ao": 0.0,
+        "rough": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    },
+    {
+      "mat_index": 20,
+      "name": "LMBR_0000040_black_metal",
+      "workflow": "metallic_roughness",
+      "crop_hw": [
+        512,
+        512
+      ],
+      "slots": {
+        "nm": 75
+      },
+      "zero_source_zstd3_vs_canonical_f32_max_abs_diff": 0.0,
+      "per_channel_max_abs_diff": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "ao": 0.0,
+        "rough": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    },
+    {
+      "mat_index": 49,
+      "name": "LMBR_0000069_glass_focus",
+      "workflow": "metallic_roughness",
+      "crop_hw": [
+        256,
+        256
+      ],
+      "slots": {
+        "nm": 159
+      },
+      "zero_source_zstd3_vs_canonical_f32_max_abs_diff": 0.0,
+      "per_channel_max_abs_diff": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "ao": 0.0,
+        "rough": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    },
+    {
+      "mat_index": 120,
+      "name": "LMBR_00000c5_odometer_glass",
+      "workflow": "specular_glossiness",
+      "crop_hw": [
+        512,
+        512
+      ],
+      "slots": {
+        "mr": 61
+      },
+      "zero_source_zstd3_vs_canonical_f32_max_abs_diff": 0.0,
+      "per_channel_max_abs_diff": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "ao": 0.0,
+        "rough": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    },
+    {
+      "mat_index": 167,
+      "name": "LMBR_000012b_Paris_Glass_Detailed_01",
+      "workflow": "metallic_roughness",
+      "crop_hw": [
+        512,
+        512
+      ],
+      "slots": {
+        "nm": 477
+      },
+      "zero_source_zstd3_vs_canonical_f32_max_abs_diff": 0.0,
+      "per_channel_max_abs_diff": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "ao": 0.0,
+        "rough": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    },
+    {
+      "mat_index": 242,
+      "name": "LMBR_00001ad_Brushed_Metal",
+      "workflow": "specular_glossiness",
+      "crop_hw": [
+        512,
+        512
+      ],
+      "slots": {
+        "bc": 655,
+        "mr": 657
+      },
+      "zero_source_zstd3_vs_canonical_f32_max_abs_diff": 0.0,
+      "per_channel_max_abs_diff": {
+        "albedo": 0.0,
+        "nx": 0.0,
+        "ny": 0.0,
+        "ao": 0.0,
+        "rough": 0.0,
+        "metal": 0.0,
+        "aux": 0.0
+      }
+    }
+  ]
+}

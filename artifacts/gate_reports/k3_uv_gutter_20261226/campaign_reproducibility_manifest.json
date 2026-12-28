@@ -1,0 +1,34 @@
+{
+  "campaign": "K3-GP",
+  "tools_provenance_sha256": "bcb309aff6b540d84b59496378c029b7cc56b0605f75ce5a02aa942a1a001515",
+  "files": {
+    "artifacts/gate_reports/k3_uv_gutter_20261226/encoding_frozen.json": {
+      "bytes": 70272,
+      "sha256": "31d88f8be925411d22d066e4f312da577b29401e153424609f2680960ae694d6"
+    },
+    "artifacts/gate_reports/k3_uv_gutter_20261226/final_decision.json": {
+      "bytes": 127039,
+      "sha256": "72c1fd7528a7222895f69acb825c2de1111729a9dd1c97ad18d403c76cdcd128"
+    },
+    "artifacts/gate_reports/k3_uv_gutter_20261226/final_report.md": {
+      "bytes": 5234,
+      "sha256": "6eac68c3f6d63a9b23354a592269ccf8aefcc42c1a1e189da40800b33a1c3c62"
+    },
+    "artifacts/gate_reports/k3_uv_gutter_20261226/preregistered_protocol.md": {
+      "bytes": 7429,
+      "sha256": "7736a0ecea455460e7609e58e73bef03f5e4c6f04a180b74d22e7a46d4879a20"
+    },
+    "artifacts/tmp_probes/k3_uv_gutter_20261226/evaluate_frozen_k3.py": {
+      "bytes": 12073,
+      "sha256": "25d57fad16ad4b836b54d6d91e09183d6a9fb60af87b87c7540bf068eee0ca1c"
+    },
+    "artifacts/tmp_probes/k3_uv_gutter_20261226/run_k3_gutter_padding.py": {
+      "bytes": 26719,
+      "sha256": "5b6b209d361a58ec299e6b0d84c616a453e40af90792129e84302383b0182096"
+    },
+    "docs/research/20261226-k3-geom554-uv-gutter-padding.md": {
+      "bytes": 13371,
+      "sha256": "da2170f591cebbe9d68ae2f92e7b0914239d7176b5ca0444f36d5ea8ab083b0a"
+    }
+  }
+}

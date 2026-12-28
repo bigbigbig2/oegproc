@@ -1,0 +1,190 @@
+{
+  "campaign": "K2-B2",
+  "tools_provenance_sha256": "bcb309aff6b540d84b59496378c029b7cc56b0605f75ce5a02aa942a1a001515",
+  "files": {
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/Fabrics0039_k2b2_comparison.png": {
+      "bytes": 3284239,
+      "sha256": "9121783c549920c8675d188ddc0496c80a2aed9b130afa153961f4c9c74d6a78"
+    },
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/GreyPlaster_k2b2_comparison.png": {
+      "bytes": 4788010,
+      "sha256": "26173696a339ef11d5245fd38226e3b62fff742717c0beae5ba4dd005e991670"
+    },
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/MetalPlates011_k2b2_comparison.png": {
+      "bytes": 3830383,
+      "sha256": "9e8301ecfa865a465ae1dba359f1bfe6908f014d7cd44b85e09feb5ebd90e9ed"
+    },
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/Plastic015A_k2b2_comparison.png": {
+      "bytes": 2090448,
+      "sha256": "ae812db110f7972292eee1118f7537d9be6bd23c51883f27b57a0143448f16a4"
+    },
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/contact_sheets/Tiles089_k2b2_comparison.png": {
+      "bytes": 4982561,
+      "sha256": "2be8ccb0dbe5485454271fcc3f679dd85aa8b266e0a6ee2f092ec051aba65350"
+    },
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/final_decision.json": {
+      "bytes": 79863,
+      "sha256": "98b604a595e34845b1acac7ffc65890e64db6596ce59fbc11290cd946e652f65"
+    },
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/final_report.md": {
+      "bytes": 7942,
+      "sha256": "678e8f5f9d9ed0d112003ec3c18d0b3d406e80e38d4aa311b70bcee41c16e97f"
+    },
+    "artifacts/gate_reports/structure_perceptual_k2b2_20261226/preregistered_k2b2_protocol.md": {
+      "bytes": 27841,
+      "sha256": "bb3cdc7e74009e5e34145c8a6f4f2c73bfad057564b98a7a6cac7002e462e6cd"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/run_k2b2.py": {
+      "bytes": 55681,
+      "sha256": "95ffe835b485eee1eebb334be3949d48ca95475a88d40187f04976d69e4fbc38"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_b2_hextile.oegk2b2": {
+      "bytes": 36487,
+      "sha256": "220eb544004c38a70ebfa6553ff876d71540fe141ce38991ee4dc31f3178ae15"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_b2_microprior_v2.oegk2b2": {
+      "bytes": 35194,
+      "sha256": "84a1d26773c3b3fe3f00e34a73077185345d11d12722f15366b85f919f9074f8"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_b2_no_micro.oegk2b2": {
+      "bytes": 35115,
+      "sha256": "37da7839bcdea1c68d9a93718f34a851670bea68b0ec5678db2b1d93355bf0cb"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_hextile_s0_d6p0000.oegjxl": {
+      "bytes": 31591,
+      "sha256": "fb11c1daf1a425c2ff546ef638d371d188406b89c56261737676dc85725a3869"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_hextile_s1_d5p0000.oegjxl": {
+      "bytes": 35318,
+      "sha256": "c92f3e4572a0b4b14a1bd8d59582e5a7a3a8a6113f8ea0ee48b3f43c5104a45b"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_hextile_s2_d4p5000.oegjxl": {
+      "bytes": 37528,
+      "sha256": "cb97e9405052073297b6ea0419671f8e57a6af7f0e2c02d3c6942c23092e057c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_microprior_v2_s0_d6p0000.oegjxl": {
+      "bytes": 31591,
+      "sha256": "fb11c1daf1a425c2ff546ef638d371d188406b89c56261737676dc85725a3869"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_microprior_v2_s1_d5p0000.oegjxl": {
+      "bytes": 35318,
+      "sha256": "c92f3e4572a0b4b14a1bd8d59582e5a7a3a8a6113f8ea0ee48b3f43c5104a45b"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Fabrics0039_direct_rm_b2_vs_microprior_v2_s2_d5p5000.oegjxl": {
+      "bytes": 33186,
+      "sha256": "b466d99ab8bdbbe195ddcc7daa80da9fe7e7feab7e511fd02f564f5cbaa6616f"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_b2_hextile.oegk2b2": {
+      "bytes": 5767,
+      "sha256": "14dab9743f0f1cefbe41f49353c93c577e1398e06ba4137377a484ec25a661b6"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_b2_microprior_v2.oegk2b2": {
+      "bytes": 3957,
+      "sha256": "ffeaa43b4412c4978ee39db5a3c36e54f48214a0028f2b7fec7957683379dc36"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_b2_no_micro.oegk2b2": {
+      "bytes": 3878,
+      "sha256": "8276fa1469677e6e2ad1e70d10d7fb1206fb3269e68a5721a59396f3ca626e45"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_direct_rm_b2_vs_hextile_s0_d20p5000.oegjxl": {
+      "bytes": 5761,
+      "sha256": "6419e452031c466e6726ecfc6542e5c02218af40dd2c09dbb4d91b9813950c08"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_direct_rm_b2_vs_hextile_s1_d18p2500.oegjxl": {
+      "bytes": 7085,
+      "sha256": "616ef82ff8e286dddf151ae2c66072ce5921187b646f39470224c30d87320390"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/GreyPlaster_direct_rm_b2_vs_hextile_s2_d19p3750.oegjxl": {
+      "bytes": 6315,
+      "sha256": "34964c3c44857bf13a62c47e2277968b94a8829da32fec18b118fffb4805ebe8"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_b2_hextile.oegk2b2": {
+      "bytes": 17069,
+      "sha256": "64821e5eb710430f7f7eb16b8441d462a4f6e052032ebfc3664217cd1e24eab8"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_b2_microprior_v2.oegk2b2": {
+      "bytes": 15872,
+      "sha256": "af56fd561c97be1c5022572dbe2c08cbd26f0b65a9eabcd48dd248e71d93913c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_b2_no_micro.oegk2b2": {
+      "bytes": 15793,
+      "sha256": "c0586c8cbe617502a4acef07705d8a16f6d6a397c6928a016e67e139e38c5b80"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_hextile_s0_d12p0000.oegjxl": {
+      "bytes": 14431,
+      "sha256": "b4e710b76147d6eee6d7fec7b43cffbef1a78003253975b0294eed7903af768f"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_hextile_s1_d10p0000.oegjxl": {
+      "bytes": 17105,
+      "sha256": "6436c0e8696b30ba72bd3c8e0019cc5085edd1399f269f9a0f796bf5494dda11"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_hextile_s2_d11p0000.oegjxl": {
+      "bytes": 15715,
+      "sha256": "253ea294acd922bd5f57b110b84ed6ede4ec32bad52977767c8ee50956a3ae0d"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_microprior_v2_s0_d12p0000.oegjxl": {
+      "bytes": 14431,
+      "sha256": "b4e710b76147d6eee6d7fec7b43cffbef1a78003253975b0294eed7903af768f"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_microprior_v2_s1_d10p0000.oegjxl": {
+      "bytes": 17105,
+      "sha256": "6436c0e8696b30ba72bd3c8e0019cc5085edd1399f269f9a0f796bf5494dda11"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/MetalPlates011_direct_rm_b2_vs_microprior_v2_s2_d11p0000.oegjxl": {
+      "bytes": 15715,
+      "sha256": "253ea294acd922bd5f57b110b84ed6ede4ec32bad52977767c8ee50956a3ae0d"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Plastic015A_b2_hextile.oegk2b2": {
+      "bytes": 1125,
+      "sha256": "a96742b83b18256db44eba26060cfb3d94122c88b7e0d9d045e6e7d2f33feb01"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Plastic015A_b2_microprior_v2.oegk2b2": {
+      "bytes": 1140,
+      "sha256": "df206d66342d5e1c314e5a330a1a5d8c0dea44aa439b9b17218d1597e41fab3b"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Plastic015A_b2_no_micro.oegk2b2": {
+      "bytes": 1061,
+      "sha256": "7d4f53e5559f6bf8becedc333955c31145961c64d328e32e4e8481e3140cc7cf"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_b2_hextile.oegk2b2": {
+      "bytes": 20994,
+      "sha256": "a6cc1ef780685af5c0f946c28ed4af101b968f0b896c19783eba6ebfcb7f9fc5"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_b2_microprior_v2.oegk2b2": {
+      "bytes": 19123,
+      "sha256": "8ecc8e3f96c4a4ae26b010c6a0b4c7d6eeabd77c6ccc4061eb69efe6558b215c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_b2_no_micro.oegk2b2": {
+      "bytes": 19044,
+      "sha256": "dbcb17e48cad3740e3fecb77d4d8d41cab42f9235e147366ab0e25ffa55fe54d"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_hextile_s0_d12p0000.oegjxl": {
+      "bytes": 23152,
+      "sha256": "6b7861ddbfbcccd2b162f93dd0c9a452b009b2c9e6de9a4806cd383c30c8f965"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_hextile_s1_d14p0000.oegjxl": {
+      "bytes": 19371,
+      "sha256": "b7921202423e5657fc44fa6e889d50d8bd97e14b71bbe820e379696d516c5b83"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_hextile_s2_d13p0000.oegjxl": {
+      "bytes": 21104,
+      "sha256": "cd9b00064c62d91a3992364f64010596c06bc82bdcd653695b3d6579be6f10ec"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_microprior_v2_s0_d12p0000.oegjxl": {
+      "bytes": 23152,
+      "sha256": "6b7861ddbfbcccd2b162f93dd0c9a452b009b2c9e6de9a4806cd383c30c8f965"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_microprior_v2_s1_d14p0000.oegjxl": {
+      "bytes": 19371,
+      "sha256": "b7921202423e5657fc44fa6e889d50d8bd97e14b71bbe820e379696d516c5b83"
+    },
+    "artifacts/tmp_probes/structure_perceptual_k2b2_20261226/packets/Tiles089_direct_rm_b2_vs_microprior_v2_s2_d15p0000.oegjxl": {
+      "bytes": 17758,
+      "sha256": "75370beb31e693635494ebe4aae15d92e1c1f785b8dd1e39ce5af4fc1727fa6a"
+    },
+    "docs/research/20261226-k2b-author-structure-conditioned-microtexture.md": {
+      "bytes": 36490,
+      "sha256": "e1fad62dd05f1076c7da512c9355418d5e519bd1548a605ab3afa2618f7e3108"
+    }
+  }
+}

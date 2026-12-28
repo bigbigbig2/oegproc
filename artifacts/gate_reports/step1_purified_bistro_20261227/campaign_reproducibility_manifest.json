@@ -1,0 +1,17 @@
+{
+  "campaign": "Step1_K2B3_and_K1SG2_Purified_Multimodal_Bistro_WholeScene_RD",
+  "preregistered_commit": "2530021502317e8f9cf19aec8251f057d030959a",
+  "preregistered_protocol_sha256": "5e1833fc22b7d0ebc05260f0a697a4ada14360e558f38e2db745c4935866cf7f",
+  "code_files": {
+    "codec_k2b3.py": "b72a30034b648de75ea260ba1dfd100cb2d149831d7c1648b85220c56831500f",
+    "run_step1_nref_and_bistro.py": "0b68e8a653d270b5aa320de4a211027994e966978e1619dbeab0457e28c3a593",
+    "test_step1_codec_and_bistro.py": "e3ffe194f87da58c6c936bc21d7b98025ac7e19b042c9d39e7f88a984671b713"
+  },
+  "final_decision_sha256": "a52a9ce2ebf08aae34534f2d56caf1f9ffadc59892228e16e8d305496db5feb4",
+  "bistro_slot_directories": {
+    "direct_hq": "46c221327b62087a084651e0acc4418096e2bbe6551c5aa8293f0eabb599a48a",
+    "mm_hq": "23c8df9cc38b54e9b78af45417f9799458644b91f3b57be8a08446bb9539b30a",
+    "direct_target": "be5943aeac0daf3952a0b52719c789494e49e0271fd1e30d3eecc2c7355c0b96",
+    "mm_target": "e631480b069b702038875f322bc8a4696fe2bfb8faef175abfd854c653796337"
+  }
+}

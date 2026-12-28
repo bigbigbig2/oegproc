@@ -1,0 +1,1124 @@
+{
+  "campaign": "K2-R2-MS2",
+  "preregistered_commit": "72a0ea70bf61ecf3a016143dd284f26c584a217c",
+  "preregistered_protocol_sha256": "5cd86de7ecacaddab0563cffcc4767fdeae8eee487d11ea6e7238ac700e21a3e",
+  "gpu_device": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_total_vram_mb": 4095.7,
+  "total_wall_clock_seconds": 447.44,
+  "part0_parity_gates": {
+    "ashlar_72_stone": {
+      "passed": true,
+      "expected_courses": 12,
+      "detected_courses": 12,
+      "expected_stones": 72,
+      "detected_stones": 72,
+      "mean_course_centerline_err_4k_px": 0.1777
+    },
+    "calib_17_quantile": {
+      "passed": true,
+      "calib_bytes": 144,
+      "rough_17quantile_max_err": 0.000176
+    },
+    "elapsed_seconds": 2.086
+  },
+  "shared_static_prior": {
+    "path": "artifacts/tmp_probes/k2_r2_ms2_20261228/r2_micro_filter_bank_v1.oegprior",
+    "bytes": 5432,
+    "sha256": "5e8e3b31ac3df7218e4e7eb64ebf7016cfc64053d3ecf0067d8fbeee7b181a22",
+    "per_material_neural_weights_bytes": 0,
+    "pixel_dct_bytes": 0
+  },
+  "three_4k_materials_aggregate_ledger": {
+    "total_logical_texels": 50331648,
+    "direct_jxl_target_total_bytes": 5435664,
+    "s2a_uv_only_target_total_bytes": 4040612,
+    "s2a_uv_only_target_mean_bpp": 0.642238,
+    "r2_poc_v1_total_bytes": 127252,
+    "r2_poc_v1_mean_bpp": 0.020226,
+    "r2_ms1_v2_total_bytes": 183114,
+    "r2_ms1_v2_mean_bpp": 0.029105,
+    "r2_ms2_v3_total_bytes": 230195,
+    "r2_ms2_v3_mean_bpp": 0.036589,
+    "ms2_compression_vs_s2a_x": 17.55
+  },
+  "halo_and_security_summary": {
+    "total_288x288_float32_seams_checked": 72,
+    "max_pre_bc_float32_seam_diff": 0.0,
+    "total_post_bc_webgpu_halo_diff_bytes": 0,
+    "malicious_tamper_cases_tested": 12,
+    "malicious_tamper_cases_rejected": 12
+  },
+  "materials": [
+    {
+      "mat_index": 202,
+      "name": "LMBR_000016a_Cobble_01_Leaves",
+      "workflow": "ddna",
+      "resolution_4k": [
+        4096,
+        4096
+      ],
+      "packet_path": "artifacts/tmp_probes/k2_r2_ms2_20261228/mat202_cobblestone_4K.oegms2",
+      "packet_sha256": "d6de1cf14065ad97f1c4f834cc25604d4a5322237f2a841fbc8c44f191540128",
+      "peak_cuda_vram_mb": 658.02,
+      "byte_comparison_full_4k": {
+        "direct_jxl_target_bytes": 1570056,
+        "s2a_uv_only_target_bytes": 1046719,
+        "s2a_uv_only_target_bpp": 0.499115,
+        "r2_poc_v1_bytes": 43260,
+        "r2_poc_v1_bpp": 0.020628,
+        "r2_ms1_v2_bytes": 67567,
+        "r2_ms1_v2_bpp": 0.032218,
+        "r2_ms2_v3_bytes": 72372,
+        "r2_ms2_v3_bpp": 0.03451,
+        "ms2_compression_vs_s2a_x": 14.46
+      },
+      "encoder_ledger": {
+        "family": "Family-T-MS2 (2D Ashlar Joint Graph + Unabridged 5/6-Band trace.wgsl + Calib72 + Zero-Slope Mirror)",
+        "detected_courses_ky": 14,
+        "detected_stones_count": 114,
+        "is_machine_straight": false,
+        "joint_half_width_4k_px": [
+          16.58,
+          15.75
+        ],
+        "corner_radius_4k_px": 18.57,
+        "has_zero_slope_mirror_topcoat": false,
+        "native_4k_mirror_area_frac": 0.0,
+        "calib16_params_bytes": 32,
+        "calib72_17quantile_bytes": 144,
+        "ashlar_joint_graph_and_stones_bytes": 3481,
+        "isolated_face_128_5ch_bytes": 35042,
+        "isolated_bed_128_4ch_bytes": 33629,
+        "mirror_topcoat_512_bytes": 0,
+        "cuda_fit_loss_start": 5.109783,
+        "cuda_fit_loss_end": 2.394984,
+        "cuda_encode_seconds": 56.783,
+        "routing": {
+          "family": 1,
+          "family_name": "Family-T (Causal Periodic Masonry)",
+          "union_uv_occupancy": 1.0,
+          "autocorr_peak": 0.502348
+        },
+        "total_bytes": 72372,
+        "bpp_4k": 0.03451,
+        "header_and_crc_bytes": 44
+      },
+      "halo_and_webgpu_bc_audit": {
+        "seam_pairs_checked": 24,
+        "pre_bc_float32_max_abs_diff": 0.0,
+        "post_bc_webgpu_halo_diff_bytes": 0,
+        "webgpu_bc_tail_median_ms": 0.5735,
+        "webgpu_bc_timing_raw": {
+          "has_timestamp_query": true,
+          "cases": [
+            {
+              "name": "mb_0",
+              "samples_ms": [
+                1.206336,
+                0.57952,
+                0.565248,
+                0.555008,
+                0.569344,
+                0.567264
+              ],
+              "p50_ms": 0.567264,
+              "p90_ms": 1.206336,
+              "p95_ms": 1.206336,
+              "min_ms": 0.555008,
+              "max_ms": 1.206336
+            },
+            {
+              "name": "mb_1",
+              "samples_ms": [
+                0.584256,
+                0.567616,
+                0.573536,
+                0.571488,
+                0.59408,
+                0.580512
+              ],
+              "p50_ms": 0.573536,
+              "p90_ms": 0.59408,
+              "p95_ms": 0.59408,
+              "min_ms": 0.567616,
+              "max_ms": 0.59408
+            },
+            {
+              "name": "mb_2",
+              "samples_ms": [
+                0.577536,
+                0.581664,
+                0.57536,
+                0.583904,
+                0.56896,
+                0.569664
+              ],
+              "p50_ms": 0.57536,
+              "p90_ms": 0.583904,
+              "p95_ms": 0.583904,
+              "min_ms": 0.56896,
+              "max_ms": 0.583904
+            },
+            {
+              "name": "mb_3",
+              "samples_ms": [
+                1.192256,
+                0.57264,
+                0.579584,
+                0.57328,
+                0.573408,
+                0.57776
+              ],
+              "p50_ms": 0.573408,
+              "p90_ms": 1.192256,
+              "p95_ms": 1.192256,
+              "min_ms": 0.57264,
+              "max_ms": 1.192256
+            }
+          ]
+        },
+        "cold_read_bytes_p50": 72372,
+        "cold_read_bytes_max": 72372
+      },
+      "evaluated_windows": [
+        {
+          "window_tag": "frozen_top_left_0_0",
+          "origin_yx": [
+            0,
+            0
+          ],
+          "mat_uv_active_frac": 1.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet_5col": "artifacts/gate_reports/k2_r2_ms2_20261228/visuals/mat202_cobblestone_4K_frozen_top_left_0_0_5col_ms2.png",
+          "ms2_cold_reads_bytes": [
+            72372,
+            72372,
+            72372,
+            72372
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.061726,
+              "flip_full_specular": 0.068519,
+              "flip_full_grazing82": 0.219449,
+              "flip_active_ordinary": 0.061727,
+              "flip_active_specular": 0.068519,
+              "flip_active_grazing82": 0.219458,
+              "rswd_10probe": 0.013187,
+              "stoch_multiscale_swd": 0.004196,
+              "psd_hf_rolloff_db": 4.055,
+              "psd_checkerboard_spike": 87716.7206,
+              "psd_azimuthal_aniso_l1": 0.1386,
+              "unclamped_g82_spec_w1": 0.032651,
+              "unclamped_g82_peak_contrast_ratio": 0.7949,
+              "offaxis_5angle_motion_diff": 0.001314,
+              "strong_slope_cos_sim": 0.9954,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.09807,
+              "flip_full_specular": 0.09804,
+              "flip_full_grazing82": 0.220035,
+              "flip_active_ordinary": 0.09807,
+              "flip_active_specular": 0.09804,
+              "flip_active_grazing82": 0.220041,
+              "rswd_10probe": 0.013954,
+              "stoch_multiscale_swd": 0.006005,
+              "psd_hf_rolloff_db": 4.055,
+              "psd_checkerboard_spike": 87716.7206,
+              "psd_azimuthal_aniso_l1": 0.1386,
+              "unclamped_g82_spec_w1": 0.032821,
+              "unclamped_g82_peak_contrast_ratio": 0.7947,
+              "offaxis_5angle_motion_diff": 0.001318,
+              "strong_slope_cos_sim": 0.9954,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_poc_v1": {
+              "flip_full_ordinary": 0.202494,
+              "flip_full_specular": 0.235905,
+              "flip_full_grazing82": 0.650907,
+              "flip_active_ordinary": 0.202492,
+              "flip_active_specular": 0.235905,
+              "flip_active_grazing82": 0.650883,
+              "rswd_10probe": 0.056192,
+              "stoch_multiscale_swd": 0.024277,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 28.2691,
+              "psd_azimuthal_aniso_l1": 0.2371,
+              "unclamped_g82_spec_w1": 0.128878,
+              "unclamped_g82_peak_contrast_ratio": 0.442,
+              "offaxis_5angle_motion_diff": 0.007506,
+              "strong_slope_cos_sim": 0.261,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms1_v2": {
+              "flip_full_ordinary": 0.218476,
+              "flip_full_specular": 0.223232,
+              "flip_full_grazing82": 0.679162,
+              "flip_active_ordinary": 0.218476,
+              "flip_active_specular": 0.223232,
+              "flip_active_grazing82": 0.679161,
+              "rswd_10probe": 0.085973,
+              "stoch_multiscale_swd": 0.020543,
+              "psd_hf_rolloff_db": 3.7282,
+              "psd_checkerboard_spike": 1.063,
+              "psd_azimuthal_aniso_l1": 0.2197,
+              "unclamped_g82_spec_w1": 0.261503,
+              "unclamped_g82_peak_contrast_ratio": 0.253,
+              "offaxis_5angle_motion_diff": 0.006599,
+              "strong_slope_cos_sim": 0.2207,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms2_v3": {
+              "flip_full_ordinary": 0.227642,
+              "flip_full_specular": 0.222803,
+              "flip_full_grazing82": 0.685385,
+              "flip_active_ordinary": 0.227642,
+              "flip_active_specular": 0.222804,
+              "flip_active_grazing82": 0.685406,
+              "rswd_10probe": 0.08314,
+              "stoch_multiscale_swd": 0.01671,
+              "psd_hf_rolloff_db": 61.1069,
+              "psd_checkerboard_spike": 1.0,
+              "psd_azimuthal_aniso_l1": 0.1237,
+              "unclamped_g82_spec_w1": 0.259962,
+              "unclamped_g82_peak_contrast_ratio": 0.1916,
+              "offaxis_5angle_motion_diff": 0.00614,
+              "strong_slope_cos_sim": 0.3308,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        },
+        {
+          "window_tag": "active_peak_2560_512",
+          "origin_yx": [
+            2560,
+            512
+          ],
+          "mat_uv_active_frac": 1.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet_5col": "artifacts/gate_reports/k2_r2_ms2_20261228/visuals/mat202_cobblestone_4K_active_peak_2560_512_5col_ms2.png",
+          "ms2_cold_reads_bytes": [
+            72372,
+            72372,
+            72372,
+            72372
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.062793,
+              "flip_full_specular": 0.06941,
+              "flip_full_grazing82": 0.213485,
+              "flip_active_ordinary": 0.062793,
+              "flip_active_specular": 0.06941,
+              "flip_active_grazing82": 0.213501,
+              "rswd_10probe": 0.013043,
+              "stoch_multiscale_swd": 0.004229,
+              "psd_hf_rolloff_db": 7.5224,
+              "psd_checkerboard_spike": 143597.2253,
+              "psd_azimuthal_aniso_l1": 0.1266,
+              "unclamped_g82_spec_w1": 0.032867,
+              "unclamped_g82_peak_contrast_ratio": 0.8046,
+              "offaxis_5angle_motion_diff": 0.001435,
+              "strong_slope_cos_sim": 0.995,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.098734,
+              "flip_full_specular": 0.098249,
+              "flip_full_grazing82": 0.214084,
+              "flip_active_ordinary": 0.098734,
+              "flip_active_specular": 0.098249,
+              "flip_active_grazing82": 0.21411,
+              "rswd_10probe": 0.013892,
+              "stoch_multiscale_swd": 0.005823,
+              "psd_hf_rolloff_db": 7.5224,
+              "psd_checkerboard_spike": 143597.2253,
+              "psd_azimuthal_aniso_l1": 0.1266,
+              "unclamped_g82_spec_w1": 0.033034,
+              "unclamped_g82_peak_contrast_ratio": 0.7991,
+              "offaxis_5angle_motion_diff": 0.001439,
+              "strong_slope_cos_sim": 0.995,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_poc_v1": {
+              "flip_full_ordinary": 0.208063,
+              "flip_full_specular": 0.241535,
+              "flip_full_grazing82": 0.647285,
+              "flip_active_ordinary": 0.208062,
+              "flip_active_specular": 0.241535,
+              "flip_active_grazing82": 0.647278,
+              "rswd_10probe": 0.052785,
+              "stoch_multiscale_swd": 0.025493,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 62.8881,
+              "psd_azimuthal_aniso_l1": 0.18,
+              "unclamped_g82_spec_w1": 0.117666,
+              "unclamped_g82_peak_contrast_ratio": 0.5032,
+              "offaxis_5angle_motion_diff": 0.007713,
+              "strong_slope_cos_sim": 0.2134,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms1_v2": {
+              "flip_full_ordinary": 0.216907,
+              "flip_full_specular": 0.220486,
+              "flip_full_grazing82": 0.652585,
+              "flip_active_ordinary": 0.216907,
+              "flip_active_specular": 0.220487,
+              "flip_active_grazing82": 0.652611,
+              "rswd_10probe": 0.065426,
+              "stoch_multiscale_swd": 0.017396,
+              "psd_hf_rolloff_db": 4.6755,
+              "psd_checkerboard_spike": 2.1848,
+              "psd_azimuthal_aniso_l1": 0.1457,
+              "unclamped_g82_spec_w1": 0.194616,
+              "unclamped_g82_peak_contrast_ratio": 0.3306,
+              "offaxis_5angle_motion_diff": 0.007116,
+              "strong_slope_cos_sim": 0.2212,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms2_v3": {
+              "flip_full_ordinary": 0.230868,
+              "flip_full_specular": 0.227227,
+              "flip_full_grazing82": 0.684441,
+              "flip_active_ordinary": 0.230867,
+              "flip_active_specular": 0.227226,
+              "flip_active_grazing82": 0.684466,
+              "rswd_10probe": 0.080123,
+              "stoch_multiscale_swd": 0.01543,
+              "psd_hf_rolloff_db": 0.6718,
+              "psd_checkerboard_spike": 1.0,
+              "psd_azimuthal_aniso_l1": 0.0697,
+              "unclamped_g82_spec_w1": 0.258278,
+              "unclamped_g82_peak_contrast_ratio": 0.2008,
+              "offaxis_5angle_motion_diff": 0.006507,
+              "strong_slope_cos_sim": 0.2894,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mat_index": 5,
+      "name": "LMBR_000000a_Concrete",
+      "workflow": "ddna",
+      "resolution_4k": [
+        4096,
+        4096
+      ],
+      "packet_path": "artifacts/tmp_probes/k2_r2_ms2_20261228/mat005_concrete_brick_4K.oegms2",
+      "packet_sha256": "94e521ca6a8d45cb011bb5c5531b9d1c5b1cc48721318277b33125092cade227",
+      "peak_cuda_vram_mb": 544.86,
+      "byte_comparison_full_4k": {
+        "direct_jxl_target_bytes": 3133375,
+        "s2a_uv_only_target_bytes": 2505495,
+        "s2a_uv_only_target_bpp": 1.194713,
+        "r2_poc_v1_bytes": 36557,
+        "r2_poc_v1_bpp": 0.017432,
+        "r2_ms1_v2_bytes": 60521,
+        "r2_ms1_v2_bpp": 0.028859,
+        "r2_ms2_v3_bytes": 56249,
+        "r2_ms2_v3_bpp": 0.026822,
+        "ms2_compression_vs_s2a_x": 44.54
+      },
+      "encoder_ledger": {
+        "family": "Family-T-MS2 (2D Ashlar Joint Graph + Unabridged 5/6-Band trace.wgsl + Calib72 + Zero-Slope Mirror)",
+        "detected_courses_ky": 10,
+        "detected_stones_count": 51,
+        "is_machine_straight": true,
+        "joint_half_width_4k_px": [
+          1.72,
+          1.63
+        ],
+        "corner_radius_4k_px": 1.5,
+        "has_zero_slope_mirror_topcoat": true,
+        "native_4k_mirror_area_frac": 0.05658,
+        "calib16_params_bytes": 32,
+        "calib72_17quantile_bytes": 144,
+        "ashlar_joint_graph_and_stones_bytes": 1014,
+        "isolated_face_128_5ch_bytes": 31359,
+        "isolated_bed_128_4ch_bytes": 10762,
+        "mirror_topcoat_512_bytes": 12890,
+        "cuda_fit_loss_start": 5.154926,
+        "cuda_fit_loss_end": 3.538826,
+        "cuda_encode_seconds": 62.012,
+        "routing": {
+          "family": 1,
+          "family_name": "Family-T (Causal Periodic Masonry)",
+          "union_uv_occupancy": 1.0,
+          "autocorr_peak": 0.809972
+        },
+        "total_bytes": 56249,
+        "bpp_4k": 0.026822,
+        "header_and_crc_bytes": 48
+      },
+      "halo_and_webgpu_bc_audit": {
+        "seam_pairs_checked": 24,
+        "pre_bc_float32_max_abs_diff": 0.0,
+        "post_bc_webgpu_halo_diff_bytes": 0,
+        "webgpu_bc_tail_median_ms": 0.5689,
+        "webgpu_bc_timing_raw": {
+          "has_timestamp_query": true,
+          "cases": [
+            {
+              "name": "mb_0",
+              "samples_ms": [
+                0.554816,
+                0.57216,
+                0.561152,
+                0.565248,
+                0.571104,
+                0.572032
+              ],
+              "p50_ms": 0.565248,
+              "p90_ms": 0.57216,
+              "p95_ms": 0.57216,
+              "min_ms": 0.554816,
+              "max_ms": 0.57216
+            },
+            {
+              "name": "mb_1",
+              "samples_ms": [
+                0.575808,
+                0.577888,
+                0.564576,
+                0.569344,
+                1.194816,
+                0.565248
+              ],
+              "p50_ms": 0.569344,
+              "p90_ms": 1.194816,
+              "p95_ms": 1.194816,
+              "min_ms": 0.564576,
+              "max_ms": 1.194816
+            },
+            {
+              "name": "mb_2",
+              "samples_ms": [
+                0.581376,
+                0.574048,
+                0.578336,
+                0.584512,
+                0.58736,
+                0.587808
+              ],
+              "p50_ms": 0.581376,
+              "p90_ms": 0.587808,
+              "p95_ms": 0.587808,
+              "min_ms": 0.574048,
+              "max_ms": 0.587808
+            },
+            {
+              "name": "mb_3",
+              "samples_ms": [
+                0.577408,
+                0.572576,
+                0.571424,
+                0.567296,
+                0.5632,
+                0.568544
+              ],
+              "p50_ms": 0.568544,
+              "p90_ms": 0.577408,
+              "p95_ms": 0.577408,
+              "min_ms": 0.5632,
+              "max_ms": 0.577408
+            }
+          ]
+        },
+        "cold_read_bytes_p50": 56249,
+        "cold_read_bytes_max": 56249
+      },
+      "evaluated_windows": [
+        {
+          "window_tag": "frozen_top_left_0_0",
+          "origin_yx": [
+            0,
+            0
+          ],
+          "mat_uv_active_frac": 0.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet_5col": "artifacts/gate_reports/k2_r2_ms2_20261228/visuals/mat005_concrete_brick_4K_frozen_top_left_0_0_5col_ms2.png",
+          "ms2_cold_reads_bytes": [
+            56249,
+            56249,
+            56249,
+            56249
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.070689,
+              "flip_full_specular": 0.072503,
+              "flip_full_grazing82": 0.132737,
+              "flip_active_ordinary": 0.070689,
+              "flip_active_specular": 0.072504,
+              "flip_active_grazing82": 0.132734,
+              "rswd_10probe": 0.015436,
+              "stoch_multiscale_swd": 0.011969,
+              "psd_hf_rolloff_db": 6.2948,
+              "psd_checkerboard_spike": 6.9665,
+              "psd_azimuthal_aniso_l1": 0.0504,
+              "unclamped_g82_spec_w1": 0.018119,
+              "unclamped_g82_peak_contrast_ratio": 0.9855,
+              "offaxis_5angle_motion_diff": 0.001922,
+              "strong_slope_cos_sim": 0.9805,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.027643
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.101626,
+              "flip_full_specular": 0.103119,
+              "flip_full_grazing82": 0.142735,
+              "flip_active_ordinary": 0.101626,
+              "flip_active_specular": 0.103119,
+              "flip_active_grazing82": 0.142735,
+              "rswd_10probe": 0.015922,
+              "stoch_multiscale_swd": 0.012765,
+              "psd_hf_rolloff_db": 7.6764,
+              "psd_checkerboard_spike": 5.3712,
+              "psd_azimuthal_aniso_l1": 0.1817,
+              "unclamped_g82_spec_w1": 0.017959,
+              "unclamped_g82_peak_contrast_ratio": 0.9851,
+              "offaxis_5angle_motion_diff": 0.001924,
+              "strong_slope_cos_sim": 0.9805,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_poc_v1": {
+              "flip_full_ordinary": 0.173549,
+              "flip_full_specular": 0.176809,
+              "flip_full_grazing82": 0.256484,
+              "flip_active_ordinary": 0.17355,
+              "flip_active_specular": 0.176808,
+              "flip_active_grazing82": 0.256485,
+              "rswd_10probe": 0.047889,
+              "stoch_multiscale_swd": 0.043492,
+              "psd_hf_rolloff_db": 2.1962,
+              "psd_checkerboard_spike": 74.1102,
+              "psd_azimuthal_aniso_l1": 0.3584,
+              "unclamped_g82_spec_w1": 0.062885,
+              "unclamped_g82_peak_contrast_ratio": 0.7228,
+              "offaxis_5angle_motion_diff": 0.003199,
+              "strong_slope_cos_sim": 0.0099,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms1_v2": {
+              "flip_full_ordinary": 0.19325,
+              "flip_full_specular": 0.197582,
+              "flip_full_grazing82": 0.27969,
+              "flip_active_ordinary": 0.193251,
+              "flip_active_specular": 0.197582,
+              "flip_active_grazing82": 0.279691,
+              "rswd_10probe": 0.072137,
+              "stoch_multiscale_swd": 0.061452,
+              "psd_hf_rolloff_db": 10.9702,
+              "psd_checkerboard_spike": 9.5961,
+              "psd_azimuthal_aniso_l1": 0.2214,
+              "unclamped_g82_spec_w1": 0.061446,
+              "unclamped_g82_peak_contrast_ratio": 0.9952,
+              "offaxis_5angle_motion_diff": 0.001474,
+              "strong_slope_cos_sim": 0.0946,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms2_v3": {
+              "flip_full_ordinary": 0.202573,
+              "flip_full_specular": 0.206079,
+              "flip_full_grazing82": 0.338763,
+              "flip_active_ordinary": 0.202571,
+              "flip_active_specular": 0.206079,
+              "flip_active_grazing82": 0.338761,
+              "rswd_10probe": 0.069717,
+              "stoch_multiscale_swd": 0.063751,
+              "psd_hf_rolloff_db": 10.5469,
+              "psd_checkerboard_spike": 4.2277,
+              "psd_azimuthal_aniso_l1": 0.1043,
+              "unclamped_g82_spec_w1": 0.034284,
+              "unclamped_g82_peak_contrast_ratio": 1.0274,
+              "offaxis_5angle_motion_diff": 0.002316,
+              "strong_slope_cos_sim": 0.3523,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        },
+        {
+          "window_tag": "active_peak_2560_2048",
+          "origin_yx": [
+            2560,
+            2048
+          ],
+          "mat_uv_active_frac": 1.0,
+          "union_uv_active_frac": 1.0,
+          "contact_sheet_5col": "artifacts/gate_reports/k2_r2_ms2_20261228/visuals/mat005_concrete_brick_4K_active_peak_2560_2048_5col_ms2.png",
+          "ms2_cold_reads_bytes": [
+            56249,
+            56249,
+            56249,
+            56249
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.066916,
+              "flip_full_specular": 0.069404,
+              "flip_full_grazing82": 0.136237,
+              "flip_active_ordinary": 0.066916,
+              "flip_active_specular": 0.069404,
+              "flip_active_grazing82": 0.136237,
+              "rswd_10probe": 0.013182,
+              "stoch_multiscale_swd": 0.011151,
+              "psd_hf_rolloff_db": 5.1764,
+              "psd_checkerboard_spike": 10.2548,
+              "psd_azimuthal_aniso_l1": 0.065,
+              "unclamped_g82_spec_w1": 0.017345,
+              "unclamped_g82_peak_contrast_ratio": 0.9888,
+              "offaxis_5angle_motion_diff": 0.002857,
+              "strong_slope_cos_sim": 0.9676,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.030181
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.103049,
+              "flip_full_specular": 0.10484,
+              "flip_full_grazing82": 0.144815,
+              "flip_active_ordinary": 0.103048,
+              "flip_active_specular": 0.104841,
+              "flip_active_grazing82": 0.144814,
+              "rswd_10probe": 0.01408,
+              "stoch_multiscale_swd": 0.012075,
+              "psd_hf_rolloff_db": 3.7233,
+              "psd_checkerboard_spike": 1.6806,
+              "psd_azimuthal_aniso_l1": 0.1994,
+              "unclamped_g82_spec_w1": 0.017433,
+              "unclamped_g82_peak_contrast_ratio": 0.9884,
+              "offaxis_5angle_motion_diff": 0.002856,
+              "strong_slope_cos_sim": 0.9676,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_poc_v1": {
+              "flip_full_ordinary": 0.154705,
+              "flip_full_specular": 0.160611,
+              "flip_full_grazing82": 0.239029,
+              "flip_active_ordinary": 0.154705,
+              "flip_active_specular": 0.160612,
+              "flip_active_grazing82": 0.239028,
+              "rswd_10probe": 0.033411,
+              "stoch_multiscale_swd": 0.04255,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 51.6933,
+              "psd_azimuthal_aniso_l1": 0.2813,
+              "unclamped_g82_spec_w1": 0.045814,
+              "unclamped_g82_peak_contrast_ratio": 0.9274,
+              "offaxis_5angle_motion_diff": 0.003282,
+              "strong_slope_cos_sim": 0.0217,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms1_v2": {
+              "flip_full_ordinary": 0.17387,
+              "flip_full_specular": 0.181939,
+              "flip_full_grazing82": 0.275825,
+              "flip_active_ordinary": 0.17387,
+              "flip_active_specular": 0.181938,
+              "flip_active_grazing82": 0.275827,
+              "rswd_10probe": 0.049582,
+              "stoch_multiscale_swd": 0.039587,
+              "psd_hf_rolloff_db": 2.9221,
+              "psd_checkerboard_spike": 10.8644,
+              "psd_azimuthal_aniso_l1": 0.354,
+              "unclamped_g82_spec_w1": 0.047379,
+              "unclamped_g82_peak_contrast_ratio": 0.9811,
+              "offaxis_5angle_motion_diff": 0.002081,
+              "strong_slope_cos_sim": 0.077,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms2_v3": {
+              "flip_full_ordinary": 0.188319,
+              "flip_full_specular": 0.19489,
+              "flip_full_grazing82": 0.353036,
+              "flip_active_ordinary": 0.188319,
+              "flip_active_specular": 0.194889,
+              "flip_active_grazing82": 0.353038,
+              "rswd_10probe": 0.04663,
+              "stoch_multiscale_swd": 0.042555,
+              "psd_hf_rolloff_db": 10.5111,
+              "psd_checkerboard_spike": 2.1819,
+              "psd_azimuthal_aniso_l1": 0.1737,
+              "unclamped_g82_spec_w1": 0.039511,
+              "unclamped_g82_peak_contrast_ratio": 1.0189,
+              "offaxis_5angle_motion_diff": 0.003295,
+              "strong_slope_cos_sim": 0.3455,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mat_index": 19,
+      "name": "LMBR_0000030_doors",
+      "workflow": "ddna",
+      "resolution_4k": [
+        4096,
+        4096
+      ],
+      "packet_path": "artifacts/tmp_probes/k2_r2_ms2_20261228/mat019_paris_doors_atlas_4K.oegms2",
+      "packet_sha256": "887e04f4e17c2430e828e6098abd7eb27453a86dce725c5a8e3cb0449c710885",
+      "peak_cuda_vram_mb": 48.17,
+      "byte_comparison_full_4k": {
+        "direct_jxl_target_bytes": 732233,
+        "s2a_uv_only_target_bytes": 488398,
+        "s2a_uv_only_target_bpp": 0.232886,
+        "r2_poc_v1_bytes": 47435,
+        "r2_poc_v1_bpp": 0.022619,
+        "r2_ms1_v2_bytes": 55026,
+        "r2_ms1_v2_bpp": 0.026238,
+        "r2_ms2_v3_bytes": 101574,
+        "r2_ms2_v3_bpp": 0.048434,
+        "ms2_compression_vs_s2a_x": 4.81
+      },
+      "encoder_ledger": {
+        "family": "Family-A-MS2 (2048x2048 scikit-image Watershed + RAG Planar Partition + EPX 2x + Local Dead-UV)",
+        "num_planar_regions_2k": 2810,
+        "m_safe_2k_coverage_frac": 0.8098,
+        "gap_free_partition_verified": true,
+        "bristle_params_bytes": 12,
+        "planar_region_table_bytes": 18733,
+        "tiled_2048_region_map_and_local_bg_bytes": 81357,
+        "bristle_64_grid_bytes": 1432,
+        "cuda_fit_loss_start": 15.858946,
+        "cuda_fit_loss_end": 14.504396,
+        "cuda_encode_seconds": 55.892,
+        "routing": {
+          "family": 2,
+          "family_name": "Family-A (3D Mesh-Locked Atlas)",
+          "union_uv_occupancy": 0.663697,
+          "autocorr_peak": 0.539198
+        },
+        "total_bytes": 101574,
+        "bpp_4k": 0.048434,
+        "header_and_crc_bytes": 40
+      },
+      "halo_and_webgpu_bc_audit": {
+        "seam_pairs_checked": 24,
+        "pre_bc_float32_max_abs_diff": 0.0,
+        "post_bc_webgpu_halo_diff_bytes": 0,
+        "webgpu_bc_tail_median_ms": 0.5982,
+        "webgpu_bc_timing_raw": {
+          "has_timestamp_query": true,
+          "cases": [
+            {
+              "name": "mb_0",
+              "samples_ms": [
+                0.616448,
+                0.6144,
+                0.619424,
+                0.624928,
+                0.618496,
+                0.628928
+              ],
+              "p50_ms": 0.618496,
+              "p90_ms": 0.628928,
+              "p95_ms": 0.628928,
+              "min_ms": 0.6144,
+              "max_ms": 0.628928
+            },
+            {
+              "name": "mb_1",
+              "samples_ms": [
+                0.60224,
+                0.611424,
+                0.60048,
+                0.60944,
+                0.608256,
+                0.602464
+              ],
+              "p50_ms": 0.602464,
+              "p90_ms": 0.611424,
+              "p95_ms": 0.611424,
+              "min_ms": 0.60048,
+              "max_ms": 0.611424
+            },
+            {
+              "name": "mb_2",
+              "samples_ms": [
+                0.581344,
+                0.591136,
+                0.598528,
+                0.590272,
+                0.57296,
+                0.589824
+              ],
+              "p50_ms": 0.589824,
+              "p90_ms": 0.598528,
+              "p95_ms": 0.598528,
+              "min_ms": 0.57296,
+              "max_ms": 0.598528
+            },
+            {
+              "name": "mb_3",
+              "samples_ms": [
+                0.603808,
+                0.590272,
+                0.581984,
+                0.600352,
+                0.59392,
+                0.599616
+              ],
+              "p50_ms": 0.59392,
+              "p90_ms": 0.603808,
+              "p95_ms": 0.603808,
+              "min_ms": 0.581984,
+              "max_ms": 0.603808
+            }
+          ]
+        },
+        "cold_read_bytes_p50": 23354,
+        "cold_read_bytes_max": 24756
+      },
+      "evaluated_windows": [
+        {
+          "window_tag": "frozen_top_left_0_0",
+          "origin_yx": [
+            0,
+            0
+          ],
+          "mat_uv_active_frac": 0.230602,
+          "union_uv_active_frac": 0.230602,
+          "contact_sheet_5col": "artifacts/gate_reports/k2_r2_ms2_20261228/visuals/mat019_paris_doors_atlas_4K_frozen_top_left_0_0_5col_ms2.png",
+          "ms2_cold_reads_bytes": [
+            23246,
+            23671,
+            22961,
+            23443
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.155206,
+              "flip_full_specular": 0.160755,
+              "flip_full_grazing82": 0.101617,
+              "flip_active_ordinary": 0.195885,
+              "flip_active_specular": 0.221101,
+              "flip_active_grazing82": 0.057388,
+              "rswd_10probe": 0.029655,
+              "stoch_multiscale_swd": 0.002236,
+              "psd_hf_rolloff_db": 2.7984,
+              "psd_checkerboard_spike": 2848.8855,
+              "psd_azimuthal_aniso_l1": 0.4502,
+              "unclamped_g82_spec_w1": 0.007405,
+              "unclamped_g82_peak_contrast_ratio": 0.9808,
+              "offaxis_5angle_motion_diff": 0.000503,
+              "strong_slope_cos_sim": 0.9998,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.155952,
+              "flip_full_specular": 0.16139,
+              "flip_full_grazing82": 0.102042,
+              "flip_active_ordinary": 0.196804,
+              "flip_active_specular": 0.221621,
+              "flip_active_grazing82": 0.057301,
+              "rswd_10probe": 0.029598,
+              "stoch_multiscale_swd": 0.00273,
+              "psd_hf_rolloff_db": 2.8631,
+              "psd_checkerboard_spike": 2848.8855,
+              "psd_azimuthal_aniso_l1": 0.4502,
+              "unclamped_g82_spec_w1": 0.007401,
+              "unclamped_g82_peak_contrast_ratio": 0.9811,
+              "offaxis_5angle_motion_diff": 0.000501,
+              "strong_slope_cos_sim": 0.9998,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_poc_v1": {
+              "flip_full_ordinary": 0.285955,
+              "flip_full_specular": 0.432349,
+              "flip_full_grazing82": 0.423464,
+              "flip_active_ordinary": 0.195185,
+              "flip_active_specular": 0.275224,
+              "flip_active_grazing82": 0.246813,
+              "rswd_10probe": 0.058669,
+              "stoch_multiscale_swd": 0.021879,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 4.0203,
+              "psd_azimuthal_aniso_l1": 0.3737,
+              "unclamped_g82_spec_w1": 0.043666,
+              "unclamped_g82_peak_contrast_ratio": 1.0791,
+              "offaxis_5angle_motion_diff": 0.00267,
+              "strong_slope_cos_sim": 0.992,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms1_v2": {
+              "flip_full_ordinary": 0.47668,
+              "flip_full_specular": 0.734332,
+              "flip_full_grazing82": 0.726229,
+              "flip_active_ordinary": 0.24415,
+              "flip_active_specular": 0.270516,
+              "flip_active_grazing82": 0.205139,
+              "rswd_10probe": 0.056505,
+              "stoch_multiscale_swd": 0.016135,
+              "psd_hf_rolloff_db": 0.9676,
+              "psd_checkerboard_spike": 10.7586,
+              "psd_azimuthal_aniso_l1": 0.6171,
+              "unclamped_g82_spec_w1": 0.04209,
+              "unclamped_g82_peak_contrast_ratio": 0.865,
+              "offaxis_5angle_motion_diff": 0.002539,
+              "strong_slope_cos_sim": 0.9894,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms2_v3": {
+              "flip_full_ordinary": 0.425766,
+              "flip_full_specular": 0.536307,
+              "flip_full_grazing82": 0.723559,
+              "flip_active_ordinary": 0.2282,
+              "flip_active_specular": 0.30757,
+              "flip_active_grazing82": 0.205397,
+              "rswd_10probe": 0.075084,
+              "stoch_multiscale_swd": 0.015186,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 6.7147,
+              "psd_azimuthal_aniso_l1": 0.4499,
+              "unclamped_g82_spec_w1": 0.045988,
+              "unclamped_g82_peak_contrast_ratio": 0.9026,
+              "offaxis_5angle_motion_diff": 0.002176,
+              "strong_slope_cos_sim": 0.9954,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        },
+        {
+          "window_tag": "active_peak_0_3584",
+          "origin_yx": [
+            0,
+            3584
+          ],
+          "mat_uv_active_frac": 0.966499,
+          "union_uv_active_frac": 0.966499,
+          "contact_sheet_5col": "artifacts/gate_reports/k2_r2_ms2_20261228/visuals/mat019_paris_doors_atlas_4K_active_peak_0_3584_5col_ms2.png",
+          "ms2_cold_reads_bytes": [
+            22905,
+            22818,
+            22381,
+            22519
+          ],
+          "metrics": {
+            "direct_jxl_target": {
+              "flip_full_ordinary": 0.209243,
+              "flip_full_specular": 0.261076,
+              "flip_full_grazing82": 0.015575,
+              "flip_active_ordinary": 0.213133,
+              "flip_active_specular": 0.266547,
+              "flip_active_grazing82": 0.015626,
+              "rswd_10probe": 0.027434,
+              "stoch_multiscale_swd": 0.001508,
+              "psd_hf_rolloff_db": 10.8577,
+              "psd_checkerboard_spike": 2721992.0984,
+              "psd_azimuthal_aniso_l1": 0.543,
+              "unclamped_g82_spec_w1": 0.001497,
+              "unclamped_g82_peak_contrast_ratio": 0.8793,
+              "offaxis_5angle_motion_diff": 0.001075,
+              "strong_slope_cos_sim": 0.9996,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "s2a_uv_only_target": {
+              "flip_full_ordinary": 0.210003,
+              "flip_full_specular": 0.261015,
+              "flip_full_grazing82": 0.015584,
+              "flip_active_ordinary": 0.213874,
+              "flip_active_specular": 0.266441,
+              "flip_active_grazing82": 0.01563,
+              "rswd_10probe": 0.027434,
+              "stoch_multiscale_swd": 0.001632,
+              "psd_hf_rolloff_db": 8.5936,
+              "psd_checkerboard_spike": 2721992.0984,
+              "psd_azimuthal_aniso_l1": 0.543,
+              "unclamped_g82_spec_w1": 0.001498,
+              "unclamped_g82_peak_contrast_ratio": 0.8793,
+              "offaxis_5angle_motion_diff": 0.00108,
+              "strong_slope_cos_sim": 0.9996,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_poc_v1": {
+              "flip_full_ordinary": 0.218423,
+              "flip_full_specular": 0.281839,
+              "flip_full_grazing82": 0.064789,
+              "flip_active_ordinary": 0.212226,
+              "flip_active_specular": 0.269383,
+              "flip_active_grazing82": 0.043137,
+              "rswd_10probe": 0.037904,
+              "stoch_multiscale_swd": 0.009607,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 1025.7239,
+              "psd_azimuthal_aniso_l1": 0.4827,
+              "unclamped_g82_spec_w1": 0.008983,
+              "unclamped_g82_peak_contrast_ratio": 3.4025,
+              "offaxis_5angle_motion_diff": 0.003268,
+              "strong_slope_cos_sim": 0.9924,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms1_v2": {
+              "flip_full_ordinary": 0.254935,
+              "flip_full_specular": 0.308287,
+              "flip_full_grazing82": 0.062429,
+              "flip_active_ordinary": 0.254668,
+              "flip_active_specular": 0.303811,
+              "flip_active_grazing82": 0.05049,
+              "rswd_10probe": 0.075012,
+              "stoch_multiscale_swd": 0.009286,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 615.6867,
+              "psd_azimuthal_aniso_l1": 0.4828,
+              "unclamped_g82_spec_w1": 0.01349,
+              "unclamped_g82_peak_contrast_ratio": 1.4354,
+              "offaxis_5angle_motion_diff": 0.003651,
+              "strong_slope_cos_sim": 0.5633,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            },
+            "r2_ms2_v3": {
+              "flip_full_ordinary": 0.230748,
+              "flip_full_specular": 0.300197,
+              "flip_full_grazing82": 0.070483,
+              "flip_active_ordinary": 0.226947,
+              "flip_active_specular": 0.296321,
+              "flip_active_grazing82": 0.052366,
+              "rswd_10probe": 0.073263,
+              "stoch_multiscale_swd": 0.009615,
+              "psd_hf_rolloff_db": 0.0,
+              "psd_checkerboard_spike": 616.2604,
+              "psd_azimuthal_aniso_l1": 0.4828,
+              "unclamped_g82_spec_w1": 0.01469,
+              "unclamped_g82_peak_contrast_ratio": 1.9248,
+              "offaxis_5angle_motion_diff": 0.003532,
+              "strong_slope_cos_sim": 0.5274,
+              "dielectric_metal_leak_p99": 0.0,
+              "dielectric_metal_leak_max": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

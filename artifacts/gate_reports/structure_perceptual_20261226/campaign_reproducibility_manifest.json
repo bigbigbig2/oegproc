@@ -1,0 +1,358 @@
+{
+  "campaign": "K2-B",
+  "tools_provenance_sha256": "bcb309aff6b540d84b59496378c029b7cc56b0605f75ce5a02aa942a1a001515",
+  "files": {
+    "artifacts/gate_reports/structure_perceptual_20261226/contact_sheets/Fabrics0039_k2b_comparison.png": {
+      "bytes": 2673870,
+      "sha256": "35164966d5111e87b821bd5a9f609dc5c7c6776dae6822b18d62a39a48595f95"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/contact_sheets/GreyPlaster_k2b_comparison.png": {
+      "bytes": 6118627,
+      "sha256": "498ea0efb2dc7950851d2c68b8a59ea5d09ac1917f9d708029a3815cf9a917e9"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/contact_sheets/MetalPlates011_k2b_comparison.png": {
+      "bytes": 4498813,
+      "sha256": "120e58dcd7b3d5101c35d84d3708ee18dc9969a2dc0861cac27e053dfd878093"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/contact_sheets/Plastic015A_k2b_comparison.png": {
+      "bytes": 4002024,
+      "sha256": "7aed2f7d475ea8677fcc4981e78dadf74bbcc0a656d29193bdbc1c671260f69f"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/contact_sheets/Tiles089_k2b_comparison.png": {
+      "bytes": 5422675,
+      "sha256": "515582a47551790addca31822f3912f0815780f28b44a945351b0a76e4149e5d"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/final_decision.json": {
+      "bytes": 141837,
+      "sha256": "9467cb82a714370eb4d7ba78ea765fa586a6110643c7c10c256ecbd7cbb7a676"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/final_report.md": {
+      "bytes": 7236,
+      "sha256": "82f68013d34d4f54d537a156fcf13971a9af3e53b621fb1cb921f70b99204d30"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/preregistered_protocol.md": {
+      "bytes": 12014,
+      "sha256": "46a3acec0ed5b8e588e5854e4ac2bc9e58a17b7c4f31244a21b7fa0ddaf90c5f"
+    },
+    "artifacts/gate_reports/structure_perceptual_20261226/representation/rate_match_protocol.md": {
+      "bytes": 592,
+      "sha256": "083477e8b6c6f3c7fc9b93349f9653fd31fe0c3dd868c97785e56473e9e237fb"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/run_k2b.py": {
+      "bytes": 68208,
+      "sha256": "6c012890212fbf7a781ffea2716da1e0af1b0574644aaf293c1f33cfeb9d6f94"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_d0p0.oegjxl": {
+      "bytes": 318381,
+      "sha256": "6e6d0a3562951b3c6f04d124f932d7374f9fd3a271ecc4682b6e48b3a8315891"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_d16p0.oegjxl": {
+      "bytes": 19585,
+      "sha256": "75eef96d8c10e69c9be9646341a2e608547c10aeaad50416738a23211fa60137"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_d1p0.oegjxl": {
+      "bytes": 82734,
+      "sha256": "17c9d1a6e25b2705f93f2bfacbd0832460bab3c440a11f74c187840d32da61be"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_d25p0.oegjxl": {
+      "bytes": 15169,
+      "sha256": "f02f8e8300d8c1b805454baf9b9d98f585c2ade536347ac3dfca15d0e7f4ea91"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_d2p0.oegjxl": {
+      "bytes": 58269,
+      "sha256": "851206d28a64b43569ff1c4622769705a2fdba9f7c74efdb7a8bddc78e7363d3"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_d4p0.oegjxl": {
+      "bytes": 39311,
+      "sha256": "b76020a7ba97c6bf8025114edd53e02b89af17d9b0a8ec4f761b633faa623015"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_d8p0.oegjxl": {
+      "bytes": 26461,
+      "sha256": "9c9ec75aba77f35095fe051dc86668495e5ed2aa796022a88bdf91c73ab3ed88"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_rm_lit_s0_d0p5000.oegjxl": {
+      "bytes": 117452,
+      "sha256": "f61fecc780269d2f70ce3198190469d2a7e952db2afc1ab4c968a25378a77fe6"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_rm_lit_s1_d0p2500.oegjxl": {
+      "bytes": 160029,
+      "sha256": "361df0f84655f19a02c8c375647ba4fbb3b205a6c0b73b8473d3ecb309a72879"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_rm_lit_s2_d0p1250.oegjxl": {
+      "bytes": 239888,
+      "sha256": "110c3d6e10b80c455bf4d0466c7fa6f804196f5d635abe94327e4cc24814a038"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_rm_main_s0_d1p5000.oegjxl": {
+      "bytes": 68678,
+      "sha256": "6bd7cf278c563d47c151446f7a40285f002ed4b3af6c7e625a1784b3d9ec124a"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_rm_main_s1_d1p2500.oegjxl": {
+      "bytes": 75030,
+      "sha256": "1fd6f4fdbf0807b157be32508642004edf085105fe84829cd5e4faee1b262e32"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_direct_rm_main_s2_d1p3750.oegjxl": {
+      "bytes": 71406,
+      "sha256": "d8cd56d43153a6180c34839b0c70da7a73c16347e9761a8aa51799e623e219d1"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_paid_literal_guided.oegk2b": {
+      "bytes": 276677,
+      "sha256": "8b83b131cad2a165e0e892156aa452c198cd74ddfbf245f98d1d7bb5a3e474f3"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_paid_main_guided.oegk2b": {
+      "bytes": 73219,
+      "sha256": "229f0ff25578844c30a87c1422f86a630b6a8afe8e7334b89f956e66dd20af5b"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Fabrics0039_paid_main_no_micro.oegk2b": {
+      "bytes": 49901,
+      "sha256": "48a5d19115ecafb13867652f920153b5f12908540a0253d915f7b36bb37040ce"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d0p0.oegjxl": {
+      "bytes": 959150,
+      "sha256": "6c3a29a6a884301a6447f3f67e4190aa7cc64141854e6f3b29149a21e83328a2"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d16p0.oegjxl": {
+      "bytes": 8905,
+      "sha256": "229bf5245a7086950142971c97ff889a1a39e3b499e84f97bc2b9d016aebd8a3"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d1p0.oegjxl": {
+      "bytes": 208428,
+      "sha256": "0a4ca254b52471b6c6c208a1e01b102cadf4e1cf532c3cc67ec0e0717798f7de"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d25p0.oegjxl": {
+      "bytes": 3984,
+      "sha256": "962a246ae8b0aabc60f01786816684fc85cd3bf49f80571f1ca9537da3eb101f"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d2p0.oegjxl": {
+      "bytes": 104371,
+      "sha256": "767b131da1a6230f959d99a4fc8e192e348fe25f6baa09c2045e85a6dc54c11a"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d4p0.oegjxl": {
+      "bytes": 39536,
+      "sha256": "7139026526d62d6bd22d8d60e87db9d29935c2c38241a8f634034639b28e4faf"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_d8p0.oegjxl": {
+      "bytes": 14776,
+      "sha256": "f228323deb441edb5b966840cc71a038c9db8e5655b3c237da445b048adece87"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_rm_lit_s0_d0p5000.oegjxl": {
+      "bytes": 334453,
+      "sha256": "8dec4d494e80888cf263298bdf9050c86a16a9d63a6e8318221cb7337f17fe41"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_rm_lit_s1_d0p2500.oegjxl": {
+      "bytes": 489293,
+      "sha256": "4ad98c4521e000b62bd091310730b290bd7c218caa4c20cb1844ee5e899372c1"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_rm_lit_s2_d0p3750.oegjxl": {
+      "bytes": 394295,
+      "sha256": "eb6201dce60d3f2e372bcdf192270c16c86a2b728e38e24ef5f60b8a514c1426"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_rm_main_s0_d3p0000.oegjxl": {
+      "bytes": 58753,
+      "sha256": "4efa0cf5749da7c4c8229dc62a51e53371f035b3a4cc2cf8175fc77f9e80cbd2"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_rm_main_s1_d2p5000.oegjxl": {
+      "bytes": 75166,
+      "sha256": "2f32e3a5743496a3671660659a58c28d3da2168de593e9aa16b355b815f39ae2"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_direct_rm_main_s2_d2p2500.oegjxl": {
+      "bytes": 87196,
+      "sha256": "7632bd1cd9e1370a2c2d0419a7f1968d2e4a03d1f97fcc7b295d3e0f6c628b06"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_paid_literal_guided.oegk2b": {
+      "bytes": 379617,
+      "sha256": "8d05efce79497975c2adfba0386fa1893b6b49b70f650cf45866202645de57b3"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_paid_main_guided.oegk2b": {
+      "bytes": 85491,
+      "sha256": "b8c234eccd7c250fc77a69cc80670e3acafebdbb37b9c3ffd68ac2a4425e4e60"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/GreyPlaster_paid_main_no_micro.oegk2b": {
+      "bytes": 55243,
+      "sha256": "746e62cdcb6b206b50de39e406db59f8593d42148fafea699b81c447fab5ebef"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_d0p0.oegjxl": {
+      "bytes": 749141,
+      "sha256": "f9cccfc5aecd9246c79b1ff3e38fbf25ae5769165bcb8d5ba9711abb10ee3a09"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_d16p0.oegjxl": {
+      "bytes": 11352,
+      "sha256": "da428e286192b4862d066631fbbf6942030fa2555402c0215781fcc8abd9e811"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_d1p0.oegjxl": {
+      "bytes": 130989,
+      "sha256": "754f3fc224cda0eb00d1f4c416dd924ee6227bfe6366f5e719c6086e04c91d1c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_d25p0.oegjxl": {
+      "bytes": 7793,
+      "sha256": "d9ea26742bbefadb3e2938cd495b1be9231c64bb05c7f8b223744f5069876987"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_d2p0.oegjxl": {
+      "bytes": 64234,
+      "sha256": "d98a14c2cf287c9071a22cd0a7ee046c23f21e7779b8b302afd91555652818e5"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_d4p0.oegjxl": {
+      "bytes": 32731,
+      "sha256": "892015d58b60ad4e7a95e0f9d600d9ded253021c0c4684aa98e00eb4653e75bc"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_d8p0.oegjxl": {
+      "bytes": 17832,
+      "sha256": "1278a15d854b3f94de1a76906dbb9c0c898ecba310d79e24f8e695136965b3f2"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_rm_lit_s0_d0p5000.oegjxl": {
+      "bytes": 260520,
+      "sha256": "f3ef8d401d1bac8b422b590a22187ba0211b52228a8bb830ec16a77124c07358"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_rm_lit_s1_d0p7500.oegjxl": {
+      "bytes": 179737,
+      "sha256": "47a708518d3d6f2ff685cfa25f4581028cc0dfcbad115bdedf32f7c5e54cd4e3"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_rm_lit_s2_d0p6250.oegjxl": {
+      "bytes": 216113,
+      "sha256": "3f42f527608b63a25d77bf6f698bc5ac3388fcd6e84d4c76238b74bf1997f032"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_rm_main_s0_d3p0000.oegjxl": {
+      "bytes": 43921,
+      "sha256": "9b6500b4ab6c5ea31bf510df9fd091516b77775f80791b0cfe332a2cbd8ecf27"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_rm_main_s1_d2p5000.oegjxl": {
+      "bytes": 52000,
+      "sha256": "dca27734ed7c8d721ec6491d40fbf100db8e166e179f92ba038a348665ee8ab4"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_direct_rm_main_s2_d2p2500.oegjxl": {
+      "bytes": 57469,
+      "sha256": "80b910ec5b3c82e681aedb7088e3eb4d95e03edb4138da6c5f94aa1c60c39f6f"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_paid_literal_guided.oegk2b": {
+      "bytes": 233997,
+      "sha256": "24878d80d4d25345bd306b10027ddad52931fb2fd678c982ae485c5a4dcbb22c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_paid_main_guided.oegk2b": {
+      "bytes": 56151,
+      "sha256": "08f60d05de5261f9987386253875bffa8790564e7335cada2351998624a02442"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/MetalPlates011_paid_main_no_micro.oegk2b": {
+      "bytes": 28732,
+      "sha256": "55376ed24a4271ee45d0cdba57335fd80950cf2b0e3612b1c3de4b16df0f1df9"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d0p0.oegjxl": {
+      "bytes": 349317,
+      "sha256": "5f9999927f1f97d222cca79f73506c0502771ff9d0e16b4c7bd39103cc873db2"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d16p0.oegjxl": {
+      "bytes": 1054,
+      "sha256": "462dca9871a4da186c59e76ff914d76fa7278e23888ab71e4ac51f301dbcaf8d"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d1p0.oegjxl": {
+      "bytes": 15618,
+      "sha256": "438578df1402051aed2979b077419aa838a73a642ab1acf69ffa953b7058081a"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d25p0.oegjxl": {
+      "bytes": 911,
+      "sha256": "22bcd0b4804b7a2e03f778e3c5819da99265541ad3110cf33b84404e5970f04c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d2p0.oegjxl": {
+      "bytes": 4943,
+      "sha256": "3d7f8f571f87ac71c9703c413835cf2c0ee370ee726e3413d065caf50baa7c57"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d4p0.oegjxl": {
+      "bytes": 2423,
+      "sha256": "58bcbfaf73707fa3454cbe20b9fc256a004514dcf4f4a6bbd9c7697db20e86fe"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_d8p0.oegjxl": {
+      "bytes": 2072,
+      "sha256": "6e2d4683de8ad358d55a5d0c041b8b35a6cd5590976e5908ad80f825377f407d"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_rm_lit_s0_d0p5000.oegjxl": {
+      "bytes": 48276,
+      "sha256": "24a8bc2633dbd2a241a7442484bcc7e40c547efb221135c1b9d2339832645e7e"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_rm_lit_s1_d0p2500.oegjxl": {
+      "bytes": 137246,
+      "sha256": "42c0bef25c4504714d96d1111c184ebd7ea537113caef5be9c6474b57bf6b2ed"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_direct_rm_lit_s2_d0p3750.oegjxl": {
+      "bytes": 77131,
+      "sha256": "b036b9fbf5fa3aeea8c106072ab98ee897d1ec4abdc3b94dc3465d7d5f7c334c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_paid_literal_guided.oegk2b": {
+      "bytes": 84219,
+      "sha256": "cd3b8e576dcfb1ddad07eba4a4507e6875512e7a770b4a6f06a651c1f4b266b9"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_paid_main_guided.oegk2b": {
+      "bytes": 17795,
+      "sha256": "4e491c7aad981e35fd205e10cc62005e08a40f54d3e65b14b4d38e8b5f8df4f3"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Plastic015A_paid_main_no_micro.oegk2b": {
+      "bytes": 6661,
+      "sha256": "4f783bf4fe327399bc05f91e754c65a7282693b58baefddaefaee13c645bd61e"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_d0p0.oegjxl": {
+      "bytes": 915862,
+      "sha256": "6ffbe4ea86e0bd9f6ad9acc4920365e490686630a82d34f85be81fe304334394"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_d16p0.oegjxl": {
+      "bytes": 16235,
+      "sha256": "01cb92cb00334c6fde0c5b0306b5907d046db05267a146ecc50b4cdc53833a32"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_d1p0.oegjxl": {
+      "bytes": 252868,
+      "sha256": "a588520a3b8f502f12d9976c4c64373070640deb808ba0d38df90e0b990741e7"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_d25p0.oegjxl": {
+      "bytes": 10053,
+      "sha256": "1daddd67b181508b8b3228c3362ca0b1ff6f0236f4dff0ff19306c675138c0ae"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_d2p0.oegjxl": {
+      "bytes": 127353,
+      "sha256": "417cf58a490c280a48ce832d8de9e91ec39bdd99059f6bc2e2875d33e2c64684"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_d4p0.oegjxl": {
+      "bytes": 55464,
+      "sha256": "b52283c275e07ec626769d2997b480eb56b92055ede92cbf95cc6c05a6d9e3c1"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_d8p0.oegjxl": {
+      "bytes": 25573,
+      "sha256": "0f82dec80ee95ccf27c0d639aaa722aeb0212ad332793e2f157ce2b9c345ff5c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_rm_lit_s0_d1p5000.oegjxl": {
+      "bytes": 174848,
+      "sha256": "97e05153cb3ec0297c2f4722b7abed54112b05a93623e56ae669819290a5c64c"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_rm_lit_s1_d1p2500.oegjxl": {
+      "bytes": 207215,
+      "sha256": "655e48d5060f483029c0529917093296febe550eb93a6603c056e08203c8ee11"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_rm_lit_s2_d1p1250.oegjxl": {
+      "bytes": 227944,
+      "sha256": "71d4212d27a9f77144eba0c38804788b88f85ce24b4f9b90516db20acaab1606"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_rm_main_s0_d3p0000.oegjxl": {
+      "bytes": 77654,
+      "sha256": "cf36598d83b278104223704106cde118fce5d47ecf7d8dbc012a85e18001839a"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_rm_main_s1_d3p5000.oegjxl": {
+      "bytes": 64071,
+      "sha256": "f71c96c55ebfb3b62f09f0522ebb354861c859cc754ef487fc542d9fb117a8b7"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_direct_rm_main_s2_d3p2500.oegjxl": {
+      "bytes": 69965,
+      "sha256": "8744d97864e19e8f834537d342340bf89013e3894b34620f619d335846a6d20a"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_paid_literal_guided.oegk2b": {
+      "bytes": 246314,
+      "sha256": "471a5e41822e42081ecdb5e67d90ffa4d1d05475d6e981dfb352c3321e5c86f1"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_paid_main_guided.oegk2b": {
+      "bytes": 69290,
+      "sha256": "091b2964c39915c94ef673ae18af586ce25a3599e660f7ea2360320e0ed211a3"
+    },
+    "artifacts/tmp_probes/structure_perceptual_20261226/packets/Tiles089_paid_main_no_micro.oegk2b": {
+      "bytes": 39696,
+      "sha256": "b1c22727ddcd30535ad0e13c54622311fe1f78d106af619e29355006a601bc51"
+    },
+    "docs/research/20261226-k2b-author-structure-conditioned-microtexture.md": {
+      "bytes": 36490,
+      "sha256": "e1fad62dd05f1076c7da512c9355418d5e519bd1548a605ab3afa2618f7e3108"
+    }
+  }
+}
