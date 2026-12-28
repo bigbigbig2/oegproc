@@ -321,3 +321,7 @@ Actual original factor4 physical mean+roughness LERC4.1.1 cannot fit104,857/26,2
 ### K2 C33 true specialized original DiffPPTBF partial source metal improvement (2026-12-29 local)
 
 [Full original actual evidence](research/20261228-k2-intrinsic-relief.md). Original complete OpenCL kernel actual RTX5060 compatibility limited to five illegal buffer qualifier removals and absolute tile output wrapper, repeated+local float exact. Actual source shape optimization270 evaluations9.563s, real complete material52,355B (+883B C10), separate actual shared program source cost accounted, three independent native288 nine codes exact. Original source mesh485/486 all six DISTS improve including true near .242464->.194110, but actual shade texture still visibly coarser/elongated and missing native other physical regions. Genuine local signal not visual near-lossless, stop rather than tune. No product/scene credit or target runtime claim.
+
+### K2 C34 true mature OpenJPEG reduced-grid source representation (2026-12-29 local)
+
+[Full actual evidence](research/20261228-k2-intrinsic-relief.md). Actual complete original OpenJPEG2.5.4 two-numeric-field tile codec, native mat5/mat105 complete103,927/24,213B aggregate128,140B/.048881531, all six true local 288 parity zero; real own source detail and challenging light fail visually, material characteristic relief and fibrous bark are noticeably smoothed/lost. No visual or scene savings. Stop the direct reduced-grid codec family at this budget. C33 supplemental source chart observations are specialized only, no new packet.
