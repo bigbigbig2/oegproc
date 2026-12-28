@@ -40,6 +40,8 @@ def main(micro=False):
                 for v in ('ordinary','detail','challenge'):
                     q=pair(model,mesh/f'{v}_source.png',mesh/f'{v}_{arm}.png',v,'Complete same original mesh, TBN and fixed Cycles 768-square render')
                     rows.append(dict(material=mi,arm=arm,consumer='actual source 3D',**q));print('DISTS',mi,arm,'mesh',v,q['score'],device,flush=True)
+        if device=='cuda':
+            import torch;torch.cuda.empty_cache()
         labels=['Original source']+[f"{a}: {data['arms'][a]['ledger']['actual_bytes']:,} B" for a in (['relief','direct','micro'] if micro else ['relief','direct'])]
         comparisons=['relief','direct','micro'] if micro else ['relief','direct']
         for v in ('ordinary','detail','challenge'):
