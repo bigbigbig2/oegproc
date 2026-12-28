@@ -843,3 +843,35 @@ license = "SPORCO BSD3; CuPy MIT; ambientCG original CC0; NumPy/SciPy BSD and Zs
 differences = "Source physical observations and real bounded indexed event stream, actual quantized shared dictionary. At aggregate target both full materials visually fail to preserve dense actual authored detail, explicit stop. No production alterations."
 parity_test = "scripts/research/k2_intrinsic_relief/sparse_event_codec.py"
 evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C30_sparse_events/aggregate_result.json"
+
+[[algorithm]]
+name = "K2-C31 source coherent Fourier carrier and actual source real near-view qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_intrinsic_relief/coherent_carrier_capacity.py", "scripts/research/k2_intrinsic_relief/coherent_carrier_codec.py", "scripts/research/k2_intrinsic_relief/prepare_coherent_carrier_mesh.py", "scripts/research/k2_intrinsic_relief/render_coherent_carrier_mesh.py", "scripts/research/k2_intrinsic_relief/score_coherent_carrier.py", "scripts/research/k2_intrinsic_relief/render_coherent_focus.py", "scripts/research/k2_intrinsic_relief/score_c31_focus_c32_vmf.py"]
+entrypoint = "Maintained SciPy real FFT exact Hermitian pair source-capacity and independent finite analytic inverse evaluated vs original numerical inverse; true indexed PyWavelets residual, complete original source Blender TBN, independent real source geometric close focus and actual packet bytes."
+runtime = "Offline mature numerical reference and original Cycles, official DISTS, no target runtime certification."
+priority = "P0"
+status = "pending"
+upstream = "https://docs.scipy.org/doc/scipy/reference/fft.html"
+revision = "SciPy 1.18.1 / PyWavelets 1.8.0"
+upstream_files = "Previously fixed actual SciPy numeric FFT and PyWavelets original library parity; genuine author source and coefficient packets, no new custom complex FFT."
+license = "SciPy BSD, PyWavelets MIT, Blender GPL offline"
+differences = "True global short harmonic carriers with real coefficients and residual at budget; visible ringing/morphology failure for three source groups especially truly close repeated brick. Stop, no product credit."
+parity_test = "scripts/research/k2_intrinsic_relief/coherent_carrier_codec.py"
+evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C31_coherent_carriers/aggregate_result.json"
+
+[[algorithm]]
+name = "K2-C32 original Filament physical vMF source normal observation-domain diagnostic"
+family = "research-offline"
+paths = ["scripts/research/k2_intrinsic_relief/vmf_source_diagnostic.py", "scripts/research/k2_intrinsic_relief/render_vmf_source_diagnostic.py", "scripts/research/k2_intrinsic_relief/score_c31_focus_c32_vmf.py"]
+entrypoint = "Exact original Google Filament solveVMF and normalFiltering from pinned source compiled through basic vector/image adapter, actual full native source factor4 output and independent NumPy/OpenCV physical mean parity, raw optical diagnostics only."
+runtime = "Offline original C++ source function and actual Cycles renderer, raw source physical diagnostic not product or compression packet."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/google/filament/blob/v1.82.0/tools/roughness-prefilter/src/main.cpp"
+revision = "7784a775b8ccc6ef5c88570c405384dd13924970"
+upstream_files = "Original main.cpp f2e08dc4ba03a2298d21ed2825e50fbd1060ede25130f0e84b0e760297de32ff; LICENSE 02d70b593dd8e9355dd8e1ca8d13c303bee5bcaf3065b66ff6e4f534e1e6a2c1; original exact extracted solveVMF/normalFiltering provenance in actual receipts."
+license = "Filament Apache2.0, original numerical OpenCV and NumPy"
+differences = "Original full tool not claimed; its output-row loop pointer issue avoided by unchanged original function in explicit I/O adapter. Author physical alpha units converted to current perceptual roughness. Real factor4 raw source mean retains author morphology but fine glint differences; no source free credit or visual certification."
+parity_test = "scripts/research/k2_intrinsic_relief/vmf_source_diagnostic.py"
+evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C32_vmf_substitution/actual_original_function_diagnostic.json"
