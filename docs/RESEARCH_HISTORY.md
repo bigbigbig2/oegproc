@@ -347,3 +347,7 @@ Actual 37 source components/959 vertices, all16 source cells paid, actual16,872B
 ### K2 C39 actual complete source scene geometry observation support (2026-12-29 local)
 
 Actual 4.209M true instance triangles and329 unique source slot accounting, real world-scale UV singular density audit. Conditional min-axis at .1/.25/.5/1/2/5m cost-weighted ≥2.5tpp area .015/.771/2.211/7.224/50.066/97.458%, all-area old eligible at2m4.64MB, 5m18.20MB; even hypothetical free at5m leaves14.40MB, not .05. Source viewing envelope alone not a robust solution; no new camera restrictions. Actual all source roles cost and coverage math in full research file, actual source graph model availability blockers recorded.
+
+### K2 C40 true representative source cell bank and C41 original artist graph corpus availability (2026-12-29 local)
+
+C40 actual mat122 template8,219B and actual complete 4-source cell bank26,117B/.049814224; 8 independent local self parities exact, real close .332508→.205218 but source irregular chipped/rim/real author wear lost and repeated donor marks obvious. Stop this specialized bank, no broad scene credit. C41 actual original Material Maker public corpus metadata1831 material type0,870 CC0, actual18 relevant author graph source files660–18,201B Zstd sample without detected explicit external texture filename (source eligibility only). Real graph supervision supply may support new inverse program encoder; actual source #2087 complex bark author graph physically relevant distinct organic group prereg C42, no large model training authorization.
