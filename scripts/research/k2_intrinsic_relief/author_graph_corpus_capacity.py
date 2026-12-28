@@ -15,7 +15,7 @@ def graph_refs(x):
             typ=a.get('type')
             if typ in ('image','image_texture','external_image','bitmap'):image_types.append(dict(type=typ,name=a.get('name')))
             for k,v in a.items():
-                if isinstance(v,str) and k.lower() in ('filename','file_name','path','image_path','resource_path','source_file') and '$(' not in v and v.lower().endswith(('.png','.jpg','.jpeg','.bmp','.tga','.exr','.tiff','.ptex','.dds','.webp')):refs.append(dict(key=k,value=v))
+                if isinstance(v,str) and k.lower() in ('filename','file_name','path','image_path','resource_path','source_file','image') and '$(' not in v and v.lower().endswith(('.png','.jpg','.jpeg','.bmp','.tga','.exr','.tiff','.ptex','.dds','.webp')):refs.append(dict(key=k,value=v))
                 visit(v)
         elif isinstance(a,list):
             for v in a:visit(v)
@@ -58,4 +58,31 @@ def main():
         time.sleep(.15)
     d=dict(actual_author_metadata_sha=sha(W/'actual_public_author_metadata.json'),actual_metadata_entries=len(meta),actual_material_type_zero=len(mats),actual_material_authors=len(set(x['author'] for x in mats)),actual_material_declared_licenses=dict(collections.Counter(x['license'] for x in mats)),actual_nonexclusive_name_tag_category_counts=counts,actual_selected_CC0_source_graphs=result,scope='Public original author metadata and actual source-definition sample only, no image/texture transmission, no original graph forward or quality/fit/training estimate. Names/tags overlap and may not be actual source-compatible.')
     (W/'actual_graph_corpus_capacity.json').write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n','utf8')
-if __name__=='__main__':main()
+def deep_audit():
+    # Audit only existing original local source definitions; never open author-supplied path values.
+    rows=[];counts=collections.Counter();blocks={};missing=[]
+    for i in IDS:
+        p=W/f'author_graph_{i}.ptex';g=json.loads(p.read_bytes());nodes=[]
+        def walk(obj):
+            for n in obj.get('nodes',[]):
+                nodes.append(n)
+                if 'nodes' in n:walk(n)
+        walk(g);types=collections.Counter(n.get('type','?') for n in nodes);counts.update(types)
+        refs,images=graph_refs(g);refs_record=[]
+        for d in refs:
+            v=d['value'];refs_record.append(dict(parameter_key=d['key'],extension=Path(v).suffix.lower(),is_author_absolute_path=bool(re.match(r'^(?:[A-Za-z]:[/\\]|/)',v)),source_path_sha256=hashlib.sha256(v.encode()).hexdigest()))
+        for n in nodes:
+            m=n.get('shader_model')
+            if not isinstance(m,dict):continue
+            for k in ('global','instance','code'):
+                if not m.get(k):continue
+                b=json.dumps(m[k],ensure_ascii=False,separators=(',',':')).encode()
+                h=hashlib.sha256(b).hexdigest();blocks[h]=b
+        if refs_record:missing.append(i)
+        rows.append(dict(id=i,actual_graph_sha256=sha(p),actual_nested_nodes_in_definition=len(nodes),actual_all_nested_types=dict(types),actual_external_source_path_refs=refs_record,actual_image_nodes=images))
+    b=b'\n'.join(blocks.values());q=W/'actual_graph_corpus_deep_audit.json'
+    d=dict(actual_graph_definitions=len(rows),actual_total_serialized_nested_node_instances=sum(x['actual_nested_nodes_in_definition'] for x in rows),actual_node_types=len(counts),actual_type_counts=dict(counts),actual_unique_inline_source_blocks=len(blocks),actual_unlinked_serialized_inline_source_block_bytes=len(b),actual_Zstd12_unlinked_inline_code_blocks_bytes=len(Z.compress(b)),actual_external_bitmap_dependency_graphs=missing,actual_graphs=rows,scope='Actual original serialized nested definitions, exact duplicate inline source blocks only; no runtime bundle, execution, or qualified graph corpus count. Original author local image path values never opened. Explicit dependencies require qualified source supply before use.')
+    assert not q.exists();q.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n','utf8');print('C41_DEEP_AUDIT',len(rows),d['actual_total_serialized_nested_node_instances'],len(counts),len(blocks),len(b),len(Z.compress(b)),missing,sha(q),flush=True)
+if __name__=='__main__':
+    if '--deep-audit' in sys.argv:deep_audit()
+    else:main()

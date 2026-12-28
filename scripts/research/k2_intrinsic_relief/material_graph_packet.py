@@ -30,7 +30,7 @@ def graph_refs(x):
     def visit(a):
         if isinstance(a,dict):
             for k,v in a.items():
-                if isinstance(v,str) and k.lower() in ('filename','file_name','path','image_path','resource_path','source_file') and '$(' not in v and v.lower().endswith(('.png','.jpg','.jpeg','.bmp','.tga','.exr','.tiff','.ptex','.dds','.webp')):
+                if isinstance(v,str) and k.lower() in ('filename','file_name','path','image_path','resource_path','source_file','image') and '$(' not in v and v.lower().endswith(('.png','.jpg','.jpeg','.bmp','.tga','.exr','.tiff','.ptex','.dds','.webp')):
                     out.append(dict(key=k,value=v))
                 visit(v)
         elif isinstance(a,list):
