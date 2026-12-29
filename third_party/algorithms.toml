@@ -1083,3 +1083,52 @@ license = "Material Maker MIT; original author public CC0 graph; SciPy BSD and O
 differences = "Actual huge byte advantage while source-specific peeling and physical near-view appearance fail. Original source shape topology and actual exact native 4K implementation qualified, but fixed author graph stop, no scene savings."
 parity_test = "scripts/research/k2_intrinsic_relief/artist_brick_score.py"
 evidence = "artifacts/gate_reports/k2_intrinsic_relief_20261228/C44_artist_brick/actual_independent_source_audit.json"
+
+
+[[algorithm]]
+name = "K2-C45 actual source-adapted geometric height program"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/c45_tin_program.py", "scripts/research/k2_program_questions/delatin_author_io.mjs", "scripts/research/k2_program_questions/c45_render.py", "scripts/research/k2_program_questions/c45_score.py"]
+entrypoint = "Original Mapbox Delatin explicit adaptive triangles, original Matplotlib linear and C1 Clough-Tocher, OpenJPEG2.5.4 MCT0 numeric height, exact original paid source-free author GLSL native cached microheight, paid independent physical fields."
+runtime = "Actual full native4096 complete nine fields and two source aliases; actual bounded selected TIN composition only, original complete graph native cached dependency. Linear regional parity exact, C1 regional parity failed. No production qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/mapbox/delatin"
+revision = "9bb2f3455c0435bb66eafd9000a6f3161d8451a4"
+upstream_files = "Original Delatin index.js SHA65943f90d14fb022c7d0bc1eaf2f381dc432c72eb6109013d8b6826cbd1caa27; original isolated Matplotlib3.10.8, OpenJPEG2.5.4 and preserved C44 actor."
+license = "Delatin ISC; Matplotlib PSF-based; OpenJPEG BSD2; original Material Maker MIT, graph CC0."
+differences = "Actual source true full program and source data cost, negative visual evidence real authored 3D, one faithful C1 qualification also visibly fails and regional parity fails; no further interpolation search."
+parity_test = "scripts/research/k2_program_questions/c45_tin_program.py"
+evidence = "artifacts/gate_reports/k2_three_questions_20261229/actual_three_questions_checkpoint_C45_Q2.json"
+
+[[algorithm]]
+name = "K2-Q1-B true hammered metal source physical morphology programme"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/metal_005/metal_program.py", "scripts/research/k2_program_questions/replay/metal_005/prepare_render.py", "scripts/research/k2_program_questions/replay/metal_005/render_metal.py", "scripts/research/k2_program_questions/replay/metal_005/score_metal.py", "scripts/research/k2_program_questions/replay/metal_010/metal_program_10.py", "scripts/research/k2_program_questions/replay/metal_010/prepare_render.py", "scripts/research/k2_program_questions/replay/metal_010/render_metal.py", "scripts/research/k2_program_questions/replay/metal_010/score_metal.py"]
+entrypoint = "Exact original Moisan periodic-plus-smooth, C38 source signed profiles and mature OpenCV, existing corrected C10 physical chart scalar codecs, true paid atomic source components."
+runtime = "Actual full native4096x2048 independent nine fields, five exact selected288 pages, actual source real mesh normal and alternate-light renders. No product certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/sbrisard/moisan2011"
+revision = "fbf7d0c342e865dcb5e7052d49974af79738b9e3"
+upstream_files = "Original moisan2011.py SHAbb65d4d10b9cacba59a93b50f09868c186edcaa4f165d76e90f1dff6e1e1fe04; exact executed original adapter SHAs and LF archive recorded in actual_executed_source_inventory.json."
+license = "Moisan implementation BSD-3-Clause, OpenCV Apache2, existing corrected source codecs."
+differences = "Actual .049973 full source paid candidate; one .09997 causal difficult-group diagnostic, both visible source optical morphology fails. Stop this mechanism."
+parity_test = "scripts/research/k2_program_questions/replay/metal_005/metal_program.py"
+evidence = "artifacts/gate_reports/k2_program_capacity_20261229/mat215/q1_metal_decision.json"
+
+[[algorithm]]
+name = "K2-Q2 genuine blind original program family inference"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/q2_issue_truth.py", "scripts/research/k2_program_questions/replay/q2_closed/blind_encode.py", "scripts/research/k2_program_questions/replay/q2_closed/native_software_port.py", "scripts/research/k2_program_questions/replay/q2_closed/prepare_3d.py", "scripts/research/k2_program_questions/replay/q2_closed/render_3d.py", "scripts/research/k2_program_questions/replay/q2_closed/score_blind.py"]
+entrypoint = "Stock complete original Material Maker original public graph truth issuer; mature original SciPy structural retrieval and derivative-free source-only parameter optimization using literal original used GLSL source and original normal/blur/AO; independently sealed truth."
+runtime = "Actual original native truth stock author GPU when idle; final independent candidate native CPU Mesa llvmpipe original complete used paths, calibration actual prior reference. No product random access/BC/Mip/target GPU claim."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/RodZill4/material-maker"
+revision = "7d6daae3c74c09720afe4138ce09699ab3591ce1"
+upstream_files = "Actual original public CC0 author graphs #2077/#2079/#2080/#2087 and held-out #1099, original source hash receipts; exact executed original adapter hashes and LF archive in actual_executed_source_inventory.json."
+license = "Material Maker MIT, author graphs CC0, SciPy BSD, Mesa MIT."
+differences = "Actual blind native full paid candidates before revealing true structure and hidden parameters. Closed known family 2/2, one strong candidate, unseen topology fails; not generalized program discovery."
+parity_test = "scripts/research/k2_program_questions/replay/q2_closed/native_software_port.py"
+evidence = "artifacts/tmp_probes/k2_blind_program_20261229/encoder/actual_q2_final_receipt.json"

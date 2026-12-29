@@ -1,0 +1,106 @@
+[
+  {
+    "bytes": 20294,
+    "sha256": "0d0f5039b968f6b9d232140e3a4c9d53b648ba71ca9463897ca409e42b53d6ad",
+    "archive": "scripts/research/k2_program_questions/replay/q2_closed/blind_encode.py",
+    "source": "artifacts\\tmp_probes\\k2_blind_program_20261229\\encoder/blind_encode.py",
+    "archive_sha256_LF": "0d0f5039b968f6b9d232140e3a4c9d53b648ba71ca9463897ca409e42b53d6ad",
+    "archive_bytes_LF": 20294
+  },
+  {
+    "bytes": 8530,
+    "sha256": "0e815f25d6f6daf89fef3c70cd226a906b45e4342d246b8e7742d417317d0031",
+    "archive": "scripts/research/k2_program_questions/replay/q2_closed/native_software_port.py",
+    "source": "artifacts\\tmp_probes\\k2_blind_program_20261229\\encoder/native_software_port.py",
+    "archive_sha256_LF": "445c0f169d23ea1f32dd0bec514eca872fb96e8553d06325932994251b05cb2c",
+    "archive_bytes_LF": 8529
+  },
+  {
+    "bytes": 851,
+    "sha256": "c3d5a227ef14656041597e72f1f90fd23ffdf50bb9f73468c1051db435d6bb63",
+    "archive": "scripts/research/k2_program_questions/replay/q2_closed/prepare_3d.py",
+    "source": "artifacts\\tmp_probes\\k2_blind_program_20261229\\encoder/prepare_3d.py",
+    "archive_sha256_LF": "8a9b57b99cffa92fda021e459e4f425c7e4eb53609b75b04f416701157012f95",
+    "archive_bytes_LF": 850
+  },
+  {
+    "bytes": 4127,
+    "sha256": "11c7cb6b0f67c2a013c6f6d4a6edac7085da7dc96ba5265986ce177140bccfa9",
+    "archive": "scripts/research/k2_program_questions/replay/q2_closed/render_3d.py",
+    "source": "artifacts\\tmp_probes\\k2_blind_program_20261229\\encoder/render_3d.py",
+    "archive_sha256_LF": "00002752a754cc0c3889e67b836f4f806921e5b96e9210355ac9909dd40d4850",
+    "archive_bytes_LF": 4126
+  },
+  {
+    "bytes": 1851,
+    "sha256": "217116769de30fa889375c6932215e97280f37e44b752bb955e9407c385dd8bb",
+    "archive": "scripts/research/k2_program_questions/replay/q2_closed/score_blind.py",
+    "source": "artifacts\\tmp_probes\\k2_blind_program_20261229\\encoder/score_blind.py",
+    "archive_sha256_LF": "c51ffb68a81ae85de8b84a268bb2da477a9055ef93e6149b6ac6230a197d575a",
+    "archive_bytes_LF": 1850
+  },
+  {
+    "bytes": 12396,
+    "sha256": "74a393eaa4ec95ed9a919e5b2976f88b60499ca6208f651a7028d8892ff1cdeb",
+    "archive": "scripts/research/k2_program_questions/replay/metal_005/metal_program.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215/metal_program.py",
+    "archive_sha256_LF": "1d09b0b17ff80cb87fa45a1db9a6ffd356d3bf89a3816a385b2cdafc9c883e9f",
+    "archive_bytes_LF": 12393
+  },
+  {
+    "bytes": 1904,
+    "sha256": "5f1667e6c7afef3de31be3f202d3cba6863d1085cce118da4362995eee5d24cf",
+    "archive": "scripts/research/k2_program_questions/replay/metal_005/prepare_render.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215/prepare_render.py",
+    "archive_sha256_LF": "ab33ea3c778c4c0be377b82005ec67899e74fee538f0b4f7da455eb4d8949205",
+    "archive_bytes_LF": 1903
+  },
+  {
+    "bytes": 7970,
+    "sha256": "f3ce3c0d3f26ebe61d840ad6a752abf093b9e690eb5d8e3dda0d1bb536a0c696",
+    "archive": "scripts/research/k2_program_questions/replay/metal_005/render_metal.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215/render_metal.py",
+    "archive_sha256_LF": "631f35aff73403bf507c0e04d7b982452e3f4c31a54399ee74db8c039ac5e751",
+    "archive_bytes_LF": 7913
+  },
+  {
+    "bytes": 2088,
+    "sha256": "00ff3a567bb9afbef46e74c4317f0606a8d6f29d615200f592b76d75996abaee",
+    "archive": "scripts/research/k2_program_questions/replay/metal_005/score_metal.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215/score_metal.py",
+    "archive_sha256_LF": "56c55bce45463a600e1b3f2b992e5f8b3e0c3c8ba7799a7ce6b1962868761da4",
+    "archive_bytes_LF": 2087
+  },
+  {
+    "bytes": 12401,
+    "sha256": "db10411121b7e3b80a5554ae4b81b4d316021002fd599d1c43b7e6218a3852c9",
+    "archive": "scripts/research/k2_program_questions/replay/metal_010/metal_program_10.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215_capacity10/metal_program_10.py",
+    "archive_sha256_LF": "2fb507a2e6079ae662d63d76ebacbbfb146c2993215880de84eba3df9b2813c2",
+    "archive_bytes_LF": 12400
+  },
+  {
+    "bytes": 1925,
+    "sha256": "ef591f4af7b3e8472d0cc4cf4538c488abc29cdc78c7266a5f7db1053c0e19b8",
+    "archive": "scripts/research/k2_program_questions/replay/metal_010/prepare_render.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215_capacity10/prepare_render.py",
+    "archive_sha256_LF": "ef591f4af7b3e8472d0cc4cf4538c488abc29cdc78c7266a5f7db1053c0e19b8",
+    "archive_bytes_LF": 1925
+  },
+  {
+    "bytes": 7992,
+    "sha256": "ab46ea546351201c3bb63ad6d77208096685243aeeaf30bf0e8c99398e8e9a37",
+    "archive": "scripts/research/k2_program_questions/replay/metal_010/render_metal.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215_capacity10/render_metal.py",
+    "archive_sha256_LF": "32ca6e2c023c8ab68d2b80e7eb0374d70ca89c094f7228205147a11cbe68b9e6",
+    "archive_bytes_LF": 7935
+  },
+  {
+    "bytes": 2116,
+    "sha256": "02493c8a36feeb364e0c42defd8e881df0d575cf3c39dc921250067691749595",
+    "archive": "scripts/research/k2_program_questions/replay/metal_010/score_metal.py",
+    "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215_capacity10/score_metal.py",
+    "archive_sha256_LF": "02493c8a36feeb364e0c42defd8e881df0d575cf3c39dc921250067691749595",
+    "archive_bytes_LF": 2116
+  }
+]
