@@ -1514,3 +1514,36 @@ license = "Original MIT author code, Apache-2.0 Qwen, original author licenses r
 differences = "Deterministic lossless bounded straight-line IR and independent parser/complete syntax preservation, actual research schema paid. No shader math implementation, no fixed template, no source or labels from heldout. Avoid product runtime claim. Future typed grammar constraints only after independent learning effectiveness."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/OEGPROC_Typed_IR_Exact26.zip"
 evidence = "docs/research/20261229-k2-multifield-proposals.md"
+
+
+[[algorithm]]
+name = "K2-SC actual scene-private direct joint latent/receiver optimization"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_specialized_source_and_all45_baseline_m0_repro.zip"]
+entrypoint = "Actual scene-bound 28 transitively closed source groups /45 canonical material inputs and direct shared decoder/book + legal sparse local token optimization, original PULSE-S/VQ/packet receiver; actual fixed Q64 baseline and independent all45 scene source/paid context audit, final specialized visual evidence separate."
+runtime = "Real all6400 Q64 records and actual page contexts parsed, scene material-ID index paid; source training only, current proof of baseline not a visual/production certificate. No per-material runtime neural weights, all scene-private model bytes paid. Training checkpoint/model local source data not included in archive."
+priority = "P2"
+status = "pending"
+upstream = "https://github.com/wrong-nebula/afntc ; https://github.com/microsoft/GenCodec/tree/main/PULSE ; https://github.com/lucidrains/vector-quantize-pytorch ; https://research.nvidia.com/publication/2023-08_random-access-neural-compression-material-textures"
+revision = "Local actual AFNTC b59e5f8e57533a9364c2802467d243210a0dd8ee, research/train_afntc.py SHA85720e6e1e9896eaad92d4a00b4d9a711fd1a437fbe5b48e3c9b0c13d58ab8fc, MIT LICENSE SHA c4a1aae657a029b97d0cbaa2006ec6d37280364fe3e3a721f8a859811fb660f2. Existing original PULSE-S cdb5a73508b6206676aca800fe7f5b3ffc24b218 and VQ 6684c2229eea6efbd22c0a6a29d0cb46934e0df1."
+upstream_files = "AFNTC original shared decoder+multiple source latents control inspected; scene direct joint mechanism is research composition reusing genuine actual PULSE-S decoder and original VQ/STE, not a claim of full AFNTC or NVIDIA per-material NTC reproduction. Source and actual baseline archive 1,057,772 B SHA bf45371962c785e9bcbf4d2b4b1406bbf42b13dfb6df4dc831f3a7cb2a5cc43a."
+license = "AFNTC MIT; original PULSE/MIT and VectorQuantize/MIT; original repository/dependency licenses retained as applicable. NVIDIA original paper principle only."
+differences = "Compared to prior scene-external frozen PULSE encoder/receiver, direct optimization of the target scene source and a single genuinely shared scene decoder/codebook, source-only legal local sparse latent proxy SGD and actual paid discrete symbols. All model bytes now counted as scene-private, no hidden source or evaluator, no per-material networks. Existing PULSE original operators unchanged; research container, final physical quality and product constraints remain pending."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_specialized_source_and_all45_baseline_m0_repro.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC actual source-free bounded 4x4 macro entropy restart"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_baseline_entropy_4x4_restart_repro.zip"]
+entrypoint = "Fixed actual 4x4 macro group container around existing real OEGHTK01 Q64 coarse/mask/fine, mature Zstandard and original source-free macro context assembler."
+runtime = "Actual 45 old baseline files, all 6400 independent page token contexts exact; 1,159,530B private ->902,346B, max 4 independently seekable group dependencies, worst cold 11,112B before shared model; bounded uncompressed group bytes 11,264. No changed appearance, GPU/BC/fullMip/product claim."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/facebook/zstd"
+revision = "Actual Python zstandard 0.26.0 implementation as used by K2-HT. Actual source-independent fixed restart archive 925,495 B SHA 43815ea1dbafc30309431b6b90566b4e032b83d7fb8d568a2d03e033ff55b53f."
+upstream_files = "Original OEGHTK01 token packing and page assembly plus mature Zstd, actual old/new complete packets and actual independent equality/cost receipts. No source pixels, model weights or evaluation secrets."
+license = "Zstandard BSD-3-Clause or upstream dual GPLv2; existing author licenses."
+differences = "Only lossless coded-token record organization, field-separated fixed 4x4 macro entropy groups, explicit actual directory/header/CRC and same scene-private model paid. All actual old-baseline page tokens unchanged; no learned or visual improvement claim."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_baseline_entropy_4x4_restart_repro.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
