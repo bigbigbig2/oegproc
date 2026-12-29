@@ -1,0 +1,81 @@
+{
+  "status": "ACTUAL_PUBLIC_SOURCE_AND_LICENSE_AUDIT_ONLY",
+  "scope": "No material execution, model training or product quality evidence; isolated public-source clone only. No user data.",
+  "repositories": {
+    "PLAD": {
+      "commit": "9f7b1cde6263523cea4a4597732952a50c0e2a73",
+      "origin": "https://github.com/rkjones4/PLAD",
+      "files": {
+        "infer.py": {
+          "sha256": "4bfee155695870a4ca8a18f69e454b1c7854d61669b7b1d12bcd987f423b482d",
+          "bytes": 4928
+        },
+        "train_plad.py": {
+          "sha256": "c4dda2383f66d871979adb20d449dede111b6ee931b1c2c43d705fb16e145163",
+          "bytes": 9990
+        },
+        "LICENSE": {
+          "sha256": "74c5f788b2735406e498d89cbacb49be7515cdd75b21399789ff5b0c77896d0f",
+          "bytes": 1101
+        },
+        "README.md": {
+          "sha256": "4a9b282d4cad2c08f72a3b79cdb48bda5443a3096732ae03959bf8ff1a116221",
+          "bytes": 8429
+        }
+      }
+    },
+    "tree-diffusion": {
+      "commit": "e8b29f27d6bd5e9fbf4679da49603df946b95eb1",
+      "origin": "https://github.com/revalo/tree-diffusion",
+      "files": {
+        "td/samplers/mutator.py": {
+          "sha256": "429a07e377bf255add03a5da074012963d291f7b1355686a27c83436ec1b74cc",
+          "bytes": 14684
+        },
+        "scripts/eval_td_search.py": {
+          "sha256": "6a054b5fee3cdbc2e78903ebebda9439a778d1aa55ad5d0268495c9957dc2074",
+          "bytes": 15189
+        },
+        "td/grammar.py": {
+          "sha256": "ffca2e1700516cbf3cd23574c0f40eccc68eeefa0d2d2ca70f036aaee5f0c1a9",
+          "bytes": 5094
+        },
+        "LICENSE": {
+          "sha256": "d007f756f8b50515801476245c6e004bdb0131eea4f7a006704985d34142109c",
+          "bytes": 1070
+        },
+        "README.md": {
+          "sha256": "3f31ef450f66a42e2fdc8b0098b0d9714300558775d7c32437140db1f61a11f5",
+          "bytes": 1658
+        }
+      }
+    }
+  },
+  "opportunities": [
+    {
+      "name": "PLAD",
+      "license": "Brown University noncommercial product/service exclusion; preserve notice in research, not a permissive product license",
+      "paper": "https://openaccess.thecvf.com/content/CVPR2022/papers/Jones_PLAD_Learning_To_Infer_Shape_Programs_With_Pseudo-Labels_and_Approximate_CVPR_2022_paper.pdf",
+      "actual_source_functions": [
+        "infer.py:infer_programs",
+        "train_plad.py:DataGen.train_iter",
+        "train_plad.py:train_rec"
+      ],
+      "mechanism": "Inner-loop real executor candidate search and best-program table; LEST exact executed observations and ST unpaired target approximate program labels; avoid bootstrapping nonexecuting or all-generic candidates. Original domain tensor inputs and fixed label widths require actual variable-source adapter rather than unverified direct import.",
+      "research_falsification": "On existing development-only real materials with source-observation availability, fixed actual candidate budget and complete paid source-independent programs; measure best executed program vs unadapted and source-swapped model, evaluate actual nonalignment-sensitive full multi-view visual/physical responses, freeze heldout independent and no extra threshold. No use of independent acceptance sampling for fitting."
+    },
+    {
+      "name": "Tree Diffusion",
+      "license": "MIT",
+      "paper": "https://arxiv.org/abs/2405.20519",
+      "actual_source_functions": [
+        "td/samplers/mutator.py:random_mutation",
+        "td/samplers/mutator.py:one_step_path_mutations",
+        "scripts/eval_td_search.py:sample_model_top_k",
+        "scripts/eval_td_search.py:batched_beam_search"
+      ],
+      "mechanism": "Grammar-valid localized edit proposals conditioned on real current execution and target, then bounded search. Actual author implementation is context-free syntax tree, not typed material DAG. Shared graph references must stay paid and cannot be expanded to duplicated trees; original validated global receiver checks still needed. No current PBR weights or material efficacy claim.",
+      "research_falsification": "Use real executable initially paid complete graph from new frozen source-conditioning study, actual original Blender executor and a fixed count of valid edits and independent multi-view real render outputs. Only pursue if true novel topology/identity signal improves on no-edit and source-swapped controls, not merely arbitrary edits or higher byte budget."
+    }
+  ]
+}
