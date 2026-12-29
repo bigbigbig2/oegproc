@@ -1,0 +1,633 @@
+{
+  "status": "ACTUAL_PUBLIC_TRAIN_ONLY_V2_PREFIX_QUALIFICATION",
+  "actual_staged_source_sha": "dd5590dd8b1d253912d4c59afdd6fd8bad1a5f227c5b639a50286c3d89ee93fa",
+  "actual_samples": 2,
+  "actual_correct_full_prefixes": 8,
+  "rows": [
+    {
+      "actual_name": "stucco_plaster",
+      "actual_target_sha": "8eb3e6ce693b0d1c5fea6ad76587b068f766d7142a2b31f24ba2a79316a024fd",
+      "actual_original_collator_masked_count": 926,
+      "actual_initial_prefill_equals_training_masked_row": true,
+      "actual_stage_results": [
+        {
+          "stage": "count",
+          "actual_prefix_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_identity": {
+            "input_token_count": 926,
+            "input_ids_sha256": "b4d364021e53ca16afc771311a9168465acc31113fa259ee4aac1951f2a6a4b7",
+            "exact_expanded_text_sha256": "335b625c1b0a8577fd6697be36722374fa776dfd09b378cd803627465caaf748",
+            "decoded_text_sha256": "335b625c1b0a8577fd6697be36722374fa776dfd09b378cd803627465caaf748",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  926
+                ],
+                "dtype": "torch.int64",
+                "bytes": 7408,
+                "sha256": "5439147fccb9fb7351c4352c36580b986111a77927052e42b1134b98df4a9156"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  926
+                ],
+                "dtype": "torch.int64",
+                "bytes": 7408,
+                "sha256": "00ce58d2456f8809f9420df6477fc7c8bbbfd23ce9d78a2c613f01529aa4a61e"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "3f4bac1d681c497827fea64a227d0fedd7f286bb9a41e3ae239bf3367854f01f"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "2f628234b7599f43fb107b78cd65377ed54bed8ca62919d2e155c657a4e1271e"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        },
+        {
+          "stage": "nodes",
+          "actual_prefix_sha": "fcd17de8b7afa20adc0e3f30f12ba0eb3035a1f1d989479c797d10f4df965360",
+          "actual_identity": {
+            "input_token_count": 935,
+            "input_ids_sha256": "2a48114cb4e1ebe0f08efd42aa911313bef5eaa94a2ca810e0284c60ebed8a5a",
+            "exact_expanded_text_sha256": "54d2f272eb1ba89d69cac8acb1b5107c5d6f58f345cfc5cadf524542e9028dff",
+            "decoded_text_sha256": "54d2f272eb1ba89d69cac8acb1b5107c5d6f58f345cfc5cadf524542e9028dff",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  935
+                ],
+                "dtype": "torch.int64",
+                "bytes": 7480,
+                "sha256": "097432c64d9b167adc2f56e005110c735afde87209cbad2eedbbeac3de53d5a9"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  935
+                ],
+                "dtype": "torch.int64",
+                "bytes": 7480,
+                "sha256": "e5a5cff425203070dc21d0bb5e7c48e43f1702d9c1781f583e5bf85b47f24d28"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "3f4bac1d681c497827fea64a227d0fedd7f286bb9a41e3ae239bf3367854f01f"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "2f628234b7599f43fb107b78cd65377ed54bed8ca62919d2e155c657a4e1271e"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        },
+        {
+          "stage": "edges",
+          "actual_prefix_sha": "9cd070afdbf441dc7817918fb797ee5026d93953affe08cca09a5ccea5e9af40",
+          "actual_identity": {
+            "input_token_count": 981,
+            "input_ids_sha256": "4f9955d67c96e3cf1dd4a67b89f37e1473d7a397d46dd51f13a6e4d0dabe2cfe",
+            "exact_expanded_text_sha256": "f1798c79fdae77cd5052867d6d61d2cfa0ba10cb6f15d518be012e14e0f2e054",
+            "decoded_text_sha256": "f1798c79fdae77cd5052867d6d61d2cfa0ba10cb6f15d518be012e14e0f2e054",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  981
+                ],
+                "dtype": "torch.int64",
+                "bytes": 7848,
+                "sha256": "80c96f55fe873ee01741ba56733d630bc87b36db4a23449b43f0abd6113046f3"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  981
+                ],
+                "dtype": "torch.int64",
+                "bytes": 7848,
+                "sha256": "5d083a928dde4d0d4392b100d70f1351be0c455f6f9d8b441d52ae06d64a451d"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "3f4bac1d681c497827fea64a227d0fedd7f286bb9a41e3ae239bf3367854f01f"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "2f628234b7599f43fb107b78cd65377ed54bed8ca62919d2e155c657a4e1271e"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        },
+        {
+          "stage": "params",
+          "actual_prefix_sha": "3b90dadfe18aa7db60b51b61495e923710414d7bb3bbe3ce77827d34b629e3d5",
+          "actual_identity": {
+            "input_token_count": 1046,
+            "input_ids_sha256": "59bd32b2ef16fa9017dbc0586951d944b4d16c55be88b1755b550c0763a565ea",
+            "exact_expanded_text_sha256": "b45610b3029c25980c84e88c192db16c9f0b2313a9dfd60eb84de09cce5d1758",
+            "decoded_text_sha256": "b45610b3029c25980c84e88c192db16c9f0b2313a9dfd60eb84de09cce5d1758",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  1046
+                ],
+                "dtype": "torch.int64",
+                "bytes": 8368,
+                "sha256": "c72edf8c2364f58f4e0767adee8ecc45e9bc56824df471205ff66e70ec91ca31"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  1046
+                ],
+                "dtype": "torch.int64",
+                "bytes": 8368,
+                "sha256": "eff09f09f0191db316f857e1e90fdeb9d59107c7caf9769be02f80082d79ee29"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "3f4bac1d681c497827fea64a227d0fedd7f286bb9a41e3ae239bf3367854f01f"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "2f628234b7599f43fb107b78cd65377ed54bed8ca62919d2e155c657a4e1271e"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        }
+      ]
+    },
+    {
+      "actual_name": "cracked_concrete_00042",
+      "actual_target_sha": "ad3cc30888f5530704f073907a5f058fbfed397994c5ae6e9e0b4ad1b374499a",
+      "actual_original_collator_masked_count": 1094,
+      "actual_initial_prefill_equals_training_masked_row": true,
+      "actual_stage_results": [
+        {
+          "stage": "count",
+          "actual_prefix_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_identity": {
+            "input_token_count": 1094,
+            "input_ids_sha256": "c948b6674afff2fec56b468e9157a2c3377d4c1439b73fa587dd0d040216047f",
+            "exact_expanded_text_sha256": "11a759dcc4d3e33d6f56cd3fc3563599db9ecc596ec1f35155c2e3eb67267ef8",
+            "decoded_text_sha256": "11a759dcc4d3e33d6f56cd3fc3563599db9ecc596ec1f35155c2e3eb67267ef8",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  1094
+                ],
+                "dtype": "torch.int64",
+                "bytes": 8752,
+                "sha256": "3caa2fbdaaf7089efbe1b755fa260f4fca4648508e1aa84993c34cebe4da1a9d"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  1094
+                ],
+                "dtype": "torch.int64",
+                "bytes": 8752,
+                "sha256": "fb0636a4580b944c5f63515abc2818a6029c8de3e75efcf078f176ed34677035"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "1202f0441e93c22ee084843e45b7baaa82ab0efa12e828e33371885322cfbc44"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "34497883187a8f1aad3e45420a8363f573effc16e620d582234dbf3b43af2bf1"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        },
+        {
+          "stage": "nodes",
+          "actual_prefix_sha": "f1aea2b2154a88103776cd1eeab37a17df13ab68211d24edd1785edcf26bef50",
+          "actual_identity": {
+            "input_token_count": 1105,
+            "input_ids_sha256": "b3dc772bd002eaba467077811316ba03369f0f454afe2358e937cd9c715743f9",
+            "exact_expanded_text_sha256": "d5d68e0db8edc353a35eec0ad148f145fb09aa76858b2c7685ca64c577926bbc",
+            "decoded_text_sha256": "d5d68e0db8edc353a35eec0ad148f145fb09aa76858b2c7685ca64c577926bbc",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  1105
+                ],
+                "dtype": "torch.int64",
+                "bytes": 8840,
+                "sha256": "86f9647a4eb9252b6778f9ec993dd39cbe959ff21334ad527228b99f0af5e02a"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  1105
+                ],
+                "dtype": "torch.int64",
+                "bytes": 8840,
+                "sha256": "41433a06e1bccf326959ee6b07bb8245bfbffa1277a3dd66b347f35ed33aa9cc"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "1202f0441e93c22ee084843e45b7baaa82ab0efa12e828e33371885322cfbc44"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "34497883187a8f1aad3e45420a8363f573effc16e620d582234dbf3b43af2bf1"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        },
+        {
+          "stage": "edges",
+          "actual_prefix_sha": "022c21b3b0f1e5aa80bb496023c5bbdcbbaf7cb3e9ce4a587986fd39425b0863",
+          "actual_identity": {
+            "input_token_count": 1255,
+            "input_ids_sha256": "ae1f4a47b8a4585cf5daceb3766328c4814fce48d9b3f884bd604b767b98bad6",
+            "exact_expanded_text_sha256": "ad13964d82a73e519643f757f2372ab18cbda67d691d91b86a6fea3fcc3ed311",
+            "decoded_text_sha256": "ad13964d82a73e519643f757f2372ab18cbda67d691d91b86a6fea3fcc3ed311",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  1255
+                ],
+                "dtype": "torch.int64",
+                "bytes": 10040,
+                "sha256": "3dda64195110c414c2934bfd2d46f6e7d52ee2237c73ce99e6944c9905d28ad1"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  1255
+                ],
+                "dtype": "torch.int64",
+                "bytes": 10040,
+                "sha256": "c06d1d73046c8c28ba87d55f44854e915215f7bf0916ef5878bb7ed482a99bfc"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "1202f0441e93c22ee084843e45b7baaa82ab0efa12e828e33371885322cfbc44"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "34497883187a8f1aad3e45420a8363f573effc16e620d582234dbf3b43af2bf1"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        },
+        {
+          "stage": "params",
+          "actual_prefix_sha": "f988eeaa9f981497bcb5af68c326d9e27d4bcc88930835697e617ec7520eaf83",
+          "actual_identity": {
+            "input_token_count": 1542,
+            "input_ids_sha256": "92e13867cae72f147b11fa73a2aa9d931e53a8523811eefc15659294ff304961",
+            "exact_expanded_text_sha256": "d611a014d86006082bea72111ee8d76ba4a3d018aa30e5580f12c3649cc6b057",
+            "decoded_text_sha256": "d611a014d86006082bea72111ee8d76ba4a3d018aa30e5580f12c3649cc6b057",
+            "processor_input_tensor_identity": {
+              "input_ids": {
+                "shape": [
+                  1,
+                  1542
+                ],
+                "dtype": "torch.int64",
+                "bytes": 12336,
+                "sha256": "68f91e899c0dfcf49e0a3f2217c665b8d01f0bd5b1a478b5dbe31633eaf05e24"
+              },
+              "attention_mask": {
+                "shape": [
+                  1,
+                  1542
+                ],
+                "dtype": "torch.int64",
+                "bytes": 12336,
+                "sha256": "2914fc1070fbaee56fb91af82c219ab3707434c345184158619c115aab87fd35"
+              },
+              "pixel_values": {
+                "shape": [
+                  1296,
+                  1536
+                ],
+                "dtype": "torch.float32",
+                "bytes": 7962624,
+                "sha256": "1202f0441e93c22ee084843e45b7baaa82ab0efa12e828e33371885322cfbc44"
+              },
+              "image_grid_thw": {
+                "shape": [
+                  1,
+                  3
+                ],
+                "dtype": "torch.int64",
+                "bytes": 24,
+                "sha256": "195be4ff81bf435d29b7d17bbcd9e444e3d8ead3d20570a7c92db0411d2a8892"
+              }
+            },
+            "source_images": [
+              {
+                "mode": "RGB",
+                "size": [
+                  576,
+                  576
+                ],
+                "pixel_sha256": "34497883187a8f1aad3e45420a8363f573effc16e620d582234dbf3b43af2bf1"
+              }
+            ],
+            "image_grid_thw": [
+              [
+                1,
+                36,
+                36
+              ]
+            ],
+            "image_pad_counts": [
+              324
+            ],
+            "image_pad_positions_sha256": "bd45609864a497dc39f18bd0678f109724188151ffbd0c60bdc9a4049b3ff5af",
+            "vision_start_positions": [
+              3
+            ],
+            "vision_end_positions": [
+              328
+            ]
+          },
+          "same_original_physical_source": true
+        }
+      ]
+    }
+  ],
+  "scope": "Actual complete original Qwen3VL official processing and fresh tokenizer of known real training labels before future blind source generation. No model, hidden truth, GPU or material quality/scene inference. Original stage image/pad/grid identity and full text decode exact."
+}

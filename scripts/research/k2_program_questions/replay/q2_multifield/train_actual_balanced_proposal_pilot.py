@@ -10,7 +10,10 @@ from run_local_apprentice_blind import BASE,gpu,gpu_lock,psutil,sha
 from qualify_qwen2b_qlora_one_step import REV,WEIGHT_SHA,verified,load,dump
 
 def read_plan(path):
-    data=load(path);assert data['status']=='FROZEN_MATCHED_VS_SWAPPED_SOURCE_ACTUAL_TRAIN_PILOT' and data['actual_root_count']==26
+    data=load(path)
+    if data['status']=='FROZEN_MATCHED_VS_SWAPPED_COUNTED_IR52_PILOT':
+        return read_counted_plan(data)
+    assert data['status']=='FROZEN_MATCHED_VS_SWAPPED_SOURCE_ACTUAL_TRAIN_PILOT' and data['actual_root_count']==26
     root=Path(data['actual_data_path']).resolve();assert root.is_relative_to(BASE.resolve())
     assert sha(root/'actual_train_only_prepared_index.json')==data['actual_train_index_sha']
     ix=load(root/'actual_train_only_prepared_index.json');assert ix['status']=='ACTUAL_TRAIN_ONLY_SOURCE_INPUTS' and ix['frozen_split_sha']==data['frozen_root_split_sha']
@@ -22,9 +25,32 @@ def read_plan(path):
     assert data['epochs_this_comparison']==1 and data['lora_r']==8 and data['lora_alpha']==16 and data['learning_rate']==1e-4
     return data,root
 
+def read_counted_plan(data):
+    # The actual original plan, paid input preparation, official matcher and
+    # exact original source paths are independently hash-linked, no truth.
+    root=Path(data['actual_data_path']).resolve();src=Path(data['actual_source_image_root']).resolve()
+    assert root.is_relative_to(BASE.resolve()) and src.is_relative_to(BASE.resolve())
+    original=Path(data['actual_original_plan_path']).resolve();assert original.is_relative_to(BASE.resolve()) and sha(original)==data['actual_original_plan_sha']=='3a44f08333af6e3913d6d6a7b0d7bc8bd4c70189a7de5815fbed3640faeb8896'
+    old,original_root=read_plan(original);assert src==original_root
+    ip=root/'actual_counted_preparation_receipt.json';assert sha(ip)==data['actual_preparation_receipt_sha']=='56e38ab75e0939db8a1aa12091380d0e75477f8631e1bf7569773b07a3e8fa8a'
+    ir=load(ip);mr=Path(data['actual_matcher_receipt_path']).resolve();assert mr.is_relative_to(BASE.resolve()) and sha(mr)==data['actual_matcher_receipt_sha']=='4e01a2b7525a67143257a515a1724edcd42727595363ff5bc6084c14d9f1c43a'
+    assert ir['actual_count']==52 and ir['actual_target_tokens']==data['actual_total_target_tokens']==50092
+    assert data['loss_mode']=='official_gpu_checkpointed_frozen_head_CE_after_actual_parity'
+    for k in ('actual_root_count','actual_training_examples_per_arm','fixed_seed','exact_optimizer_order','source_swaps','frozen_root_split_sha','learning_rate','lora_r','lora_alpha','epochs_this_comparison'):assert data[k]==old[k]
+    irs={r['name']:r for r in ir['rows']};assert set(irs)==set(old['samples'])==set(data['samples'])
+    for name,r in data['samples'].items():
+        q=irs[name];o=old['samples'][name];assert r['root']==o['root'] and r['seed']==o['seed'] and r['original_source_code_sha']==o['code_sha'] and r['native_sha']==o['native_sha']==q['source_native_sha']
+        assert r['code_sha']==q['label_sha'] and r['sample_sha']==q['sample_sha'] and r['sample_json']==q['sample_json'] and r['actual_canonical_packet_sha']==q['canonical_packet_sha']
+        assert r['tokens']['complete_target_tokens']==q['complete_target_tokens']==r['actual_swapped_tokens']['complete_target_tokens'] and r['tokens']['actual_target_token_ids_sha']==r['actual_swapped_tokens']['actual_target_token_ids_sha']
+        f=(root/r['sample_json']).resolve();assert f.is_relative_to(root) and sha(f)==r['sample_sha']
+    return data,root
+
 def worker(out):
     adm=load(out/'admission.json');planpath=Path(adm['plan']);assert sha(planpath)==adm['plan_sha'];plan,root=read_plan(planpath)
     model_dir,deps,_=verified();sys.path.insert(0,str(deps))
+    counted=plan['status']=='FROZEN_MATCHED_VS_SWAPPED_COUNTED_IR52_PILOT'
+    source_image_root=Path(plan['actual_source_image_root']).resolve() if counted else root
+    if counted:from official_gpu_frozen_head_ce import actual_full_model_parity,loss_from_actual_hidden
     import torch
     from PIL import Image
     from transformers import AutoProcessor,Qwen3VLForConditionalGeneration,BitsAndBytesConfig
@@ -48,7 +74,10 @@ def worker(out):
     qnames=[n for n,m in base.named_modules() if isinstance(m,bnb.nn.Linear4bit)];assert len(qnames)==196 and all('language_model' in n and 'visual' not in n for n in qnames)
     base.config.use_cache=False;base.config.text_config.use_cache=False
     assert base.loss_function is ForCausalLMLoss
-    base=prepare_model_for_kbit_training(base,use_gradient_checkpointing=True,gradient_checkpointing_kwargs={'use_reentrant':False})
+    if counted:
+        from peft_final_bf16_prepare import prepare_exact_final_bf16
+        base,prep_receipt=prepare_exact_final_bf16(base);dump(out/'actual_exact_final_BF16_peft_preparation_receipt.json',prep_receipt);print('ACTUAL_FINAL_BF16_PREP',json.dumps(prep_receipt),flush=True)
+    else:base=prepare_model_for_kbit_training(base,use_gradient_checkpointing=True,gradient_checkpointing_kwargs={'use_reentrant':False})
     assert not any(p.requires_grad for p in base.visual.parameters());base.visual.to(dtype=torch.bfloat16)
     emb=base.get_input_embeddings();assert not emb.weight.requires_grad;emb.to(dtype=torch.bfloat16)
     if base.lm_head.weight is not emb.weight:assert not base.lm_head.weight.requires_grad;base.lm_head.to(dtype=torch.bfloat16)
@@ -59,7 +88,9 @@ def worker(out):
         h=hashlib.sha256()
         for n,p in params:h.update(n.encode());h.update(p.detach().cpu().float().contiguous().numpy().tobytes())
         return h.hexdigest()
-    initial=param_sha();optimizer=torch.optim.AdamW([p for _,p in params],lr=plan['learning_rate'],weight_decay=0.)
+    initial=param_sha()
+    if counted:assert initial=='b22e44ecbabe0bd715e301c8aa375e5c1d8cf6387210f1e3155bfec3cfd5c98f','same original frozen pilot LoRA initial weights must match'
+    optimizer=torch.optim.AdamW([p for _,p in params],lr=plan['learning_rate'],weight_decay=0.)
     start_index=0
     if adm.get('resume_checkpoint'):
         cp=Path(adm['resume_checkpoint']).resolve();assert cp.is_relative_to(BASE.resolve());c=load(cp/'receipt.json')
@@ -71,6 +102,43 @@ def worker(out):
     model.train();torch.cuda.empty_cache();torch.cuda.reset_peak_memory_stats();t0=time.monotonic();last=start_index
     print('ACTUAL_PILOT_READY',adm['arm'],start_index,initial,flush=True)
     row_by_name=plan['samples']
+    actual_peak_history=[]
+    if adm.get('resource_reference_logs'):
+        assert counted
+        # Same fixed architecture/optimizer/head and already measured real
+        # original sources, only execution resource data. No loss, quality
+        # score or candidate outcome enters the training model or data.
+        for f in adm['resource_reference_logs']:
+            fp=Path(f).resolve();assert fp.is_relative_to(BASE.resolve()) and fp.name=='actual_steps.jsonl'
+            ra=load(fp.parent/'admission.json');assert ra['plan_sha']==adm['plan_sha'] and ra['arm'] in ('matched','swapped')
+            for line in fp.read_text('utf8').splitlines():
+                rr=json.loads(line);nm=plan['exact_optimizer_order'][rr['step']-1];pr=row_by_name[nm]['tokens' if ra['arm']=='matched' else 'actual_swapped_tokens']
+                assert rr['target']==nm and rr['input_tokens']==pr['total_tokens'] and rr['actual_target_token_ids_sha']==pr['actual_target_token_ids_sha'] and rr['actual_loss_mode']=='stock_HF_GPU_CE_checkpointed_original_frozen_head_64_token_chunks'
+                actual_peak_history.append({'input_tokens':rr['input_tokens'],'peak_allocated_MiB':rr['peak_allocated_MiB']})
+        dump(out/'actual_resource_reference_receipt.json',{'logs':[{'path':f,'sha256':sha(Path(f))} for f in adm['resource_reference_logs']],'actual_measured_records':len(actual_peak_history),'scope':'Only actual context length and measured original same-model GPU peak for execution admission. No training/output/evaluation change.'})
+    if counted and adm.get('resume_checkpoint'):
+        prior=Path(adm['resume_checkpoint']).resolve().parent/'actual_steps.jsonl'
+        for line in prior.read_text('utf8').splitlines():
+            rr=json.loads(line)
+            if rr['step']<=start_index:
+                nm=plan['exact_optimizer_order'][rr['step']-1];pr=row_by_name[nm]['tokens' if adm['arm']=='matched' else 'actual_swapped_tokens']
+                assert rr['target']==nm and rr['input_tokens']==pr['total_tokens'] and rr['actual_target_token_ids_sha']==pr['actual_target_token_ids_sha']
+                actual_peak_history.append(rr)
+    def measured_required_gpu(name):
+        # Physical resource estimate, NEVER a quality gate. Original 4300
+        # uniform requirement was overly restrictive after validated bounded
+        # GPU head. Use only actual peak allocations from valid completed
+        # same-arm full native records and actual official next input length.
+        # Keep 640MiB user margin +128MiB actual allocator variation guard.
+        if not counted or not actual_peak_history:return 4300.0,0
+        rr=row_by_name[name]['tokens' if adm['arm']=='matched' else 'actual_swapped_tokens'];n=rr['total_tokens']
+        upper=[r['input_tokens'] for r in actual_peak_history if r['input_tokens']>=n]
+        nearest=min(upper) if upper else max(r['input_tokens'] for r in actual_peak_history)
+        bound=max(n+128,nearest) if upper else nearest
+        comparable=[r for r in actual_peak_history if r['input_tokens']<=bound];assert comparable
+        peak=max(r['peak_allocated_MiB'] for r in comparable)
+        if not upper:peak+=max(0,n-nearest)*.8
+        return max(3500.,peak+128+640),len(comparable)
     def get(name):
         r=row_by_name[name];path=(root/r['sample_json']).resolve();assert path.is_relative_to(root) and sha(path)==r['sample_sha']
         s=load(path);assert s['actual_source_label_sha']==r['code_sha'] and s['actual_source_native_sha']==r['native_sha'];return s
@@ -117,12 +185,13 @@ def worker(out):
         # User GPU takes priority. Before a new full step, existing free+our
         # unused reserved memory must still cover realistic current peak.
         own_reserved=torch.cuda.memory_reserved()/2**20
-        if q[2]<768 or ram<2200 or q[2]+own_reserved<4300:
-            checkpoint(completed,'actual user resource pressure before new step');dump(out/'paused.json',{'actual_completed_steps':completed,'reason':'actual current memory headroom','gpu':q,'host_MiB':ram});return
         name=plan['exact_optimizer_order'][i];source=name if adm['arm']=='matched' else plan['source_swaps'][name]
+        required_gpu,history_n=measured_required_gpu(name)
+        if q[2]<768 or ram<2200 or q[2]+own_reserved<required_gpu:
+            checkpoint(completed,'actual user resource pressure before new step');dump(out/'paused.json',{'actual_completed_steps':completed,'reason':'actual current memory headroom','gpu':q,'host_MiB':ram,'actual_next_target':name,'actual_own_reserved_MiB':own_reserved,'estimated_next_effective_GPU_required_MiB':required_gpu,'actual_comparable_measured_records':history_n});return
         tar=get(name);src=get(source);imgs=[]
         for im in src['images']:
-            ip=Path(im['path']).resolve();assert ip.is_relative_to(root) and sha(ip)==im['sha256']
+            ip=Path(im['path']).resolve();assert ip.is_relative_to(source_image_root) and sha(ip)==im['sha256']
             with Image.open(ip) as img:imgs.append(img.copy())
         batch=collator([{'images':imgs,'prompt':src['prompt'],'completion':tar['completion']}])
         ll=batch.pop('labels');keep=int((ll[0]!=-100).sum().item())+1;first=int((ll[0]!=-100).nonzero()[0].item());assert first>=1 and bool((ll[0,first:]!=-100).all())
@@ -130,48 +199,69 @@ def worker(out):
         assert proc.tokenizer.decode(ll[0,first:].tolist(),skip_special_tokens=True,clean_up_tokenization_spaces=False).strip()==tar['completion'][0]['content'][0]['text'].strip()
         labels=ll[:,-keep:].contiguous();assert labels.shape==(1,keep)
         token_ids_sha=hashlib.sha256(ll[0,first:].contiguous().numpy().tobytes()).hexdigest()
+        if counted:
+            rr=row_by_name[name]['tokens' if adm['arm']=='matched' else 'actual_swapped_tokens']
+            assert token_ids_sha==rr['actual_target_token_ids_sha'] and batch['input_ids'].shape[-1]==rr['total_tokens'] and source==rr['actual_source']
         # Exact official CE on host may need BF16 logits plus FP32 loss/log-
         # softmax and gradient matrices. Reserve a conservative 14 bytes per
         # actual kept vocabulary element and 1536 MiB user/other process margin.
         # This is an admission estimate, not a measured peak; never truncate.
-        chunked=i>=4
+        chunked=i>=4 and not counted
         if chunked and torch.get_num_threads()!=2:torch.set_num_threads(2)
         vocab=base.config.text_config.vocab_size
         # BF16 full logits + gradient + possible additional BF16 buffer; at
         # most one original official 256-row FP32 CE working fragment.
         host_ce_estimate_MiB=(keep*vocab*6+min(keep,chunk_size)*vocab*14)/2**20 if chunked else keep*vocab*14/2**20
+        if counted and i>0:host_ce_estimate_MiB=0 # no host vocab tensors after actual complete parity
         current_host=psutil.virtual_memory().available/2**20
         if current_host<host_ce_estimate_MiB+1536:
             checkpoint(completed,'actual host memory before complete next source label')
             dump(out/'paused.json',{'actual_completed_steps':completed,'reason':'insufficient measured host spare for entire original CE next label','next_target':name,'actual_next_target_tokens':keep-1,'estimated_host_CE_temporary_MiB':host_ce_estimate_MiB,'actual_host_available_MiB':current_host});return
         batch={k:v.to('cuda:0') if hasattr(v,'to') else v for k,v in batch.items()};total_tokens=batch['input_ids'].shape[-1]
         optimizer.zero_grad(set_to_none=True);st=time.monotonic();torch.cuda.reset_peak_memory_stats()
-        with torch.autocast('cuda',dtype=torch.bfloat16):outputs=model(**batch,logits_to_keep=keep,use_cache=False)
-        assert outputs.logits.shape==(1,keep,base.config.text_config.vocab_size)
-        logits=outputs.logits.to('cpu')
-        if chunked:
-            shift=exact_shift(labels);assert int((shift!=-100).sum())==keep-1
-            if i==4:certify_real_loss_gradients(logits,shift)
-            loss=original_ce_chunks(logits,shift,keep-1)
-        else:loss=base.loss_function(logits=logits,labels=labels,vocab_size=base.config.text_config.vocab_size)
-        assert loss.requires_grad and torch.isfinite(loss).item()
-        value=float(loss.detach());del outputs,logits;torch.cuda.empty_cache();loss.backward()
+        if counted:
+            # Compare the original actual FULL first source/target training
+            # record including all adapter gradients, not random tensors.
+            # Alternate loss's computed gradient is the planned first step;
+            # stock reference never updates optimizer or weights.
+            if i==0:
+                loss,parity=actual_full_model_parity(base,model,batch,labels,keep,params,optimizer,torch)
+                parity.update({'actual_target':name,'actual_source':source,'actual_complete_target_ids_sha':token_ids_sha})
+                dump(out/'actual_complete_original_vs_bounded_GPU_CE_parity.json',parity);print('ACTUAL_FULL_ORIGINAL_GPU_HEAD_PARITY',json.dumps(parity),flush=True)
+                assert parity['technical_numerical_parity_supported'], 'actual full gradient parity not supported; no optimizer update'
+            else:
+                loss,_headinfo=loss_from_actual_hidden(base,model,batch,labels,keep,torch)
+                assert loss.requires_grad and torch.isfinite(loss).item();loss.backward()
+            assert base.lm_head.weight.grad is None;value=float(loss.detach())
+        else:
+            with torch.autocast('cuda',dtype=torch.bfloat16):outputs=model(**batch,logits_to_keep=keep,use_cache=False)
+            assert outputs.logits.shape==(1,keep,base.config.text_config.vocab_size)
+            logits=outputs.logits.to('cpu')
+            if chunked:
+                shift=exact_shift(labels);assert int((shift!=-100).sum())==keep-1
+                if i==4:certify_real_loss_gradients(logits,shift)
+                loss=original_ce_chunks(logits,shift,keep-1)
+            else:loss=base.loss_function(logits=logits,labels=labels,vocab_size=base.config.text_config.vocab_size)
+            assert loss.requires_grad and torch.isfinite(loss).item()
+            value=float(loss.detach());del outputs,logits;torch.cuda.empty_cache();loss.backward()
         grads=[p.grad for _,p in params if p.grad is not None];assert grads and all(torch.isfinite(g).all().item() for g in grads)
         nnonzero=sum(int(torch.count_nonzero(g).item()>0) for g in grads);assert nnonzero>0
         norm=float(torch.sqrt(sum(g.detach().float().square().sum() for g in grads)).cpu());optimizer.step();torch.cuda.synchronize();completed=i+1
-        row={'step':completed,'target':name,'source':source,'input_tokens':total_tokens,'complete_target_tokens':keep-1,'actual_target_token_ids_sha':token_ids_sha,'actual_loss_mode':'stock_HF_CPU_CE_checkpointed_256_token_chunks' if chunked else 'stock_HF_CPU_CE_full','estimated_host_CE_temporary_MiB':host_ce_estimate_MiB,'actual_host_available_before_MiB':current_host,'actual_torch_host_threads':torch.get_num_threads(),'loss':value,'nonzero_gradient_tensors':nnonzero,'gradient_norm':norm,'step_elapsed_s':time.monotonic()-st,'peak_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'peak_reserved_MiB':torch.cuda.max_memory_reserved()/2**20}
+        row={'step':completed,'target':name,'source':source,'input_tokens':total_tokens,'complete_target_tokens':keep-1,'actual_target_token_ids_sha':token_ids_sha,'actual_loss_mode':'stock_HF_GPU_CE_checkpointed_original_frozen_head_64_token_chunks' if counted else ('stock_HF_CPU_CE_checkpointed_256_token_chunks' if chunked else 'stock_HF_CPU_CE_full'),'estimated_host_CE_temporary_MiB':host_ce_estimate_MiB,'actual_host_available_before_MiB':current_host,'actual_torch_host_threads':torch.get_num_threads(),'estimated_next_effective_GPU_required_MiB':required_gpu,'actual_required_estimate_measured_history_count':history_n,'actual_effective_GPU_before_MiB':q[2]+own_reserved,'loss':value,'nonzero_gradient_tensors':nnonzero,'gradient_norm':norm,'step_elapsed_s':time.monotonic()-st,'peak_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'peak_reserved_MiB':torch.cuda.max_memory_reserved()/2**20}
         with (out/'actual_steps.jsonl').open('a',encoding='utf8') as f:f.write(json.dumps(row)+'\n')
         print(json.dumps(row),flush=True);del batch,ll,labels,loss,grads;optimizer.zero_grad(set_to_none=True);torch.cuda.empty_cache()
+        if counted:actual_peak_history.append(row)
         if completed%13==0 or completed==total:checkpoint(completed,'fixed progress checkpoint')
     final=param_sha();assert completed==total and final!=initial
-    dump(out/'actual_pilot_training_receipt.json',{'status':'ACTUAL_COMPLETE_ONE_EPOCH_FULL_SOURCE_PROGRAM_ADAPTATION','arm':adm['arm'],'actual_steps_completed':total,'actual_start_step':start_index,'actual_initial_parameter_sha':initial,'actual_final_parameter_sha':final,'elapsed_s_this_process':time.monotonic()-t0,'final_checkpoint':str(out/f'checkpoint_{total:04d}'),'actual_plan_sha':adm['plan_sha'],'scope':'Offline sender pilot, no visual evaluation/scene savings or product weights. Original full-code official CE: steps1-4 original full host loss; step5+ identical denominator and shifted targets via original 256-token CE plus official checkpoint. No truncation.'})
+    dump(out/'actual_pilot_training_receipt.json',{'status':'ACTUAL_COMPLETE_ONE_EPOCH_FULL_SOURCE_PROGRAM_ADAPTATION','arm':adm['arm'],'actual_steps_completed':total,'actual_start_step':start_index,'actual_initial_parameter_sha':initial,'actual_final_parameter_sha':final,'elapsed_s_this_process':time.monotonic()-t0,'final_checkpoint':str(out/f'checkpoint_{total:04d}'),'actual_plan_sha':adm['plan_sha'],'scope':('Offline sender counted canonical IR pilot, original full shifted HF CE in original frozen head GPU chunks after actual first full model numerical parity. No truncation, visual or product claim.' if counted else 'Offline sender pilot, no visual evaluation/scene savings or product weights. Original full-code official CE: steps1-4 original full host loss; step5+ identical denominator and shifted targets via original 256-token CE plus official checkpoint. No truncation.')})
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--plan',type=Path,required=True);p.add_argument('--arm',choices=('matched','swapped'),required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--resume-checkpoint',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--plan',type=Path,required=True);p.add_argument('--arm',choices=('matched','swapped'),required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--resume-checkpoint',type=Path);p.add_argument('--resource-reference-log',type=Path,action='append',default=[]);a=p.parse_args()
     out=a.out.resolve();assert out.is_relative_to(BASE.resolve()) and not out.exists();plan,root=read_plan(a.plan.resolve());verified(False)
     with gpu_lock('oegproc-qwen2b-balanced-real-pilot',timeout_sec=2):
-        before=gpu();ram=psutil.virtual_memory().available/2**20;assert before[2]>=5100 and before[0]<92 and ram>=6800,'actual current spare GPU/host memory insufficient'
-        out.mkdir();dump(out/'admission.json',{'plan':str(a.plan.resolve()),'plan_sha':sha(a.plan.resolve()),'arm':a.arm,'gpu_before':before,'host_before_MiB':ram,'budget_MiB':before[2]-640,'model_sha':WEIGHT_SHA,'resume_checkpoint':str(a.resume_checkpoint.resolve()) if a.resume_checkpoint else None})
+        before=gpu();ram=psutil.virtual_memory().available/2**20;counted=plan['status']=='FROZEN_MATCHED_VS_SWAPPED_COUNTED_IR52_PILOT'
+        assert before[2]>=(4300 if counted else 5100) and before[0]<92 and ram>=(4200 if counted else 6800),'actual current spare GPU/host memory insufficient'
+        out.mkdir();dump(out/'admission.json',{'plan':str(a.plan.resolve()),'plan_sha':sha(a.plan.resolve()),'arm':a.arm,'gpu_before':before,'host_before_MiB':ram,'budget_MiB':before[2]-640,'model_sha':WEIGHT_SHA,'resume_checkpoint':str(a.resume_checkpoint.resolve()) if a.resume_checkpoint else None,'resource_reference_logs':[str(p.resolve()) for p in a.resource_reference_log]})
         env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES='0',PYTORCH_NVML_BASED_CUDA_CHECK='1',PYTHONUTF8='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',OMP_NUM_THREADS='3',MKL_NUM_THREADS='3')
         for k in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN','OPENAI_API_KEY','ANTHROPIC_API_KEY'):env.pop(k,None)
         child=None;t=time.monotonic()
