@@ -1699,7 +1699,7 @@ name = "K2-SC original OIIO full authored scene optics and source RGB budget cor
 family = "research-offline"
 paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_full_scene_optics_source_rgb_repair_and_scalar_census_SOURCE_SAFE.zip"]
 entrypoint = "Original Blender4.5.3 CPU Cycles OSL, original OIIO3.0.6.1 float exact level0 and complete box/lzw Mips. Existing OEGHBS01 original OpenJPEG2.5.4 RGB field budget repair; preserve actual exact alpha record; original independent SG2MR and original OEGHSC closed scene serializer."
-runtime = "Actual complete 147 groups 254 materials 329 source slots/4,209,006 triangle instances, source/result 1280x720 24spp 146.484/158.547s, visible foliage/scooter/pavers loss, DISTS .024533 only diagnostic; 6 actual low-color slots repaired, original all254 scene 9048599B to actual 9074724B, 6 independent native decodes from new actual package and 248 same components. Actual source scalar A census all28 validates 70 exact constants, 24 near-constant sources with 99.9139654% modal coverage and A41.2334% outside source range. Corrected whole scene optics pending. No GPU runtime/product contract."
+runtime = "Actual complete 147 groups 254 materials 329 source slots/4,209,006 triangle instances, source/result 1280x720 24spp 146.484/158.547s, visible foliage/scooter/pavers loss, DISTS .024533 only diagnostic; 6 actual low-color slots repaired, original all254 scene 9048599B to actual 9074724B, 6 independent native decodes from new actual package and 248 same components. Actual source scalar A census all28 validates 70 exact constants, 24 near-constant sources with 99.9139654% modal coverage and A41.2334% outside source range. Actual repaired whole scene rendered once with frozen source, DISTS .021790 and visible vegetation color restored; scooter and paving still visible failures. No GPU runtime/product contract."
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/AcademySoftwareFoundation/OpenImageIO ; https://www.blender.org/ ; https://github.com/uclouvain/openjpeg ; https://github.com/Pillow/Pillow"
@@ -1708,4 +1708,21 @@ upstream_files = "Actual safe source/aggregate archive SHA e4b27041e1de749adb2bc
 license = "Third-party Blender/OIIO/OpenJPEG/Pillow original dependency licensing applies; only authored adapter/research source and text aggregate receipts distributed, no external binaries."
 differences = "Genuine whole 254-native-material authored scene visual evidence, exact native base Mips rather than repeats of lazy failed cache. Source-only actual diagnosis demonstrates initial exact-alpha field budget starves real RGB DC; one actual original codec reallocation, no renderer hack or evaluator-derived fit. Actual narrow nonconstant scalar census explicitly separate from strict constants, no product credit."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_full_scene_optics_source_rgb_repair_and_scalar_census_SOURCE_SAFE.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+
+[[algorithm]]
+name = "K2-SC source-mode roughness true paid causal and repaired ordinary whole scene audit"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_rgb_repaired_scene_optics_and_rough_causal_SOURCE_SAFE.zip"]
+entrypoint = "Bounded serialized source rough-mode table with actual source material code count/CRC/parent package identity; original paid A receiver independent native and local wrap; original frozen mesh optics. Actual original OIIO incremental six-material RGB corrected full scene candidate with frozen source image."
+runtime = "Actual 118B table 24 source modes, actual independent115/196 only rough altered and all8 other fields equal, actual4 original CPU288 pages wrap0, source/actualA/rough true challenge visibly negative both: no broader expansion. Actual corrected whole full scene 9074724B .0690757215, original frozen source and one new rendered camera, DISTS .024533 to .021790, vegetation color strongly improved; scooter/paving still negative. Actual source chart stats 115 strong local but 8/215 not general. No product/target GPU claim."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/AcademySoftwareFoundation/OpenImageIO ; https://www.blender.org/ ; https://github.com/microsoft/GenCodec/tree/main/PULSE"
+revision = "Actual same prior original OIIO3.0.6.1 Blender4.5.3, unchanged actual original PULSE scene receiver, original source mesh chart partition SHA28fa53b40db3fad216d5fd5a57814574f73d0835e1860a215dd82ca549e95c26."
+upstream_files = "Actual source-safe archive SHA 1ced5e333785b12cccc498ac9d5ef9274c6be709478194da0f3dbd4e72a7d732. Actual source-only diagnostic and original native/page proof, independent visual aggregate only."
+license = "Original upstream dependency licenses apply; only authored research glue and source-safe aggregate distributed."
+differences = "Actual isolated RGB budget correction improved whole scene in same frozen optics. Distinct paid true source narrow scalar side-information causality: strict source plateau correction does not restore authored high-frequency structure; stop broad extension though physically better. Source chart physically meaningful local vs broad counterevidence explicitly separated."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_rgb_repaired_scene_optics_and_rough_causal_SOURCE_SAFE.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
