@@ -1,0 +1,12 @@
+from pathlib import Path
+import json, numpy as np
+from PIL import Image, ImageDraw
+from joint_motif_program import W,R,sha,write_json
+from oegproc.judge.dists_metric import dists_evaluator
+rr=R/'mesh_render';rows=[]
+with dists_evaluator(device='cpu',cpu_threads=2) as ev:
+ for k in ('ordinary','focus','focus_challenge'):
+  a=rr/f'{k}_source.png';b=rr/f'{k}_reconstruction.png';x=Image.open(a).convert('RGB');y=Image.open(b).convert('RGB');ab=Image.new('RGB',(1536,805),(15,15,15));ab.paste(x,(0,37));ab.paste(y,(768,37));d=ImageDraw.Draw(ab);d.text((10,10),'Original source | 768 x 768',fill='white');d.text((778,10),'Reconstruction | actual 26,167 B / 0.04991 bpp',fill='white');out=rr/f'{k}_source_paid_program_AB.png';ab.save(out)
+  r=ev.compare(x,y,view=f'Bistro actual mesh456 {k}',display_scale='actual same-view whole 768x768 pixels; normal scene instance focus in near views')
+  rows.append(dict(view=k,source=str(a),source_sha=sha(a),reconstruction=str(b),reconstruction_sha=sha(b),AB=str(out),AB_sha=sha(out),DISTS=r));print(k,r['score'],flush=True)
+write_json(R/'actual_visual_decision.json',dict(status='STOP_THIS_MECHANISM_AS_NEAR_LOSSLESS_CANDIDATE_RETAIN_SOURCE_STRUCTURAL_CAPACITY_EVIDENCE',actual_packet_B=26167,actual_bpp=26167*8/(2048**2),old_exclusive_B=648610,conditional_slot_savings_B=648610-26167,scene_credit_B=0,actual_packet_sha=sha(W/'actual.oegmhq1c'),actual_native_decode_sha=sha(W/'reconstructed_u8.npy'),actual_views=rows,visual_observation='True coupled shape and asymmetric right-side oxidation / worn lattice visible in source and decode. Actual mesh instance focus and alternate light retain ring/grille author low-dimensional structure much better than C5; remaining source fine corrosion, speckled/color detail, irregular broken raised-grid microgeometry and alpha fringe faithfully absent: source metallic weathering becomes smoothly blurred/smeared and edge becomes coarse opaque polygonal fringe. Visibly different; not user acceptance or near lossless. Full mesh ordinary depicts multiple scattered distant manholes, not evidence of close quality. Focus clips upper ring because actual source largest triangle target; held identical in both arms. No additional encoder parameters tuned. No runtime/mip/BC certification; all ten packet sections required per independent parse, bounded by actual full draw packet, not native random tile I/O. No GPU.',prior_source_slope_diagnostic='C5 .1264 total; source geometry field diagnostic .5563; actual paid nine-channel .5917. Not quality veto.'))

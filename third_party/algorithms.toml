@@ -1132,3 +1132,36 @@ license = "Material Maker MIT, author graphs CC0, SciPy BSD, Mesa MIT."
 differences = "Actual blind native full paid candidates before revealing true structure and hidden parameters. Closed known family 2/2, one strong candidate, unseen topology fails; not generalized program discovery."
 parity_test = "scripts/research/k2_program_questions/replay/q2_closed/native_software_port.py"
 evidence = "artifacts/tmp_probes/k2_blind_program_20261229/encoder/actual_q2_final_receipt.json"
+
+
+[[algorithm]]
+name = "K2-Q1-C real manhole joint radial, lattice and nonradial source conditions"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q1_manholes/joint_motif_program.py", "scripts/research/k2_program_questions/replay/q1_manholes/motif_capacity.py", "scripts/research/k2_program_questions/replay/q1_manholes/motif_geometry.py", "scripts/research/k2_program_questions/replay/q1_manholes/source_new_vs_C5.py", "scripts/research/k2_program_questions/replay/q1_manholes/prepare_actual.py", "scripts/research/k2_program_questions/replay/q1_manholes/score_actual.py"]
+entrypoint = "Actual source-only OpenCV original Hough, SciPy physical angular profiles, original OpenJPEG2.5.4 numeric no-MCT, real joint source linear colour/metal PCA, periodic signed physical source fields."
+runtime = "Actual independent full native9 and five equivalent 288 pages CPU, real source mesh and near dynamic illumination, no product qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/opencv/opencv"
+revision = "Existing OpenCV and original numeric OpenJPEG2.5.4 frozen research dependency"
+upstream_files = "Actual source-only support and exact LF/archive adapter hashes in replay/actual_executed_source_inventory.json; original source actual numerical code streams and source refs in decision."
+license = "OpenCV Apache2; SciPy BSD; OpenJPEG BSD2; NumPy BSD."
+differences = "Distinct source-conditioned nonradial phase/gain versus original C5 fixed geometry. Actual .04991 package improves source shape evidence, but visual near fails. Stop."
+parity_test = "scripts/research/k2_program_questions/replay/q1_manholes/joint_motif_program.py"
+evidence = "artifacts/gate_reports/k2_joint_source_motifs_20261229/mat199/actual_visual_decision.json"
+
+[[algorithm]]
+name = "K2-Q2-D actual finite unknown topology composition of original stock native author programs"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/q2_issue_composition.py", "scripts/research/k2_program_questions/replay/q2_native_dag/audit_author_topology.py", "scripts/research/k2_program_questions/replay/q2_native_dag/native_composition_search.py", "scripts/research/k2_program_questions/replay/q2_native_dag/independent_optical.py"]
+entrypoint = "Existing actual stock Material Maker1.8 original node graph compiler and exporter, original SwiftShader CPU backend, NetworkX actual stock port-labeled DAG validation, finite source-only candidate construction/selection, independent sealed truth."
+runtime = "Actual original complete stock CPU author native256 and independent final2048, full source-independent nine fields and matched optical actual specimen. Unbounded author tool not product runtime, no GTX/BC/Mip certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/RodZill4/material-maker"
+revision = "7d6daae3c74c09720afe4138ce09699ab3591ce1"
+upstream_files = "Original stock installed author node .mmg source and CPU renderer qualification original logs; actual encoder native_composition_search.py SHAECB11B6B19DD3956D4D95D47F4F604FB3482F7EFD093F47DE26432C5EFE942CB; independent original truth issuer SHA9c6a6a2ee304d44fe7c8408e106492564e9b10dc701217af6e168940a316f6b4; original sealed/reveal receipts."
+license = "Original Material Maker MIT; SwiftShader Apache2; NetworkX BSD."
+differences = "Actual automated native graph construction/selection over finite predeclared operator grammar, no whole-template lookup. Independently exact source topology params and nine fields, 612B candidate; controlled synthetic topology not arbitrary author graph/material proof."
+parity_test = "scripts/research/k2_program_questions/replay/q2_native_dag/native_composition_search.py"
+evidence = "artifacts/tmp_probes/k2_blind_program_20261229/controlled_dag/D_truth_reveal.json"

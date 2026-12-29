@@ -102,5 +102,93 @@
     "source": "artifacts\\tmp_probes\\k2_program_capacity_20261229\\mat215_capacity10/score_metal.py",
     "archive_sha256_LF": "02493c8a36feeb364e0c42defd8e881df0d575cf3c39dc921250067691749595",
     "archive_bytes_LF": 2116
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_joint_source_motifs_20261229/mat199/joint_motif_program.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_manholes/joint_motif_program.py",
+    "sha256": "708a40578e4e3c77249c215680534fda596f6caa0dc995af1afc0bf7afa71d64",
+    "bytes": 15687,
+    "archive_sha256_LF": "30617e5d9464c33f04cf999ccdd61a9814c838292bba140f319bf29308a0f2dd",
+    "archive_bytes_LF": 15684
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_joint_source_motifs_20261229/mat199/motif_capacity.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_manholes/motif_capacity.py",
+    "sha256": "a7848d0418cc147d04c4e4656adfa9c88b6101fad38c3e7b85e301e775e1de64",
+    "bytes": 5483,
+    "archive_sha256_LF": "b7cd6d801f77f6de862148004a39d9cbea20706a61728ce113a3a3340adc1c7d",
+    "archive_bytes_LF": 5482
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_joint_source_motifs_20261229/mat199/motif_geometry.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_manholes/motif_geometry.py",
+    "sha256": "b75bdcfd568e79d66b8728359ae0c1085235067face6b572ba8fa6752934efe9",
+    "bytes": 3941,
+    "archive_sha256_LF": "38dcd1852dc623166ae23e7ed156de4ddc72c890be4f1e05c952386b9db5a67d",
+    "archive_bytes_LF": 3940
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_joint_source_motifs_20261229/mat199/prepare_actual.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_manholes/prepare_actual.py",
+    "sha256": "b4bd95dd2367f0daa5408226e4e746df88d7bbdd96151379c54604c081729e06",
+    "bytes": 3754,
+    "archive_sha256_LF": "e0f08e825afebfe8e110817351f9def939d058ed5c92bd8afade893359396a21",
+    "archive_bytes_LF": 3753
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_joint_source_motifs_20261229/mat199/score_actual.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_manholes/score_actual.py",
+    "sha256": "edfc5d509aa4f7bcd58ec6d777e3c1a8643f779a7811a4173ae40a067eaffa6e",
+    "bytes": 2533,
+    "archive_sha256_LF": "6862075b33beab8fef6b72b09e45f3cb5f825ae7ef7065da2388874bb0b7dd54",
+    "archive_bytes_LF": 2532
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_joint_source_motifs_20261229/mat199/source_new_vs_C5.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_manholes/source_new_vs_C5.py",
+    "sha256": "4ff5ba5f555e35c5f7a730ea707ab021fe8b2b7671c60834831495e350f37f54",
+    "bytes": 6174,
+    "archive_sha256_LF": "bab4e7ab67f570c5f6410f127d362d6d8aaeb35d77d14173ac19f400f9dbd98e",
+    "archive_bytes_LF": 6173
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_three_questions_20261229/geometry_symmetry/actual_mirror_audit.py",
+    "archive": "scripts/research/k2_program_questions/replay/geometry_symmetry/actual_mirror_audit.py",
+    "sha256": "b11d08e6825fa1f08d028aac6f7bf5fa5dc9ef245fb3f56fd0bccfbe90c21708",
+    "bytes": 8412,
+    "archive_sha256_LF": "fd885b4b8f8f47b758f7c1cd4abbf2da6c62e29cdee7025c16755270de56ab77",
+    "archive_bytes_LF": 8410
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_three_questions_20261229/geometry_symmetry/actual_window_15_40_geometry_audit.py",
+    "archive": "scripts/research/k2_program_questions/replay/geometry_symmetry/actual_window_15_40_geometry_audit.py",
+    "sha256": "ed58291c3df7fe75b9dc6df114a08ec4305af78d2f34ccc104aa5c7dffa1e4e1",
+    "bytes": 4914,
+    "archive_sha256_LF": "827188c640736eabfb0b80ef0dc6722d9343cb09cd6191a3064493291057c97e",
+    "archive_bytes_LF": 4913
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/audit_author_topology.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_native_dag/audit_author_topology.py",
+    "sha256": "d54fba3f59a1979e4a9c8e8c2fa91f1adafdc5c857ac4aadd88b1a6a6caef1e4",
+    "bytes": 4990,
+    "archive_sha256_LF": "5745daf9a968649454cee15ece50e83e6c3aace6bd6f83fa6f6dac7ab4641673",
+    "archive_bytes_LF": 4989
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/native_composition_search.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_native_dag/native_composition_search.py",
+    "sha256": "ecb11b6b19dd3956d4d95d47f4f604fb3482f7efd093f47de26432c5efe942cb",
+    "bytes": 8241,
+    "archive_sha256_LF": "c4eede3b4e15762afc6cc960264f3a335270aeb3e2dd84441b674edccdaafe18",
+    "archive_bytes_LF": 8232
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/independent_optical.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_native_dag/independent_optical.py",
+    "sha256": "47584098a00ba3e95667a823e16ae6c4f0d297d3a2d0d687eb48a996f6eee205",
+    "bytes": 3211,
+    "archive_sha256_LF": "e9ee3325ae79de8850b19fb2c14edeaf9093c04641c2a1e9e34b1386c3b48aad",
+    "archive_bytes_LF": 3210
   }
 ]
