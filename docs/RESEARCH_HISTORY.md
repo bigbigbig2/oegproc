@@ -423,3 +423,11 @@ Actual 2B hardware success after single precise original host CE offload: full22
 ### 全147闭合实际异构文件（2026-12-30）
 
 真正完整Bistro 147闭合/254材质/329源槽实包9,233,346B/.070283，实际原MILP允许旧质量失败的最低费用真实完整文件6,838,562B/.052054，真实source-free parser全322/317blob及254路由、20种实际分派，四新组直接实包偏移seek页证据。没有删分母；仍高于目标且大量品质失败，不能签产品。新铁艺/ornament/木材实视觉近景反证；Buxus/藤正信号保留，守透明候选与衣料真Gabor相位共享79,410B待光学审阅。真实BC7四个高费4K原块端点/selector实压缩仍高得离谱，停止全块域机理。完整收据详见 [K2-SC](research/20261229-k2-scene-specialized-compiler.md)，安全源码/聚合证据SHA 1d72b2df2f1bfb5f6b491d5ace7e1f093fcd939da54924c2f823152d10dc92e5。保持用户连续自主授权、停失败机制非停研究。
+
+### 完整景真实正例替换和光学分配负证（2026-12-30）
+
+Buxus606,076B在真实独立二次三视况仍近似，完整真实147景替换后9,048,599B；保持Buxus和藤两候选同时允许其他失败的实际费用最小整景7,659,266B/.058301，仍超上限。真实mat8低预算源法线重要性集中，原Mitsuba三source views同费318,764B源残差降6.36%但独立高频光泽仍失败，停止再挪同表示数；衣料真非仿射相位实79,410B双alias交织结构未保、真实跨两高费源不支持推广，停止。官方Bistro实际11个额外高费原DDS与发布同源，未发现可用作者图。详见 [K2-SC](research/20261229-k2-scene-specialized-compiler.md)，安全源码/聚合SHA 7f209f6f56c9e3403e88e98bd7a0236b25ead6416e3ccef269fbe112920c04d4。真正完整场景视觉审阅仍进行，非阶段结案。
+
+### 真实范围台账与跨尺度否定（2026-12-30）
+
+真实19 canonical U8 M0严格相等组原价仅172B，两个固定真实近似候选4.299MB条件节省；未确认其余原成本27.429MB，乐观仍需4.80/11.28倍(.05/.025)压缩。四真实高费源5.333MB跨尺度自由最佳域实际微法线梯度弱，普通PIFS停止不造简化decoder。新铁艺297,922B守透明真实native源法线、原已付费旧alpha逐值相同，独立视况待审。全场景源free native导出+原实际Cycles OSL真实场景审查在进行。见 [K2-SC](research/20261229-k2-scene-specialized-compiler.md)。安全源码SHA ed024f2e49c7c47e6457d5ec4e3392659f7e152ded6540728c78538e0b3c95f7。

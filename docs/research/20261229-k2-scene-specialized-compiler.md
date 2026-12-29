@@ -165,3 +165,29 @@ Buxus与藤真实内部近似候选的条件净省4,114,330 B（旧景12.62%）�
 另完全不同的BC7块域明确定向资格反证：原高费slot29/47/361/579实4K DXGI98 BC7，独特block份额95.81%/95.42%/77.06%/98.77%；按原微软BC7模式/endpoint/pbit/selector机械安全分位后实际重新拼原码相等，实际分离两平面和mode Zstd每场~14.388/13.105/9.782/15.967MB，原作者BasisU/Crunch不构成全9场每块.4–.8bit方案；参见[原格式](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format-mode-reference)、[官方BasisU](https://github.com/BinomialLLC/basis_universal)；非感知码率理论下界、非产品，也不必为容量失败重复安装完整传统codec。实际新光学source-only空间重要性研究需要真实3D和不可共享的原作者高频，不能只继续固定神经/均匀直接编码。场景包证明组合与全成本，关键质量仍未解，因此继续用户授权，而非宣布架构定型。
 
 安全增量源代码/全实际研究费用及独立定性聚合收据 scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_complete147_source_safe_repro_20261230.zip 46,811B SHA 1d72b2df2f1bfb5f6b491d5ace7e1f093fcd939da54924c2f823152d10dc92e5，完整原源、码流、模型、真实图和独立观察细节仅保留本地。产品接受0B、冻结Judge/BC/ABI无变化。此为连续研究节点，不自动停止。
+
+## 独立真实二次审阅与实际整景择优的科学上界（2026-12-30）
+
+Buxus真606,076B守透明候选全独立真实3视况，DISTS .015561/.041879/.030719；原790,867B .00930/.03568/.02630。两独立实际目检均见原枝叶、孔洞、细叶和换灯真实近似，仅最细边缘和光泽稍弱，内部科研认可替换，实际省184,791B（原闭合4,603,772B净差3,997,696B）。另一固定藤实际mesh478强近似，两组合并条件节省4,299,121B。没有产品证书；源M0二值MASK64流逐字原付费保持、256真实页/Halo全0，完整Mip/BC/目标GPU待验。真实源/790k/606k三列位置 .../k2_scene_shared_independent_private_20261229/mat207_guarded_adaptive/{ordinary,detail,challenge}_original_790k_606k_comparison.png。
+
+新真实整景保持其他147闭合route不变，仅替换已冻结守透明实包，实际9,048,599B/.06887686（真目录差使实际省184,747B），SHA a6eb45cfd5bf04df760b314b08a771b673836eaf4d7b40145e060da967c45bd8；全254路由/CRC/SHA及实际Buxus局部重复0。再做严格声明的**事后科学费用诊断**：固定两真实视觉候选606k Buxus/246k藤，其余包括全部已知失败候选仍允许，原HiGHS最小费用并真实序列化7,659,266B/.05830142，SHA d3d37834c0afe99b493f80cdccfcc1e305374f0c4b6def44be5a133ae53cc381，仍超.050 1,090,588B、超.025 4,374,927B。不是source-only编码质量选择、非理论下界与产品证明；仅实际固定正例和真实其他候选下的乐观费用。禁止将独立评价反馈到源拟合或使用数值门槛。全部实包和独立收据位于原本地 k2_heterogeneous_scene_compiler_20261230。
+
+真正物理光学自适应实验：原版Mitsuba/DrJit真实mat8原mesh20拆真实±作者切线handedness、不修改几何；真实三角/UV/世界法线验证，三个独立于盲评的合法source-only真实512×512光学视况，全部64个512源tile有真实射线。原实际319,199B表示的source-only法线真值替换解释97.45%当前真实光学tone residual，top16 tile占68.20%、三视况该同组59.07%/72.68%/63.99%；原色/metal替换仅2.745%。唯一真实同费候选318,764B，top16实付53,396→99,719B，192个旧raw diffuse/spec/gloss流逐字相同、原其余7字段全场0差，64真实tile/16独立288检查0；真实source-only三图合计残差减少6.36%、重点减少20.50%，真实正向因果，但独立固定三新图DISTS仅 .033882/.134743/.133297→.031581/.132880/.128472，原高频光学微锤纹仍被抛光亮块替换，肉眼不近无损。因此停止这一同表示码率挪移，不无限分配；源真实3D物理重要性信号仍可用于不同表现。实际付费输出、原/旧/新独立渲染不推，原版作者Mitsuba实证非自造GGX替代。
+
+衣料191/192实79,410B两个真源别名六独立原网格三视况全部比C29改善，但真实近纹理细米字格/交织纺线变单向，袖口等平滑空缺，仍不认可。额外真源组2/18/71 4K实际联合UV98.36%（992合格tile16固定样本真实phase3937B），源法线高频付费相位解释.179%，相位全场外推242,628B非实包；mat111实际UV64.386%，16样本真实phase4536B、法线付费解释4.18%、全场相位外推157,098B。无法广泛推广，不扩大单相位机制。原真实相关7闭合2.489MB包含几何承载，不混计收益。
+
+真实原Bistro程序源来源追加官方git LFS身份11个真正砖、石、木、装饰槽，4,869,125B原费用真实原DDS hash/size相同；官方ORCA 894,377,473B发行包真实Range206中心目录644条、无sbs/sbsar/blend/spp程序，RTXDI同源亦烘焙。原作者真实说明曾procedural制作（[原作者项目](https://imanoldelgado.artstation.com/projects/bnJrE)），不是合法公开可执作者程序；不继续找同名艺术图当实际源。持续探索的下一重点：完整真实整景视觉审阅与真实可替代源结构，而非扩大已有失败机制，当前所有产品接受0B。
+
+安全增量源码与聚合收据 scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_assessed_portfolio_source_safe_20261230.zip 21,577B SHA 7f209f6f56c9e3403e88e98bd7a0236b25ead6416e3ccef269fbe112920c04d4；无真实派生包/权重/源图/私有独立视况。现行生产契约不变，继续任务。
+
+### 全景质量范围与后续科学反证（连续进行）
+
+真实147闭合逐组独立研究台账严格区分源canonical U8 M0完全相等（不等于原始float/Mip/BC）、真人近似的固定真实消费、已知实际失败及待审。真实19 U8完全相同组旧价仅172B、新116B（含15零槽），不能把大量常量/能解码当作整体成果。两实际代表近候选旧源5,151,641B→852,520B，乐观连19组计原费5,151,813B→852,636B；其余原实际唯一源27,428,751B，即使不计所有共享/元数据/Mip/BC且假设代表也通过全景，仍需余部分4.79856倍(.050)或11.27965倍(.025)。未审并非实测失败；A另有未知消费，旧已知负例不能漏。
+
+对原著跨尺度PIFS (Jacquin，DOI10.1109/83.128028) 与原Neural Collages (NeurIPS2022，https://github.com/ermongroup/self-similarity-prior) 严格区别旧同尺度SIFT/NNF。四个真实高费源mat5/202/105/8旧闭合5,333,209B、256真实native range，原OpenCV搜索全部合法2×area域+D4、独立字段自由仿射，真实最佳自由源32²预测法线梯度能量仍仅约.094–.49（雕花.357/.38），细纹原源残差大、原真实UV有效域亦同；64²真实必要条件同样弱，付费映射和有界依赖更难。实际收据SHA1b7f1e2c9ebdf70f48e8b8858fed76a62c6258e9bd1d86f1de5cb39e0ae007db。非感知码率理论下界，也未自造fractal encoder/冒充实际材料码流，停止该普通契约跨尺度机制。
+
+真实铁艺源alpha>0仅15.2393%，周期6px保护20.9926%；远域包含约71%真实原法线高频，连续4bit alpha独立真实263,822B，但不应把连续透明度逐值保真设硬门。实际旧248,061B近景假金属斑驳而非轮廓失败；保留原已付费真exact MASK与真实profile再用guarded原native数值normal而非杆合成，唯一新真实297,922B，原旧实际alpha逐float相同、完整两源别名原生、12局部独立与页/Halo/双wrap0，源可见法线RMS .062485→.035234，实际局部最大36,186B；待独立真实原网格，不冒称视觉通过。实际独立源free收据SHA bc99c75abd7ca64dca1c00a9dcbe3724f36aea3e46a6fd2a3b499d71d0d049a6。
+
+完整原Bistro真实geometry 6006节点、551mesh、2909实例、254材质正在装配；原OIIO 3.0.6.1 tiled.tx/Cycles OSL真实cloth源mesh同相机光照验证通过，CPU实际峰98.93MB，说明无需全原生纹理内存展开。原有18个transmission常量、13材质引用10 emissive纹理（9不在329九字段槽，原DDS约22.9MB）严谨另列：完整视觉两臂可共有真实场景额外光学输入但它们不是现行九字段包免费先验，绝不宣称覆盖所有纹理文件。全scene实际源free导出和独立真实渲染尚在进行；正式完整视觉/近景/Mip/BC/GPU产品目标未通过。
+
+安全聚合台账与源码 scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_scope_cross_scale_ironwork_source_safe_20261230.zip 25,561B SHA ed024f2e49c7c47e6457d5ec4e3392659f7e152ded6540728c78538e0b3c95f7，源码/聚合数据，无新源纹理/实际派生包/私评秘密。继续用户自主授权。

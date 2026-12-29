@@ -1,0 +1,82 @@
+{
+  "status": "ACTUAL_POST_HOC_RESEARCH_PORTFOLIO_NOT_SOURCE_ONLY_ENCODER",
+  "actual_full_guarded_B": 9048599,
+  "actual_full_guarded_SHA": "a6eb45cfd5bf04df760b314b08a771b673836eaf4d7b40145e060da967c45bd8",
+  "actual_full_guarded_delta_B": 184747,
+  "actual_full_guarded_repeat_page_delta": 0,
+  "actual_full_guarded_bpp": 0.068876861135415,
+  "actual_minimum_force_two_near_allow_other_rejects_B": 7659266,
+  "actual_minimum_force_two_near_SHA": "d3d37834c0afe99b493f80cdccfcc1e305374f0c4b6def44be5a133ae53cc381",
+  "actual_gap_upper_B": 1090588,
+  "actual_gap_lower_B": 4374927,
+  "actual_minimum_bpp": 0.058301423312184075,
+  "actual_full_materials": 254,
+  "actual_full_source_slots": 329,
+  "actual_full_groups": 147,
+  "actual_guarded_buxus_independent": {
+    "old_B": 790867,
+    "new_B": 606076,
+    "original_historical_B": 4603772,
+    "actual_appearance_savings": 184791,
+    "DISTS_old": [
+      0.0093005,
+      0.0356771,
+      0.0263024
+    ],
+    "DISTS_new": [
+      0.015561,
+      0.041879,
+      0.030719
+    ],
+    "actual_visual_receipt_SHA": "3322a3cd2fc1555d644ab69ec48875041b1b3747c6a73d8e515802bc0fe33cee",
+    "scope": "two actual reviewers saw fixed three real views visually close, mild finest softening, exact native binary MASK, Mip/BC/GPU not certified; no product sign-off"
+  },
+  "actual_mat8_same_fee_source_optical": {
+    "old_B": 319199,
+    "new_B": 318764,
+    "actual_source_optical_normal_oracle_fraction": 0.9745,
+    "actual_top16_contribution_fraction": 0.682,
+    "actual_source_optical_total_improvement": 0.063597,
+    "actual_source_optical_top16_improvement": 0.204971,
+    "actual_nonnormal_same_stream_count": 192,
+    "actual_other_seven_fields_exact": true,
+    "actual_new_optical_heldout_DISTS": [
+      0.031581,
+      0.13288,
+      0.128472
+    ],
+    "actual_old_optical_heldout_DISTS": [
+      0.033882,
+      0.134743,
+      0.133297
+    ],
+    "actual_source_matched_receipt_SHA": "5ab354057b2c014a1b45cfae90ba43b6ab1fc778a81ffb147d0ef7b61a55ed91",
+    "actual_independent_DISTS_receipt_SHA": "ef6467705d33525ecef0e32d0cb4baa17cf5b7297b48c2c61e94c17649b027ef",
+    "scope": "True original Mitsuba/DrJit source-only three views and coverage result, real paid equal-fee redistribution retained other fields, independent close metal granularity still lost; stop similar repartition."
+  },
+  "actual_cloth_visual": {
+    "B": 79410,
+    "old_B": 255696,
+    "actual_independent_DISTS_191": [
+      0.11684,
+      0.14872,
+      0.11522
+    ],
+    "actual_independent_DISTS_192": [
+      0.06474,
+      0.11246,
+      0.09719
+    ],
+    "actual_independent_receipt_SHA": "3d0695fd554849f52c0cda9186afba502e82af86a87b549013c72f0fb9d8767e",
+    "actual_transfer_receipt_SHA": "cd6b4ae731258de92f2d6b9f1ae870bcb741e766d12715880744bacd9c6d3d57",
+    "scope": "Both real independent close cloth weave direction improves, original interwoven structure becomes one-way stripe, not near. Actual 16-source-tile transfer tests group2/111 limited source phase expression, extrapolation explicitly not actual full packet; stop phase family."
+  },
+  "actual_bistro_source_provenance": {
+    "actual_official_archive_receipt_SHA": "97e761d8528aee5c7c3eb18ec6501e7dc35feb7c61f5ff5633be5690f2964718",
+    "actual_official_archive_entries": 644,
+    "additional_exact_git_lfs_source_slots": 11,
+    "actual_exact_identity_old_fee_B": 4869125,
+    "scope": "Original publication baked assets, actual authors used procedural methods but no legally available executable original graphs verified. No hypothetical source is free."
+  },
+  "scope": "Actual fee-constrained research after independent observation, not proof of quality/product; all source/paid visual artifacts and independent private view configurations local, safe aggregations only."
+}
