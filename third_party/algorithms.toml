@@ -1726,3 +1726,20 @@ license = "Original upstream dependency licenses apply; only authored research g
 differences = "Actual isolated RGB budget correction improved whole scene in same frozen optics. Distinct paid true source narrow scalar side-information causality: strict source plateau correction does not restore authored high-frequency structure; stop broad extension though physically better. Source chart physically meaningful local vs broad counterevidence explicitly separated."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_rgb_repaired_scene_optics_and_rough_causal_SOURCE_SAFE.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+
+[[algorithm]]
+name = "K2-SC source-only chart color and near-flat normal paid causal 115"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_paid_source_chart_causal_115_SOURCE_SAFE.zip"]
+entrypoint = "Original oegproc.uv.partition 512 source labels, mature Zstd actual label payload and simple paid f16 per-chart physical linear color/luma/normal attenuation; original existing paid A unchanged native context and independent parser."
+runtime = "Actual private chart packet7386B (4219 map/3075 parameter/92 header CRC), actual reference decoder2747B separate; full native4096² independently decoded, other4 and unselected10.507M texels all exact, 2 cached-native local page comparisons/wrap0. Actual original mesh259 challenge one new arm15.116s, black seat/small blue handle improves but authored main blue paint/wear, checker and directional highlight losses remain. Negative near-lossless, do not expand. Whole scene extra metadata not emitted, no product/runtime or savings."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/facebook/zstd ; existing repository oegproc.uv.partition"
+revision = "Original partition SHA28fa53b40db3fad216d5fd5a57814574f73d0835e1860a215dd82ca549e95c26, authored chart source-only qualification and actual frozen paid A components; actual independent decoder SHAef3c04b7aa13708d74f915ed00109dee5551400af0911b2544e537a931270d9f."
+upstream_files = "Actual safe source/aggregate archive SHA 9816cec6712527325f2bbf492431f2ffa4f83aa8c1cd50797e5858532f9eb09a, no real private chart pixels, fitted parameter values, paid code streams, source imagery, weights or independent coordinates distributed."
+license = "Original Zstandard BSD/GPL dependency; authored research glue only. No production import."
+differences = "Source-only actual chart-stat eligibility and paid map, physically meaningful RGB/luma correction and only source nearly-flat normal residual attenuation over original A, unchanged other fields, not prior full-chart smooth interpolation. Source local positive but visually insufficient; no universal claim, no criterion relaxed. Adjacent safe archive also contains actual 168-candidate independent visual eligibility coverage audit with eight missing groups under conservative exclusion, no feasible exact cover."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_paid_source_chart_causal_115_SOURCE_SAFE.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"

@@ -291,3 +291,35 @@ Buxus真606,076B守透明候选全独立真实3视况，DISTS .015561/.041879/.0
 原 `oegproc.uv.partition` 真mesh259为115唯一source mesh，512 chart来源不依评判器，三类原生源每8×8实际中心采样而非平滑normal，歧义重叠单列。真实115有效137,560样本、不歧义135,129，源normal≤10°占73.05%、≤5°55.11%，chart均值解释signedXY方差9.00%而RGB78.62%、色度83.03%；真实蓝漆chart230（14,642）线性RGB [.0357,.1364,.2842]、色度std [.0090,.0024,.0103]、96.38%源normal≤10°，真实黑座chart324深中性（4,594）但仅76.49% normal≤10°，不能直接抹掉真实皮纹。源描述性近flat且低chroma两类联合区域19.85%实际UV，低chroma34.09%，近flat56.98%。独立高费mat8/215却实际歧义71.48%/31.71%，颜色解释17.21%/28.73%、色度24.55%/10.19%，两种联合0/0.99%。真实源只有具体115可辨的色/平面状态小费机会，不具跨类数量级依据；chart局部图标识与参数若使用都须实际付费，不能假设运行时免费原geometry或重新平滑全chart。source-only实际聚合SHAaef830ec76cec826f0c0bc6c77cad17cd437f62478fcc58dc75cf422c26906e6，原收费闭合698,523B不能按面积直接宣称已经省费。考虑一次源固定chart色度/亮度与近flat残差幅度因果试码，不能视为已产生候选或整景正证，不扩同类无依据方向。
 
 真实修复整景光学+真实粗糙度反证+三类源chart资格安全归档18成员 `scripts/research/k2_program_questions/replay/q2_multifield/actual_rgb_repaired_scene_optics_and_rough_causal_SOURCE_SAFE.zip` 126,383B SHA 1ced5e333785b12cccc498ac9d5ef9274c6be709478194da0f3dbd4e72a7d732。源实现/聚合收据非原数据、模型、真实派生包或盲评坐标。实际产品门、目标硬件及唯一场景目标不变。
+
+### 真实唯一115 chart源语义因果（局部正信号、最终视觉负证）
+
+依据上文三类源统计仅验证实际115唯一mesh259。真源512² chart图Zstd4219B（不免费使用几何/图）、123条实际参数3075B（id/flags/11个f16）、父真实场景/原A端绑定头CRC92B，共实付7386B，SHA f6acb45f479b2e9cd48adadb1f287795d8f3a89712521c48b30443a07330c643，小于事前固定32KiB研究增费。独立付费原解析/应用参考源码2747B，若按实际OEGHSC研究同包计参考代码至少额外10,133B加实际route/目录费用；未实际组整景，不能称完整scene已付费。109 source-qualified低变色度chart及52近flat source chart（不交叉重复算记录），按源唯一图表与实际已付A全原生像素统计作低维色度、线性亮度仿射/近flat normal残差幅度仅衰减不增强，不用评判器与原图免费做解码；不是C6整图平滑，只改图表明确支持区。实际源费收据SHAabed0633a53b3d15e883a8a77cd00ed27f7aea483230a436be5f52185f46c945（未发布真实逐chart私参，仅聚合），安全摘要SHAd754fe02a48e8b5fe66003a2591e4ac433937419736bb8f66c5fdebae4dd0267，实际独立4096²九场fileSHA58aec53cd17f5b9d3361a8e49f4ae7120d36143aaf61c1f1046cd50c979ce58b，native codeSHA d19760196a47e84d235a2dd604f99da8958112234371165e8026652e948ffc10。其他AO/Rough/Metal/Aux四场均原A逐码0，未选10,507,008原生texels全9逐码0，2个独立已验证原source-free native context/实际chart局部288对整图0、32px周期重叠0，不冒称重新完整运行A GPU。原scene+真实付费A组件CRC/SHA核验，冷读chart实际7386B，完整512²u16地图scratch524288B，原A读取/模型另计，未认证生产；source-free收据SHAf61af8d2f8571d052e722e2d11ea74fb671c7602f1950cdd4fc4cb31b0b7b2cb。
+
+真实原mesh259同冻结challenge、source/A图精确SHA复用，一新增实际CPU2/24spp15.116s。三联右chart相对中A确实将错误深蓝座椅恢复接近源黑皮，部分小把杆恢复蓝；但原整个大车身饱和蓝、白色真实掉漆、方向性高光及皮纹仍明显丢失，灰蓝棋盘假纹仍在。两独立目检一致，局部语义正信号不足以支持整材质近乎无损或扩他类；无DISTS硬门或数字拒绝。停此固定机制，不并入RGB修复全景、不做第三全景重复。真实115单件原A41399B+7386B=48785B私有；完整四alias A-group115原164857B+7386B=172243B私有数据，参考代码另付；共享549720B模型不能按一件省钱。真实对照 `artifacts/tmp_probes/k2_scene_shared_independent_private_20261229/paid_chart_only_causal_115/challenge_source_A_chart_only_ABC.png` SHAa8d95655bf769dcbffb56035b3f8c1215d0666b47db307b25429062c4931c0e8；安全光学聚合SHA89e46a8c392ef814409e013d159e480d51e3998cf4a497940a8e4ab3aaa627b8。实际旧已有Vespa守源方案296839B四alias /67,108,864逻辑texel私有.035385966bpp（原698,523B组），原 `.../scooter_guarded/mat115/challenge_adaptive.png` 真蓝色/掉漆和主要反光比当前A明显更近，但历史115皮纹/着色斑、116/117轮胎等仍近景负证，118未评，不能签整个闭合组；参考代码/其它共享额外，原A私有.019652486bpp更便宜但真实视觉差。这个旧真实对照说明完整9.074MB整景是实际低费研究组合，非真实同质最佳上界；不为展示而直接提高预算合并旧负证，不重复原受控实验。
+
+安全源码/实际收据及下列目录审计11成员 `scripts/research/k2_program_questions/replay/q2_multifield/actual_paid_source_chart_causal_115_SOURCE_SAFE.zip` 34,434B SHA 9816cec6712527325f2bbf492431f2ffa4f83aa8c1cd50797e5858532f9eb09a。实际成品目标未达，RGB透明语义修复是有效工程正证；rough/有限chart不解决源特有精细结构，均不计产品节省。
+
+## 真正整景可组合性：现有实际候选库的视觉资格覆盖边界
+
+独立实际168候选（原完整catalog加late6）逐项核实被排除的实包所有组件大小、原始SHA和必要的A原私包→6400上下文重新编码真实收据；依据**实际肉眼可见负证**、非数值阈筛除，与独立评判已完成后科学核验（不反馈给编码器）。严格保守地保留争议199与所有未审候选为unknown、全部乐观可选，只排除21个完全确定负证候选，剩147个候选但实际147闭合组中8组没有任何尚可选的真实候选：
+
+|真闭合组|原唯一场景费B|已见真实负证的实包候选（无其它未审替代）|
+|---|---:|---|
+|5/87大砖|2,505,495|A-group-5、E-brick-alias-direct、E-brick-alias-residual|
+|202/203石面|1,046,719|A-group-202|
+|8雕花|1,007,389|A-group-8、B-shared-formation-six、adaptive_ornament_raw_group8、adaptive_ornament_optical_reallocated|
+|215街灯|783,426|A-group-215、B-shared-formation-six、adaptive_streetlight_raw_guarded_group215|
+|15/40铁艺|755,886|SC_AF_IRONWORK_15_40_EXACT_MASK_NATIVE_RESIDUAL、SC_AF_IRONWORK_15_40_TRANSPARENT_GUARDED_RAW_NORMAL_ORIGINAL_PAID_ALPHA|
+|51|356,512|historical_corrected_chart_51|
+|231|71,097|native_slot_mixed_231|
+|25|4,947|native_slot_mixed_025|
+|合计(不重计)|6,531,471|8/147闭合组|
+
+若按后续第二独立审阅将争议199也排除则9组/7,180,081B；严守未知非失败，保留8组这一更保守结论。原HiGHS exact cover每闭合组Σeligible=1，任何组没有候选时连可行域都空，不浪费时间重求费用或造漏覆盖场景。六RGB真实纠正组101/102/103/107/108/187与缺组0交集，普通整景目视改善不签新组近景。Buxus606076B固定3视况及藤246444B一真实别名有限源near信号仍保留，未产品认可。安全聚合实证SHA ee5d8a8e2eb88ccfd8b7ba55f6b8563ca8f3a0787866098f3b756023ddbb12d2，已在11成员源安全归档中。
+
+该事实是实际有限候选目录不可组合，不是所有未知算法的数学下界；旧费6,531,471B若作为八缺组原S2A回退的条件账单，已仅给其它139组与全部必要元数据37,207B，所以也不能指望靠保留一大批原基线回退自动满足唯一0.050目标。旧包括明确负证的费用only最小实际6,836,744B，强制两内部near而允许其余负证7,657,448B；这两数值不构成真实品质可行上界。新六源色彩纠正后的真整景9,074,724B已明示普通可见差、尚超.050 2,506,046B/.025 5,790,385B。此固定目录下‘再做route选择/调参数’没有完整可行解。
+
+**科研决策边界而非理论终局：** 真实RGB低维身份修复能显著改变普通整景外观，明确源低维物理状态应由真实付费语义字段控制，不把精确alpha与颜色的意义混为一谈；但118B源rough修正和实际局部chart对源作者近景细节无数量级救援。最昂贵五个缺组旧6,098,915B（大砖、石面、雕花、街灯、铁艺），真正难点是源作者特有结构、真实微纹及跨光照反射的可替代性/紧凑表达，不是继续平面loss、盲训、扩大当前固定先验、重复原程序模板或更多渲染。一个真正新高上限方案必须先提出有新的源码/数据/信息论或物理实证依据，且对这些真实高费类别在真实低成本下保持特色结构，之后再验证实际整景费用覆盖与GPU独立访问。现有证据不足以支持机械追加相近机制；推荐在这个有证据的科学决策节点重新审视新信息来源/表示容量而非继续重复测试。目标仍为.025–.050原生九场真实视觉近乎无损，没有改变产品契约或宣称理论不可达。
+
+最终本轮实际治理 `verify_guardrails.py` 通过，源码来源错误0、pending105、42生产路径0违规、Python isolation通过，冻结Judge SHA2d759fd55ead6bdb50af867b1ce1b1906a044b202320ce0b84ffe7d78df40cb3、生产BC尾 SHA557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae原字节不变。实际本地收据SHA b52901288041cb52cfe7cae546844de643f1a15ead1d14b9474d5e2facff7e10。
