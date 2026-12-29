@@ -1165,3 +1165,37 @@ license = "Original Material Maker MIT; SwiftShader Apache2; NetworkX BSD."
 differences = "Actual automated native graph construction/selection over finite predeclared operator grammar, no whole-template lookup. Independently exact source topology params and nine fields, 612B candidate; controlled synthetic topology not arbitrary author graph/material proof."
 parity_test = "scripts/research/k2_program_questions/replay/q2_native_dag/native_composition_search.py"
 evidence = "artifacts/tmp_probes/k2_blind_program_20261229/controlled_dag/D_truth_reveal.json"
+
+
+[[algorithm]]
+name = "K2-Q2 original DiffMat fixed-topology differentiable author graph qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/diffmat/prepare_cpu_copy.py", "scripts/research/k2_program_questions/replay/diffmat/inventory.py", "scripts/research/k2_program_questions/replay/diffmat/verify_author_graph.py", "scripts/research/k2_program_questions/replay/diffmat/optimize_author_graph.py", "scripts/research/k2_program_questions/replay/diffmat/finish_receipt.py"]
+entrypoint = "Actual original DiffMat source and original full40-node technical_fabric_scales.sbs; stock PyTorch Adam and original original operator gradients. Only explicit device/SAT-free branch environmental adaptation."
+runtime = "Actual isolated Taichi CPU, torch, supported five outputs256x256; forward/backward and eight same-topology optimizer steps, not product decoder, no AO/height."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/mit-gfx/diffmat"
+revision = "22f7976ce698cb3db2337f84fad7a37bdb9f1ef3"
+upstream_files = "Official actual technical_fabric_scales.sbs SHA26c7b3accd44881bc52c6e80aa4b3c630adf14ccb1fd98b4ec4ab2c9220b60b5; actual environment adapter SHA75b27e4c51467b926c1717f12fee4ae2b397d864e1395916d4a200032143256a; original code SHA3348bdc80a5f28a06706d4ce4a3ff25b3cdd4dcae683e41b6abe74f01b5b9c6c."
+license = "Original DiffMat Adobe MIT noncommercial research licence; actual Torch and Taichi sources separately licensed. No production licence inference."
+differences = "Genuine author fixed-topology source-only parameter gradient signal, 8 steps supported output loss decrease; actual graph compatibility 1/88 without SAT, not topology solver or all-9 native4K."
+parity_test = "scripts/research/k2_program_questions/replay/diffmat/optimize_author_graph.py"
+evidence = "artifacts/tmp_probes/k2_diffmat_qualification_20261229/decision_summary.json"
+
+
+[[algorithm]]
+name = "K2-Q2 D native stock emitted GLSL actual bounded local execution"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_runtime_source_audit.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_stock_shader_capture_receipt.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_stock_local.py"]
+entrypoint = "Original installed Material Maker1.8 stock loader/get_shader_code actual four generated branches, original complete common GLSL, mechanical native UV/texel-center bindings for existing original Sobel and pointwise operators."
+runtime = "Actual Mesa26.3.1 LLVM23 llvmpipe CPU OpenGL4.6, ModernGL5.12, actual native full2048 and independent288 region typed-buffer and complete-nine equality. D stock original source archive exact fee. No production hardware or WGPU/BC/Mip certificate."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/RodZill4/material-maker"
+revision = "7d6daae3c74c09720afe4138ce09699ab3591ce1"
+upstream_files = "Actual original compiler emission SHA c6bccccff2641157665ac9d618eaeee31495a0589c9e78267854d42a80bd22e2; original common GLSL SHAef67076b8776b7085b56fc6a8fa2ca644588fc65078185d022237de9961f7c1e; actual CPU Mesa DLL SHAf70b72c08d020c1d1df6f8e4dada220b079c80fc4d52904b0dc0505eb76853a8."
+license = "Original Material Maker MIT, Mesa MIT, ModernGL MIT; source inventory actual licences."
+differences = "Actual same-backend local full9 exact and cost bounded using emitted original stock DAG source. Stock SwiftShader cross-API values differ; local proof not existing product quality or GPU certificate."
+parity_test = "scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_stock_local.py"
+evidence = "artifacts/tmp_probes/k2_open_topology_20261229/D_runtime_source_audit/local_cpu_qualification/actual_local_runtime_receipt.json"

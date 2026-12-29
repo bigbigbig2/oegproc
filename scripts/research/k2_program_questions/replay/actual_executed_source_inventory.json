@@ -190,5 +190,69 @@
     "bytes": 3211,
     "archive_sha256_LF": "e9ee3325ae79de8850b19fb2c14edeaf9093c04641c2a1e9e34b1386c3b48aad",
     "archive_bytes_LF": 3210
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_diffmat_qualification_20261229/finish_receipt.py",
+    "archive": "scripts/research/k2_program_questions/replay/diffmat/finish_receipt.py",
+    "sha256": "919c85f2c89be927eeb8e583f644f623f36f9215a13cd6509954dfc5510aaf2b",
+    "bytes": 4015,
+    "archive_sha256_LF": "093a5e4e10aa85a6d199ae8fbf035c09ddaedbb82fd067360ec2b873aaaefc09",
+    "archive_bytes_LF": 4014
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_diffmat_qualification_20261229/inventory.py",
+    "archive": "scripts/research/k2_program_questions/replay/diffmat/inventory.py",
+    "sha256": "619ba7ab36d8891b222c878068f114a560fbec68fdd492f2fecdd7c3f7da9a01",
+    "bytes": 1346,
+    "archive_sha256_LF": "4b1d242726ee30f9cef45b4a53cbc97105e4b6d883ee06689f7db494cfbdacfa",
+    "archive_bytes_LF": 1345
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_diffmat_qualification_20261229/optimize_author_graph.py",
+    "archive": "scripts/research/k2_program_questions/replay/diffmat/optimize_author_graph.py",
+    "sha256": "3348bdc80a5f28a06706d4ce4a3ff25b3cdd4dcae683e41b6abe74f01b5b9c6c",
+    "bytes": 4750,
+    "archive_sha256_LF": "88f4f1dceea4d2056e1d741407c0e484859108119778c690548da9a46eb9c861",
+    "archive_bytes_LF": 4749
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_diffmat_qualification_20261229/prepare_cpu_copy.py",
+    "archive": "scripts/research/k2_program_questions/replay/diffmat/prepare_cpu_copy.py",
+    "sha256": "4c1bcca2ef8d27ef2fe2ebb5bfb877626df1742f737d444e6e88fd99ae52d2df",
+    "bytes": 2600,
+    "archive_sha256_LF": "afdad2ed5d77d364267aeafa8a35f0a6bc913c1afa07ba9f6e669e4b24c9a6f2",
+    "archive_bytes_LF": 2599
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_diffmat_qualification_20261229/verify_author_graph.py",
+    "archive": "scripts/research/k2_program_questions/replay/diffmat/verify_author_graph.py",
+    "sha256": "6e243dc1ae1d24c87b45fe84854c7b4fd8a1d2559a62e01f58555b6fedcfcc08",
+    "bytes": 1422,
+    "archive_sha256_LF": "2505515011ba8dd84b79a94f3739d74ee6a75938343db7bc09589e8db1266b27",
+    "archive_bytes_LF": 1421
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/D_runtime_source_audit/actual_D_runtime_source_audit.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_runtime_source_audit.py",
+    "sha256": "dec89bca3f73c9f517ab5a9da3a859e882876620a2ca81b27dd63ab923ab6f66",
+    "bytes": 8920,
+    "archive_sha256_LF": "1573a7218d0bc58d5fb3334f950579d8efd96ec51ec62cc0de80361db5d47afd",
+    "archive_bytes_LF": 8919
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/D_runtime_source_audit/actual_stock_shader_capture_receipt.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_stock_source/actual_stock_shader_capture_receipt.py",
+    "sha256": "3807bb20460eac4b0b3480cb11fb6df2d976247cf4478707fe4e057cdd219848",
+    "bytes": 5909,
+    "archive_sha256_LF": "0fd5bf8a2b65c6d98721f595650a5f2b16c589d6fcf7de53b3f0a65062ccd954",
+    "archive_bytes_LF": 5908
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/D_runtime_source_audit/local_cpu_qualification/actual_D_stock_local.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_stock_local.py",
+    "sha256": "4a80752b4d42197d08b3bc7e3d89dd7435d8857bcbc95ee62693455551fbd14c",
+    "bytes": 11672,
+    "archive_sha256_LF": "1e5d7faeb9e637d78d988de23e4e8ac345a09293adbe45a52b63c711a95b7e83",
+    "archive_bytes_LF": 11671
   }
 ]
