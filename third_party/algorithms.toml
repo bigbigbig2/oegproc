@@ -1627,3 +1627,35 @@ license = "scikit-image BSD, SciPy BSD, HiGHS MIT, OpenJPEG BSD2, Zstandard BSD/
 differences = "Actual true nonaffine phase/physically joint material factor, different from past full-frame harmonic and general scanned patterns; actual closed source-slot independent native restart with real aggregated file seeks. Not a product approval; BC7 exact entropy diagnostic negative, no need to rerun full codec."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_complete147_source_safe_repro_20261230.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC original WaveAtomC directional sparse normal capacity"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_capacity_followup_source_safe_20261230.zip"]
+entrypoint = "Original WaveAtomC_0.3 C99 forward/inverse author source unchanged, actual directional coefficient pruning and paid real Zstd index/value serialization; original FFTW3.3.5."
+runtime = "Actual native 2K cloth/bark normal only; actual paid 59997/25000B, original transform parity 1.55e-15. Real microstructure smoothing negative, stopped; not complete PBR, no product credit."
+priority = "P0"
+status = "pending"
+upstream = "https://www.waveatom.org/ ; https://www.fftw.org/"
+revision = "WaveAtomC_0.3 original archive SHA01f85155220a34d8219ec33182bde5aa9539dcfe85b68973c5d4086ff3f144ce; actual original FFTW3.3.5 DLL."
+upstream_files = "Original source build qualification, actual wrapper, receipts; original GPL source and compiler binaries not copied into repo."
+license = "Upstream WaveAtomC GPL-2.0+; FFTW GPL-2.0+; research-only."
+differences = "Native anisotropic scaling directional atoms, not prior wavelet/harmonics. Paid actual original inverse and limited physical source capacity negative."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_capacity_followup_source_safe_20261230.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC original Cherel physical material diffusion source-conditioned diagnostic and DDCM static interface"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_capacity_followup_source_safe_20261230.zip"]
+entrypoint = "Original Cherel Model32 / diffusion / MaskDataset 15000 steps and two original 999-step samplers; original DDCM compressed-image-generation source static adaptation only."
+runtime = "Actual native 512 ROI paid conditioning 54549B and f32 diagnostic teacher 704067B; actual matched/mismatched both physical loss. Not a production candidate, no per-material weights approved for deployment. DDCM static interface no coding run on failed prior. Independent mesh optical diagnostic still separate."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/ncherel/inpaint-diff-mat ; https://arxiv.org/html/2502.01189v2"
+revision = "Cherel a9d336f6bfe29bd6343b0074acc235cc506cc64c; original DDCM local MIT bc98c079 and original bit packing audited."
+upstream_files = "Safe archive c83c8888ed5004f7acb89f17b580f560927d5c612c6cf30cbd2acc6510047bd0, actual source/aggregate receipts only, original MIT license included; no actual private weights/condition/derived images."
+license = "Original author Cherel MIT and DDCM MIT, research-only."
+differences = "Fixed known samples with actually paid mask and no target-statistics normalization; original direct material-space prior, true matched/mismatched, no learned source-specific weight counted as free, no DDCM trajectory claimed. MatFuse historical negative not repeated."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_capacity_followup_source_safe_20261230.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
