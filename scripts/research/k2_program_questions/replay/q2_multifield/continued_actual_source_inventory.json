@@ -1,0 +1,32 @@
+[
+  {
+    "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/candidate_execution/compose_modules.py",
+    "archive": "compose_modules.py",
+    "actual_executed_sha": "e3b5eb3abdf99ae05bedcd9ba72d67528526b1612d3928c9edd93de982925daf",
+    "archive_lf_sha": "8cafdc4ae22b024a30d04bfbaa0962a0c43e2363f316748d08552db4390d621e"
+  },
+  {
+    "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/candidate_execution/audit_static_donors.py",
+    "archive": "audit_static_donors.py",
+    "actual_executed_sha": "677a7d2223e04de9959fd43277fb3199228ac0177b10bca4614eb69bd8b7b53a",
+    "archive_lf_sha": "52cbcaf6e5ace311732b0c2e47886f4525aab00a6e6dbba9a996b8191f7b8bb6"
+  },
+  {
+    "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/candidate_execution/freeze_static_proposals.py",
+    "archive": "freeze_static_proposals.py",
+    "actual_executed_sha": "9f03321b00b59a356a5059415e95b4217b00001c6aab0745dba8a3ad9f7d538e",
+    "archive_lf_sha": "a883cc81a991d885d69a94ebcc9aaac0f68e21eb51c5b2dd6c4a0deb051b7377"
+  },
+  {
+    "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/stitch_qualification/qualify.py",
+    "archive": "stitch_original_qualification.py",
+    "actual_executed_sha": "65afc3be517fc3215956f75f83ad69178122fc4b81c3fe2051f7ab40a3c0662c",
+    "archive_lf_sha": "ee4c3c98276d51a7b85ac66c270b78b5d90710b77f9f5912bd7da65160e39c9f"
+  },
+  {
+    "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/stitch_qualification/semantic_control/qualify.py",
+    "archive": "stitch_semantic_control.py",
+    "actual_executed_sha": "0847d245211668cc35def65445b90e859d98c6bdeb11ed6c4a133670faab624a",
+    "archive_lf_sha": "82395984c81be6bcbddf63197f5844cfa590c2f13d59f53208d440cc98a9aae9"
+  }
+]

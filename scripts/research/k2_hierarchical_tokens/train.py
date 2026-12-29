@@ -60,6 +60,19 @@ class Receiver(nn.Module):
         return self.expand(a)+b*mask[:,None]
     def forward(self,ci,fi,mask,base,const,qp):
         return output_physical(self.decoder(self.latent(ci,fi,mask),qp),base,const)
+    def page_forward(self,ci,fi,mask,base,const,qp):
+        # Mechanical split of original PULSE Decoder.forward, same author operators and order.
+        # Paid 24x24 latent context for two DCB supports; renderer itself emits only 288x288.
+        d=self.decoder;latent=self.latent(ci,fi,mask)
+        assert latent.shape[-2:]==(24,24)
+        dico=d._select_qp_scale_4d(d.q_scale_dico,qp)
+        render=d._select_qp_scale_4d(d.renderer.q_scale,qp)
+        scale=d._select_qp_scale_4d(d.q_scale_codec_dec,qp,clamp=True)
+        latent=latent*scale.to(latent.dtype);body=d.up0(latent)
+        for block in d.blocks:
+            body=block(body);body=body*dico.to(body.dtype)
+        # Origin-aligned whole latent cells retain exact AdaLN positional-bias period.
+        return output_physical(d.renderer(latent[...,3:21,3:21].contiguous(),body[...,3:21,3:21].contiguous(),render),base,const)
 class Model(nn.Module):
     def __init__(self):
         super().__init__()
@@ -178,7 +191,7 @@ def make_batch(arr,rows,rng,batch,device):
 def context_crop(x):return x[...,32:288,32:288]
 def current_gpu():
     cs=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
-    r=subprocess.check_output(['nvidia-smi','--query-gpu=memory.used,utilization.gpu,power.draw','--format=csv,noheader,nounits'],creationflags=cs,text=True,timeout=8).strip().splitlines()[0]
+    r=subprocess.check_output(['nvidia-smi','--query-gpu=memory.used,utilization.gpu,power.draw,memory.total,memory.free','--format=csv,noheader,nounits'],creationflags=cs,text=True,timeout=8).strip().splitlines()[0]
     return [float(v.strip()) for v in r.split(',')]
 def active_funsim():
     import psutil
@@ -195,18 +208,17 @@ def train(a):
     if a.resume:assert (out/'train_latest.pt').is_file() and not (out/'STOP').exists()
     else:assert not out.exists();out.mkdir()
     torch.set_num_threads(3);torch.manual_seed(20261229);rng=np.random.default_rng(20261229);torch.set_float32_matmul_precision('high')
-    # Sustained idle admission, not a single lucky utilization sample.
-    idle=[]
-    for k in range(3):
-        q=current_gpu();busy=active_funsim();idle.append(q)
-        assert q[1]<=20 and q[0]<=3000 and not busy,('GPU not idle',idle,busy)
-        if k<2:time.sleep(10.)
-    before=idle[-1]
+    # User explicitly allows shared GPU with FunSim when actual spare compute and memory exist.
+    before=current_gpu();assert before[1]<88 and before[4]>=2300,('GPU genuinely close to saturation',before)
+    memory_limit_mib=min(before[3]*.70,before[4]-1024.)
+    effective_batch=min(a.batch,4 if memory_limit_mib>=3300 else 2)
+    throttle=.08 if before[1]>35 else .025
+    print('SHARED_GPU_ADMISSION',before,'FunSim',active_funsim(),'training budget MiB',memory_limit_mib,'batch',effective_batch,flush=True)
     arr,rows,drows,manifest=read_cache()
-    if not a.resume:dump(out/'run_prereg.json',{'source_manifest_sha':sha(CACHE/'manifest.json'),'expected_raw_sha':manifest['array_sha256'],'source_rows':len(rows),'dev_rows':len(drows),'train_materials':720,'dev_materials':80,'seed':20261229,'steps':a.steps,'batch':a.batch,'rates_fine_per_256':RATES,'initial_GPU':before,'sustained_idle_samples':idle,'scope':'Complete actual training only MatSynth training corpus, no Bistro or independent Judge inputs','source_pulse_commit':'cdb5a73508b6206676aca800fe7f5b3ffc24b218','source_vq_commit':'6684c2229eea6efbd22c0a6a29d0cb46934e0df1','source_taming_commit':'3ba01b241669f5ade541ce990f7650a3b8f65318','prereg_commit':PREV})
+    if not a.resume:dump(out/'run_prereg.json',{'source_manifest_sha':sha(CACHE/'manifest.json'),'expected_raw_sha':manifest['array_sha256'],'source_rows':len(rows),'dev_rows':len(drows),'train_materials':720,'dev_materials':80,'seed':20261229,'steps':a.steps,'batch':a.batch,'rates_fine_per_256':RATES,'initial_GPU':before,'shared_memory_limit_MiB':memory_limit_mib,'initial_effective_batch':effective_batch,'actual_FunSim_pids_at_admission':active_funsim(),'scope':'Complete actual training only MatSynth training corpus, no Bistro or independent Judge inputs','source_pulse_commit':'cdb5a73508b6206676aca800fe7f5b3ffc24b218','source_vq_commit':'6684c2229eea6efbd22c0a6a29d0cb46934e0df1','source_taming_commit':'3ba01b241669f5ade541ce990f7650a3b8f65318','prereg_commit':PREV})
     dev=torch.device('cuda')
     with gpu_lock('oegproc-k2-hierarchical-tokens',timeout_sec=2):
-        torch.cuda.set_per_process_memory_fraction(.70)
+        torch.cuda.set_per_process_memory_fraction(memory_limit_mib/before[3])
         model=Model().to(dev);disc=NLayerDiscriminator(input_nc=6,ndf=32,n_layers=3,use_actnorm=False).apply(weights_init).to(dev)
         physical=PhysicalTraining().to(dev)
         # Actual author k-means receives 1600 coarse vectors from 16 native training crops.
@@ -229,14 +241,17 @@ def train(a):
             print('RESUMED_FROM',last,flush=True)
         with (out/'train_log.jsonl').open('a',encoding='utf8') as log:
             for step in range(last+1,a.steps+1):
-                if step%50==1 and step>1:
-                    # Sample with our compute queue drained to detect external graphics, even if allocation is unchanged.
-                    torch.cuda.synchronize();time.sleep(1.5)
+                if step%25==1 and step>1:
+                    # Drain own queue briefly, measuring external compute and real remaining memory.
+                    torch.cuda.synchronize();time.sleep(1.2)
                     gpu=current_gpu();own=torch.cuda.memory_reserved()/2**20
-                    if active_funsim() or gpu[1]>40 or gpu[0]-own>before[0]+1000 or (out/'STOP').exists():
-                        print('PAUSE_FOR_USER_GPU',step,gpu,own,flush=True);break
+                    if gpu[1]>=90 or gpu[4]<640 or (out/'STOP').exists():
+                        print('PAUSE_FOR_USER_GPU_CAPACITY',step,gpu,own,flush=True);break
+                    if gpu[4]<1400:effective_batch=2
+                    elif gpu[4]>2200 and a.batch>=4 and memory_limit_mib>=3300:effective_batch=4
+                    throttle=.22 if gpu[1]>65 else .10 if gpu[1]>30 else .025
                 rate=RATES[(step-1)%3]
-                model.train();x=make_batch(arr,rows,rng,a.batch,dev);base,const=source_base(x)
+                model.train();x=make_batch(arr,rows,rng,effective_batch,dev);base,const=source_base(x)
                 physical.lights(float(rng.uniform(0,2*math.pi)))
                 opt.zero_grad(set_to_none=True)
                 with torch.autocast('cuda',dtype=torch.bfloat16):
@@ -256,8 +271,9 @@ def train(a):
                 if not torch.isfinite(total):raise FloatingPointError('nonfinite training loss')
                 total.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
                 opt.step();last=step
+                time.sleep(throttle)
                 if step%25==0 or step==1:
-                    rec={'step':step,'mode':rate,'source_loss':float(loss.detach()),'quant_loss':float(lossq.mean().detach()),'adv':float(adv.detach()),**details,'coarse_codes_batch':int(ci.unique().numel()),'fine_codes_batch':int(fi.unique().numel()),'elapsed':time.monotonic()-start,'gpu_allocated_MiB':torch.cuda.memory_allocated()/2**20,'gpu_reserved_MiB':torch.cuda.memory_reserved()/2**20}
+                    rec={'step':step,'mode':rate,'effective_batch':effective_batch,'source_loss':float(loss.detach()),'quant_loss':float(lossq.mean().detach()),'adv':float(adv.detach()),**details,'coarse_codes_batch':int(ci.unique().numel()),'fine_codes_batch':int(fi.unique().numel()),'elapsed':time.monotonic()-start,'gpu_allocated_MiB':torch.cuda.memory_allocated()/2**20,'gpu_reserved_MiB':torch.cuda.memory_reserved()/2**20}
                     log.write(json.dumps(rec)+'\n');log.flush();print(json.dumps(rec),flush=True)
                 if step%500==0 or step==a.steps:
                     model.eval()

@@ -128,8 +128,11 @@ def check_native(m,hw,name,np):
   assert np.all(np.isfinite(a)),(name,k,'nonfinite')
   lo=-1. if k in ('nx','ny') else 0.
   assert a.min()>=lo-1.e-6 and a.max()<=1.+1.e-6,(name,k,float(a.min()),float(a.max()))
-def new_run(mi,threads):
- cand=EVAL/str(mi)/'candidate_native.npz'
+def new_run(mi,threads,candidate=None):
+ root=(EVAL/str(mi)).resolve()
+ cand=(Path(candidate).resolve() if candidate is not None else root/'candidate_native.npz')
+ cand.relative_to(root)
+ assert cand.name=='candidate_native.npz'
  assert cand.is_file(),str(cand)
  h=sha(cand);w=EVAL/str(mi)/'independent_eval'/f'{h[:16]}_t{threads}'
  return cand,h,w
@@ -185,9 +188,9 @@ def build_adapter(spec,mid,r,fixed_views,cutoff,reuse,threads):
  assert "scene.cycles.device='CPU'" in code
  return code
 
-def prepare(mi,threads):
+def prepare(mi,threads,candidate=None):
  np,cv2,canonical_source,save_ab,export=runtime_imports()
- cand,h,w=new_run(mi,threads)
+ cand,h,w=new_run(mi,threads,candidate)
  assert not (w/'prepare_receipt.json').exists(),'Already prepared; preserve existing audit and use render/score.'
  w.mkdir(parents=True,exist_ok=True)
  _,mats,slots,old,hw=group(mi)
@@ -254,8 +257,8 @@ def prepare(mi,threads):
   refs.append(dict(mesh=mid,mesh_file=actual_file(mesh),vertices=vertex_count,triangles=triangle_count,actual_source_prior_config=prior['all_config_shas'] if prior else None,actual_reused_source_views=reuse,actual_source_views_to_render=sorted(set(fixed_views)-set(reuse)),camera_views=fixed_views,actual_alpha_cutoff=cutoff,key_targets_source_detail=spec['key_target'],actual_adapter=actual_file(wrapper),scope='Actual original mesh and TBN, no synthetic substitute. Prior source views reused only when exact source textures+actual original source render+same threads validated.'))
  r=dict(material=mi,group=group(mi)[0],actual_candidate_native=actual_file(cand),actual_original_gltf_sha=sha(GLTF),actual_source_dds={str(scene.gltf['images'][i]['uri']):sha(scene.base_dir/scene.gltf['images'][i]['uri']) for i in md['slots'].values()},actual_canonical_source_array_sha=source_hash,actual_candidate_array_sha=candidate_hash,actual_native_hw=list(hw),actual_source_texture_exports=source_tex,actual_candidate_texture_exports=candidate_tex,actual_flat_native_AB=native,actual_alpha_mode=md['alpha_mode'],actual_alpha_cutoff=cutoff,actual_source_meshes=refs,actual_renderer_template_sha=sha(TEMPLATE),actual_camera_source_sha=sha(VIEW_SOURCE),actual_source_and_candidate_full_native=True,scope='Independent heldout visual evaluation only. PREPARE_ONLY; no Blender was started; no product certification.')
  write(w/'prepare_receipt.json',r);print(w/'prepare_receipt.json',flush=True)
-def render(mi,threads):
- cand,h,w=new_run(mi,threads);p=load(w/'prepare_receipt.json');assert p['actual_candidate_native']['sha256']==h
+def render(mi,threads,candidate=None):
+ cand,h,w=new_run(mi,threads,candidate);p=load(w/'prepare_receipt.json');assert p['actual_candidate_native']['sha256']==h
  assert not (w/'render_receipt.json').exists(),'Render already completed; preserve original output.'
  rows=[]
  for m in p['actual_source_meshes']:
@@ -281,11 +284,11 @@ def charge(files):
   assert q.suffix.lower() not in ('.npz','.npy','.png','.exr','.jpg','.jpeg','.json','.txt','.md'),(q,'source outputs/receipts are not actual compressed packets')
   seen.add(q);paths.append(actual_file(q))
  return paths
-def score(mi,threads,packets,shared):
+def score(mi,threads,packets,shared,candidate=None):
  from PIL import Image,ImageDraw
  sys.path.insert(0,str(ROOT/'src'))
  from oegproc.judge.dists_metric import dists_evaluator
- cand,h,w=new_run(mi,threads);p=load(w/'prepare_receipt.json');rr=load(w/'render_receipt.json')
+ cand,h,w=new_run(mi,threads,candidate);p=load(w/'prepare_receipt.json');rr=load(w/'render_receipt.json')
  assert p['actual_candidate_native']['sha256']==h and rr['actual_candidate_sha']==h
  assert sha(w/'prepare_receipt.json')==rr['actual_prepare_receipt_sha']
  assert not (w/'independent_eval_receipt.json').exists(),'Already scored; preserve prior results.'
@@ -317,11 +320,11 @@ def main():
  m.add_argument('--list',action='store_true');m.add_argument('--verify-static',action='store_true')
  m.add_argument('--prepare',type=int,choices=sorted(MESHES));m.add_argument('--render',type=int,choices=sorted(MESHES));m.add_argument('--score',type=int,choices=sorted(MESHES))
  p.add_argument('--threads',type=int,choices=(2,4),default=4,help='Match original fixed 4-thread source render for maximal valid source reuse; 2 requires same-setting fresh source.')
- p.add_argument('--packet-file',type=Path,action='append',default=[]);p.add_argument('--shared-file',type=Path,action='append',default=[])
+ p.add_argument('--candidate-native',type=Path);p.add_argument('--packet-file',type=Path,action='append',default=[]);p.add_argument('--shared-file',type=Path,action='append',default=[])
  a=p.parse_args()
  if a.list:print(json.dumps(cohort(),indent=2,ensure_ascii=False))
  elif a.verify_static:static_check()
- elif a.prepare is not None:prepare(a.prepare,a.threads)
- elif a.render is not None:render(a.render,a.threads)
- elif a.score is not None:score(a.score,a.threads,a.packet_file,a.shared_file)
+ elif a.prepare is not None:prepare(a.prepare,a.threads,a.candidate_native)
+ elif a.render is not None:render(a.render,a.threads,a.candidate_native)
+ elif a.score is not None:score(a.score,a.threads,a.packet_file,a.shared_file,a.candidate_native)
 if __name__=='__main__':main()

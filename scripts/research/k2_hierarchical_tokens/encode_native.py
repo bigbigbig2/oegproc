@@ -48,13 +48,22 @@ def choose_mask(mag,rate):
             out[y:y+16,x:x+16]=m.reshape(16,16)
     return out
 @torch.inference_mode()
-def one_page(r,p,x,y,device,rate):
+def one_page_reference(r,p,x,y,device,rate):
     ci,fi,m=p.page_tokens(x,y)
     b=torch.from_numpy(p.base.copy()).view(1,9,1,1).float().to(device)/255
     c=torch.from_numpy(p.constant.copy()).view(1,9,1,1).to(device)
     out=r(torch.from_numpy(ci.astype(np.int64))[None].to(device),torch.from_numpy(fi.astype(np.int64))[None].to(device),torch.from_numpy(m.astype(np.float32))[None].to(device),b,c,RATES.index(rate))
     assert tuple(out.shape)==(1,9,384,384) and torch.isfinite(out).all()
     img=(out[0,:,48:336,48:336].permute(1,2,0)*255).round().clamp(0,255).to(torch.uint8).cpu().numpy()
+    return img,dict(p.last_page_stats)
+@torch.inference_mode()
+def one_page(r,p,x,y,device,rate):
+    ci,fi,m=p.page_tokens(x,y)
+    b=torch.from_numpy(p.base.copy()).view(1,9,1,1).float().to(device)/255
+    c=torch.from_numpy(p.constant.copy()).view(1,9,1,1).to(device)
+    out=r.page_forward(torch.from_numpy(ci.astype(np.int64))[None].to(device),torch.from_numpy(fi.astype(np.int64))[None].to(device),torch.from_numpy(m.astype(np.float32))[None].to(device),b,c,RATES.index(rate))
+    assert tuple(out.shape)==(1,9,288,288) and torch.isfinite(out).all()
+    img=(out[0].permute(1,2,0)*255).round().clamp(0,255).to(torch.uint8).cpu().numpy()
     return img,dict(p.last_page_stats)
 @torch.inference_mode()
 def decode_native(packet_path,prior,out,rate,device):
@@ -83,7 +92,7 @@ def main():
     torch.set_num_threads(4)
     lock=contextlib.nullcontext()
     if a.device=='cuda':
-        gpu=current_gpu();assert gpu[1]<=20 and gpu[0]<=3000 and not active_funsim()
+        gpu=current_gpu();assert gpu[1]<88 and gpu[4]>=2300; torch.cuda.set_per_process_memory_fraction(min(.70,(gpu[4]-1024.)/gpu[3]))
         lock=gpu_lock('oegproc-k2-hierarchical-tokens-native',timeout_sec=2)
     with lock:
         model=Model();ck=torch.load(a.checkpoint,map_location='cpu',weights_only=False)
