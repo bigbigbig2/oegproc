@@ -410,3 +410,8 @@ Actual 2B hardware success after single precise original host CE offload: full22
 用户明确将通用性要求从固定压缩算法移动到离线自主研究/编码工作流；允许完整源场景专用、异质表示、程序和共同模型真实全费。严格保留唯一 0.025–0.050 bpp、原生九通道、视觉判定、现有禁止逐材质权重、全局唯一≤4MiB、Halo/独立访问/目标 GPU、原 ABI 与冻结历史。既有跨场景全局训练禁污染，场景专用输入编译与新的独立观测另列证据。治理前条件事件、真实形状局部访问和外观/源重复负证见 [K2 多物理候选](research/20261229-k2-multifield-proposals.md)；冻结研究末次提交 5bbdaa0e8c8713a9c0deb62003adcf3a20724f59。新方向尚未证明目标可达；机制和先后由实际全费、作者视觉与覆盖反证决定，见[现行唯一研究路线图](MASTER_EXECUTION_PLAN.md)。
 
 治理验证：verify_guardrails.py 实际通过，原 Judge SHA 2d759fd55ead6bdb50af867b1ce1b1906a044b202320ce0b84ffe7d78df40cb3 与 BC tail SHA 557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae 一致；42条生产静态路径无违规，来源登记无结构错误、旧pending仍保留。定向 test_governance、test_visual_quality_policy、test_dists_policy 实际16/16通过。未运行产品全量或重签任何历史证书。
+
+
+### 场景专用真实研究结果与科研止损（2026-12-29）
+
+[唯一实际研究记录 K2-SC](research/20261229-k2-scene-specialized-compiler.md)：全45真实场景联合 8遍/12,800步、实付共享549,720 B；M0含现有绑定1,781,618 B，源侧目标改善40.01%，4×4无损token重启实际再省193,298 B，全部6400上下文源-free相同。但独立7组/10材质90真图60感知对照仅mat105/106当前视觉候选，6组作者结构/真实光学明显失真；真实六源共享符号128,920 B、Buxus异质付费78,723 B均视觉失败。原版Mitsuba 3.9.0/Dr.Jit 1.4.0真实源侧光学梯度同12,423 B与原平面24全局步，实际付费源目标较平面改善45.39%/20.77%，独立真近景未改善，均显著失去作者外观；进一步免费真实source high/low Normal oracle证明mat5高频有强条件信息、mat8高低频及其余物理字段共同构成瓶颈，绝非压缩成果。无新接受场景净省；不重复失败的固定mask/原型/随机生成或已证伪的相位替换。全源格式/生产ABI、Judge/BC、视觉与码率红线不变，真正下一研究需先有全场景付费表达容量的新科学证据或用户对产品观测范围的明确裁决。原图/实包保存在本地，源/安全收据已按记录提交。
