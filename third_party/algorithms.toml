@@ -1563,3 +1563,19 @@ license = "PySR Apache-2.0; SymbolicRegression.jl Apache-2.0; dependency upstrea
 differences = "Real scene source-specific paid physical formation context and actual original shared expression, not hand-built toy regression or renaming former procedural template. Separate bounded interpreter with actual parity and complete native fields, no free source or evaluator fields. Complete quality evidence rejects current mechanism."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_symbolic_source_and_negative_receipts_repro.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC actual scene-specific neural appearance plus paid geometric MASK composition"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_buxus_composite_source_negative_repro.zip"]
+entrypoint = "Original actual frozen scene-shared PULSE/VQ receiver and actual fixed 4x4 token grouping, previous mature source-derived OpenCV one-hop paid shape-only decoder; explicit binary route/CRC switches Aux only while preserving all eight appearance codes."
+runtime = "Real native4096² private78,723B (appearance43735, shape34846, route142), plus fully paid shared549720B scene model. Real256 independent288 pages, wrap/neighbor/halo/repeat and all8 appearance exact, cold private max16794B. True source mesh ordinary/detail restores silhouette but leaf fine structure and material response visibly lost; no accepted quality, no additional tuning."
+priority = "P2"
+status = "pending"
+upstream = "https://github.com/microsoft/GenCodec/tree/main/PULSE ; https://github.com/lucidrains/vector-quantize-pytorch ; https://github.com/opencv/opencv ; https://github.com/facebook/zstd"
+revision = "Actual existing PULSE/VQ and mature OpenCV/zstd paid shape decoder used unchanged from most recent scene and shape-specific archives; actual local complete composite archive SHAde3706ecc0d9191b288e6449570553db5d8fa3e1a3f0bdfd70e7328dbab305b0. Source/negative receipts SHA40349678881b7bcc2aec492dfefb39dcf38f9b78dea549a85768822b201fc493."
+upstream_files = "Source-free original bounded GroupPacket, actual paid one-hop indexed shape renderer plus shape bank, genuine PULSE page_forward; real actual packet content and prior preserved locally."
+license = "Existing author/source upstream licenses as previously recorded, no new algorithmic original implementation; research only."
+differences = "Genuine scene-specific heterogeneity: independent explicit source mask replaces only paid learned Aux with explicit route cost; no hidden source appearance or quality feedback selection. Shapes alone and learned appearance alone previously failed; combination registered before independent A final images and evaluated once. Negative, no product/gpu/mip certificate."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_buxus_composite_source_negative_repro.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"

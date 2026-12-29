@@ -1,0 +1,1399 @@
+{
+  "status": "ACTUAL_INDEPENDENT_FINAL_SCENE_COMPILATION_7_GROUPS_10_MATERIALS",
+  "private_manifest_SHA": "e890f4b481e1d6c8b34a21762f3a006f578d30d5e78a55c246792a6dbb21d967",
+  "DISTS_receipt_SHA": "9d3879b61de29e9a22b3e6de86dbef546f8997f15170cf9db1bb068c9bdacbe7",
+  "actual_groups": [
+    {
+      "actual_closed_materials": [
+        5,
+        87
+      ],
+      "old_unique_source_B": 2505495,
+      "old_paid_private_B": 98958,
+      "new_paid_private_B": 98958,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION"
+    },
+    {
+      "actual_closed_materials": [
+        202,
+        203
+      ],
+      "old_unique_source_B": 1046719,
+      "old_paid_private_B": 98939,
+      "new_paid_private_B": 98958,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION"
+    },
+    {
+      "actual_closed_materials": [
+        105,
+        106
+      ],
+      "old_unique_source_B": 773606,
+      "old_paid_private_B": 24846,
+      "new_paid_private_B": 24846,
+      "visual_category": "CANDIDATE_FOR_USER_VISUAL_REVIEW_ONLY"
+    },
+    {
+      "actual_closed_materials": [
+        215
+      ],
+      "old_unique_source_B": 783426,
+      "old_paid_private_B": 24407,
+      "new_paid_private_B": 24700,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION"
+    },
+    {
+      "actual_closed_materials": [
+        199
+      ],
+      "old_unique_source_B": 648610,
+      "old_paid_private_B": 11833,
+      "new_paid_private_B": 12220,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION"
+    },
+    {
+      "actual_closed_materials": [
+        207
+      ],
+      "old_unique_source_B": 4603772,
+      "old_paid_private_B": 48760,
+      "new_paid_private_B": 49257,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION"
+    },
+    {
+      "actual_closed_materials": [
+        8
+      ],
+      "old_unique_source_B": 1007389,
+      "old_paid_private_B": 47152,
+      "new_paid_private_B": 49039,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION"
+    }
+  ],
+  "actual_materials": [
+    {
+      "material": 5,
+      "closed_group": [
+        5,
+        87
+      ],
+      "native_hw9": [
+        4096,
+        4096,
+        9
+      ],
+      "old_private_packet_B": 49479,
+      "new_private_packet_B": 49479,
+      "old_packet_SHA": "77c5627ef6d30a6ab9293f469deb94fb98b078a453f0a1e1aea034ea9c327bf7",
+      "new_packet_SHA": "3467af8e90feda24a50a5b629c0029b833362ef7e61d2e70f9aadaf9e04132e3",
+      "old_native_SHA": "3bb85f036864b0f81b420b5686caca5e889cf809c4467720d5fcacda35f7ac81",
+      "new_native_SHA": "84b8a58e75cba729b3af661da9bf5bad5be74fa043276cb8798fad3874800bf6",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "New black mortar line layout much better than old, but real flaking/chipping/relief lost, visibly regular block-grid; near and alternate remain materially different.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.13096654415130615,
+          "DISTS_final": 0.10750776529312134,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\ordinary_source.png",
+            "sha256": "5364a9bcc245f015ad28d1a9596d339d46f33f651e7177a8ec99f9e1e757e057",
+            "bytes": 681215
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\ordinary_baseline.png",
+            "sha256": "5ab6beda6ab99791f6472f40e1f590a95a99db3305f38d018913f0c02a932bff",
+            "bytes": 781814
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\ordinary_scene_shared.png",
+            "sha256": "685165ad95b4b6a0a46e423aa6b73cd0fb111ebb5dd79a1fc591b4ccaaa3eb9c",
+            "bytes": 578564
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\ordinary_source_old_new_comparison.png",
+            "sha256": "03f7e6cc9315010026b46883a9f2f1b7e013653b4c396874a3d094724a85d6f7",
+            "bytes": 1529603
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "6f394b9775c98ab85ce5a0f385165e872ac435d5a74c0b25a0e05aefad33739c",
+            "bytes": 1156885
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "ec0aae4ea142c4b1610a548c76b63fc1fdaf1ce0bc057dd6e206cfbb2bac506d",
+            "bytes": 969692
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.2660147547721863,
+          "DISTS_final": 0.31961774826049805,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\detail_source.png",
+            "sha256": "24d49b83dfb0d17c5fb5887dbb9f961366802043645660d8241612e5bae0ae7c",
+            "bytes": 1055872
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\detail_baseline.png",
+            "sha256": "c24c9e5a7199c603e8f3d14ef0348d6a40a096a9692477a7e1aeb743f317b515",
+            "bytes": 1274902
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\detail_scene_shared.png",
+            "sha256": "bbd3fde545ef0d42551148e7c75fb19e3dcb3cb5a21b7d673a4d0438ac62828b",
+            "bytes": 993876
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\detail_source_old_new_comparison.png",
+            "sha256": "83fbe30366ad2ccf4d186917d52812aba4b010d25305e572fad79ed1301dd28a",
+            "bytes": 3413226
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\detail_source_vs_baseline_AB.png",
+            "sha256": "557c92b4b9c56debd63a62e29f2459ae7d6237014dd98d80463eeb4e8fba8add",
+            "bytes": 2373776
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "e700dbeadf5139a7a893baa81d00c0b89e07a966a53b56ce0209207889a71208",
+            "bytes": 2111765
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.22370004653930664,
+          "DISTS_final": 0.3132980465888977,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\challenge_source.png",
+            "sha256": "f03a331a696325633d9aab895b5a2588f49ddaa98a7a12ad6ae107d87c3b70c2",
+            "bytes": 1029982
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\challenge_baseline.png",
+            "sha256": "7a15f9d7e4987f16287588518c6d3774eb50d13c80eb05c6c5f843037244fb04",
+            "bytes": 1259815
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\challenge_scene_shared.png",
+            "sha256": "fd7f20b0b17ec183159787d6e2069ab1a46c6e78de34082a7feee9a9fa32eea7",
+            "bytes": 963979
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\challenge_source_old_new_comparison.png",
+            "sha256": "18b5afb9481c8677c1a6a0d0835d39fb2049389265f155673d74f2948ee8c01c",
+            "bytes": 3307915
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\challenge_source_vs_baseline_AB.png",
+            "sha256": "0bde4354bc90a99e2d3afe84dc247558b32266eb8ea12939a5e3dd9c0e945989",
+            "bytes": 2331864
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat5\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "075a5f0995db6729968bc91b944e64a4fd2aec5e9e68e86f60abf5196acd838c",
+            "bytes": 2018470
+          }
+        }
+      }
+    },
+    {
+      "material": 87,
+      "closed_group": [
+        5,
+        87
+      ],
+      "native_hw9": [
+        4096,
+        4096,
+        9
+      ],
+      "old_private_packet_B": 49479,
+      "new_private_packet_B": 49479,
+      "old_packet_SHA": "7ae09ba47f5fd38d375620c71b4db743da0cde026e287c72513a6c814d07e222",
+      "new_packet_SHA": "f7f45e2420ef77c3f7adbddc9e95740f667571bf096d993d370c19a328746f92",
+      "old_native_SHA": "6a4fe2b2791a6444b058a6248693ae3cacbb3f970baa98d2e786dfdc050ab272",
+      "new_native_SHA": "9ef9fcf60d7f3fdb29f39923299c3beb663cfa9f34acb24d0b427fa2daa38dd6",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "New masonry main layout retained and stronger seams, but real aged plaster/scanned relief markedly blurred; not near-equivalent at this scale.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.0531696081161499,
+          "DISTS_final": 0.02198648452758789,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\ordinary_source.png",
+            "sha256": "5d58250d685402ec78633f28ffcbe91eacd264011b5f1e3bf30b61bfd7289798",
+            "bytes": 428459
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\ordinary_baseline.png",
+            "sha256": "9003721e4cd4f76702184651c9df4ee7bb49c33f93d8082d4a31d94da381d83e",
+            "bytes": 425736
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\ordinary_scene_shared.png",
+            "sha256": "b87171f73eac886dc6065fcae678e6e8682f9bfcccde39d4a9fedaaf93a296b3",
+            "bytes": 426873
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\ordinary_source_old_new_comparison.png",
+            "sha256": "ebdfc930c4f5fef07731c84a90cbfc91035e11b88625e0d5256ebbb0261f15c7",
+            "bytes": 519224
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "ef3548143017186c97146c30fdb71d96645fd6def0a1cc819b38ba0c677c68bc",
+            "bytes": 423113
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "4740cbbd375aa13f189bc0b374532445c3e14230222481e199da060bed1b0440",
+            "bytes": 421174
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.21167218685150146,
+          "DISTS_final": 0.10710448026657104,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\detail_source.png",
+            "sha256": "ae56fb9ea3aea444f88081c8f5474b5fe3712c081debad758f490c611436efc9",
+            "bytes": 850836
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\detail_baseline.png",
+            "sha256": "5dee4982b71072ca9dc1af511882bbf072735a74e4a708324c3dcf89ca250d25",
+            "bytes": 1079617
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\detail_scene_shared.png",
+            "sha256": "1894ab13c9dd1e3b11d3c001a8e8196b347609c04907ed767b09b7f7fd3212da",
+            "bytes": 693344
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\detail_source_old_new_comparison.png",
+            "sha256": "8e67089382a352d57daf49eac2e65548168cddae40dee552ed7413ab23d370f8",
+            "bytes": 2461022
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\detail_source_vs_baseline_AB.png",
+            "sha256": "95d660fac7686ff4b780373964b7ef71a04f752207b49d56b5025acf8e954faa",
+            "bytes": 1825549
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "63105a5f0e4dfe72dc2cf6cd514dc267772db92e68e7f9a3293205068a7f2211",
+            "bytes": 1402424
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.21513515710830688,
+          "DISTS_final": 0.14982306957244873,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\challenge_source.png",
+            "sha256": "86aedd9e98dbcd3937b439965ec5100eef2a8705fa7ecffb1f2af4bd5340f5f0",
+            "bytes": 881118
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\challenge_baseline.png",
+            "sha256": "0c5c46548c4a6151e6eb3818b60f5f6e5137d145dc709aa19da714a3a3594340",
+            "bytes": 1098600
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\challenge_scene_shared.png",
+            "sha256": "a838bc8249815d64ddd037740588c984cb81af86efbf649d28ac80355364db2e",
+            "bytes": 707535
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\challenge_source_old_new_comparison.png",
+            "sha256": "2b4c9614b51f25f3ea2210f5e894d336e4329195ab408e998fa07c0540a44ca3",
+            "bytes": 2560702
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\challenge_source_vs_baseline_AB.png",
+            "sha256": "1fd0f2b9d97dc1cac0fb26722d89485b1c748515f54bbf0bc9258fc9af1b4eeb",
+            "bytes": 1900222
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat87\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "012a1ccdfd5cc8859fff83dbbed344668dec19822dd0efe333fb42afa2d1fced",
+            "bytes": 1470007
+          }
+        }
+      }
+    },
+    {
+      "material": 202,
+      "closed_group": [
+        202,
+        203
+      ],
+      "native_hw9": [
+        4096,
+        4096,
+        9
+      ],
+      "old_private_packet_B": 49471,
+      "new_private_packet_B": 49479,
+      "old_packet_SHA": "6fd2c60411b5bee3978fcca3cf5193f39692e0b61257e16495ad008733c0ea0d",
+      "new_packet_SHA": "6c28cd431d14a0355faaaba4edc1a50620bef89669e2f5093bf662d9e5dfc6d5",
+      "old_native_SHA": "887201284cb63f2ee1ef1fb289794b9ef86625735767066ffa50aafaff183dbc",
+      "new_native_SHA": "6f70d5455d38830718160194c2ea947e73c14e176e4418b27ed4f72d0013d314",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "Real stone and golden rough mortar lose fine structure and become gray blurred/blocky sections, even though layout survives.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.007894277572631836,
+          "DISTS_final": 0.0044686198234558105,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\ordinary_source.png",
+            "sha256": "60e18a87b449e05c96d17e8a8319b22f5a314bfea17ad04d997834e874f8fe77",
+            "bytes": 392056
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\ordinary_baseline.png",
+            "sha256": "97c6fad5abddddee1144b4ca5115536f0f264d4d07ba96ff45a7ac63fa356695",
+            "bytes": 392329
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\ordinary_scene_shared.png",
+            "sha256": "a17f5d89d23f5248328b5eae88603caa01018eabf713c8ce8e4544ed956443f6",
+            "bytes": 391978
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\ordinary_source_old_new_comparison.png",
+            "sha256": "f9faa40fbca290af85541faba481fc4fc02a454125d66a4085c463aa61f99028",
+            "bytes": 361364
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "f76eca959b174edd076a52352c4384548e219ce1acb0c4dad57e50b89eb9e855",
+            "bytes": 323723
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "269c953c4f9b55a83d8f7507d71d08497264d1b3889f8a6fd350d87d36769fa4",
+            "bytes": 322528
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.21612423658370972,
+          "DISTS_final": 0.27467644214630127,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\detail_source.png",
+            "sha256": "3a9a879a3e94605ff505800ac33eb19ce57ce946532c997aa8192e7050c2c0ba",
+            "bytes": 618850
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\detail_baseline.png",
+            "sha256": "e1fe8de2d8797ac453bca1ee9166b17e5994b8f76f0eab7cfc0ce6bc584c891c",
+            "bytes": 662963
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\detail_scene_shared.png",
+            "sha256": "0bd2618b1d92705d215abeea41d1cc1271382012110069a317f0fb80e9a46f9f",
+            "bytes": 550723
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\detail_source_old_new_comparison.png",
+            "sha256": "d6ce96c613e1b86318dcf0e04a1bcaa07b80c3e1458856a3c106f9360666f104",
+            "bytes": 1258958
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\detail_source_vs_baseline_AB.png",
+            "sha256": "2408f7ff41f89530c4079d090ea25b74d989adf353ea7aa5ea06fe26b83287ed",
+            "bytes": 941819
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "cba1a8496ccf509690d0e763ab78c3eb8a89252d953eea1eff215c5551c27e40",
+            "bytes": 843163
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.20950078964233398,
+          "DISTS_final": 0.2589772343635559,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\challenge_source.png",
+            "sha256": "bee412071b9fa1cda6fa14ecab33979f2545f9188d6581fa4ab9786b6a46ef22",
+            "bytes": 569654
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\challenge_baseline.png",
+            "sha256": "dbadba7c9aae4f1b807679fce662543e9b0d2bff43294c48c32840cd673114a8",
+            "bytes": 631673
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\challenge_scene_shared.png",
+            "sha256": "9991eeedd17043020bceaebe9a65c8555378355f5a23a4b06d60e85ec52579b5",
+            "bytes": 512047
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\challenge_source_old_new_comparison.png",
+            "sha256": "d8a937609a9e980cf3962cc1cedb67ff9998da52312c0680d26cf649791c4999",
+            "bytes": 1133293
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\challenge_source_vs_baseline_AB.png",
+            "sha256": "c77106f493e534d17af57b43d845b38b29749e2baddedf1d9ebf830bac95b905",
+            "bytes": 865641
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat202\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "b01a20a7818871d27c5614fc5b071e8f82861d69965604764d5dacfd082b6dfa",
+            "bytes": 749625
+          }
+        }
+      }
+    },
+    {
+      "material": 203,
+      "closed_group": [
+        202,
+        203
+      ],
+      "native_hw9": [
+        4096,
+        4096,
+        9
+      ],
+      "old_private_packet_B": 49468,
+      "new_private_packet_B": 49479,
+      "old_packet_SHA": "56cdf976006410136de85a31d8e373c805b2ed54b83a2bb74fb5402971df108c",
+      "new_packet_SHA": "c85344aa37d34b136ac26ceaa9bce661b89597156170cf860cbd887618d6b724",
+      "old_native_SHA": "9650f4d5d2b44a35217181f37ff106055c2125aca7552bb744825b62021311c4",
+      "new_native_SHA": "8358d37f23137001c070b5ddc94835e58fae9c97f2e8af3399642eb53f74cc89",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "Whole path tile layout improved, but warm author mortar and surface variation visibly desaturated/flattened.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.04769688844680786,
+          "DISTS_final": 0.03276568651199341,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\ordinary_source.png",
+            "sha256": "2f55f6ac78e7283aea57660da6df3658aa5ea6adc52e228f882d3973de7b8fcf",
+            "bytes": 430442
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\ordinary_baseline.png",
+            "sha256": "a74b03909db3834e11c8e3189cf0454fa9e1e865036f496cdf87d6b605951ba4",
+            "bytes": 425497
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\ordinary_scene_shared.png",
+            "sha256": "51d31dbb3f1c70d02861b251e76c421f8ec9371d8fc919849f6db4f0da7c9d26",
+            "bytes": 424836
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\ordinary_source_old_new_comparison.png",
+            "sha256": "2feca204da12bbc398db29ec380b848ea753a9fa19c99c6b2072bdec01bf30b8",
+            "bytes": 478021
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "56a765de72aa179cab1c63bc5b0cb727f71cc2e38448fb24a5eb35717a15b3d5",
+            "bytes": 399207
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "2daed6758efa452b0e5afa69c65f62f922bc40293b447354c7109d7897385f40",
+            "bytes": 399582
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.1807118058204651,
+          "DISTS_final": 0.15872472524642944,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\detail_source.png",
+            "sha256": "3f602ccf7c4892e4cba68801ca414c3d195a2625b6961edb2ef7f2e04476e028",
+            "bytes": 669608
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\detail_baseline.png",
+            "sha256": "1316d1d561dcf196e6f4268f6c99b39fdce82576687238ea231b65b26689c013",
+            "bytes": 659204
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\detail_scene_shared.png",
+            "sha256": "a3230690981aaba66311fedc727d121a48fc4b60de97dc64c49ef528020e9f3f",
+            "bytes": 614427
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\detail_source_old_new_comparison.png",
+            "sha256": "8e783554374dcede26a34baf473be75e37d555b61b8916d1718b179f3fcf2a78",
+            "bytes": 1374710
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\detail_source_vs_baseline_AB.png",
+            "sha256": "8480c3d45c17da97b757d512863568d151d835d7bd43a1f005e3298861b0d521",
+            "bytes": 994654
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "cfd885c429b128857bff37b5f34ac624e31e16c46900ca13108db3d90617c0f3",
+            "bytes": 964908
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.19691425561904907,
+          "DISTS_final": 0.14677023887634277,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\challenge_source.png",
+            "sha256": "65bd7a3a52498d925fd9248826bdba8aa3479fa36eb45de12691d7d7679f9ec6",
+            "bytes": 639245
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\challenge_baseline.png",
+            "sha256": "525a7275cf7af92571493fa6f82ae59161bd0279ee920411928124eacfa64f98",
+            "bytes": 601399
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\challenge_scene_shared.png",
+            "sha256": "cb7bf98cd9056455ec16ed531dfc7b993404b307b7745dca98c34c9057220080",
+            "bytes": 600318
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\challenge_source_old_new_comparison.png",
+            "sha256": "642143b347489f040face671cb6826cbe03ed0c837c0f9ccb75aaf105c42ff06",
+            "bytes": 1305653
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\challenge_source_vs_baseline_AB.png",
+            "sha256": "451ac8a737282740854c341399065a32fd45e4c097dc722059455ce516b2188a",
+            "bytes": 928648
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat203\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "2af8bd366f1175050bf70e78634f735dee843d0736705be2d4a41727f7426434",
+            "bytes": 931028
+          }
+        }
+      }
+    },
+    {
+      "material": 105,
+      "closed_group": [
+        105,
+        106
+      ],
+      "native_hw9": [
+        2048,
+        2048,
+        9
+      ],
+      "old_private_packet_B": 12423,
+      "new_private_packet_B": 12423,
+      "old_packet_SHA": "d9d08c452337e59f075bfcfa393eedd9e17397bc83db60c8e8e471838e6ceb92",
+      "new_packet_SHA": "1edb80a08f23e59af6a3ec05bf69b243759b122ec4850095b79982a86589d9b1",
+      "old_native_SHA": "34fd4f0929c67a3433ecf338f8e8de97aa666d10e430cbcbcae1fda0e8c65ea4",
+      "new_native_SHA": "6787970a39c4992ad4dd1065a0f2b97e5e723b4d49276118281f53d969af9265",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "CANDIDATE_FOR_USER_VISUAL_REVIEW_ONLY",
+      "independent_visual_note": "At the fixed source-only displayed trunk/fork scale both normal and alternate view look fairly close. Directional bark lines and main optical response survive; there are local line/roughness differences. Candidate for user inspection, not accepted.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.03670316934585571,
+          "DISTS_final": 0.04054725170135498,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\ordinary_source.png",
+            "sha256": "e819c72b845a6951636bca1bdb7933f2c72c7a93e0b9c9e8578f9d461939ef2a",
+            "bytes": 425709
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\ordinary_baseline.png",
+            "sha256": "bcfc3069919af8b69a41af72d66cdf9c194528888c42ba2a636fad273cf16ad2",
+            "bytes": 432603
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\ordinary_scene_shared.png",
+            "sha256": "0bd7df45cf50f36a1dec2e70dde77e57dfd9ba2705fe46bdde268839bd68a050",
+            "bytes": 428736
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\ordinary_source_old_new_comparison.png",
+            "sha256": "2b43f03c756b8af87f0d08e07c6a74abefe5f11145b046262d4d851f7e2a4f9b",
+            "bytes": 552645
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "657fd03acec18650e37c65cfc5393974235ba1c29fe49622d7599bb82ebfd297",
+            "bytes": 441448
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "f58406547335e81da881984907ee0646e58178c8496f1c7ebed7f640bf213363",
+            "bytes": 439137
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.06203889846801758,
+          "DISTS_final": 0.040435194969177246,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\detail_source.png",
+            "sha256": "ff421675faa531096db17694038e11eb9142e51c2cccbe3299d350ccf55136cc",
+            "bytes": 519365
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\detail_baseline.png",
+            "sha256": "4b27e7a9589a8d29d5b3540857ae122f3512426b1df70023bdd2b56653b46df5",
+            "bytes": 521906
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\detail_scene_shared.png",
+            "sha256": "549add0bbf74f345b302b94638244775f2c41f964236bdea0fc29b2025b6d30a",
+            "bytes": 520404
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\detail_source_old_new_comparison.png",
+            "sha256": "3a784b3133f8886146fdee633a85b0e2d936f9915daa897af3d84248a4fdca99",
+            "bytes": 922621
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\detail_source_vs_baseline_AB.png",
+            "sha256": "028818aa086676f438ca6b68f5f5411e523824e7e3e54cd8c661b1b515467997",
+            "bytes": 674087
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "912f962ae672c68073fd1df683599c7fcac65afb5b1fae3423afb6589d07097c",
+            "bytes": 674098
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.07823717594146729,
+          "DISTS_final": 0.02886509895324707,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\challenge_source.png",
+            "sha256": "a419bd8114bf4e2844678efaef0a0c7cf019d03759f282ac38f12d8f775ac4de",
+            "bytes": 515702
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\challenge_baseline.png",
+            "sha256": "2635918841577970a57fcf794248359707624c1a0c289e75fb4ed94bb1010232",
+            "bytes": 519994
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\challenge_scene_shared.png",
+            "sha256": "023a1cb26ec7b6193ed6164fa26effa9d2744e4968b6ebbace70aabdb29ba456",
+            "bytes": 515779
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\challenge_source_old_new_comparison.png",
+            "sha256": "b81efe3d989548b4a6cd65c06827dbf329439f2ddc376e4847366d0bb165ae66",
+            "bytes": 914881
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\challenge_source_vs_baseline_AB.png",
+            "sha256": "fa80fe82c902d732280f7b4168785f8681bc360105d1daede3f4ab96244b5316",
+            "bytes": 668660
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat105\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "c423b8e3235eee264244c9f9c41ce55242cf4ea9879847c14602879c652f5188",
+            "bytes": 671932
+          }
+        }
+      }
+    },
+    {
+      "material": 106,
+      "closed_group": [
+        105,
+        106
+      ],
+      "native_hw9": [
+        2048,
+        2048,
+        9
+      ],
+      "old_private_packet_B": 12423,
+      "new_private_packet_B": 12423,
+      "old_packet_SHA": "b70dab2ee13355ed25cb1be527daa25cada901ccc483c916f64d20e01f9b14fa",
+      "new_packet_SHA": "5382695b9121b91679135439391ae921b0f6ee5053947d36ecf075051de98949",
+      "old_native_SHA": "e473a7e34d98c0334c4c16e005af1271ecc4ca94d4beb7f6bcff9a02a493472a",
+      "new_native_SHA": "46158ec6cf9890717af72fbe020c602803f672da630dfd1079b9a33598287c21",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "CANDIDATE_FOR_USER_VISUAL_REVIEW_ONLY",
+      "independent_visual_note": "At the fixed displayed branch scale, many thin branches and directional wooden appearance are quite close, with slight local grain and highlight differences. Candidate for inspection, not accepted.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.03238499164581299,
+          "DISTS_final": 0.023081660270690918,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\ordinary_source.png",
+            "sha256": "6b7cd10b0931df47dd7ce6b5859827555ebabedbea6c00fb6f87fb4b05a8eb90",
+            "bytes": 539944
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\ordinary_baseline.png",
+            "sha256": "37c4fc641574419b45269f393d77c5533d5fddf30f0e84e0bc25cdc327eb3182",
+            "bytes": 551768
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\ordinary_scene_shared.png",
+            "sha256": "4b758e699a9c86300e4c3aa735ee637a3d396c9cfc72a9318908efd98068828c",
+            "bytes": 543421
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\ordinary_source_old_new_comparison.png",
+            "sha256": "cd5895efaa2be6fe9561c6933b9327aa54364d94a5b177233a24233ef59f084d",
+            "bytes": 946725
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "e9be515f21f676cf1d8e43eeeffff83f0a030642b9730ed11161888beb646247",
+            "bytes": 697861
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "da4022ad49e52954945f09c24da60bb332922c21732f99c27423ac266ea92e61",
+            "bytes": 693936
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.053799450397491455,
+          "DISTS_final": 0.031200647354125977,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\detail_source.png",
+            "sha256": "4b59e1faa543d1643c75af112c6f40a483d12b6cf066134666b606ba35bca0be",
+            "bytes": 753125
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\detail_baseline.png",
+            "sha256": "914919a015b685ef64cc0bb8622ddb727e9e6abf258191c055f9427f20899975",
+            "bytes": 778086
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\detail_scene_shared.png",
+            "sha256": "24c31a77c1b71f303ff8bfb42c8d152b28f5dc1edc0b633ba3491106e248d53c",
+            "bytes": 753635
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\detail_source_old_new_comparison.png",
+            "sha256": "a8c56891178aff801ed2b27a2c3d3ff1e667d4fe4e88735457a9f3ff4582c80d",
+            "bytes": 1945429
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\detail_source_vs_baseline_AB.png",
+            "sha256": "12e32d75df91759d215fd13199b058c7c904482a2d05e5fd57b4ce1c9a4110c7",
+            "bytes": 1327805
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "45308cf5bcd5c2254610b1f87e7ab3dc4371dfc72c23af5d9265de03060541d8",
+            "bytes": 1308544
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.06225776672363281,
+          "DISTS_final": 0.042630672454833984,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\challenge_source.png",
+            "sha256": "56e84e055638374484c01e362861cf01627b82c0708345eb9b9a2d1bdb9c8de5",
+            "bytes": 738120
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\challenge_baseline.png",
+            "sha256": "0f73079a6ad56ef1477517e95c8ae2931e3d4ecc8f804504ce055c88d930ef75",
+            "bytes": 749617
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\challenge_scene_shared.png",
+            "sha256": "bbcb8107c0bc2430d305700a4b69a268f75dc14a60a329095e11005a82914b45",
+            "bytes": 739347
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\challenge_source_old_new_comparison.png",
+            "sha256": "5eb1380245fc50de02bfb6613d8f09fe0c2857613986d5a42ca7c6240e48e2ac",
+            "bytes": 1873826
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\challenge_source_vs_baseline_AB.png",
+            "sha256": "5b8686ee4fb95351f52bcc33a577960903cec92a9016e145ca042470e70c9eff",
+            "bytes": 1276497
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat106\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "1e2be2df6e6b522525bb3d51f097aad07066b0e5e6f418246de9dc4c77e5bccf",
+            "bytes": 1265904
+          }
+        }
+      }
+    },
+    {
+      "material": 215,
+      "closed_group": [
+        215
+      ],
+      "native_hw9": [
+        2048,
+        4096,
+        9
+      ],
+      "old_private_packet_B": 24407,
+      "new_private_packet_B": 24700,
+      "old_packet_SHA": "cc65e5789f28987eef03b6c9dfe65b2c0bb19548e6d98658e617ff4945fb8bb3",
+      "new_packet_SHA": "8006457454e6d402bfe146d9a2ceaebee2e28e6255592d3e84e8dd99686a2542",
+      "old_native_SHA": "6f6edab53d0c002cb55e5f003db1426662fe9e6cfb977de0d8e5acc604769005",
+      "new_native_SHA": "a117c1aea24171e6f11d62f69cbe6fb02006cbee01927eb147614085c8e95d8d",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "Streetlight cast panel and screw/ornament, random hammered texture replaced by unnaturally regular specular grid, blockwise patina and visible optical loss.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.13134253025054932,
+          "DISTS_final": 0.09870719909667969,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\ordinary_source.png",
+            "sha256": "898050be589f27c49294da0f54c00449dbdcbf9c0bbb82ad10623f270101f994",
+            "bytes": 415734
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\ordinary_baseline.png",
+            "sha256": "8d4cfb8c3f2a315d7e0900480e5039588e9710c4994cd8b16c47c90a13e708ba",
+            "bytes": 428745
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\ordinary_scene_shared.png",
+            "sha256": "959c0cccc2ed8a133250264019eab2688039f10e8dc92b5751cd3415a8c8f296",
+            "bytes": 420244
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\ordinary_source_old_new_comparison.png",
+            "sha256": "2d239812c46cb28e707e15c291a0373918b8f81c8532abb1fa801244a3ad623d",
+            "bytes": 488469
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "49719ac23d2e7893f98fb4aae54d8107a6f2c5fe54058503ab06b6d1ee8f017c",
+            "bytes": 403124
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "901aba61dcaaf87c25362c8a0f0da4076d0304370b0c6b7a01045495e67649dc",
+            "bytes": 395876
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.24739384651184082,
+          "DISTS_final": 0.2506152391433716,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\detail_source.png",
+            "sha256": "b294207182562380db0277098bb44a63dbe58fb36beac51394f5d75d46dca5ab",
+            "bytes": 741458
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\detail_baseline.png",
+            "sha256": "0aaa35327c35d160455fbbd675e01a8b6cff8e12f2a28dde070c30a3cb9338a3",
+            "bytes": 995668
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\detail_scene_shared.png",
+            "sha256": "5be201cfe1cbfdb9cd52199f9e1e40047182df8a5be4eeeb41c2590129c90e30",
+            "bytes": 920116
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\detail_source_old_new_comparison.png",
+            "sha256": "a42b79cce952565c63abbe51b458f9247bbed4228b1657f0166b66e4cb1f0791",
+            "bytes": 2290807
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\detail_source_vs_baseline_AB.png",
+            "sha256": "049276dc0aedd9e5f1ef0240be1a13889255a23431650ca4c215f48acbdbd90f",
+            "bytes": 1526493
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "3325d2283c5e5b7d792e8a83d572c0b1b6eaf95dfbae37140480a247702fdb63",
+            "bytes": 1459495
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.2732312083244324,
+          "DISTS_final": 0.26994943618774414,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\challenge_source.png",
+            "sha256": "d2d39fda55ae8acbd73284b721bbf8d0f951a3ddefc5ea6c53f9be70cd5be4f8",
+            "bytes": 604813
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\challenge_baseline.png",
+            "sha256": "b252ee96cbdf335ca6584d3ac674dea3c13a6450719f99c1bb7a23a2a9be3e90",
+            "bytes": 870516
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\challenge_scene_shared.png",
+            "sha256": "97bc77982f52adfad33087231a127ccb6329a1f09d6dbe49c7ede2a70c251985",
+            "bytes": 720531
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\challenge_source_old_new_comparison.png",
+            "sha256": "b64264c52cdb254044396c4b8fd93703b7245df04644312cb0e6ee29fcc49b11",
+            "bytes": 1808281
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\challenge_source_vs_baseline_AB.png",
+            "sha256": "b229a5d6938969402a9304d1e38f1380967176d3374c117fd6372d3784a1fbd0",
+            "bytes": 1238423
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat215\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "995129a4cbd1d8f05c7ca985ffd0614cd6cd9ccce35e976dfea8c3aa11cbe4b7",
+            "bytes": 1082128
+          }
+        }
+      }
+    },
+    {
+      "material": 199,
+      "closed_group": [
+        199
+      ],
+      "native_hw9": [
+        2048,
+        2048,
+        9
+      ],
+      "old_private_packet_B": 11833,
+      "new_private_packet_B": 12220,
+      "old_packet_SHA": "3aaa4e3f18bcc3ca77545cd0fd8cbe3c9bd2b424e447d61f4f61e8a600b4ea0d",
+      "new_packet_SHA": "5855f5b6e6e7121a6dbcb17f3497ee14599d42de016cd599cda95d09bd6d75b4",
+      "old_native_SHA": "92b38cd124b5a11367c22415469e4fd3f1e3580087743423f4f6580bc647bb13",
+      "new_native_SHA": "de61e6478fa829c29cad44086371ce4cd3d067c2a47b406060ee347ee49bc844",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "Manhole round low-frequency form retained, authored sharply defined lattice grooves and surface wear lost; glints become blown-out spots/noisy broad lattice; obvious loss.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.06191253662109375,
+          "DISTS_final": 0.048241376876831055,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\ordinary_source.png",
+            "sha256": "23e6030b2b01100c1cc1f96d5796c41a8f398e079012d6086c4e1a1147dce033",
+            "bytes": 389084
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\ordinary_baseline.png",
+            "sha256": "5795f7dcf8e199e1ad95fa63f9a19c1140943ad936f08803759209e2d5be9dd0",
+            "bytes": 389000
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\ordinary_scene_shared.png",
+            "sha256": "d5c010b470d7ceb67e5822fddd70ad29da3285ae30db6aeb373a5aad327233b4",
+            "bytes": 389887
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\ordinary_source_old_new_comparison.png",
+            "sha256": "a036415bcc62f079a7ff1884d4f70d142e623282040aca013d980f8a72223f39",
+            "bytes": 359950
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "ec1dd49fa0314143f06ff2e3d39a32e6de4bb08d2f9193525d5a702b37a640c2",
+            "bytes": 321565
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "cf268b6aaa243c41c0bb5520cc9bc004327811ebb4d3abe9427798739fca5171",
+            "bytes": 323941
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.5639844536781311,
+          "DISTS_final": 0.4629462957382202,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\detail_source.png",
+            "sha256": "de8ba2d41837b02c7e3145c48762b99aee33b9b9cd6b725be251f22c094fcdf4",
+            "bytes": 736795
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\detail_baseline.png",
+            "sha256": "295f5fe4686aec5ebf09fdb6aab7ff150f9cf564e9b9cf0936d3036c813eeaeb",
+            "bytes": 1443730
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\detail_scene_shared.png",
+            "sha256": "90e043b7f7e538df319ba76f706250958d98510d328bac66ec575896bb04dafd",
+            "bytes": 887224
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\detail_source_old_new_comparison.png",
+            "sha256": "98d0597447e3ab31a2e7dd34dba98daa30e1dc994acdf0302505f294b0df0b85",
+            "bytes": 3170310
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\detail_source_vs_baseline_AB.png",
+            "sha256": "ba0575d7cbc5922bd78c204214107f22bd3282811754ba04f085d611d136bf21",
+            "bytes": 2186134
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "f6dd74e3124efb24a2b8ce7a048415de83b3e643dff308d324ae65e853c3c8ea",
+            "bytes": 1709583
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.5598912835121155,
+          "DISTS_final": 0.46596014499664307,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\challenge_source.png",
+            "sha256": "d34f39dcf5ecbc4a7e0c0af9ae4d841528684c4d0638662c0e3bf490b274a7a5",
+            "bytes": 952070
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\challenge_baseline.png",
+            "sha256": "c028c46f4480ad71c43876cd9cad98361a11c829a1bc0ebfd773e69d0fe8c4bd",
+            "bytes": 1198785
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\challenge_scene_shared.png",
+            "sha256": "73431e28465c5e3ee060700980e6a853aa22ea91af20679a361099443d7338a4",
+            "bytes": 904964
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\challenge_source_old_new_comparison.png",
+            "sha256": "fce559a70eabf44d3c01e58870687d6a3e1bd6af9f2472b1af19848caf758761",
+            "bytes": 3164120
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\challenge_source_vs_baseline_AB.png",
+            "sha256": "70cbe4601a14e54f1b0dada692b5ded05eb85d84703d8cc338d7779deb78690f",
+            "bytes": 2166235
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "623e0fc695fa7219627ed996fa934eda2696e48510ac56a10c6f7f65c3c24b88",
+            "bytes": 1904779
+          }
+        }
+      }
+    },
+    {
+      "material": 207,
+      "closed_group": [
+        207
+      ],
+      "native_hw9": [
+        4096,
+        4096,
+        9
+      ],
+      "old_private_packet_B": 48760,
+      "new_private_packet_B": 49257,
+      "old_packet_SHA": "e5baf1fe01fc72f013cad2a724df9efaae97ee03ea14afdb49571be2660f0eca",
+      "new_packet_SHA": "e423e9acbec6a0a5364a0aaf3479ebc0d8425644278f3f5df84e0a590fb15eb5",
+      "old_native_SHA": "e838becdd9bf01ae969a9979ed6f5d5407c722b198a145c508e80880126942ec",
+      "new_native_SHA": "7b00e2e81f923f2da12a7c8bae3af8d5620a48c614bb6200d345085022a4ea76",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "Old noisy block holes improve in some views, but new is smooth/green, large block-shaped foliage masks and missing individual leaf surfaces/branch structure; alternate confirms severe loss.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.17379701137542725,
+          "DISTS_final": 0.18329143524169922,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\ordinary_source.png",
+            "sha256": "8aa09e93893ec51df410a7ca0be949f40b86e962c37bbf1290bf29c29ecd8f3f",
+            "bytes": 698212
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\ordinary_baseline.png",
+            "sha256": "e7472df43d383408790105d8fc20122820b13607596e49461e4eceef5f6437ec",
+            "bytes": 673482
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\ordinary_scene_shared.png",
+            "sha256": "1dd62f9f6fb029a65b464f28193fc5d5a98f235427de55c951b3416615bc8080",
+            "bytes": 634561
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\ordinary_source_old_new_comparison.png",
+            "sha256": "b2f5bc1bc85615f44455f583ba9c9a981ece47fa60ab17ae58a2f1b4ef1790cd",
+            "bytes": 1450629
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "ab22509cf5544a5986e23d0dc78bd0caf578c2f5ed94250e5c056bbbce55f593",
+            "bytes": 1054018
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "e10dda8d96f7b5fd93c8e101269c5f4fe7bc681c21b5dcdcb340337025021914",
+            "bytes": 1025001
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.29499536752700806,
+          "DISTS_final": 0.25809645652770996,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\detail_source.png",
+            "sha256": "a7b1dab94b321abc640afb1cbc35d7f52b056d10146050cf83e50ea9366ba0e4",
+            "bytes": 1101683
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\detail_baseline.png",
+            "sha256": "9edc0d9e0608e079b36428fb9b1368b1ed5bb8d796bae63335324cc5f62f8bbf",
+            "bytes": 1118724
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\detail_scene_shared.png",
+            "sha256": "14f9e50610554befcb8ccd4a278a81295c21fe88fe36384475e1a1431644c98f",
+            "bytes": 871746
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\detail_source_old_new_comparison.png",
+            "sha256": "eeed231206e65309a610e39149d9f0371cce190fd3ef82030e9479720af059a0",
+            "bytes": 3027037
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\detail_source_vs_baseline_AB.png",
+            "sha256": "762d641570da6a27c69012c484e4d0b0b4015f9c3952692e3212a3c995672f3a",
+            "bytes": 2162199
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "b935b8061fc3ff516c7bb3671c90057ec8491ff2e21150fad67c48fb56b041a1",
+            "bytes": 1923615
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.24672621488571167,
+          "DISTS_final": 0.21392911672592163,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\challenge_source.png",
+            "sha256": "f687dfdc35a27cd335cd5c75a7e8d899fbbb4a623d79eb52d4da5128fe86cab4",
+            "bytes": 947372
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\challenge_baseline.png",
+            "sha256": "c4545499ee72177544b1a11dc7bcc533dd3a03b0354afc26426e2e09d2e38637",
+            "bytes": 958348
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\challenge_scene_shared.png",
+            "sha256": "98f912204179040a12cb5ebcdecc2ec01f30267f4037ff772c7ad45a40c5258d",
+            "bytes": 757148
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\challenge_source_old_new_comparison.png",
+            "sha256": "bdd46d970b2b9abec0cc4198a234814bf23c06120df3a9aebf5138a45b0e7cf3",
+            "bytes": 2497572
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\challenge_source_vs_baseline_AB.png",
+            "sha256": "7820385952afbe05c91504a1f2e6d7687aa029e75bf67d2d7c3318b51a049f2f",
+            "bytes": 1801308
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat207\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "0f974da0494bc84941ba1ceb3fbde80a4d42d25e4cf096492b254534ef78ff8a",
+            "bytes": 1587404
+          }
+        }
+      }
+    },
+    {
+      "material": 8,
+      "closed_group": [
+        8
+      ],
+      "native_hw9": [
+        4096,
+        4096,
+        9
+      ],
+      "old_private_packet_B": 47152,
+      "new_private_packet_B": 49039,
+      "old_packet_SHA": "823e5fd1be898e4eab19068f72398a4f8a692f72cdfeab17e7a2407481a771f4",
+      "new_packet_SHA": "193a87d6426a35675fc7777a689508545c375102d934221a50d9c5ad43e0b54e",
+      "old_native_SHA": "48b49bf957baa91a43bbf7ea3bc4026aa9dad4d109015de2bc0fb8d2bb83e6fb",
+      "new_native_SHA": "c70d8bf202bb17fa64f591dca3ac4bdb0707df803217c17c3e1e110d45bec4ec",
+      "old_repeat_neighbor_wrap_max": 0,
+      "new_repeat_neighbor_wrap_max": 0,
+      "visual_category": "VISIBLE_LOSS_AT_FIXED_INDEPENDENT_OBSERVATION",
+      "independent_visual_note": "Large sculpted crest silhouette retained by geometry; authored engraved bands/floral fine contours, aged metal appearance and small highlights lost, with glaring coarse block color/normal fields.",
+      "user_visual_decision": "NOT_REVIEWED",
+      "views": {
+        "ordinary": {
+          "DISTS_old": 0.0933731198310852,
+          "DISTS_final": 0.06859403848648071,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\ordinary_source.png",
+            "sha256": "73f357ca247b1afae21daf0f33b5aae20341fcab82edb3fde313ad84d591b76b",
+            "bytes": 488950
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\ordinary_baseline.png",
+            "sha256": "9bc672f3daf37a117c148361677c483458be113b0c2960a7bae85f4172e668b2",
+            "bytes": 498961
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\ordinary_scene_shared.png",
+            "sha256": "fb60542e748eb6d359715a3edfaee7501db88772fdab4744a909b728e4dee1c5",
+            "bytes": 489416
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\ordinary_source_old_new_comparison.png",
+            "sha256": "e7b0a19957939fe91416eb7783e700e0178315495c5d551b2d942ffa869eb7d3",
+            "bytes": 777735
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\ordinary_source_vs_baseline_AB.png",
+            "sha256": "2b445bc448b0e57334231b3b8a08696c3b2cc4a4b625b148948de08695143ae7",
+            "bytes": 588428
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\ordinary_source_vs_scene_shared_AB.png",
+            "sha256": "48fb5ebb4064742a633822354f8c101fac29c5e697bcd220e1c46eed0031326a",
+            "bytes": 580178
+          }
+        },
+        "detail": {
+          "DISTS_old": 0.2534814476966858,
+          "DISTS_final": 0.20621109008789062,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\detail_source.png",
+            "sha256": "4949de8f1b79d4050c7488e066423d8f49c69d8f077c51b3cafdca2e605c6069",
+            "bytes": 796244
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\detail_baseline.png",
+            "sha256": "a2c5c977901431ff4e1744b4440f7ee134a9645b264825f1ccf9eaab4af0b97b",
+            "bytes": 983259
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\detail_scene_shared.png",
+            "sha256": "951f93ccf2c5146fe1e8855e1053e5da9ffa608c60bdf0861df2854201937770",
+            "bytes": 767361
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\detail_source_old_new_comparison.png",
+            "sha256": "f67edc43a9c6c56c324c381cb1c73b6ab4f01a578a388d30cc17760dae93384b",
+            "bytes": 2269559
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\detail_source_vs_baseline_AB.png",
+            "sha256": "95d720ba3cadd8d7ba2c60d7548903c594502878165ff4903a098739831d82ef",
+            "bytes": 1615406
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\detail_source_vs_scene_shared_AB.png",
+            "sha256": "0a9ff4f91e56f105d4ee678ec041385be341340ddad012f84c1b69b2ac8f3de3",
+            "bytes": 1393349
+          }
+        },
+        "challenge": {
+          "DISTS_old": 0.23851299285888672,
+          "DISTS_final": 0.17270660400390625,
+          "actual_source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\challenge_source.png",
+            "sha256": "75576ee566e878201edc754ed8313b71bd2f9be978f4db28d5bebd42a42c6cfa",
+            "bytes": 843768
+          },
+          "actual_old": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\challenge_baseline.png",
+            "sha256": "4e30fa505702c053d0d2a9500085b99dc6d127db2fd19727f383d9152ecf8f9c",
+            "bytes": 1053208
+          },
+          "actual_final": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\challenge_scene_shared.png",
+            "sha256": "1f9aac492a8dd8fa502258df10c4beed0d3a174415200f277ccb4af973933ad8",
+            "bytes": 859372
+          },
+          "actual_triptych": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\challenge_source_old_new_comparison.png",
+            "sha256": "8bedaabcdd946857fb87e0603afaff30bb51a4687027b5919397c27d2ad38416",
+            "bytes": 2562070
+          },
+          "actual_old_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\challenge_source_vs_baseline_AB.png",
+            "sha256": "d0d235bfc5dc123f5f37f6bbcfa6e0ce98bae6e43eeaf26e5068b80a6dd36d3a",
+            "bytes": 1783372
+          },
+          "actual_final_AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat8\\challenge_source_vs_scene_shared_AB.png",
+            "sha256": "b64c6bbd26ce9231b362d5bd2c6d2fbe61d07f59bbb2c77df843185be3c84691",
+            "bytes": 1610301
+          }
+        }
+      }
+    }
+  ],
+  "actual_90_optical_frames": 90,
+  "actual_60_DISTS_pairs": 60,
+  "actual_old_unique_group_B": 11369017,
+  "actual_paid_scene_cohort_audit": {
+    "baseline": {
+      "audit_SHA": "96fa433c6114f0c16fbbb4477aef9fbd96d10304a9e7578ede76f10798e8a2fb",
+      "actual_scene_shared_model_B": 548699,
+      "actual_scene_shared_model_SHA": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+      "actual_private_packet_B": 1159530,
+      "paid_scene_index_B": 2218,
+      "M0_all_fees_B": 1710447,
+      "M0_with_old_binding_B": 1731630,
+      "M0_all_fees_bpp": 0.032624187469482424,
+      "M0_with_old_binding_bpp": 0.03302822113037109,
+      "unique_source_denominator_bpp": 0.05529523299912275,
+      "accepted_scene_credit_B": 0
+    },
+    "final": {
+      "audit_SHA": "6b74947d898dcaf7fb8437bdf40152dfcdb4577012459ed116324102ab9ed6e5",
+      "actual_scene_shared_model_B": 549720,
+      "actual_scene_shared_model_SHA": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+      "actual_private_packet_B": 1208497,
+      "paid_scene_index_B": 2218,
+      "M0_all_fees_B": 1760435,
+      "M0_with_old_binding_B": 1781618,
+      "M0_all_fees_bpp": 0.03357763290405273,
+      "M0_with_old_binding_bpp": 0.03398166656494141,
+      "unique_source_denominator_bpp": 0.056911242210258874,
+      "accepted_scene_credit_B": 0
+    }
+  },
+  "actual_10_private_total_B_old": 354895,
+  "actual_10_private_total_B_final": 357978,
+  "actual_DISTS_equal_material_mean": {
+    "ordinary": {
+      "old": 0.076924067735672,
+      "final": 0.0629191517829895,
+      "improved_count": 8
+    },
+    "detail": {
+      "old": 0.23502164483070373,
+      "final": 0.21096283197402954,
+      "improved_count": 7
+    },
+    "challenge": {
+      "old": 0.2304106891155243,
+      "final": 0.20629096627235413,
+      "improved_count": 8
+    }
+  },
+  "actual_eligible_visual_review_only_groups": [
+    [
+      105,
+      106
+    ]
+  ],
+  "actual_accepted_scene_savings_B": 0,
+  "scope": "Source-specific legal offline scene fitting, NOT independent asset generalization. True source-free baseline+final paid native M0 independent CPU decode original receiver precision, native full original maps and repeated/neighbor/wrap 288 pages equality tested; real fixed original mesh/TBN/physical bindings and 3 views on identical actual CPU Cycles render. Final official DISTS whole same-scale GPU batch. Static three snapshots, not temporal, no Mip/BC/full product cert or user visual acceptance. Entire 45 real paid M0 cohort costs include shared receiver and scene index once. All private observation settings, masks, renderer configs and source data deliberately omitted; final A/B path and SHA only."
+}

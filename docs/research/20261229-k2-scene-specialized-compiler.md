@@ -48,3 +48,36 @@
 真实完整原生六源普通/掠射中石面裂纹与凹坑模糊、人造高光、金属装饰和锤纹丢失；同真实 Bistro mat8/mesh20 的26,858三角、22,049顶点、原TBN、768²原镜头/窄灯/24spp seed177 实际 Cycles 对照，三条作者刻槽/花瓣/腐蚀明显塌成平滑团块。真实图 `artifacts/tmp_probes/k2_scene_symbolic_program_20261229/mat8/actual_mesh20_detail/detail_source_vs_shared_AB.png`，DISTS .21865588辅助，非数值硬门。作者结构与物理外观显著失败；不能把.02459低率当压缩成功，不追加符号公式/参数扫描。仅否定这套真实付费低阶形成条件+共享拟合表达，不等同否定所有专用程序/全目标。实际视觉信用0，与A同源费用重叠不得叠加。
 
 完整本地实际128,920 B程序包、源码、作者依赖/许可、完整真实收据 `artifacts/tmp_probes/k2_scene_symbolic_program_20261229/actual_symbolic_B_reproducibility_final.zip` 238,784 B，SHA `37b9f0303d144d3c858db83f3eccd4ed2f5683cfa5fea170cb1222a4cb47979b`；仓库源/失败收据复现 `scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_symbolic_source_and_negative_receipts_repro.zip` 93,550 B SHA `351a50377bebb94e46c17c3240fae4f6622580673bc2a9530d37d91979453389`，不含候选二进制/原始纹理/图像。真实最终决策收据 SHA `4cf72772704615923ad93e0c47ae74f1fb6cea68e03fde5c1ec6c58e9550a1f6`。
+
+
+## 实际证据 II：冻结 A 的完整独立光学裁决及一次异质拼合反证
+
+### A 的最终独立观察（前节状态由此闭合）
+
+训练冻结前独立观察清单 SHA `e890f4b481e1d6c8b34a21762f3a006f578d30d5e78a55c246792a6dbb21d967`，在任何独立候选图反馈前完成全部源侧训练。真实7闭合组/10作者网格完整原生新旧源-free解码、重复/邻接/双方向wrap Halo自身一致均0；同一真实原始网格、镜头、灯、样本及显示尺度普通/近景/换灯，各原/旧/新三臂真实90图、官方DISTS 60对。观察覆盖旧独立费用11,369,017 B，**不是已验收覆盖**。两臂私包354,895→357,978 B（场景共同模型另付）。材质等权DISTS普通 .076924→.062919（8/10改善），近景 .235022→.210963（7/10），换灯 .230411→.206291（8/10）；23/30相对改善确实说明场景专用优化有实质信号，但不是人眼近乎无损或码率验收门。
+
+| 真实闭合组 | 旧唯一源费用 B | 实际完整新原容器私费 B | 独立真实可见观察 |
+|---|---:|---:|---|
+| 5/87 | 2,505,495 | 98,958 | 黑砖缝主布局改善；实际剥蚀、裂口、凸点与动态细纹仍明显丢失 |
+| 202/203 | 1,046,719 | 98,958 | 石面和砂浆近景明显平滑/灰缝 |
+| 105/106 | 773,606 | 24,846 | 纵向树皮近景/换灯较接近；局部枝纹及高光仍差，可提供用户视觉审阅，非通过 |
+| 215 | 783,426 | 24,700 | 锤纹、螺钉及铸花变规律亮格 |
+| 199 | 648,610 | 12,220 | 圆形/格线低频存在，锋利表面、腐蚀及 MASK 失真 |
+| 207 | 4,603,772 | 49,257 | 叶形、层状局部外观与物理高光丢失，普通/近/换灯均非近乎无损 |
+| 8 | 1,007,389 | 49,039 | 雕花浮雕/金属纹路细节变粗色块 |
+
+仅树皮两别名有视觉候选信号（非用户视觉通过，全部用户状态 NOT_REVIEWED）；其他6闭合组明确可见损失。甚至若只取此树皮组，新模型不可只摊45个材质的份额：完整付549,720 B模型 + 两实际无损分组私包22,708 B + 该组实际索引布局154 B =572,582 B，旧773,606 B条件净省仅201,024 B（组旧费占整景2.37%，且旧C42条件候选17,505 B不得重复获益）。接受产品净省0。不得用图像平均改善或相对旧接收器进步包装全景目标；**停止对现有固定 Q64 mask/共同接收器追加训练**。所剩科学问题是来源于当前平面物理优化代理还是表示容量本身，需新可证伪对照，非继续扫训练步数。
+
+真实图为 `artifacts/tmp_probes/k2_scene_shared_independent_private_20261229/mat{5,87,202,203,105,106,215,199,207,8}/{ordinary,detail,challenge}_source_old_new_comparison.png`（左原、中旧Q64、右新场景共同接收器；同原生场、同真实网格/实际显示）；独立完整DISTS收据SHA `9d3879b61de29e9a22b3e6de86dbef546f8997f15170cf9db1bb068c9bdacbe7`。原本地安全汇总 SHA `9d94171a8ba3354312825881bd8091c174458f6e7772b8c21217d3b50fa202eb`；仓库同 JSON 内容仅规范 LF 的 `scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_final_independent_safe_summary.json` SHA `309be4de788aa6648971d561627a24fc3737be9771dba3b6ab3478d9ca27eef7`，仅ID、收费、辅助分数、可见观察、实际结果哈希/路径、整体独立manifest SHA；不含独立视点坐标、种子、掩码、采样或原始图。独立证据无任何新产品门签发。
+
+### 一次预先锁定的异质机制组合：Buxus 形状与 A 外观
+
+在独立A新光学结果揭示前，依据历史形状正证与新场景A外观不同机制固定一次源-free组合，不拟合、不按观察改变参数。真实 paid mat207：A八外观通道4×4分组43,735 B、既有真实一跳 MASK 34,846 B、实际原生 route/CRC142 B = 78,723 B/.03753805 M0 bpp，共同模型549,720 B继续全部整景计费。全部256独立288页中心/16 halo/邻接/双wrap/重复最大码差0；8个A外观逐码原样，alpha整图与实际原paid shape解码一致。真实最大私有冷读16,794 B（共享模型另计，加载完整性检查另记）；假设替换A，45材质M0含旧绑定1,623,308 B，若所有A和旧互斥条件候选均认可整景仍10,956,861 B/.08340232（乐观且未付完整Mip）。
+
+真实原mesh464两独立固定ordinary/detail源对照中，显式结构确实恢复叶片轮廓和层状枝叶，消除无结构孔洞；但大量扁平偏白叶面、原叶尖/叶脉和深绿明暗物理微纹仍显著丢失，两视况肉眼均明显损失（DISTS辅助 .08925378/.13718188）。因此结构可拆分是实证，低率外观尚不足；此组合不继续调整，零接受信用。真实原图/重建左右图 `artifacts/tmp_probes/k2_scene_specialized_compiler_20261229/actual_composite_buxus/mesh_render/{ordinary,detail}_original_vs_composite_labeled_AB.png`；完整本地实际包+源/收据ZIP `actual_composite_buxus/actual_composite_local_repro.zip` 114,840 B SHA `de3706ecc0d9191b288e6449570553db5d8fa3e1a3f0bdfd70e7328dbab305b0`；仓库源码/负证复现 `scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_buxus_composite_source_negative_repro.zip` 36,202 B SHA `40349678881b7bcc2aec492dfefb39dcf38f9b78dea549a85768822b201fc493`，真实二进制只保留在本地。最终决策SHA `ab7db1796552966b929662c4a3e0494421f99de42e6355b7a9f3138ca8896446`。
+
+## 下一独立科学因果（进行中）：真实作者网格渲染域 vs 平面源侧代理
+
+查现有仓库此前实际CC/Cycles均系独立真实视觉消费者，训练实际光学代理仍平面 GGX 多尺度/LEAN；渲染域目标与表示容量是不同假设。NVIDIA nvdiffrec/nvdiffrast原版源码含可微光学，但当前Win CUDA13/Torch2.14.1 无本机CUDA编译SDK，且原版MASK与Bistro cutoff/作者TBN不能直接等同。已实际安装隔离的官方 Mitsuba3.9.0/Dr.Jit1.4.0 Win cp312 CUDA AD wheels，非重写renderer。依据实际源几何、TBN与费用选真实2K OPAQUE mat122（旧闭合460,197 B，mesh270 262顶点/192三角），独立于A10评价。官方原版实际两源灯/512²/16spp、192/192真实射线命中同三角；UV centroid差9.54e-7，原版源TBN方向 p95 .365°，依据实ray/原版纹理采样重构物理world normal p95 .07359°，原C++内部shading frame未直接Python读出，不冒称精确。原生sRGB→linear、法线/rough/metal线性语义真实核验，AO255；BaseColor/normal/rough/metal真实空间梯度均非零有限，颜色、粗糙及法线同seed有限差分与AD对照，金属全局微扰接近浮点精度不能冒称全部FD验证。真实qualification收据 `artifacts/tmp_probes/k2_scene_transductive_20261229/mitsuba_qualification/actual_mitsuba_source_qualification.json` SHA `dceb32a7edf0e32f7054dda18fcd196512a14fe4e68a21f71ba5d6fa0539fce4`；仅直接光原版真实 PBR，未宣称 GI/MASK/BLEND支持，更无压缩信用。
+
+在任何新源优化前冻结新的真正独立 mat122 Cycles观察manifest SHA `af20891c396dd1c9eb6cc1b70fc28120365c36466b7c7e6e982eb052bc067e69`；编码者只获整体SHA，实际观察视点保密。两个同初始真实 final8 Q64 12,423 B 包、同已经冻结共享F16/源头/位置掩码/原作者VQ、U8 STE paid forward、原 `GlobalProxies`/`spacing_lr`/SparseAdam，固定24全局步（每步完整64真实宏累积梯度），真实源一完整件一由合法源UV导数预选可见近景+换灯，固定两视况、16spp，源与当前实际候选同seed。共同原结构+.15LEAN，平面原 .8 local optical mean+.6 optical std，与真实mesh渲染域的相同尺度/权重/物理tone对应损失；source-only Dr.Jit AD与PyTorch真实原生字段转换VJP/原decoder宏重算，全部额外计算成本计时，不用DISTS/Judge/独立视图拟合。最终只一次实际离散重包、独立完整原生与新固定真实mesh视觉；不依赖相对loss或格式正确判断成功，不动A冻结合约，不扩大共享模型；若无可见或可执行科学信号即止。上述执行仍未完成，不提前计费率或质量成果。
