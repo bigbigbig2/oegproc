@@ -1692,3 +1692,20 @@ license = "Official model Apache-2.0; original DDCM and ILVR MIT; original autho
 differences = "Direct physical-space pretraining different from historical failed MatFuse VAE and one-material Cherel prior. Actual paid source indices and actual paid 8x8 physical structural conditions, zero-index causal controls, unchanged author diffusion equations with mechanical selected-noise/condition plumbing, no independent evaluator inputs and no hidden source. Fixed mechanism negative: source causal appearance not enough to retain authored optical structure; stop."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_scope_direct_physical_prior_and_ilvr_SOURCE_SAFE.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+
+[[algorithm]]
+name = "K2-SC original OIIO full authored scene optics and source RGB budget correction"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_full_scene_optics_source_rgb_repair_and_scalar_census_SOURCE_SAFE.zip"]
+entrypoint = "Original Blender4.5.3 CPU Cycles OSL, original OIIO3.0.6.1 float exact level0 and complete box/lzw Mips. Existing OEGHBS01 original OpenJPEG2.5.4 RGB field budget repair; preserve actual exact alpha record; original independent SG2MR and original OEGHSC closed scene serializer."
+runtime = "Actual complete 147 groups 254 materials 329 source slots/4,209,006 triangle instances, source/result 1280x720 24spp 146.484/158.547s, visible foliage/scooter/pavers loss, DISTS .024533 only diagnostic; 6 actual low-color slots repaired, original all254 scene 9048599B to actual 9074724B, 6 independent native decodes from new actual package and 248 same components. Actual source scalar A census all28 validates 70 exact constants, 24 near-constant sources with 99.9139654% modal coverage and A41.2334% outside source range. Corrected whole scene optics pending. No GPU runtime/product contract."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/AcademySoftwareFoundation/OpenImageIO ; https://www.blender.org/ ; https://github.com/uclouvain/openjpeg ; https://github.com/Pillow/Pillow"
+revision = "Original Blender4.5.3 LTS portable, actual bundled OpenImageIO3.0.6.1, actual original OpenJPEG2.5.4 via Pillow13.0.0, prior exact OEGHBS01/OEGHSC and original SG2MR. Source-safe actual original full render cache script and native reconstruction provenance, exact source SHA receipts."
+upstream_files = "Actual safe source/aggregate archive SHA e4b27041e1de749adb2bc438f682ca5539081c568e8f98b94eba5dbea088e675. Original renderer/cache code refers to external source-only manifests; NO source images, actual private package, weights, camera transforms or independent coordinates distributed."
+license = "Third-party Blender/OIIO/OpenJPEG/Pillow original dependency licensing applies; only authored adapter/research source and text aggregate receipts distributed, no external binaries."
+differences = "Genuine whole 254-native-material authored scene visual evidence, exact native base Mips rather than repeats of lazy failed cache. Source-only actual diagnosis demonstrates initial exact-alpha field budget starves real RGB DC; one actual original codec reallocation, no renderer hack or evaluator-derived fit. Actual narrow nonconstant scalar census explicitly separate from strict constants, no product credit."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_full_scene_optics_source_rgb_repair_and_scalar_census_SOURCE_SAFE.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
