@@ -1279,3 +1279,35 @@ license = "Original Material Maker MIT; authentic original Evophon Media graph d
 differences = "Authentic unknown original exact945B existence. E1 finite search955B visually wrong. Actual paid source factorization5419B restores geometry but natural grain insufficient; one mechanical corrected5724B source normal direction improves, still visibly different. Preserve authentic source Screen semantics, no unrestricted induction/scene feasibility inference."
 parity_test = "scripts/research/k2_program_questions/replay/q2_authentic_E/mechanical_E2C_X_sign.py"
 evidence = "artifacts/tmp_probes/k2_authentic_holdout_20261229/E_authentic_truth_reveal.json"
+
+[[algorithm]]
+name = "K2-Q1 real non-tiling wrought-iron source silhouette and physical rod normals programme"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q1_window_rod/source_regions.py", "scripts/research/k2_program_questions/replay/q1_window_rod/window_medial.py", "scripts/research/k2_program_questions/replay/q1_window_rod/window_rod.py", "scripts/research/k2_program_questions/replay/q1_window_rod/window_prepare_render.py", "scripts/research/k2_program_questions/replay/q1_window_rod/window_score_render.py", "scripts/research/k2_program_questions/replay/q1_window_rod/render_mat15.py", "scripts/research/k2_program_questions/replay/q1_window_rod/render_mat40.py"]
+entrypoint = "Actual original scikit-image medial_axis and SciPy exact EDT, actual OpenCV source vector/mask, decoded paid shape-derived physical radius profile, paid skeleton and original numeric OpenJPEG residual, true source canonical MASK renderer."
+runtime = "Actual independent full4096 nine-field CPU, five exact selected regions, explicit whole bounded group read guard201, two real Bistro MASK meshes matched ordinary/near/alternate; no target runtime/Mip/BC certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/scikit-image/scikit-image"
+revision = "Actual scikit-image0.26.0 SciPy1.18.1 OpenCV5.1.0 OpenJPEG2.5.4"
+upstream_files = "Actual original DDS normal SHA65a196c35605321912bdc18d6c5b59660f7562a80a4aa2dfb852d3406e415471 and alpha SHAea5aaceded9c54bdbfdd79250955271f88351e7235063fc9712fd0183c49f9f5; actual executed rod adapter SHA6e68b5dac3c67ecd001e4c53ae7cafba58175683d89af082dc058851680ef696."
+license = "scikit-image BSD, SciPy BSD, OpenCV Apache2, OpenJPEG BSD2."
+differences = "Actual paid source silhouette drives true physical visible rod normals and alpha rather than independent dense texture. Real complete104,216B and strong optical source shape; source junction/flower detail remains, human review pending, no product acceptance."
+parity_test = "scripts/research/k2_program_questions/replay/q1_window_rod/window_rod.py"
+evidence = "artifacts/gate_reports/k2_physical_semantic_regions_20261229/window_rod/actual_visual_decision.json"
+
+[[algorithm]]
+name = "K2-Q1 actual exact bitonal skeleton container alternative"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/window_rod_exact_bitonal_repack.py"]
+entrypoint = "Actual original Pillow/libtiff CCITT Group4 or binary PNG lossless, exact previous actual full programme packet restore from new paid container."
+runtime = "Actual CPU exact source bone bits and entire original frozen packet restoration; same actual prior native9/visual evidence without rendering, no product codec/GPU qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://libtiff.gitlab.io/libtiff/"
+revision = "Actual Pillow13.0.0 libtiff4.7.2 zstandard0.26.0"
+upstream_files = "Actual frozen original rod packet SHA4a042a903a654e821c452e49ad61d3da9f23b1a38be4b679c66c50ec22380519; actual identical geometry bits and alternative complete source fee receipt."
+license = "LibTIFF MIT-style, Pillow MIT-CMU, Zstandard BSD/GPL dual."
+differences = "Exact storage-only candidate94,528 B, original complete packet byte-identical; true binary PNG fails rate. No visual tune or shipping decoder."
+parity_test = "scripts/research/k2_program_questions/window_rod_exact_bitonal_repack.py"
+evidence = "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_rod_exact_bitonal_repack/actual_exact_bitonal_receipt.json"

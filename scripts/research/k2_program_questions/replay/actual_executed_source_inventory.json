@@ -415,5 +415,61 @@
     "archive_sha256_LF": "089cf5607ac31dcf4c4f291c03e21155238ca694e2d373f5aec745dd10a1ff44",
     "archive_bytes_LF": 4149,
     "scope": "Prepared mechanical recovery adapter, original E actual37 native run completed without this needed; not claimed executed."
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/source_regions.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_window_rod/source_regions.py",
+    "sha256": "29e91e495174be4b083803c6e962540fb8df1160c83e0f10cf07c205eae99df2",
+    "bytes": 6847,
+    "archive_sha256_LF": "b935dc711b2e29f1551c71c6e5eb43764d06f0d1c8614fc201f886f24b359841",
+    "archive_bytes_LF": 6846
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_medial.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_window_rod/window_medial.py",
+    "sha256": "cc50b7b80396d8e1b137e26e1040d7886e85e007a4bed113f1813b7b5dd62fe5",
+    "bytes": 4217,
+    "archive_sha256_LF": "9fe66ea006506e2ff2eec7d336de8195801849d4279a652a0a77c0565a8f1a97",
+    "archive_bytes_LF": 4216
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_rod.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_window_rod/window_rod.py",
+    "sha256": "6e68b5dac3c67ecd001e4c53ae7cafba58175683d89af082dc058851680ef696",
+    "bytes": 11148,
+    "archive_sha256_LF": "c62e101f99c522495a443180a44ee31ef48cdec50d478fde8204d6e317c68cfc",
+    "archive_bytes_LF": 11147
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_prepare_render.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_window_rod/window_prepare_render.py",
+    "sha256": "f33c2a1cf49e5732f909a72e1f1ce92a2f806e9a9ec31a15dfeacc78bcd55756",
+    "bytes": 3246,
+    "archive_sha256_LF": "494ebbd1739ad17630bd2a06d3055ca020c0eb336b95f845457006e143880736",
+    "archive_bytes_LF": 3245
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_score_render.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_window_rod/window_score_render.py",
+    "sha256": "989b83e25ad44805f86f8d7b786196da2529cf74165da449e3c97e4c027eb70b",
+    "bytes": 2948,
+    "archive_sha256_LF": "24e85922d9f73b4adac3390493e4b8e303d8e7741b4c0d16dc9ebf17b363b0bc",
+    "archive_bytes_LF": 2947
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_rod/mesh_render/render_mat15.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_window_rod/render_mat15.py",
+    "sha256": "2e33c769ca19eea36874fbbb6682c29f03d3a42ce743fc4747139355a2934ec5",
+    "bytes": 8988,
+    "archive_sha256_LF": "350a287c27ddc3f5a68d1466ea5bc4cbeeb1d9f9cc7b1dab7e9fd85c06dc9f66",
+    "archive_bytes_LF": 8931
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_rod/mesh_render/render_mat40.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_window_rod/render_mat40.py",
+    "sha256": "5718730e52a7cb6f37b64a96f4b4a463057bf929371cc30219d844a9fddbe2ac",
+    "bytes": 8973,
+    "archive_sha256_LF": "e0b14ac8b3a11b454df071ca4acca3f01c7ca0d829cc65ce3064f55df5e373c1",
+    "archive_bytes_LF": 8916
   }
 ]
