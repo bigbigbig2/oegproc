@@ -1,0 +1,146 @@
+{
+  "status": "ACTUAL_ALL12_FROZEN_FIRST_DECISION_LEDGER",
+  "scope": "Actual research carrier private bytes + one 2509B schema per arm and native512 four sources. Not full product runtime or scene-rate/visual claim; independent native/render evaluation separate. First seven frozen before transport outage, remaining five resumed with matching actual count tokens on one interrupted undecided case.",
+  "all_rows": [
+    {
+      "pair": "T11:matched_compact",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 389,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "218bdcb5002449fe553f74472f66ff6dd0bf575547b8ed99b505f05c64e3029b",
+      "actual_packet_B": 151,
+      "actual_receipt_sha": "d9815fd661966118069cf390e7f0fdd44c1c8deb9f1f86c52ba2a047a75edaf2",
+      "actual_segment": 1
+    },
+    {
+      "pair": "T11:matched_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 359,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "1a1298b416ff0a8d0aa5699ee198073e4e24b254cdaabf17740d41ed49a25d9a",
+      "actual_packet_B": 154,
+      "actual_receipt_sha": "d95f5c812221f9a299e242f85d619d90539045cc7e61d62b99e94371ed7f3ecc",
+      "actual_segment": 1
+    },
+    {
+      "pair": "T11:root_swapped_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 417,
+      "actual_completed_stage_count": 14,
+      "actual_packet_sha": "8a7b4a3adaaec0cece61f65c355b526524af1094a7ecc16de3da4ef31f5537be",
+      "actual_packet_B": 165,
+      "actual_receipt_sha": "9709c89334c5a71dc058cb511788c80894a19653a50e93e073fa887743112712",
+      "actual_segment": 1
+    },
+    {
+      "pair": "T12:matched_compact",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 350,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "272271eb07783366e7eeeb1d401abbf8572929920e2333a8981b16e46b1cbb0b",
+      "actual_packet_B": 148,
+      "actual_receipt_sha": "e9bc1543115381eedd1a996c4d4ed94722fba301d56da40ad16f541ec25d10be",
+      "actual_segment": 1
+    },
+    {
+      "pair": "T12:matched_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 359,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "faff98f6a730e8974ef37b58ec899f9b218f47a8ec81b543ef037ec972fb5027",
+      "actual_packet_B": 151,
+      "actual_receipt_sha": "d4d8e4925c1cef70a0acfcab9fada754f8bc2ee6587c84d65bb08112a76f785d",
+      "actual_segment": 1
+    },
+    {
+      "pair": "T12:root_swapped_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 411,
+      "actual_completed_stage_count": 14,
+      "actual_packet_sha": "8ec6fa9c517da5add88a7cc4d23442757532c6ee9fdb88f8740b36799402fb16",
+      "actual_packet_B": 163,
+      "actual_receipt_sha": "c2b10c814eccc9c51296b4b4491a9ea05118f33d5afa37c4dd96762bc8e58308",
+      "actual_segment": 1
+    },
+    {
+      "pair": "T13:matched_compact",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 378,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "9e827891ce90d8135817fb4f9d89b26b236e08ded3fcc82831851dc51d30b747",
+      "actual_packet_B": 161,
+      "actual_receipt_sha": "bda82bfcec6ed334a89775e7688345c822f887da350267c3994a6d3e0b94917f",
+      "actual_segment": 1
+    },
+    {
+      "pair": "T13:matched_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 380,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "a9ae1c0c6005904ac13ac019b7136e999355f700774d96ff8438463354d872d5",
+      "actual_packet_B": 155,
+      "actual_receipt_sha": "ba376d0b0eb4449643af5e2187a961a5e29198203f48165c9742c049696e0206",
+      "actual_segment": 2
+    },
+    {
+      "pair": "T13:root_swapped_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 524,
+      "actual_completed_stage_count": 16,
+      "actual_packet_sha": "e224c31c96158b0658cf4c5fdeb1499fdb8d6b4e6867625d90e176347be2e8f8",
+      "actual_packet_B": 184,
+      "actual_receipt_sha": "b8bdb738b9ae66198a0231703b601c863a2cb4306688fada3d93a6a89c241932",
+      "actual_segment": 2
+    },
+    {
+      "pair": "T14:matched_compact",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 357,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "48f63d35ff50dec0428827d66b9f7be98f0f20030f45614703faaf410a55e643",
+      "actual_packet_B": 153,
+      "actual_receipt_sha": "b7932dce9895dcf0d4145ec0bc25f5d855aad84f26dad6581c7dfb9a35206792",
+      "actual_segment": 2
+    },
+    {
+      "pair": "T14:matched_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 360,
+      "actual_completed_stage_count": 12,
+      "actual_packet_sha": "35fffc50b317c303509bb9f304cfd4864ce42d2f81720d4c3318f5288129c423",
+      "actual_packet_B": 161,
+      "actual_receipt_sha": "05ee9fbca6e9ed8bc15ef94d0f4841cfed4820b354cd6311aed49ad3d0489f16",
+      "actual_segment": 2
+    },
+    {
+      "pair": "T14:root_swapped_full",
+      "status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "actual_total_generated_tokens": 2716,
+      "actual_completed_stage_count": 14,
+      "actual_packet_sha": "60bdf74a61b05b9bf95366569045efc17fa23a90b302537860d25aff0b6e842e",
+      "actual_packet_B": 207,
+      "actual_receipt_sha": "c38d2d4f0f50966072586c90b3f12bee73a516a8e66b1f77a82afcef6bd3e386",
+      "actual_segment": 2
+    }
+  ],
+  "arm_costs": {
+    "matched_compact": {
+      "actual_private_B": 613,
+      "actual_schema_once_B": 2509,
+      "actual_carrier_total_B": 3122,
+      "actual_research_carrier_average_bpp": 0.0238189697265625
+    },
+    "matched_full": {
+      "actual_private_B": 621,
+      "actual_schema_once_B": 2509,
+      "actual_carrier_total_B": 3130,
+      "actual_research_carrier_average_bpp": 0.0238800048828125
+    },
+    "root_swapped_full": {
+      "actual_private_B": 719,
+      "actual_schema_once_B": 2509,
+      "actual_carrier_total_B": 3228,
+      "actual_research_carrier_average_bpp": 0.024627685546875
+    }
+  }
+}

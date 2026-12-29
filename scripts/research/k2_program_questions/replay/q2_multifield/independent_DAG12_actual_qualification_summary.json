@@ -1,0 +1,2689 @@
+{
+  "status": "ACTUAL_DAG12_COMPLETE_NATIVE_OPTICAL_ALL_VISUAL_FAILURE",
+  "actual_native_exec_success": 12,
+  "actual_structural_receiver_success": 12,
+  "actual_candidate_nonconstant_native_outputs": 0,
+  "actual_visual_pass": 0,
+  "actual_optical_pairs": 24,
+  "actual_DISTS_pairs": 24,
+  "actual_native_wh": [
+    512,
+    512
+  ],
+  "actual_render_wh": [
+    640,
+    640
+  ],
+  "arm_summary": [
+    {
+      "arm": "matched_compact",
+      "actual_private_bytes": 613,
+      "unique_schema_once": 2509,
+      "actual_total_research_bytes": 3122,
+      "aggregate_private_bpp": 0.00467681884765625,
+      "schema_included_bpp_over4": 0.0238189697265625,
+      "DISTS_mean_aux": 0.41706325858831406,
+      "visual_pass": 0,
+      "actual_native_exec": 4,
+      "actual_nonconstant_native_candidates": 0
+    },
+    {
+      "arm": "matched_full",
+      "actual_private_bytes": 621,
+      "unique_schema_once": 2509,
+      "actual_total_research_bytes": 3130,
+      "aggregate_private_bpp": 0.00473785400390625,
+      "schema_included_bpp_over4": 0.0238800048828125,
+      "DISTS_mean_aux": 0.38603638857603073,
+      "visual_pass": 0,
+      "actual_native_exec": 4,
+      "actual_nonconstant_native_candidates": 0
+    },
+    {
+      "arm": "root_swapped_full",
+      "actual_private_bytes": 719,
+      "unique_schema_once": 2509,
+      "actual_total_research_bytes": 3228,
+      "aggregate_private_bpp": 0.00548553466796875,
+      "schema_included_bpp_over4": 0.024627685546875,
+      "DISTS_mean_aux": 0.42774907499551773,
+      "visual_pass": 0,
+      "actual_native_exec": 4,
+      "actual_nonconstant_native_candidates": 0
+    }
+  ],
+  "rows": [
+    {
+      "anonymous_id": "T11",
+      "arm": "matched_compact",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 151,
+      "packet_sha": "218bdcb5002449fe553f74472f66ff6dd0bf575547b8ed99b505f05c64e3029b",
+      "private_bpp": 0.004608154296875,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        14,
+        12
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeMixRGB": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 6
+      },
+      "actual_native_spatial_std": {
+        "metallic": 0.0,
+        "roughness": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal",
+        "sheen",
+        "specular_tint"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.3499999940395355,
+        "specular": 0.5,
+        "specular_tint": null,
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": null,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": null,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "sheen": {
+          "candidate_status": "actual closure constant",
+          "MAE_diagnostic": 0.00018721935339272022
+        },
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.19352293014526367
+        },
+        "specular_tint": {
+          "candidate_status": "actual closure constant",
+          "MAE_diagnostic": 0.5
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.0033466333989053965
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_base_color.png",
+          "sha": "df4439f5a958b8779853afab309db8760b38c842234b25edae693b3896aac561",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_normal.png",
+          "sha": "d40f6de77208f9b7b8c64694aa725edb8068b92a9f41b47ffbafe834f70f5bcf",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_roughness.png",
+          "sha": "0c7352a0479c363ec4cc028c2bf61764eb34f1669d1d319926471f2a51c588fa",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "sheen": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_sheen.png",
+          "sha": "8861555f339f64cde8de074fa156f8b2f359d0ef952fb2ce6bb005daf4c7a7c1",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "specular_tint": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_specular_tint.png",
+          "sha": "1569c899427ffd831ffa0f36b3115e75c2758d19ab12b835884bfcde99b42e02",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_compact\\reconstructed_base_color.png",
+          "sha": "16929495086615ba6d7584a11bd96753d3271762b27de2195ba0312d31f69aac",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_compact\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_compact\\reconstructed_roughness.png",
+          "sha": "4891742f13ad51d5a37538b76af8cde60bf326afe573f6502ec2c03c1c495789",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "sheen": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_compact\\reconstructed_sheen.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "specular_tint": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_compact\\reconstructed_specular_tint.png",
+          "sha": "b4d63041dafe3244fa279df657034d40d8e679ba7051476e6a30b8cac1aaf382",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.33951336145401
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.31345951557159424
+        }
+      },
+      "visual_conclusion": "Original fine color mottling, small relief and light-dependent highlights; all three candidates are smooth gray/white surfaces.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T11",
+      "arm": "matched_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 154,
+      "packet_sha": "1a1298b416ff0a8d0aa5699ee198073e4e24b254cdaabf17740d41ed49a25d9a",
+      "private_bpp": 0.00469970703125,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        14,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeDisplacement": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 6
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "ior": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal",
+        "sheen",
+        "specular_tint"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "ior",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.3499999940395355,
+        "specular": 0.5,
+        "specular_tint": null,
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": null,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.05000000074505806,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": null,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "sheen": {
+          "candidate_status": "actual closure constant",
+          "MAE_diagnostic": 0.00018721935339272022
+        },
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.26603272557258606
+        },
+        "specular_tint": {
+          "candidate_status": "actual closure constant",
+          "MAE_diagnostic": 0.5
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.0033466333989053965
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_base_color.png",
+          "sha": "df4439f5a958b8779853afab309db8760b38c842234b25edae693b3896aac561",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_normal.png",
+          "sha": "d40f6de77208f9b7b8c64694aa725edb8068b92a9f41b47ffbafe834f70f5bcf",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_roughness.png",
+          "sha": "0c7352a0479c363ec4cc028c2bf61764eb34f1669d1d319926471f2a51c588fa",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "sheen": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_sheen.png",
+          "sha": "8861555f339f64cde8de074fa156f8b2f359d0ef952fb2ce6bb005daf4c7a7c1",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "specular_tint": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_specular_tint.png",
+          "sha": "1569c899427ffd831ffa0f36b3115e75c2758d19ab12b835884bfcde99b42e02",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_full\\reconstructed_base_color.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_full\\reconstructed_roughness.png",
+          "sha": "4891742f13ad51d5a37538b76af8cde60bf326afe573f6502ec2c03c1c495789",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "sheen": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_full\\reconstructed_sheen.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "specular_tint": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\matched_full\\reconstructed_specular_tint.png",
+          "sha": "b4d63041dafe3244fa279df657034d40d8e679ba7051476e6a30b8cac1aaf382",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.29078441858291626
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.3041003942489624
+        }
+      },
+      "visual_conclusion": "Original fine color mottling, small relief and light-dependent highlights; all three candidates are smooth gray/white surfaces.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T11",
+      "arm": "root_swapped_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 165,
+      "packet_sha": "8a7b4a3adaaec0cece61f65c355b526524af1094a7ecc16de3da4ef31f5537be",
+      "private_bpp": 0.005035400390625,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        12,
+        15,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeDisplacement": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 8
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "ior": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal",
+        "sheen",
+        "specular_tint"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "ior",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.3499999940395355,
+        "specular": 0.5,
+        "specular_tint": null,
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": null,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.0010000000474974513,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": null,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "sheen": {
+          "candidate_status": "actual closure constant",
+          "MAE_diagnostic": 0.00018721935339272022
+        },
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.26603272557258606
+        },
+        "specular_tint": {
+          "candidate_status": "actual closure constant",
+          "MAE_diagnostic": 0.5
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.0033466333989053965
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_base_color.png",
+          "sha": "df4439f5a958b8779853afab309db8760b38c842234b25edae693b3896aac561",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_normal.png",
+          "sha": "d40f6de77208f9b7b8c64694aa725edb8068b92a9f41b47ffbafe834f70f5bcf",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_roughness.png",
+          "sha": "0c7352a0479c363ec4cc028c2bf61764eb34f1669d1d319926471f2a51c588fa",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "sheen": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_sheen.png",
+          "sha": "8861555f339f64cde8de074fa156f8b2f359d0ef952fb2ce6bb005daf4c7a7c1",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "specular_tint": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\original_specular_tint.png",
+          "sha": "1569c899427ffd831ffa0f36b3115e75c2758d19ab12b835884bfcde99b42e02",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\root_swapped_full\\reconstructed_base_color.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\root_swapped_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\root_swapped_full\\reconstructed_roughness.png",
+          "sha": "4891742f13ad51d5a37538b76af8cde60bf326afe573f6502ec2c03c1c495789",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "sheen": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\root_swapped_full\\reconstructed_sheen.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "specular_tint": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T11\\root_swapped_full\\reconstructed_specular_tint.png",
+          "sha": "b4d63041dafe3244fa279df657034d40d8e679ba7051476e6a30b8cac1aaf382",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\ordinary_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.3796132206916809
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T11\\grazing_alt_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.30269962549209595
+        }
+      },
+      "visual_conclusion": "Original fine color mottling, small relief and light-dependent highlights; all three candidates are smooth gray/white surfaces.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T12",
+      "arm": "matched_compact",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 148,
+      "packet_sha": "272271eb07783366e7eeeb1d401abbf8572929920e2333a8981b16e46b1cbb0b",
+      "private_bpp": 0.0045166015625,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        13,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeDisplacement": 1,
+        "ShaderNodeBump": 2,
+        "ShaderNodeValToRGB": 5
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.550000011920929,
+        "specular": 1.0,
+        "specular_tint": [
+          0.9300000071525574,
+          0.9300000071525574,
+          0.9300000071525574
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.6499999761581421,
+        "coat_roughness": 0.33500000834465027,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.05000000074505806,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.03751750290393829
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.04959113895893097
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_base_color.png",
+          "sha": "adfa0e3ad52e4bcf012eeb3b1817a79f3babec4a6c06734ca2c5696417b8a7a1",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_normal.png",
+          "sha": "0ea527921c0534581e0ac8edb295edbbaf696a01831a03a05994b2833bcd1da8",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_roughness.png",
+          "sha": "19870ed6c6e64775bc7866fd4c9374b6e6b45d40fd57dd6d8e56e82ac8f27759",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\matched_compact\\reconstructed_base_color.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\matched_compact\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\matched_compact\\reconstructed_roughness.png",
+          "sha": "4891742f13ad51d5a37538b76af8cde60bf326afe573f6502ec2c03c1c495789",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.5140692591667175
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.5208673477172852
+        }
+      },
+      "visual_conclusion": "Original brown and cream swirled directional structure, high-gloss surface relief; compact dark plain, full and swapped flat false violet.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T12",
+      "arm": "matched_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 151,
+      "packet_sha": "faff98f6a730e8974ef37b58ec899f9b218f47a8ec81b543ef037ec972fb5027",
+      "private_bpp": 0.004608154296875,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        14,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeMixRGB": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 6
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "ior": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "ior",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.550000011920929,
+        "specular": 1.0,
+        "specular_tint": [
+          0.9300000071525574,
+          0.9300000071525574,
+          0.9300000071525574
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.6499999761581421,
+        "coat_roughness": 0.33500000834465027,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.05000000074505806,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": null,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.36381471157073975
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.04959113895893097
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_base_color.png",
+          "sha": "adfa0e3ad52e4bcf012eeb3b1817a79f3babec4a6c06734ca2c5696417b8a7a1",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_normal.png",
+          "sha": "0ea527921c0534581e0ac8edb295edbbaf696a01831a03a05994b2833bcd1da8",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_roughness.png",
+          "sha": "19870ed6c6e64775bc7866fd4c9374b6e6b45d40fd57dd6d8e56e82ac8f27759",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\matched_full\\reconstructed_base_color.png",
+          "sha": "b768ea017c93ad562cae4c99ad7d34bfb409ffedad1f378564f5b7a260969515",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\matched_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\matched_full\\reconstructed_roughness.png",
+          "sha": "1569c899427ffd831ffa0f36b3115e75c2758d19ab12b835884bfcde99b42e02",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.431976854801178
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.4286828637123108
+        }
+      },
+      "visual_conclusion": "Original brown and cream swirled directional structure, high-gloss surface relief; compact dark plain, full and swapped flat false violet.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T12",
+      "arm": "root_swapped_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 163,
+      "packet_sha": "8ec6fa9c517da5add88a7cc4d23442757532c6ee9fdb88f8740b36799402fb16",
+      "private_bpp": 0.004974365234375,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        12,
+        14,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 9
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "ior": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "ior",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.550000011920929,
+        "specular": 1.0,
+        "specular_tint": [
+          0.9300000071525574,
+          0.9300000071525574,
+          0.9300000071525574
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.6499999761581421,
+        "coat_roughness": 0.33500000834465027,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.0010000000474974513,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": null,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.36381471157073975
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.04959113895893097
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_base_color.png",
+          "sha": "adfa0e3ad52e4bcf012eeb3b1817a79f3babec4a6c06734ca2c5696417b8a7a1",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_normal.png",
+          "sha": "0ea527921c0534581e0ac8edb295edbbaf696a01831a03a05994b2833bcd1da8",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\original_roughness.png",
+          "sha": "19870ed6c6e64775bc7866fd4c9374b6e6b45d40fd57dd6d8e56e82ac8f27759",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\root_swapped_full\\reconstructed_base_color.png",
+          "sha": "b768ea017c93ad562cae4c99ad7d34bfb409ffedad1f378564f5b7a260969515",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\root_swapped_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T12\\root_swapped_full\\reconstructed_roughness.png",
+          "sha": "1569c899427ffd831ffa0f36b3115e75c2758d19ab12b835884bfcde99b42e02",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\ordinary_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.43191397190093994
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T12\\grazing_alt_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.42876899242401123
+        }
+      },
+      "visual_conclusion": "Original brown and cream swirled directional structure, high-gloss surface relief; compact dark plain, full and swapped flat false violet.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T13",
+      "arm": "matched_compact",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 161,
+      "packet_sha": "9e827891ce90d8135817fb4f9d89b26b236e08ded3fcc82831851dc51d30b747",
+      "private_bpp": 0.004913330078125,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        14,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeDisplacement": 1,
+        "ShaderNodeBump": 2,
+        "ShaderNodeValToRGB": 5
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.10000000149011612,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.5023880004882812
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.005049140192568302
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_base_color.png",
+          "sha": "d4fe06577b2ce92397583925ccfcaa04b40b88d9b3dd712b8d35b9887103864b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_normal.png",
+          "sha": "ada5874b8d3a576f8575dceead2afce6820e5a9d0560eb2055f1351248082c86",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_roughness.png",
+          "sha": "7f41845abaf19cb5e8e424561296c014c5991302f14ac3eb9e495d03e0897668",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\matched_compact\\reconstructed_base_color.png",
+          "sha": "b929bff1338fc4b7965a3021cfe874c2b0ec6b0c49e280a31bcbd9c99e0f746e",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\matched_compact\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\matched_compact\\reconstructed_roughness.png",
+          "sha": "4891742f13ad51d5a37538b76af8cde60bf326afe573f6502ec2c03c1c495789",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.35683655738830566
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.3275455832481384
+        }
+      },
+      "visual_conclusion": "Original bright finely spaced directional stripes; compact and full dark flat, swapped saturated blue flat.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T13",
+      "arm": "matched_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 155,
+      "packet_sha": "a9ae1c0c6005904ac13ac019b7136e999355f700774d96ff8438463354d872d5",
+      "private_bpp": 0.004730224609375,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        14,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeDisplacement": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 6
+      },
+      "actual_native_spatial_std": {
+        "metallic": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "metallic",
+        "normal"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.10000000149011612,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": null,
+        "roughness": 0.5,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.5029441714286804
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.005049140192568302
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_base_color.png",
+          "sha": "d4fe06577b2ce92397583925ccfcaa04b40b88d9b3dd712b8d35b9887103864b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_normal.png",
+          "sha": "ada5874b8d3a576f8575dceead2afce6820e5a9d0560eb2055f1351248082c86",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_roughness.png",
+          "sha": "7f41845abaf19cb5e8e424561296c014c5991302f14ac3eb9e495d03e0897668",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\matched_full\\reconstructed_base_color.png",
+          "sha": "fc7ce3948dcb35df823bab2c95932ba625093024fd9f0a0d928286e3f21ba5b3",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\matched_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\matched_full\\reconstructed_roughness.png",
+          "sha": "1569c899427ffd831ffa0f36b3115e75c2758d19ab12b835884bfcde99b42e02",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.3396505117416382
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.3288816213607788
+        }
+      },
+      "visual_conclusion": "Original bright finely spaced directional stripes; compact and full dark flat, swapped saturated blue flat.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T13",
+      "arm": "root_swapped_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 184,
+      "packet_sha": "e224c31c96158b0658cf4c5fdeb1499fdb8d6b4e6867625d90e176347be2e8f8",
+      "private_bpp": 0.005615234375,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        14,
+        18,
+        14
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeBump": 6,
+        "ShaderNodeValToRGB": 6
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.10000000149011612,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.0010000000474974513,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.49801769852638245
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.005049140192568302
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_base_color.png",
+          "sha": "d4fe06577b2ce92397583925ccfcaa04b40b88d9b3dd712b8d35b9887103864b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_normal.png",
+          "sha": "ada5874b8d3a576f8575dceead2afce6820e5a9d0560eb2055f1351248082c86",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\original_roughness.png",
+          "sha": "7f41845abaf19cb5e8e424561296c014c5991302f14ac3eb9e495d03e0897668",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\root_swapped_full\\reconstructed_base_color.png",
+          "sha": "b768ea017c93ad562cae4c99ad7d34bfb409ffedad1f378564f5b7a260969515",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\root_swapped_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T13\\root_swapped_full\\reconstructed_roughness.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\ordinary_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.3693803548812866
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T13\\grazing_alt_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.3258044123649597
+        }
+      },
+      "visual_conclusion": "Original bright finely spaced directional stripes; compact and full dark flat, swapped saturated blue flat.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T14",
+      "arm": "matched_compact",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 153,
+      "packet_sha": "48f63d35ff50dec0428827d66b9f7be98f0f20030f45614703faaf410a55e643",
+      "private_bpp": 0.004669189453125,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        14,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeDisplacement": 1,
+        "ShaderNodeBump": 2,
+        "ShaderNodeValToRGB": 5
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.05000000074505806,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 1.0015009641647339
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.02334669977426529
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_base_color.png",
+          "sha": "b4d63041dafe3244fa279df657034d40d8e679ba7051476e6a30b8cac1aaf382",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_normal.png",
+          "sha": "149806653fe1e78f978e119b1d9654d010e5f668d12ceb2dab2274466d859a6a",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_roughness.png",
+          "sha": "7f41845abaf19cb5e8e424561296c014c5991302f14ac3eb9e495d03e0897668",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\matched_compact\\reconstructed_base_color.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\matched_compact\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\matched_compact\\reconstructed_roughness.png",
+          "sha": "4891742f13ad51d5a37538b76af8cde60bf326afe573f6502ec2c03c1c495789",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.4817785620689392
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_matched_compact.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_matched_compact_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.4824358820915222
+        }
+      },
+      "visual_conclusion": "Original white with isolated dark physical marks and variable topography in grazing light; compact/full dark flat, swapped transparent or entirely absent visible plane.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T14",
+      "arm": "matched_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 161,
+      "packet_sha": "35fffc50b317c303509bb9f304cfd4864ce42d2f81720d4c3318f5288129c423",
+      "private_bpp": 0.004913330078125,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        10,
+        14,
+        10
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeDisplacement": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 6
+      },
+      "actual_native_spatial_std": {
+        "roughness": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": 0.05000000074505806,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": null,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 1.007501482963562
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.02334669977426529
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_base_color.png",
+          "sha": "b4d63041dafe3244fa279df657034d40d8e679ba7051476e6a30b8cac1aaf382",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_normal.png",
+          "sha": "149806653fe1e78f978e119b1d9654d010e5f668d12ceb2dab2274466d859a6a",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_roughness.png",
+          "sha": "7f41845abaf19cb5e8e424561296c014c5991302f14ac3eb9e495d03e0897668",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\matched_full\\reconstructed_base_color.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\matched_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\matched_full\\reconstructed_roughness.png",
+          "sha": "4891742f13ad51d5a37538b76af8cde60bf326afe573f6502ec2c03c1c495789",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.4817785620689392
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_matched_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_matched_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.4824358820915222
+        }
+      },
+      "visual_conclusion": "Original white with isolated dark physical marks and variable topography in grazing light; compact/full dark flat, swapped transparent or entirely absent visible plane.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    },
+    {
+      "anonymous_id": "T14",
+      "arm": "root_swapped_full",
+      "status": "EXECUTABLE_NATIVE_SUCCESS_BUT_VISUALLY_FAILED",
+      "packet_bytes": 207,
+      "packet_sha": "60bdf74a61b05b9bf95366569045efc17fa23a90b302537860d25aff0b6e842e",
+      "private_bpp": 0.006317138671875,
+      "schema_bytes_once": 2509,
+      "schema_sha": "eea14233a936af433a37429554083d215722a1213229f05fb73b7a36a2561832",
+      "counts": [
+        12,
+        14,
+        100
+      ],
+      "runtime_node_types": {
+        "ShaderNodeOutputMaterial": 1,
+        "ShaderNodeBsdfPrincipled": 1,
+        "ShaderNodeBump": 1,
+        "ShaderNodeValToRGB": 9
+      },
+      "actual_native_spatial_std": {
+        "metallic": 0.0,
+        "base_color": 0.0,
+        "alpha": 0.0,
+        "normal": 0.0
+      },
+      "source_physical_fields": [
+        "base_color",
+        "normal"
+      ],
+      "candidate_physical_fields": [
+        "alpha",
+        "base_color",
+        "metallic",
+        "normal"
+      ],
+      "actual_source_closure": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "actual_candidate_closure": {
+        "base_color": null,
+        "metallic": null,
+        "roughness": 9.999999552965169e-05,
+        "specular": 9.999999552965169e-05,
+        "specular_tint": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ],
+        "transmission": 9.999999552965169e-05,
+        "alpha": 0.009999999776482582,
+        "subsurface": 9.999999552965169e-05,
+        "translucency": 0.0,
+        "coat": 9.999999552965169e-05,
+        "coat_roughness": 9.999999552965169e-05,
+        "sheen": 9.999999552965169e-05,
+        "sheen_roughness": 9.999999552965169e-05,
+        "sheen_tint": [
+          0.0,
+          1.0000000251457085e-05,
+          1.0000000251457085e-05
+        ],
+        "subsurface_radius": [
+          -1.0000000251457085e-05,
+          1.0000000251457085e-05,
+          1.0000000251457085e-05
+        ],
+        "subsurface_scale": 9.999999552965169e-05,
+        "ior": 9.999999552965169e-05,
+        "emission": [
+          0.0,
+          1.000000002793966e-07,
+          1.000000002793966e-07
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 0.009999999776482582
+      },
+      "physical_diagnostics": {
+        "base_color": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 1.0
+        },
+        "normal": {
+          "candidate_status": "actual baked field",
+          "MAE_diagnostic": 0.02334669977426529
+        }
+      },
+      "unrepresented_source": [],
+      "unrepresented_candidate": [],
+      "original_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_base_color.png",
+          "sha": "b4d63041dafe3244fa279df657034d40d8e679ba7051476e6a30b8cac1aaf382",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_normal.png",
+          "sha": "149806653fe1e78f978e119b1d9654d010e5f668d12ceb2dab2274466d859a6a",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\original_roughness.png",
+          "sha": "7f41845abaf19cb5e8e424561296c014c5991302f14ac3eb9e495d03e0897668",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "reconstructed_native512": {
+        "base_color": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\root_swapped_full\\reconstructed_base_color.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\root_swapped_full\\reconstructed_normal.png",
+          "sha": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+          "status": "actual_native_map",
+          "shape": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\native512_full_comparisons\\T14\\root_swapped_full\\reconstructed_roughness.png",
+          "sha": "1707efe457307d0a5e2f5a1ec1cff55b2a44286f3c4d8dda32bf394be8963b8b",
+          "status": "actual_closure_constant",
+          "shape": [
+            512,
+            512
+          ]
+        }
+      },
+      "physical_optical": {
+        "ordinary": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\ordinary_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.6033352613449097
+        },
+        "grazing_alt": {
+          "original": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_source.png",
+          "reconstruction": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_root_swapped_full.png",
+          "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multifield_proposals_20261229\\independent_DAG_first_qualification\\optical\\T14\\grazing_alt_root_swapped_full_original_left_candidate_right.png",
+          "DISTS_auxiliary": 0.5804767608642578
+        }
+      },
+      "visual_conclusion": "Original white with isolated dark physical marks and variable topography in grazing light; compact/full dark flat, swapped transparent or entirely absent visible plane.",
+      "visual_review": "All actual ordinary and grazing A/B examined independently; visible loss, not pixel/metric rejection."
+    }
+  ],
+  "scope": "Frozen first actual program only; private packet + shared schema research byte accounting, all source-only native; not full OEG9, Mip, random access, BC, GPU product certification or Bistro scene-average. No quality cutoff. Actual human-style visual inspection, DISTS auxiliary."
+}
