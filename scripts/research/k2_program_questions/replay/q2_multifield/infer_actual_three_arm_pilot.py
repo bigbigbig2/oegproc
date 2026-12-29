@@ -18,7 +18,7 @@ def worker(out):
     mdl,deps,_=verified();sys.path.insert(0,str(deps))
     import torch,zstandard as zstd
     from PIL import Image
-    from transformers import AutoProcessor,Qwen3VLForConditionalGeneration,BitsAndBytesConfig
+    from transformers import AutoProcessor,Qwen3VLForConditionalGeneration,BitsAndBytesConfig,StoppingCriteria,StoppingCriteriaList
     from peft import PeftModel
     from peft.tuners.lora import LoraLayer
     if os.name=='nt':psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
@@ -49,6 +49,22 @@ def worker(out):
                 inputs=proc(text=[text],images=imgs,return_tensors='pt');inputs={k:v.to('cuda:0') for k,v in inputs.items()};current=case
             n=inputs['input_ids'].shape[-1];d=out/arm/case;d.mkdir(parents=True);torch.cuda.empty_cache();torch.cuda.reset_peak_memory_stats();t0=time.monotonic()
             dump(d/'actual_input_receipt.json',{'anonymous_id':case,'arm':arm,'source_observation_sha':obs_sha,'source_archive_sha':INPUT_SHA,'actual_image_sha':[h(x) for x in imagebytes],'input_tokens':n,'actual_input_token_ids_sha':h(inputs['input_ids'].detach().cpu().contiguous().numpy().tobytes()),'actual_pixel_values_sha':h(inputs['pixel_values'].detach().cpu().float().contiguous().numpy().tobytes()),'actual_plan_sha':PLAN_SHA,'actual_model_weight_sha':WEIGHT_SHA,'actual_adapter_parameter_sha':None if arm=='base' else (m if arm=='matched' else s)['parameter_sha'],'scope':'Exact anonymous source-only prompt/images. No truth, labels or repair.'})
+            # Official generation callback for actual progress; it NEVER stops
+            # or changes a token. Persist exact generated ID chunks so a local
+            # connection interruption cannot be mistaken for zero work. Only
+            # returned EOS outputs are considered frozen complete proposals.
+            class Progress(StoppingCriteria):
+                def __init__(self):self.ids=[]
+                def flush_ids(self,ids):
+                    assert ids[:len(self.ids)]==self.ids;new=ids[len(self.ids):]
+                    if new:
+                        self.ids.extend(new)
+                        with (d/'actual_generation_progress.jsonl').open('a',encoding='utf8') as f:f.write(json.dumps({'actual_generated_tokens':len(self.ids),'new_ids':new,'elapsed_s':time.monotonic()-t0})+'\n')
+                def __call__(self,input_ids,scores,**kwargs):
+                    count=input_ids.shape[-1]-n
+                    if count-len(self.ids)>=32:self.flush_ids(input_ids[0,n:].detach().cpu().tolist())
+                    return torch.zeros((input_ids.shape[0],),dtype=torch.bool,device=input_ids.device)
+            progress=Progress()
             if arm=='base':ctx=model.disable_adapter()
             else:model.set_adapter(arm);model.requires_grad_(False);assert model.active_adapter==arm or model.active_adapter==[arm];ctx=contextlib.nullcontext()
             assert not any(p.requires_grad for p in model.parameters())
@@ -56,8 +72,8 @@ def worker(out):
                 route={'lora_layers':len(lora_layers),'all_lora_disabled':all(layer.disable_adapters for layer in lora_layers),'active_adapters':list(lora_layers[0].active_adapters)}
                 if arm=='base':assert route['all_lora_disabled']
                 else:assert all(not layer.disable_adapters and list(layer.active_adapters)==[arm] for layer in lora_layers)
-                output=model.generate(**inputs,do_sample=False,max_new_tokens=4096,use_cache=True,eos_token_id=list(eos),pad_token_id=tok.pad_token_id)
-            assert output.shape[0]==1 and torch.equal(output[0,:n],inputs['input_ids'][0]);generated=output[0,n:].cpu().tolist();assert generated;ended=generated[-1] in eos
+                output=model.generate(**inputs,do_sample=False,max_new_tokens=4096,use_cache=True,eos_token_id=list(eos),pad_token_id=tok.pad_token_id,stopping_criteria=StoppingCriteriaList([progress]))
+            assert output.shape[0]==1 and torch.equal(output[0,:n],inputs['input_ids'][0]);generated=output[0,n:].cpu().tolist();assert generated;progress.flush_ids(generated);assert progress.ids==generated;ended=generated[-1] in eos
             raw=tok.decode(generated,skip_special_tokens=True,clean_up_tokenization_spaces=False);(d/'raw_model_response.txt').write_bytes(raw.encode('utf8'));dump(d/'actual_generated_tokens.json',{'generated_ids':generated,'finish_reason':'eos' if ended else 'max_tokens','eos_ids':sorted(eos),'input_tokens':n,'actual_generation_seconds':time.monotonic()-t0})
             frozen=None
             if ended:
