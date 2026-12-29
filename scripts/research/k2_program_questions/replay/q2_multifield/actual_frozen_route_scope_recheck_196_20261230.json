@@ -1,0 +1,142 @@
+{
+  "status": "ACTUAL_FROZEN_ROUTE_SCOPE_RECHECK_196_NOT_PRODUCT",
+  "previous_scope_receipt_SHA": "21cc36c99a525664a3f9ae16de44bc7d098f0d9065925c95dd82e5449f7e4691",
+  "actual_scene_pack_SHA": "a6eb45cfd5bf04df760b314b08a771b673836eaf4d7b40145e060da967c45bd8",
+  "retained_actual_scene_pack_B": 9048599,
+  "actual_total_closed_groups": 147,
+  "actual_sum_old_unique_slot_B": 32580564,
+  "same_frozen_owner_and_source_group196_verified": true,
+  "latest_status_costs": {
+    "A_FIXED_REAL_CLOSE_FAILURE": {
+      "group_count": 2,
+      "old_unique_B": 1830145,
+      "actual_private_B_no_shared": 110210
+    },
+    "A_NEAR_CANDIDATE_UNDER_REVIEW": {
+      "group_count": 1,
+      "old_unique_B": 773606,
+      "actual_private_B_no_shared": 22708
+    },
+    "CURRENT_BASIS_UNREVIEWED_OTHER_ALTERNATIVES_FAILED": {
+      "group_count": 1,
+      "old_unique_B": 255696,
+      "actual_private_B_no_shared": 92527
+    },
+    "EXACT_CANONICAL_U8_M0": {
+      "group_count": 19,
+      "old_unique_B": 172,
+      "actual_private_B_no_shared": 116
+    },
+    "HISTORICAL_CLOSE_DIFFERENCE": {
+      "group_count": 2,
+      "old_unique_B": 807641,
+      "actual_private_B_no_shared": 201140
+    },
+    "HISTORICAL_MOSTLY_CLOSE_WITH_FOCUS_DIFFERENCE": {
+      "group_count": 1,
+      "old_unique_B": 358585,
+      "actual_private_B_no_shared": 103665
+    },
+    "HISTORICAL_NEAR_CANDIDATE_UNDER_REVIEW": {
+      "group_count": 2,
+      "old_unique_B": 907622,
+      "actual_private_B_no_shared": 118875
+    },
+    "INTERNAL_NEAR_FIXED_3_VIEWS": {
+      "group_count": 1,
+      "old_unique_B": 4603772,
+      "actual_private_B_no_shared": 606076
+    },
+    "INTERNAL_NEAR_ONE_REAL_ALIAS_CONSUMER": {
+      "group_count": 1,
+      "old_unique_B": 547869,
+      "actual_private_B_no_shared": 246444
+    },
+    "NEAR_FIXED_BUT_NEGATIVE_SAVINGS": {
+      "group_count": 1,
+      "old_unique_B": 46222,
+      "actual_private_B_no_shared": 91190
+    },
+    "NEAR_ONE_ALIAS_LIMITED": {
+      "group_count": 1,
+      "old_unique_B": 49106,
+      "actual_private_B_no_shared": 27102
+    },
+    "UNREVIEWED_ACTUAL_PAID_NATIVE": {
+      "group_count": 107,
+      "old_unique_B": 16274112,
+      "actual_private_B_no_shared": 4715782
+    },
+    "VISIBLE_CLOSE_DIFFERENCE": {
+      "group_count": 7,
+      "old_unique_B": 5561257,
+      "actual_private_B_no_shared": 1372242
+    },
+    "VISIBLE_CLOSE_DIFFERENCE_ONE_REQUIRED_ALIAS": {
+      "group_count": 1,
+      "old_unique_B": 564759,
+      "actual_private_B_no_shared": 193331
+    }
+  },
+  "actual_known_failure_group_count": 12,
+  "actual_known_failure_old_unique_B": 8763802,
+  "unchanged_product_accepted_savings_B": 0,
+  "group196_visual_source_safe_aggregate": {
+    "status": "ACTUAL_INDEPENDENT_VISUAL_FAILURE",
+    "group": 196,
+    "materials": [
+      196
+    ],
+    "slots": [
+      549,
+      551
+    ],
+    "old_unique_B": 567833,
+    "actual_private_B": 11148,
+    "net_B_if_approved": 556685,
+    "credited_net_B": 0,
+    "actual_scene_pack_SHA": "a6eb45cfd5bf04df760b314b08a771b673836eaf4d7b40145e060da967c45bd8",
+    "actual_paid_model_B": 549720,
+    "actual_paid_model_SHA": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+    "actual_paid_group_packet_SHA": "6b8e40ab12556038c762dd7a99ec4e8c71c2ebdb0e907ab7f078958a8b8f2cb4",
+    "actual_candidate_native_file_SHA": "9893c615be086e99f09f19871aaa3b2f699268962497a875ac383eec832cf0e9",
+    "actual_source_native_file_SHA": "da00d5cbf7700f4847411dc0697ccef14e1903aabbf2639825d77cbe618a68ce",
+    "actual_original_renderer_SHA": "d9eeea914ba2c0c4ced1cd63a1237e28c1fc43677a2784ac901a820e0023767b",
+    "actual_render_receipt_SHA": "c25d8282bedb7147937c9cbd6c340aae5a1087b4b52e6f6562713de523619bd1",
+    "native_shape": [
+      2048,
+      2048,
+      9
+    ],
+    "display_shape": [
+      768,
+      768
+    ],
+    "render_arms": [
+      {
+        "view": "detail",
+        "source": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\unreviewed_paid_A196_13_33\\mat196\\detail_source.png",
+        "source_SHA": "a972f6d78fc515f3b27fa1345ebe5a1b350e60aaf5e37f22ad3e1c0a6cef40eb",
+        "candidate": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\unreviewed_paid_A196_13_33\\mat196\\detail_reconstruction.png",
+        "candidate_SHA": "5abcef92df393195d2b136a988d51d06fe2c17058c660bd52d752631abde2dfa",
+        "AB": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\unreviewed_paid_A196_13_33\\mat196\\detail_original_candidate_AB.png",
+        "AB_SHA": "824544dfc328f2d7b4206325ab81ef9149965f38878f0855d96bcd19761f3b82"
+      },
+      {
+        "view": "challenge",
+        "source": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\unreviewed_paid_A196_13_33\\mat196\\challenge_source.png",
+        "source_SHA": "46fe88427b7ee7064d32ce5d91056da894f2f5815a3d48d82f572a628c008dbd",
+        "candidate": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\unreviewed_paid_A196_13_33\\mat196\\challenge_reconstruction.png",
+        "candidate_SHA": "393c83e7fb4123ca731f47a3ed885f2652a3908785ae18b9819a6a5cf1961567",
+        "AB": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\unreviewed_paid_A196_13_33\\mat196\\challenge_original_candidate_AB.png",
+        "AB_SHA": "637a5d9494a5cd00e3b147d6cfd9add03456050bd190cb510bfc0b0eefea8576"
+      }
+    ],
+    "visual_assessment": "Visible interlocking tile pattern survives, but authored crisp bevel/grout boundaries are blurred or irregular and individual mineral specks, pits and multicolor flecks largely disappear, replaced by repetitive crosshatch/coarse false structure. Both actual close and alternate illumination clearly fail perceptual equivalence; not an exact-pixel or numeric veto.",
+    "DISTS": null,
+    "DISTS_scope": "Not calculated here; clear independent visual failure, no numeric gate.",
+    "solution_scope": "Actual existing full147 A route, no new encode/fit; no quality or scene savings credit, no product acceptance; no camera/coordinates/privileged judge inputs exported."
+  },
+  "group196_source_safe_aggregate_SHA": "771f138139c8f876e373fc17deb6a74f7771862d23770c52d2f609112335754b",
+  "scope": "Updating actual exact frozen current route evidence only. Other unreviewed routes remain unknown; different scooter/teacher/SWD alternative results do not automatically classify current route. No new scene rebuild or product approval, source old binding separate."
+}
