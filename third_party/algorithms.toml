@@ -1411,9 +1411,9 @@ evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/infinigen_pu
 [[algorithm]]
 name = "K2-Q2 original Material Apprentice real offline expert-program author DSL and local blind proposal"
 family = "research-offline"
-paths = ["scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_918B_replay_evidence.zip", "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_local_proposal_adapter.zip", "scripts/research/k2_program_questions/replay/q2_multifield/prepare_anonymous_fields.py", "scripts/research/k2_program_questions/replay/q2_multifield/run_local_apprentice_blind.py", "scripts/research/k2_program_questions/replay/q2_multifield/resume_local_apprentice_compile.py"]
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_918B_replay_evidence.zip", "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_local_proposal_adapter.zip", "scripts/research/k2_program_questions/replay/q2_multifield/T01_frozen_baseline_program.zip", "scripts/research/k2_program_questions/replay/q2_multifield/T01_actual_independent_decode_repro.zip", "scripts/research/k2_program_questions/replay/q2_multifield/prepare_anonymous_fields.py", "scripts/research/k2_program_questions/replay/q2_multifield/run_local_apprentice_blind.py", "scripts/research/k2_program_questions/replay/q2_multifield/resume_local_apprentice_compile.py"]
 entrypoint = "Original Material Apprentice Blender MaterialGraph typed DSL through exact processed expert program; original source/ref DSL and process/compiler prompts; adapted two-stage local Qwen visual model."
-runtime = "Actual original RustMetal 918B code carrier at native512 complete actual four variable fields and typed graph replay exact0, CPU bpy4.5.4. Independently local official VLM model loaded headless, blind source sealed; no paid API or model runtime in compressed decoder. No target GPU/BRDF/product claim."
+runtime = "Actual original RustMetal 918B code carrier at native512 complete actual four variable fields and typed graph replay exact0, CPU bpy4.5.4. Actual independently local Qwen model source-only frozen 758B T01 native1024 real original DSL CPU bake decoded, but actual full ordinary/grazing optical failure due missing directional and physical closure. No source truth opened, no paid API or model runtime in decoder, no product claim."
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/KunalMGupta/material-apprentice ; https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF ; https://github.com/ggml-org/llama.cpp"
@@ -1437,4 +1437,64 @@ revision = "Original Material Apprentice commit6811f6612ba6f868557a34df9b81e2654
 upstream_files = "Exact core/rag.py, core/generator.py and interfaces, original six context sections, exact 158 source records and full MIT license. Archives SHA bd93811ce1c2ff90ad306eb46c6a6e76ba63e32940097a7e667cf3a0f571ab9e and b1d14324b0165a11a0924eaefde0d77445c7b953322a0e2fd3522a0a6e8745b7."
 license = "Material Apprentice MIT; Qwen Apache-2.0; llama.cpp MIT; SciPy BSD-3-Clause. Exact public source licenses retained. Research only."
 differences = "Replace only original retrieval/generator provider with local loopback, use authenticated anonymous source-derived textual description and real labeled physical fields plus source-only SciPy morphology. Retain original RAG source procedure context and self-refinement, never feed selected donor program to default compiler. Compiler remains bounded existing adapter, not full paid native SceneProgSyn. No hidden truth, no independent Judge fitting, no product/runtime claims."
+evidence = "docs/research/20261229-k2-multifield-proposals.md"
+
+[[algorithm]]
+name = "K2-Q2 actual Slang compiler qualification on complete original Material Maker shader capture"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_slang_qualification_repro.zip"]
+entrypoint = "Official Slang experimental GLSL frontend on four complete original Material Maker authored height/albedo/rough/normal capture shaders, source-language lifting of actual continuous opacity only, compiler AD JVP emitted to CPU C++ and actual MSVC."
+runtime = "4/4 complete original GLSL entries SPIR-V compile; CPU full entry hardware image operations blocked, complete graph AD blocked GLSL builtins/loops. Actual fixed original branches one continuous blend JVP native4096 CPU samples compared center difference MAE .0002081; CPU vs existing Mesa original height MAE .0306955 diagnostic, no visual or full-field parity claim. Research mechanism stop, no manual derivatives."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/shader-slang/slang ; https://github.com/RodZill4/Material-Maker"
+revision = "Official Slang release v2026.24.2, exact compiler/official ZIP SHA recorded in actual archive; original previous Q2-D actual stock capture bytes."
+upstream_files = "Official GLSL frontend, compiler AD, CPU C++ codegen, original stock GLSL capture and actual generated CPU values/failure/success logs in exact 144041B archive SHAfb915dbb07582820bd67dea35ca777231290d79b33a9afdaf59331665f2b3391."
+license = "Slang Apache-2.0; upstream Material Maker MIT. Exact original author and compiler license retained. Research only."
+differences = "Mechanical actual source shader I/O extraction and continuous parameter lift, original formula bytes unchanged; last narrow control fixes existing original noise/brick branches no_diff. No replacement shader algorithm, full-graph AD claim or product certificate."
+evidence = "artifacts/tmp_probes/k2_open_topology_20261229/D_slang_ad_qualification/actual_slang_qualification_receipt.json"
+
+[[algorithm]]
+name = "K2-Q2 actual public procedural graph corpus source qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/public_procedural_graph_inventory_repro.zip"]
+entrypoint = "Actual original public Infinitode Material-Library paired native Blender source previews and Fieldwork original source node-group pack, original headless Blender4.5.4 native read-only graph inventory."
+runtime = "Actual 225 source pair entries, three genuine .blend/WebP sample graph reads and twenty genuine Fieldwork native material graph inventory; Fieldwork Blender5 file version warning, no bake or render parity. Actual authored multi-field dynamic parameters vs constants explicitly documented."
+priority = "P1"
+status = "pending"
+upstream = "https://github.com/Infinitode/Material-Library ; https://github.com/purzbeats/fieldwork ; https://www.blender.org/"
+revision = "Infinitode observed b968aced8abea0130c4023944508aef16e91a21c; Fieldwork observed 551d2238f181b3f0cb51d047b7f7781b82921432; exact per-file SHA in manifest."
+upstream_files = "Original paired .blend/WebP files, author manifest and Fieldwork original .blend, core.py, build_pack.py, validation and licenses. Full actual local artifact archive SHA9b51abd0953d740aa2d8af3e46c0ad1dd1720b9f1bd99bd3d913ea80f30cedc6, compact source/inventory archive SHAcbc87130550c3ad901d3a910a34522be9293e46033aececd089605801c6ea6b2."
+license = "Infinitode MIT, Fieldwork authors CC0 artwork/assets and GPLv3 original software; license files retained. Research-only source qualification."
+differences = "No algorithm or material math rewritten; actual native read-only source graph inventory, explicit source constants/compatibility warning; not inverse, product, or proof 225 independent complex topologies."
+evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/public_procedural_graph_sources/manifest.json"
+
+[[algorithm]]
+name = "K2-Q2 original VLMaterial analyzer/transpiler complete executable graph supervision labels"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/vlmaterial_common_label_qualification_repro.zip"]
+entrypoint = "Original MIT VLMaterial native Blender graph analysis, curation, code formatter and original source-to-program transpiler; actual original Infinigen source-independent native512 label field bake."
+runtime = "Actual public Infinitode7-node structural replay and actual Material Apprentice16-node complete label/native field replay. Fixed36 authentic source corpus 35 unique rooted original complete code labels independently baked real native512; one genuine live-group dependency fails closed. No arbitrary scan inverse or product acceptance."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/mit-gfx/VLMaterial ; https://github.com/princeton-vl/infinigen ; https://github.com/KunalMGupta/material-apprentice"
+revision = "VLMaterial5193dadfdd3d2e9e08f8ad8d970bc7538b2ee3f0; actual Blender4.5.4/Infinigen1.27.0, Material Apprentice6811f6612ba6f868557a34df9b81e265439d190a; source provenance and exact files in actual archive."
+upstream_files = "Original analyze.py/curation.py/code_formatter.py/transpile.py, original node signatures, native graph label replay/field compare source preserved; full original qualification archive SHA155fdf19b0399603a287935df4c6712d90e12c4973d34cea1d1ddefbae72428a."
+license = "VLMaterial MIT, Infinigen BSD-3-Clause, Material Apprentice MIT; exact author licenses retained in archive. Research only."
+differences = "Mechanical actual Blender4 compatibility aliases and verified UI-only attributes exclusion, physically reachable active output root rather than dead branches, unique actual Cycles target matching source; original graph math/three-significant-digit formatting unchanged. Separate actual original source and label-owned real native fields; no hidden source images or unpaid live group."
+evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/vlmaterial_common_label_qualification/"
+
+[[algorithm]]
+name = "K2-Q2 actual offline Qwen3-VL-2B source-to-executable-program QLoRA technical qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/prepare_common_label_training_sample.py", "scripts/research/k2_program_questions/replay/q2_multifield/probe_qlora_native_sample.py", "scripts/research/k2_program_questions/replay/q2_multifield/qualify_qwen2b_qlora_one_step.py", "scripts/research/k2_program_questions/replay/q2_multifield/qwen2b_training_chain_inputs_repro.zip"]
+entrypoint = "Official Qwen3-VL-2B-Instruct, HF Transformers original processor/model causal loss, original TRL VLM prompt-completion collator, official PEFT NF4 LoRA with bitsandbytes CUDA13, Torch AdamW; actual source-only contact sheet from native label fields."
+runtime = "Authentic fixed original public label native512 and unchanged complete executable code, actual isolated CPU collator 2213 context/1248 completion tokens recovered exactly; official exact model weights downloaded and isolated deps verified; one full GPU forward/backward/optimizer resource qualification pending, no learned generalization or product/runtime claim."
+priority = "P0"
+status = "pending"
+upstream = "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct ; https://github.com/huggingface/transformers ; https://github.com/huggingface/peft ; https://github.com/huggingface/trl ; https://github.com/bitsandbytes-foundation/bitsandbytes ; https://github.com/pytorch/pytorch"
+revision = "Qwen model revision89644892e4d85e24eaac8bacfd4f463576704203; official model.safetensors SHA7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0; actual Transformers4.57.6 PEFT0.18.0 TRL0.24.0 bitsandbytes0.50.0 Torch2.14.1+cu130."
+upstream_files = "Exact official model and dependency receipts, actual complete source-owned label and native physical source contact sheet, original official processor + TRL collator, source-only prompt/complete executable output; preserved in research inputs archive."
+license = "Qwen Apache-2.0; HF Transformers/PEFT/TRL Apache-2.0, bitsandbytes MIT, PyTorch BSD; original public source graph license retained. Offline research only."
+differences = "No new training loss: standard original model causal CE; exact optional original logits_to_keep restricted to all actual supervised completion positions plus preceding predictor, preserving all context and output tokens. Quantized frozen text base, text-only LoRA; not per-material/runtime weights. Actual GPU training qualification separate from scene/product."
 evidence = "docs/research/20261229-k2-multifield-proposals.md"

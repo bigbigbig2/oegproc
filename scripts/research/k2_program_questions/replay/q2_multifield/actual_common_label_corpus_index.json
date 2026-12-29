@@ -1,0 +1,4489 @@
+{
+  "total": 36,
+  "successful": 35,
+  "unique_topologies": 35,
+  "field_counts": {
+    "base_color": 31,
+    "normal": 31,
+    "roughness": 16,
+    "alpha": 2,
+    "specular": 1,
+    "subsurface_radius": 1,
+    "metallic": 1,
+    "transmission": 1,
+    "coat_roughness": 1
+  },
+  "total_label_code_bytes": 113756,
+  "diagnostic_max_mae": {
+    "coat_roughness": 0.0,
+    "roughness": 0.00026402182993479073,
+    "subsurface_radius": 0.0,
+    "metallic": 0.0,
+    "base_color": 0.0003685109841171652,
+    "alpha": 0.0,
+    "transmission": 0.0001249874330824241,
+    "normal": 0.0007261388818733394,
+    "specular": 0.0
+  },
+  "records": [
+    {
+      "batch": "corpus_six_512",
+      "name": "embossed_copper",
+      "category": "Metal",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "cat": "Metal",
+        "name": "embossed_copper",
+        "path": "dataset/yt-dataset-processed/Metal/embossed_copper_program.py",
+        "code_sha": "eac02ca03efc1e6f4a72c4f9b3529722416b6fc54fd7d788cfbfbdd5c1629205",
+        "declared_nodes": 16,
+        "declared_links": 19
+      },
+      "topology_sha": "d75311e3b7a64891768e091f716bbfad1cb67a59719bd3bc5749773ee0e978af",
+      "label_code_sha": "fbf2f4524ca6c99a1f0b04b71b2152cd51e9c671a1b7588e7fdb8d76e8772b7f",
+      "label_bytes": 3916,
+      "label_native_sha": "846e38077ee2f0596b35894348d897d3d3d0fb6736fe86ab70296f2aa4a9b8b5",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 1.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/embossed_copper/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 3.5890054277842864e-05,
+        "normal": 9.973064152291045e-09,
+        "roughness": 0.00010648247553035617
+      }
+    },
+    {
+      "batch": "corpus_six_512",
+      "name": "coal",
+      "category": "Rock",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "cat": "Rock",
+        "name": "coal",
+        "path": "dataset/yt-dataset-processed/Rock/coal_program.py",
+        "code_sha": "1c0edb86f36e714d9ef1400cc5391c3c83556e62d81e20b6ea2be3b3526f1707",
+        "declared_nodes": 14,
+        "declared_links": 17
+      },
+      "topology_sha": "f2aa1abcd7a1970c45b032eeca6a02656c06d8cf3dd524dbff3727e4dcf9c8ef",
+      "label_code_sha": "f2b1872c8ed1fde373de1142a18be08dbab16c36bafa9346f43460fe9237906c",
+      "label_bytes": 2713,
+      "label_native_sha": "0599f8ef8963fedd0246a72e85d8ef683e18a134596206509a856e9f6a17d36c",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.10000000149011612,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/coal/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00016359006986021996,
+        "normal": 2.897675040003378e-05,
+        "roughness": 0.0
+      }
+    },
+    {
+      "batch": "corpus_six_512",
+      "name": "stars_fabric",
+      "category": "Fabric",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "cat": "Fabric",
+        "name": "stars_fabric",
+        "path": "dataset/yt-dataset-processed/Fabric/stars_fabric_program.py",
+        "code_sha": "f31965e162b836581c519d252b09c6afd0c3118a665ea396855f3011d61c21ed",
+        "declared_nodes": 14,
+        "declared_links": 16
+      },
+      "topology_sha": "fbc367b0adcb85ae2f3df08b8bb705834551941ea11a78abd5e5b65c8325d8d9",
+      "label_code_sha": "8a609212a19abacb9fc5f0c8bac925dd5e4a2926f821f45716d9e8d15768493e",
+      "label_bytes": 3176,
+      "label_native_sha": "632f5ccbe3728aa74f7fe5a8ef02d85beaba8171151fecaaaf188f7d48c4cf21",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/stars_fabric/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/stars_fabric/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/stars_fabric/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.5,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/stars_fabric/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/stars_fabric/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/stars_fabric/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/stars_fabric/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.000308215559925884,
+        "normal": 0.0
+      }
+    },
+    {
+      "batch": "corpus_six_512",
+      "name": "blue_bricks",
+      "category": "Bricks",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "cat": "Bricks",
+        "name": "blue_bricks",
+        "path": "dataset/yt-dataset-processed/Bricks/blue_bricks_program.py",
+        "code_sha": "87bb292d6679f7b30436daa673a7cb213ae8230f472412d222fd37aa2a625e95",
+        "declared_nodes": 18,
+        "declared_links": 26
+      },
+      "topology_sha": "a49925005ae62fbce52855a01d7e44383dc271d21566ebb4bedbf41f0893a271",
+      "label_code_sha": "916f15411107637e6c861243348d99c3b8cc4b630026df39416e79be6c7ea82b",
+      "label_bytes": 3932,
+      "label_native_sha": "c79ad6a98692d4a88f42e456af32c862f9f4f0c587d81a4c24b4b1ad172793c5",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/blue_bricks/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 9.408424375578761e-06,
+        "normal": 4.3382829062466044e-07,
+        "roughness": 2.5087252652156167e-05
+      }
+    },
+    {
+      "batch": "corpus_six_512",
+      "name": "scratched_plastic",
+      "category": "Plastic",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "cat": "Plastic",
+        "name": "scratched_plastic",
+        "path": "dataset/yt-dataset-processed/Plastic/scratched_plastic_program.py",
+        "code_sha": "60fc21300a476b2cf6e3e3e5317190e03b14f939d51c23ea18b2dbe29934d037",
+        "declared_nodes": 18,
+        "declared_links": 23
+      },
+      "topology_sha": "0a14a5c3abc3f820e204cebec9d5e18d7990b128c0ea7b2ceddf2cf317bed895",
+      "label_code_sha": "cd0e7446586df0f35f440854c815cb3a353009075cda3d4ff7843f0f6f852994",
+      "label_bytes": 4083,
+      "label_native_sha": "5762092ce721f0775861178c00c52501d00ad023826c6550df2b715f9be0d0d9",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/scratched_plastic/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00029252443346194923,
+        "normal": 0.0,
+        "roughness": 0.00026402182993479073
+      }
+    },
+    {
+      "batch": "corpus_six_512",
+      "name": "chunky_concrete",
+      "category": "Concrete",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "cat": "Concrete",
+        "name": "chunky_concrete",
+        "path": "dataset/yt-dataset-processed/Concrete/chunky_concrete_program.py",
+        "code_sha": "f105545a8aa480c2592b633ff7293fcf2df7202ae2444f5944f28cc17152f8fd",
+        "declared_nodes": 18,
+        "declared_links": 23
+      },
+      "topology_sha": "61098b0c26c7df2af8d0ca397b73dd7d24c52ff56ad0eb090ae798faf2217e06",
+      "label_code_sha": "e4a9c64a4d1a5921cfa6d9b4c2e7d78811d1e31b2f49b9742ea13fa5a0327ead",
+      "label_bytes": 4369,
+      "label_native_sha": "8f988b996c84a83135a6843911949591cc5f6a4632dac9d8264feb5c9bd450b5",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_six_512/chunky_concrete/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 4.065279063070193e-05,
+        "normal": 1.960205554496497e-05,
+        "roughness": 0.00022617423383053392
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "lumpy_clay",
+      "category": "Ground",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "lumpy_clay",
+        "cat": "Ground",
+        "path": "dataset/yt-dataset-processed/Ground/lumpy_clay_program.py",
+        "code_sha": "0b2e930eee1dfc786f6130d0a9c74195d7ec1503bc7d85c67aa2bcea95cf56cb",
+        "procedure_sha": "78665949d2b702bab9725b05e85e2c4bb175c784ba83bdf92744127076b336a2",
+        "declared_nodes": 16,
+        "declared_links": 20,
+        "effective_ast_links": 20,
+        "reachable_nodes": 16,
+        "topology_sha": "a4d17722201195413a1fe5174cbd154febad8e9c111434832eb3537ec00c6a31",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeHueSaturation.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeDisplacement.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeHueSaturation.in_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeHueSaturation",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "lumpy_clay",
+        "tutorial_ref": "https://www.youtube.com/watch?v=iPY3R9QRwsA",
+        "selection_index": 0,
+        "selection_score": [
+          0,
+          1.0,
+          3,
+          0
+        ]
+      },
+      "topology_sha": "1be4cffd3962bf9c368f701d67d225172292b5266e67350e305c30dd64bcbf8e",
+      "label_code_sha": "0a055e2b39870f202c9d7fa6b3c6533702e618018bad63c9b5d45fc750ce99d5",
+      "label_bytes": 3964,
+      "label_native_sha": "3247c78502c6f7e91803dda683205863e9ddbd9b4a31dac454b53e92403596dc",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/lumpy_clay/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00017707554798107594,
+        "normal": 1.7851789380074479e-06,
+        "roughness": 0.0002590552612673491
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "gold_fabric",
+      "category": "Fabric",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "gold_fabric",
+        "cat": "Fabric",
+        "path": "dataset/yt-dataset-processed/Fabric/gold_fabric_program.py",
+        "code_sha": "b306dc2ad444bb1134486ae372bcc6408f4f1661e92b6d86515456c5e582cb56",
+        "procedure_sha": "f9dfb58534239a837fc3aafb0520c23c536fc46b16f1961cf7548788a5197f16",
+        "declared_nodes": 5,
+        "declared_links": 4,
+        "effective_ast_links": 4,
+        "reachable_nodes": 5,
+        "topology_sha": "29a8832899aec1b461f4d12383dd3217357255959397a2151ed3eb54e86c3a55",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_roughness"
+        ],
+        "source_group": "gold_fabric",
+        "tutorial_ref": "https://www.youtube.com/watch?v=qTXral3gYIo",
+        "selection_index": 1,
+        "selection_score": [
+          0,
+          0.8,
+          1,
+          -11
+        ]
+      },
+      "topology_sha": "e16a1abbd90dea0044e55e4e378dde266bd1c49a5eab1579bb20cf6c48428827",
+      "label_code_sha": "b72ebb71f04e8abf70f82489950be221d8841f8f0b42f541bb71370673ac03da",
+      "label_bytes": 1177,
+      "label_native_sha": "6851a5f05d386330827b2f5502af99dca255c2765b2a08878822565e2ec34ab5",
+      "fields": [
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/gold_fabric/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/gold_fabric/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/gold_fabric/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": [
+          0.6579999923706055,
+          0.42899999022483826,
+          0.03799999877810478
+        ],
+        "metallic": 1.0,
+        "roughness": null,
+        "specular": 1.0,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": [
+          0.6579999923706055,
+          0.42899999022483826,
+          0.03799999877810478
+        ],
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/gold_fabric/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/gold_fabric/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/gold_fabric/info/node_types",
+      "constant_diffs": {
+        "base_color": [
+          [
+            0.6583748459815979,
+            0.42869049310684204,
+            0.0382043719291687
+          ],
+          [
+            0.6579999923706055,
+            0.42899999022483826,
+            0.03799999877810478
+          ]
+        ],
+        "refl_color": [
+          [
+            0.6583748459815979,
+            0.42869049310684204,
+            0.0382043719291687
+          ],
+          [
+            0.6579999923706055,
+            0.42899999022483826,
+            0.03799999877810478
+          ]
+        ]
+      },
+      "diagnostic_mae": {
+        "roughness": 0.0
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "peppermint_candy",
+      "category": "Food",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "peppermint_candy",
+        "cat": "Food",
+        "path": "dataset/yt-dataset-processed/Food/peppermint_candy_program.py",
+        "code_sha": "19eb2eeca9332c41ed48d365bc5cf6234b87b147bcf21181532c57c78c595db1",
+        "procedure_sha": "fbd07f43874824764597939a024da1049f0a8e0502e624cb0f601e39b67be4aa",
+        "declared_nodes": 13,
+        "declared_links": 14,
+        "effective_ast_links": 14,
+        "reachable_nodes": 13,
+        "topology_sha": "6cd1d683f0374d181cf451544912b0e23ad3a787d0c5105bfce867b8d26c2b2b",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeCombineXYZ.out_vector>ShaderNodeMapping.in_rotation",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexGradient.in_vector",
+          "edge:ShaderNodeMath.out_value>ShaderNodeCombineXYZ.in_z",
+          "edge:ShaderNodeMath.out_value>ShaderNodeMath.in_value_1",
+          "edge:ShaderNodeMath.out_value>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexGradient.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexGradient.out_fac>ShaderNodeMath.in_value_1",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeCombineXYZ",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMath",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexGradient",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "peppermint_candy",
+        "tutorial_ref": "https://www.youtube.com/watch?v=Qb3a27oAXjw",
+        "selection_index": 2,
+        "selection_score": [
+          0,
+          0.72,
+          2,
+          -3
+        ]
+      },
+      "topology_sha": "dcbd689a4e009129eaf3cdf49938a2c0c103d012af5fc5e2dec061cd2e3bb438",
+      "label_code_sha": "fe55546631bb9255758a2597d4b753aad8745483ea327a0b3e68581271b25df7",
+      "label_bytes": 3187,
+      "label_native_sha": "8de3b55ec91f12d4ce52d473af7481ad64e8721e3889d905dc3039d0d24133f9",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/peppermint_candy/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/peppermint_candy/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/peppermint_candy/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.20000000298023224,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/peppermint_candy/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/peppermint_candy/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/peppermint_candy/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/peppermint_candy/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 7.384765922324732e-05,
+        "normal": 0.0
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "stylized_bricks",
+      "category": "Bricks",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "stylized_bricks",
+        "cat": "Bricks",
+        "path": "dataset/yt-dataset-processed/Bricks/stylized_bricks_program.py",
+        "code_sha": "432cec92128643cdb5f0068c9a91ca9789d69bf6873353a88323318438cfcc21",
+        "procedure_sha": "4a6db9d282b49b6e21c21d1d7e7cbcd7c09df8c6fa5fb9052a81f867a5044c5d",
+        "declared_nodes": 14,
+        "declared_links": 17,
+        "effective_ast_links": 16,
+        "reachable_nodes": 14,
+        "topology_sha": "54fcf5dcc5685910475e517f035952a6d51266b647cf43e342545b76298e6dbb",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeNormalMap.out_normal>ShaderNodeDisplacement.in_normal",
+          "edge:ShaderNodeTexBrick.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexBrick.out_color>ShaderNodeNormalMap.in_color",
+          "edge:ShaderNodeTexCoord.out_uv>ShaderNodeTexBrick.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeTexBrick.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeTexBrick.in_color2",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeTexBrick.in_mortar",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeNormalMap",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexBrick",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color"
+        ],
+        "source_group": "stylized_bricks",
+        "tutorial_ref": "https://www.youtube.com/watch?v=OmNiSBslHR4",
+        "selection_index": 3,
+        "selection_score": [
+          0,
+          0.6923076923076923,
+          1,
+          -2
+        ]
+      },
+      "topology_sha": "86ab857567a1b342dff4344df25bb7b1851715c9240087cbc34e5337333d19b0",
+      "label_code_sha": "c195effd0e597871d946f6681ddba2a3273f6a5168b050f0c267625bc12a1f85",
+      "label_bytes": 2533,
+      "label_native_sha": "b81c39aff7cd68bcdcbd8bd0c43bbeb2f49f84e661fec63e3fe0a913b8b359ef",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/stylized_bricks/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/stylized_bricks/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/stylized_bricks/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/stylized_bricks/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/stylized_bricks/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/stylized_bricks/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/stylized_bricks/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 5.788165799458511e-05,
+        "normal": 3.195869066985324e-05
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "citrus_fruit",
+      "category": "Fruit",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "citrus_fruit",
+        "cat": "Fruit",
+        "path": "dataset/yt-dataset-processed/Fruit/citrus_fruit_program.py",
+        "code_sha": "5a9c8c284c275072301fd37f70758b249768ca56c22455271d0de11eadcc95f3",
+        "procedure_sha": "41e4fdf9cd7b530e572662574ecfb72739029f657997c72385017e9ecdc18530",
+        "declared_nodes": 8,
+        "declared_links": 8,
+        "effective_ast_links": 7,
+        "reachable_nodes": 8,
+        "topology_sha": "f9e8c788a70c0986f2f22ca0f36211c35e535879666fd2961c341cb43156f3a2",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color2",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeRGB",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "citrus_fruit",
+        "tutorial_ref": "https://www.youtube.com/watch?v=ktS21jUFQ50",
+        "selection_index": 4,
+        "selection_score": [
+          0,
+          0.6875,
+          2,
+          -8
+        ]
+      },
+      "topology_sha": "97a395c0f1a8279e1d3043c5f4fcb122b27b350f87028df8fcc93fd9cba10b2b",
+      "label_code_sha": "91ea050d76fbb17d2596178237e6215394e9972a5b6f1a36d3a6088b1b67a328",
+      "label_bytes": 1940,
+      "label_native_sha": "8c4bc46277e62eec0dfbfa0950ba20f7797ab5a9036b6902f7c970d7fc8fa7c4",
+      "fields": [
+        "alpha",
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.3599999958276747,
+        "specular": 0.6749999821186066,
+        "specular_tint": [
+          0.8999999761581421,
+          0.8999999761581421,
+          0.8999999761581421
+        ],
+        "transmission": 0.0,
+        "alpha": 0.8999999761581421,
+        "subsurface": 0.8999999761581421,
+        "translucency": 0.0,
+        "coat": 0.44999998807907104,
+        "coat_roughness": 0.31499998629093184,
+        "sheen": 0.0,
+        "sheen_roughness": 0.44999998807907104,
+        "sheen_tint": [
+          0.8999999761581421,
+          0.8999999761581421,
+          0.8999999761581421
+        ],
+        "subsurface_radius": [
+          0.8999999761581421,
+          0.17999999791383736,
+          0.08999999895691868
+        ],
+        "subsurface_scale": 0.04499999947845934,
+        "ior": 1.3499999642372131,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 0.8999999761581421
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "alpha": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/label_native512/native_fields/material_plane_uv_alpha.png",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30/citrus_fruit/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "alpha": 0.0,
+        "base_color": 0.0,
+        "normal": 0.0
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "egg_shell",
+      "category": "Organic",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "egg_shell",
+        "cat": "Organic",
+        "path": "dataset/yt-dataset-processed/Organic/egg_shell_program.py",
+        "code_sha": "6d20e02912b8c77905465e8f3bad0c0c3aca5cd059318fbf0f369652ef343a65",
+        "procedure_sha": "36865da966632901f791fab1051318b54e850659fe07b21b099a263884ffa523",
+        "declared_nodes": 13,
+        "declared_links": 14,
+        "effective_ast_links": 14,
+        "reachable_nodes": 13,
+        "topology_sha": "93b5680db4225b7e42d08000b38420f715293e9b28c0de82a7daea7dc15112a7",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexMusgrave.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexMusgrave.out_height>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexMusgrave",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "egg_shell",
+        "tutorial_ref": "https://www.youtube.com/watch?v=A0HrnduRfgg",
+        "selection_index": 5,
+        "selection_score": [
+          0,
+          0.6818181818181819,
+          2,
+          -3
+        ]
+      },
+      "topology_sha": "c6140e9bd9497d2ff7adaf4b0e996ce190a624837bfe5a65597ca627b243f0d2",
+      "label_code_sha": "ce8677e17f01d63b3bb2956ddddf8fbf76ac588df2ed25d11d8abb7cf4d48a97",
+      "label_bytes": 4291,
+      "label_native_sha": "7477c08e448c19d2312008c046de688a37c5f9615c4bece73a24aeb2bc45c006",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_05_06/egg_shell/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_05_06/egg_shell/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_05_06/egg_shell/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.3499999940395355,
+        "specular": 0.15000000596046448,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_05_06/egg_shell/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_05_06/egg_shell/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_05_06/egg_shell/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_05_06/egg_shell/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.0003685109841171652,
+        "normal": 9.973064152291045e-09
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "pool_tiles",
+      "category": "Paving",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "pool_tiles",
+        "cat": "Paving",
+        "path": "dataset/yt-dataset-processed/Paving/pool_tiles_program.py",
+        "code_sha": "13b3d3dfed402e16478918bb880e16951467ef257db9f64c808b145a3ff9a109",
+        "procedure_sha": "2629712f7cd35d6fe7f883f97e01977c61987e411493e6edb035571e2ccbeeed",
+        "declared_nodes": 12,
+        "declared_links": 15,
+        "effective_ast_links": 15,
+        "reachable_nodes": 12,
+        "topology_sha": "62273de8cc557ac36a814f6b994618658736eb53b2201fb21b699987d327681d",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeInvert.out_color>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexBrick.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexBrick.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexBrick.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeInvert.in_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeInvert",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexBrick",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "pool_tiles",
+        "tutorial_ref": "https://www.youtube.com/watch?v=Mc7BzYs91CI",
+        "selection_index": 6,
+        "selection_score": [
+          0,
+          0.6666666666666667,
+          2,
+          -4
+        ]
+      },
+      "topology_sha": "77c4b0809a8641523a0313586c47a5facea22eef315fa51315daf75c52fd9abe",
+      "label_code_sha": "927ff193706efa39b38c86a8137f0b5424099f4c9d9962683e5c7ae41e609c42",
+      "label_bytes": 3267,
+      "label_native_sha": "a93428a12d0bd72881f2df5dd738d2fbf20e303b085341166b5e5e413bbc8cec",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/pool_tiles/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/pool_tiles/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/pool_tiles/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/pool_tiles/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/pool_tiles/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/pool_tiles/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/pool_tiles/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00016477734607178718,
+        "normal": 8.177912604878657e-07
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "polystyrene",
+      "category": "Plastic",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "polystyrene",
+        "cat": "Plastic",
+        "path": "dataset/yt-dataset-processed/Plastic/polystyrene_program.py",
+        "code_sha": "c70e6269eefafa38a022a2502369e62fea0644810a463194e00d806f9bc268f2",
+        "procedure_sha": "dabe97a216d05a34ee2ccfe7d0bce1e1cf6985ece70ef5236adc181ac6caa923",
+        "declared_nodes": 9,
+        "declared_links": 10,
+        "effective_ast_links": 10,
+        "reachable_nodes": 9,
+        "topology_sha": "ff2a485d9f959975e02099dc1e88147d49a415a4332507345537cbd8a2804f37",
+        "features": [
+          "edge:ShaderNodeBrightContrast.out_color>ShaderNodeBsdfPrincipled.in_subsurface_radius",
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBrightContrast.in_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_specular_ior_level",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "node:ShaderNodeBrightContrast",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_normal",
+          "in_specular_ior_level",
+          "in_subsurface_radius"
+        ],
+        "source_group": "polystyrene",
+        "tutorial_ref": "https://www.youtube.com/watch?v=ugvtMxKm13I",
+        "selection_index": 7,
+        "selection_score": [
+          0,
+          0.6666666666666667,
+          1,
+          -7
+        ]
+      },
+      "topology_sha": "460b56d1ee7399e1d23ac90c10563227291a97745d4ccffcd0b39b6e1bddfddf",
+      "label_code_sha": "3867c88be93d39d9ea57092522b7c701112e135c93e005c3323d80568acf401c",
+      "label_bytes": 1816,
+      "label_native_sha": "0eacfb90b2cf3f600d2a2ad4d6babba82d45bf0907062fbbeb504ecb0820cafa",
+      "fields": [
+        "normal",
+        "specular",
+        "subsurface_radius"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "specular": null,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.10000000149011612,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": null,
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929
+        ],
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "specular": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/label_native512/native_fields/material_plane_uv_specular.png",
+          "Non-Color",
+          null
+        ],
+        "subsurface_radius": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/label_native512/native_fields/material_plane_uv_subsurface_radius.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/polystyrene/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "normal": 0.0,
+        "specular": 0.0,
+        "subsurface_radius": 0.0
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "bumpy_metal",
+      "category": "Metal",
+      "status": "FAILED_NATIVE_LABEL_LIVE_NODE_GROUP",
+      "source_provenance": {
+        "name": "bumpy_metal",
+        "cat": "Metal",
+        "path": "dataset/yt-dataset-processed/Metal/bumpy_metal_program.py",
+        "code_sha": "0d8d6b99ba515e38048a41ee0236ea597d1dd4006602871927c7586a8a825619",
+        "procedure_sha": "fdd3bc2cd2eafd07213c407fc5c86df01af4abe57c7d5de24683e16616dea7e8",
+        "declared_nodes": 24,
+        "declared_links": 34,
+        "effective_ast_links": 32,
+        "reachable_nodes": 24,
+        "topology_sha": "e43d8eabb111ae8f12fb3051433293555ea631d766b452b6e03002bf097f122f",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexMusgrave.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexWave.in_vector",
+          "edge:ShaderNodeTexMusgrave.out_height>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeTexVoronoi.in_randomness",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexWave.out_fac>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexMusgrave",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeTexWave",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "bumpy_metal",
+        "tutorial_ref": "https://www.youtube.com/watch?v=ciQ9oUsO_QU",
+        "selection_index": 8,
+        "selection_score": [
+          0,
+          0.6486486486486487,
+          3,
+          -8
+        ]
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "sci-fi_panels",
+      "category": "Tech",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "sci-fi_panels",
+        "cat": "Tech",
+        "path": "dataset/yt-dataset-processed/Tech/sci-fi_panels_program.py",
+        "code_sha": "7e52e963b0138ad515772df8ad864864d49356867133e42ee7672f2fe62f8c51",
+        "procedure_sha": "fa32780d1ba05da95eb1223cefbf611c79f1dd8e84f50de9bb5b0824557c6267",
+        "declared_nodes": 12,
+        "declared_links": 17,
+        "effective_ast_links": 17,
+        "reachable_nodes": 12,
+        "topology_sha": "c953ed5f89ee3e67d8e5b27e71d2735bafe6ec09622396de66f137c4193fe2f0",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexBrick.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexBrick.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeTexBrick.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexBrick.out_fac>ShaderNodeDisplacement.in_height",
+          "edge:ShaderNodeTexBrick.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeTexBrick.in_scale",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_metallic",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexBrick",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_metallic",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "sci-fi_panels",
+        "tutorial_ref": "https://www.youtube.com/watch?v=KbNPddQbaDo",
+        "selection_index": 9,
+        "selection_score": [
+          0,
+          0.6153846153846154,
+          3,
+          -4
+        ]
+      },
+      "topology_sha": "a0f34fadb024f0b4ba3b615626942d55d34f3bbaa89003753f52460edf62f4de",
+      "label_code_sha": "f84eba598bc1df3d00a0126f592a02ed315c7b2e45443254d73267445a3c79fa",
+      "label_bytes": 2842,
+      "label_native_sha": "30a51adb4b5913f6cf814bb061c063ef25ba246d6d5220ef4c87ed404eb696bf",
+      "fields": [
+        "base_color",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": null,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "metallic": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/label_native512/native_fields/material_plane_uv_metallic.png",
+          "Non-Color",
+          null
+        ],
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/sci-fi_panels/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00019103811064269394,
+        "metallic": 0.0,
+        "normal": 3.0417845664487686e-07,
+        "roughness": 0.00023613731900695711
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "jagged_marble",
+      "category": "Marble",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "jagged_marble",
+        "cat": "Marble",
+        "path": "dataset/yt-dataset-processed/Marble/jagged_marble_program.py",
+        "code_sha": "1d47af9ae0a9fda45d0aaf13aeb41ade85bb57800251009e098e09bda9a419d8",
+        "procedure_sha": "fd067b8cbf3aa3f4d2bc0f729fda288c69fb990209cb64b221a2c9dc63ee96a2",
+        "declared_nodes": 13,
+        "declared_links": 15,
+        "effective_ast_links": 15,
+        "reachable_nodes": 12,
+        "topology_sha": "5a3d9d34753b88551ca73ff53f545e15817d3563df634c78a8bfc30be114bf0a",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexCoord.out_generated>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color"
+        ],
+        "source_group": "jagged_marble",
+        "tutorial_ref": "https://www.youtube.com/watch?v=AD3jx0jTqNw",
+        "selection_index": 10,
+        "selection_score": [
+          0,
+          0.6129032258064516,
+          1,
+          -3
+        ]
+      },
+      "topology_sha": "d502dfba22e07a7790a526e3c0874115d7820993850f71efeac633beb193887f",
+      "label_code_sha": "7a1c0c66481c0c8dd2a76f14739f6b12e1e839395dba2a83a67f7b44aba9391b",
+      "label_bytes": 2756,
+      "label_native_sha": "b877abfd7f6f73cfa7d774d242acd4e11fa55a09e920f368052b64bd87582d06",
+      "fields": [
+        "base_color"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/jagged_marble/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/jagged_marble/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/jagged_marble/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.05000000074505806,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/jagged_marble/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/jagged_marble/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_09_11/jagged_marble/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 8.634291589260101e-06
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "caution_strips",
+      "category": "Fx",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "caution_strips",
+        "cat": "Fx",
+        "path": "dataset/yt-dataset-processed/Fx/caution_strips_program.py",
+        "code_sha": "2ca141288f3688626e0e071cd7acb758897712b7ae28f4a984007e63a7c8c3b7",
+        "procedure_sha": "3f5ba4d5d7dfb5958e1c85a247495becf74e9bd874a5767b827b3c7da5f93ba2",
+        "declared_nodes": 13,
+        "declared_links": 14,
+        "effective_ast_links": 14,
+        "reachable_nodes": 13,
+        "topology_sha": "121e5c15b3b9ac2f71f7ddbc3b68aba4acaf7d5881a7f5e35cf4af1fbe7fd4f6",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeHueSaturation.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMath.in_value_1",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexMusgrave.in_vector",
+          "edge:ShaderNodeMath.out_value>ShaderNodeMath.in_value_1",
+          "edge:ShaderNodeMath.out_value>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexMusgrave.out_height>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeHueSaturation.in_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeHueSaturation",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMath",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexMusgrave",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "caution_strips",
+        "tutorial_ref": "https://www.youtube.com/watch?v=GMFHaW74Zts",
+        "selection_index": 11,
+        "selection_score": [
+          0,
+          0.5806451612903225,
+          3,
+          -3
+        ]
+      },
+      "topology_sha": "31c25f6e548f099ae0ac303518b65c63ecd0214a79e47e235a146182080d37d1",
+      "label_code_sha": "acd89046404bbc1ee080eea02800262af2c0e883dacf3a93694cf8a5012aa49b",
+      "label_bytes": 3808,
+      "label_native_sha": "2e1661f6f3b665910a06ebd4bb906968cb6e014f36e280303ff93a89a6e4adf8",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 1.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_06_12/caution_strips/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.0001784424966899678,
+        "normal": 0.0,
+        "roughness": 0.00016175812925212085
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "stucco_plaster",
+      "category": "Plaster",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "stucco_plaster",
+        "cat": "Plaster",
+        "path": "dataset/yt-dataset-processed/Plaster/stucco_plaster_program.py",
+        "code_sha": "03b536864bb16697eb91b38956de56142b4f1cdc23a3cafd0ed026ca8cb293bb",
+        "procedure_sha": "79b1a34f3b27171690bf177f4614b2662a4bb59a8c72358c12224129970788c1",
+        "declared_nodes": 8,
+        "declared_links": 8,
+        "effective_ast_links": 8,
+        "reachable_nodes": 8,
+        "topology_sha": "3e43543332434eeda161bafc74e320498c31e9ecd9b4ed785a299411d53fc2ee",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "stucco_plaster",
+        "tutorial_ref": "https://www.youtube.com/watch?v=BiZJMhWmH4s",
+        "selection_index": 12,
+        "selection_score": [
+          0,
+          0.5714285714285714,
+          2,
+          -8
+        ]
+      },
+      "topology_sha": "32bc63b550ee656e389b73d98653b7f251c0ed3135356307a1179927bf363bdf",
+      "label_code_sha": "3c7daa863dba0d4461814a87148de0066bf898c6e018040e52e7f77b00d3d80a",
+      "label_bytes": 1766,
+      "label_native_sha": "ab56346b133cffcf26c3fa8af497a4465725f44970e1044047bf3628fe1393df",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stucco_plaster/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stucco_plaster/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stucco_plaster/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stucco_plaster/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stucco_plaster/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stucco_plaster/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stucco_plaster/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 4.33003697253298e-05,
+        "normal": 4.856881332671037e-06
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "cracked_concrete",
+      "category": "Concrete",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "cracked_concrete",
+        "cat": "Concrete",
+        "path": "dataset/yt-dataset-processed/Concrete/cracked_concrete_program.py",
+        "code_sha": "2d4ec7207ac88c471fc203cda4382fc312ab03af7c2c9b1831f46404e30a6ad4",
+        "procedure_sha": "c47058589dd634219ab9c73e06bd05d089161b39eec9a769c0d78a763fb0cca0",
+        "declared_nodes": 27,
+        "declared_links": 34,
+        "effective_ast_links": 34,
+        "reachable_nodes": 27,
+        "topology_sha": "ea69053f3e86b5ffbdb784b3cfc5e23fc2ce19dd509dbfb7c3af5a4a84d20016",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexMusgrave.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexMusgrave.out_height>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexMusgrave.out_height>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexNoise.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_color>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color2",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexMusgrave",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "cracked_concrete",
+        "tutorial_ref": "https://www.youtube.com/watch?v=MCROCPcdUR0",
+        "selection_index": 13,
+        "selection_score": [
+          0,
+          0.5675675675675675,
+          2,
+          -11
+        ]
+      },
+      "topology_sha": "27801c226f98da12f9699c5387f667a20a29bf94cc0148c6adb82a617c4aa448",
+      "label_code_sha": "908538d41ba8b18b57be031f53eeba647d89d4d4648d40c807d5161a8c10f11e",
+      "label_bytes": 6211,
+      "label_native_sha": "1d721118b2a719c3148a50c9985b221de7237c9df90093e8c9e568540ae5df2b",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_13_14/cracked_concrete/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_13_14/cracked_concrete/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_13_14/cracked_concrete/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.8500000238418579,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_13_14/cracked_concrete/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_13_14/cracked_concrete/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_13_14/cracked_concrete/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_13_14/cracked_concrete/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 9.098229929804802e-05,
+        "normal": 3.8845082599436864e-06
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "chunky_rock",
+      "category": "Rock",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "chunky_rock",
+        "cat": "Rock",
+        "path": "dataset/yt-dataset-processed/Rock/chunky_rock_program.py",
+        "code_sha": "fabe196518d376d4e61b730e1dca89f5ed8ad845f009d65b7778b83d01183844",
+        "procedure_sha": "6f1634678147b9d538836a9293ad04e23566256d202db206e72673b52dd03e09",
+        "declared_nodes": 15,
+        "declared_links": 21,
+        "effective_ast_links": 20,
+        "reachable_nodes": 15,
+        "topology_sha": "d762d17a38f47211f9522e57364a80a2b226ba528c200caa27bbe5c7ecb14abf",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeDisplacement.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "chunky_rock",
+        "tutorial_ref": "https://www.youtube.com/watch?v=xWT_7jUTW4Q",
+        "selection_index": 14,
+        "selection_score": [
+          0,
+          0.5517241379310345,
+          2,
+          -1
+        ]
+      },
+      "topology_sha": "844c708b5a1fbcfeaa87695942bebe10b75bed025ef2219abc9fb803d973c555",
+      "label_code_sha": "5f8fa5506f78efe3a5b3b2b2facaaf952fe4aa4cf3b71cc349cc99171fde89c0",
+      "label_bytes": 3237,
+      "label_native_sha": "8d532d8d13df7ccff172aad43d66db13b1017a736dc6c33812be18f95b74ac57",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/chunky_rock/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/chunky_rock/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/chunky_rock/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/chunky_rock/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/chunky_rock/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/chunky_rock/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/chunky_rock/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 6.932851829333231e-05,
+        "normal": 8.477107257931493e-06
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "marble_tiles",
+      "category": "Floor",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "marble_tiles",
+        "cat": "Floor",
+        "path": "dataset/yt-dataset-processed/Floor/marble_tiles_program.py",
+        "code_sha": "13e99645e8ce66ecd30cfcc4c282d4eb67c9cb9836495941d06f1d1f877ea819",
+        "procedure_sha": "9b0f1fc9a09dae83bb87f6db0c5e8d0da5ae5c7833e5788f2b9abb79e332fc95",
+        "declared_nodes": 19,
+        "declared_links": 24,
+        "effective_ast_links": 24,
+        "reachable_nodes": 19,
+        "topology_sha": "023971896c97b465ff8cdb53cb1d4fa41581f1fa9e47a356a29f7d7afc946272",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeHueSaturation.out_color>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexBrick.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexWave.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexBrick.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexBrick.out_color>ShaderNodeMapping.in_location",
+          "edge:ShaderNodeTexBrick.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_color>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeTexWave.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeHueSaturation.in_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeHueSaturation",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexBrick",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeTexWave",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "marble_tiles",
+        "tutorial_ref": "https://www.youtube.com/watch?v=vmEkqtZMd5o",
+        "selection_index": 15,
+        "selection_score": [
+          0,
+          0.5476190476190477,
+          2,
+          -3
+        ]
+      },
+      "topology_sha": "4f4fddb6c5a46acbf02d6ea010b10ec27c703d30a39fb5a36194c1499829f5ec",
+      "label_code_sha": "35b1bd78038b3248548cd482df69341ea7e69157a3b1b574dae1d44ddccabfe6",
+      "label_bytes": 4781,
+      "label_native_sha": "a72d4b491b7d38fad2bd87409f880aa8dd28c5fe996ba359eb64fefd6cc39f86",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/marble_tiles/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/marble_tiles/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/marble_tiles/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.05000000074505806,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.5,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/marble_tiles/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/marble_tiles/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/marble_tiles/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/marble_tiles/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.0003128330281469971,
+        "normal": 3.9393603401549626e-07
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "stylised_sand",
+      "category": "Sand",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "stylised_sand",
+        "cat": "Sand",
+        "path": "dataset/yt-dataset-processed/Sand/stylised_sand_program.py",
+        "code_sha": "71d7401958c3b9296914ecbc8a1930ec8373db16678012b7ef5fd85f478a9b8e",
+        "procedure_sha": "e334bfdb5ee9be4bd60d02c80c9842b280c8366d0e8471550544f9aaa55318ee",
+        "declared_nodes": 15,
+        "declared_links": 22,
+        "effective_ast_links": 19,
+        "reachable_nodes": 15,
+        "topology_sha": "3f8b1d93fc7ba3d70e29a5c3cecd2eb3ff4c6dd15fb17ad558b1613c61c1b299",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeDisplacement.in_height",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeRGBCurve.in_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeRGBCurve.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeRGBCurve",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "stylised_sand",
+        "tutorial_ref": "https://www.youtube.com/watch?v=JCfA3HDtPuc",
+        "selection_index": 16,
+        "selection_score": [
+          0,
+          0.5405405405405406,
+          2,
+          -1
+        ]
+      },
+      "topology_sha": "8f583335ec60098deb27d80e5b3fe838f3bcb6a472acca15544efed6b3f527cb",
+      "label_code_sha": "7a9013ce77aa6ae00c6a8c15e2a3a900733160ed7b6cfd3e3aaa026d3c1a9371",
+      "label_bytes": 3016,
+      "label_native_sha": "caf86b57fea172b0a263770aacdbd06c5d433b20e8659b7af42631da73f1fcd0",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stylised_sand/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stylised_sand/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stylised_sand/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.75,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stylised_sand/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stylised_sand/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stylised_sand/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/stylised_sand/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 9.583161590853706e-05,
+        "normal": 4.986532076145522e-09
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "cracked_ceramics",
+      "category": "Ceramic",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "cracked_ceramics",
+        "cat": "Ceramic",
+        "path": "dataset/yt-dataset-processed/Ceramic/cracked_ceramics_program.py",
+        "code_sha": "e8549c2da2db646777805667f0b5ae6d64183ee68408ba0c448a971fc27e9183",
+        "procedure_sha": "3a07cfc9f4b3a057d0c8a6ee6a916254fffb195e896dbeb11c4d0d32ece27b4d",
+        "declared_nodes": 10,
+        "declared_links": 12,
+        "effective_ast_links": 11,
+        "reachable_nodes": 10,
+        "topology_sha": "724fc6416a309a69e4beb9dfc27c6f6effa483219e53d1bea9babc163257caad",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeNormalMap.out_normal>ShaderNodeBsdfPrincipled.in_coat_normal",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeNormalMap.in_color",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeNormalMap",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_coat_normal"
+        ],
+        "source_group": "cracked_ceramics",
+        "tutorial_ref": "https://www.youtube.com/watch?v=h9jrsulxjg0",
+        "selection_index": 17,
+        "selection_score": [
+          0,
+          0.5384615384615384,
+          1,
+          -6
+        ]
+      },
+      "topology_sha": "e1a4d2c93b1fc2cecdf50728803168c4d24a7d0a6719c043c7cf1514cef35391",
+      "label_code_sha": "2b6aeef94644b9b44e763355123ee329122246383b3e6b9723deaa2de5f12653",
+      "label_bytes": 2331,
+      "label_native_sha": "de8425ebe7354a70a66e39bbf1b8d058d7cdbada36d74c439b4d3ea22077b1c1",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/cracked_ceramics/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/cracked_ceramics/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/cracked_ceramics/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.10000000149011612,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 1.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/cracked_ceramics/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/cracked_ceramics/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/cracked_ceramics/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_12_18/cracked_ceramics/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 1.2936070561408997e-06,
+        "normal": 0.0
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "crystal",
+      "category": "Ornaments",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "crystal",
+        "cat": "Ornaments",
+        "path": "dataset/yt-dataset-processed/Ornaments/crystal_program.py",
+        "code_sha": "78459462915ff06cf55089a473e7c2d56201fa2c843d6d83f25301169444cc93",
+        "procedure_sha": "c8e2b96f8cfc0e3d9f217c15bae1fe75219bca076e5bbee283c9fbd68efc7058",
+        "declared_nodes": 11,
+        "declared_links": 14,
+        "effective_ast_links": 13,
+        "reachable_nodes": 11,
+        "topology_sha": "07c7878fa8355503bb95a14711acb54008a591edc0292d09720cb841312de8fc",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeDisplacement.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "crystal",
+        "tutorial_ref": "https://www.youtube.com/watch?v=W9bl4VhVcD4",
+        "selection_index": 18,
+        "selection_score": [
+          0,
+          0.4666666666666667,
+          2,
+          -5
+        ]
+      },
+      "topology_sha": "fd2ff39007ebf3fe8b5b5921f872e5b172d423f73e4cd9ab664a926b8957799f",
+      "label_code_sha": "0897420d11a9c57296ed66106ee0927f06c2126c736ee2c25d23c55b24ba9fe9",
+      "label_bytes": 2533,
+      "label_native_sha": "880e9fe036a4d0cceb39f46691bc2c4a48c51d2a0615792a8223faad92cafa10",
+      "fields": [
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/crystal/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/crystal/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/crystal/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.9100000262260437,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.4500000476837158,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/crystal/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/crystal/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/crystal/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/crystal/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "normal": 0.0,
+        "roughness": 0.0
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "cardboard",
+      "category": "Paper",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "cardboard",
+        "cat": "Paper",
+        "path": "dataset/yt-dataset-processed/Paper/cardboard_program.py",
+        "code_sha": "45015042f32820943fedbe2b70d8b80ff448e0df37e1ae62466ce9ecef6403bf",
+        "procedure_sha": "ae7cc5bca93c83b02ea7ba7662590f90ba511997c32c9b27a0b43fe8c2a5579d",
+        "declared_nodes": 10,
+        "declared_links": 13,
+        "effective_ast_links": 13,
+        "reachable_nodes": 10,
+        "topology_sha": "0858cd2c1541f025635d36e5386111edd977c0c49222520557ccc5384e805df1",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexWave.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexWave.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexWave",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "cardboard",
+        "tutorial_ref": "https://www.youtube.com/watch?v=lHaFHPz46kM",
+        "selection_index": 19,
+        "selection_score": [
+          0,
+          0.4516129032258065,
+          3,
+          -6
+        ]
+      },
+      "topology_sha": "14d9da8d81f4d573128dfd620d0e877e60cdf47bf522770938bcbc480247854e",
+      "label_code_sha": "0c0c65b6873f4300e93c4a789a3fb00225d9ebc6218eff94f6ad2b5f70c168de",
+      "label_bytes": 2366,
+      "label_native_sha": "8c06428737c9e55a2df3e526e65f5ec87b37e81e59f379ab1a834e5eaad0f2c0",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/cardboard/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00012335290375631303,
+        "normal": 4.986532076145522e-09,
+        "roughness": 4.5851153117837384e-05
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "icy_snow",
+      "category": "Ice",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "icy_snow",
+        "cat": "Ice",
+        "path": "dataset/yt-dataset-processed/Ice/icy_snow_program.py",
+        "code_sha": "e3f0e7d2c953bb65da94505e9b321f9b863487cce78fe05e47d7caf55785e766",
+        "procedure_sha": "881fdb8c6fde833a09ea2a1a667689c6e5b9341826562f0df5eb0c36b4964118",
+        "declared_nodes": 13,
+        "declared_links": 16,
+        "effective_ast_links": 16,
+        "reachable_nodes": 13,
+        "topology_sha": "71ac36cd6c0843e83387b9e0de7e389131298ab8bf5d7c88e0cb394c8396b1ae",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeHueSaturation.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeDisplacement.in_height",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeHueSaturation.in_color",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_transmission_weight",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeTexVoronoi.in_roughness",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeHueSaturation",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal",
+          "in_transmission_weight"
+        ],
+        "source_group": "icy_snow",
+        "tutorial_ref": "https://www.youtube.com/watch?v=GTfPLzVvM9I",
+        "selection_index": 20,
+        "selection_score": [
+          0,
+          0.4411764705882353,
+          2,
+          -3
+        ]
+      },
+      "topology_sha": "ad917930dba55fb7b5707cdf96228db8b5a6d2ccd7610b3bce6eb9191b09a66c",
+      "label_code_sha": "7bea365c3899137d3b1b45b70dd13ad10eb40c9a8d6f987e2ae0325fa6eafac4",
+      "label_bytes": 3078,
+      "label_native_sha": "866ce700696abfd6c9d386354d4d674d518f810f19b255add4effdd50b4a0124",
+      "fields": [
+        "base_color",
+        "normal",
+        "transmission"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.0,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": null,
+        "alpha": 1.0,
+        "subsurface": 0.30000001192092896,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "transmission": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/label_native512/native_fields/material_plane_uv_transmission.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/icy_snow/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.0001405359507771209,
+        "normal": 9.973064152291045e-09,
+        "transmission": 0.0001249874330824241
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "grass",
+      "category": "Grass",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "grass",
+        "cat": "Grass",
+        "path": "dataset/yt-dataset-processed/Grass/grass_program.py",
+        "code_sha": "556856f151f2be04c24d6568dcc1c3682b250bfbb36dde32504722229074c86d",
+        "procedure_sha": "cbcf7edbbb2874bfc280152e5b630f4c2dad03cfeed608c74c5de893481d3a53",
+        "declared_nodes": 8,
+        "declared_links": 9,
+        "effective_ast_links": 9,
+        "reachable_nodes": 8,
+        "topology_sha": "3676bbf9eeace67650de9f703f60b31c266c6917a01e0ced2432acd7665734a5",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeDisplacement.out_displacement>ShaderNodeOutputMaterial.in_displacement",
+          "edge:ShaderNodeTexCoord.out_generated>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeDisplacement.in_height",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeDisplacement",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_roughness"
+        ],
+        "source_group": "grass",
+        "tutorial_ref": "https://www.youtube.com/watch?v=9Pp9iXQyDcs",
+        "selection_index": 21,
+        "selection_score": [
+          0,
+          0.4285714285714286,
+          2,
+          -8
+        ]
+      },
+      "topology_sha": "bebce129a130e4c1b0d6682ef827fe5ad9d4f8a87f39ea5e46ebe9c11f1560c9",
+      "label_code_sha": "02bceb131d367061443e19cf35826c0a7b84a73b630c6d4eda33acbb56a8b163",
+      "label_bytes": 2105,
+      "label_native_sha": "c204d240ebc36863fc7fbfc2f2b3617187b396143bef53e1e6cc08d573fda3d3",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/grass/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00021098076831549406,
+        "normal": 6.78168362355791e-07,
+        "roughness": 2.2977939806878567e-05
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "asphalt_material",
+      "category": "Asphalt",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "asphalt_material",
+        "cat": "Asphalt",
+        "path": "dataset/yt-dataset-processed/Asphalt/asphalt_material_program.py",
+        "code_sha": "294b700accc653bd8827f0b1e46d7ace5258f2dc28e037b95c31dd445651c5e7",
+        "procedure_sha": "80447e2f297ce30551d254aa2aafb116ed4f661c3e4403d41f2ecaff7378680e",
+        "declared_nodes": 28,
+        "declared_links": 39,
+        "effective_ast_links": 38,
+        "reachable_nodes": 28,
+        "topology_sha": "477ebaca4bc112be2cf63d5a53aa070f6f5bd0629eebc03f8da1c7377a2cacc7",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeTexNoise.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_color>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "asphalt_material",
+        "tutorial_ref": "https://www.youtube.com/watch?v=Eofg9SBcdBY",
+        "selection_index": 22,
+        "selection_score": [
+          0,
+          0.36111111111111116,
+          3,
+          -12
+        ]
+      },
+      "topology_sha": "3c78deeeb21ce0b30677a0a6ab938e98a49c086a83b272d2958ee15c43118e42",
+      "label_code_sha": "cd26d537a742b2acbab1f84ef25d27bf683d7077237c418e67acbe2df1935e6e",
+      "label_bytes": 6482,
+      "label_native_sha": "9103b5702fc7d21ff18d62fc92ea060ccfd0fce059526677dc1327156079a06d",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/asphalt_material/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00029388628900051117,
+        "normal": 2.702699930523522e-06,
+        "roughness": 0.0001642564166104421
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "tie-dye_fabric",
+      "category": "Fabric",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "tie-dye_fabric",
+        "cat": "Fabric",
+        "path": "dataset/yt-dataset-processed/Fabric/tie-dye_fabric_program.py",
+        "code_sha": "6c73f0d50d3cd8a41749542a9d471c97671c56e2a7fdd48d0b327b8350676ed3",
+        "procedure_sha": "58bb8561dde7ec481665779f5f8a7127eba624257fd6ddf450329ee55ab55170",
+        "declared_nodes": 8,
+        "declared_links": 7,
+        "effective_ast_links": 7,
+        "reachable_nodes": 8,
+        "topology_sha": "99fb8e3406f292fba52fcb1925c2595c3d98df6fa80062abef49e1b6ec91d1d1",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeHueSaturation.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexCoord.out_uv>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeTexMusgrave.out_height>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeTexNoise.out_color>ShaderNodeHueSaturation.in_color",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeHueSaturation",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexMusgrave",
+          "node:ShaderNodeTexNoise"
+        ],
+        "connected_fields": [
+          "in_base_color"
+        ],
+        "source_group": "tie-dye_fabric",
+        "tutorial_ref": "https://www.youtube.com/watch?v=w6cgSJ0a1GY",
+        "selection_index": 23,
+        "selection_score": [
+          -1,
+          0.6538461538461539,
+          1,
+          -8
+        ]
+      },
+      "topology_sha": "0f616c4eec29048c2a7418b197d3067c0345e6ce89f283f224539574e023c7bd",
+      "label_code_sha": "371ec6279441510c90320ec3eb76713857b08fb10411cae7aa7a061f83b5e7c5",
+      "label_bytes": 3014,
+      "label_native_sha": "f7db9cd1b8ce6aaf94a4e8af44d3ebdf6b1a955e727a61eb6bbf10c647ad54fb",
+      "fields": [
+        "alpha",
+        "base_color"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/tie-dye_fabric/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/tie-dye_fabric/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/tie-dye_fabric/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.5625,
+        "specular": 0.375,
+        "specular_tint": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "transmission": 0.07500000111758709,
+        "alpha": 0.75,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.02249999949708581,
+        "sheen": 0.0,
+        "sheen_roughness": 0.375,
+        "sheen_tint": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "subsurface_radius": [
+          0.75,
+          0.15000000223517418,
+          0.07500000111758709
+        ],
+        "subsurface_scale": 0.037500000558793545,
+        "ior": 1.125,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 0.75
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/tie-dye_fabric/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "alpha": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/tie-dye_fabric/label_native512/native_fields/material_plane_uv_alpha.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/tie-dye_fabric/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_18_24/tie-dye_fabric/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "alpha": 0.0,
+        "base_color": 0.0
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "scratched_metal",
+      "category": "Metal",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "scratched_metal",
+        "cat": "Metal",
+        "path": "dataset/yt-dataset-processed/Metal/scratched_metal_program.py",
+        "code_sha": "1e88546460cca9d1f1c2b23dfaabfef23c4459bfb1023d27e927537cf572866b",
+        "procedure_sha": "d5dd0c05d7abc6e20b6e73dfae2684a5b1e819bdf345836ab5570d430418289a",
+        "declared_nodes": 20,
+        "declared_links": 25,
+        "effective_ast_links": 25,
+        "reachable_nodes": 20,
+        "topology_sha": "8292c5fe67ef822fd1c8dd479dcb9ae580f62adf30bce48329a430839fe5dbbc",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeCombineXYZ.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeHueSaturation.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeHueSaturation.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeSeparateXYZ.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexWave.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeSeparateXYZ.out_x>ShaderNodeCombineXYZ.in_x",
+          "edge:ShaderNodeSeparateXYZ.out_z>ShaderNodeCombineXYZ.in_z",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeHueSaturation.in_color",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexWave.out_color>ShaderNodeCombineXYZ.in_y",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeHueSaturation.in_color",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeCombineXYZ",
+          "node:ShaderNodeHueSaturation",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeSeparateXYZ",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexWave",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "scratched_metal",
+        "tutorial_ref": "https://www.youtube.com/watch?v=9rBoHcuuW5Q",
+        "selection_index": 24,
+        "selection_score": [
+          -1,
+          0.6122448979591837,
+          3,
+          -4
+        ]
+      },
+      "topology_sha": "b37e812cbe0a326865283044b8fbfda431714120da274c5f45de6052e1c2ad7c",
+      "label_code_sha": "fa1df3fa39d4f956d637557472a631f43fb50342d701b91d67f56f4900dce10f",
+      "label_bytes": 4484,
+      "label_native_sha": "f8e81bb933e0d25a68fc2d6c383afbd70d26f1887a51ab4cda051fad712f5c26",
+      "fields": [
+        "base_color",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 1.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/scratched_metal/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 8.766632527112961e-05,
+        "normal": 0.00011265080684097484,
+        "roughness": 0.0002165851037716493
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "strawberry",
+      "category": "Fruit",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "strawberry",
+        "cat": "Fruit",
+        "path": "dataset/yt-dataset-processed/Fruit/strawberry_program.py",
+        "code_sha": "bfb9d9be362e707583f6552e8564db94f5b0aa7b00b78f1afa1564efd4ff48e2",
+        "procedure_sha": "68461278024c28fb010ad3f6a5099d6adacccb0144bfe456c6530beddaa0a19e",
+        "declared_nodes": 24,
+        "declared_links": 29,
+        "effective_ast_links": 29,
+        "reachable_nodes": 24,
+        "topology_sha": "a0f48ee44140e989871a912a21efbf33e83d21df3ada675c4cc489b0e89ef6cb",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexWave.in_vector",
+          "edge:ShaderNodeMath.out_value>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_color2",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeRGBCurve.in_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeRGBCurve.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexCoord.out_uv>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexWave.out_color>ShaderNodeMath.in_value_1",
+          "edge:ShaderNodeTexWave.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMath",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeRGBCurve",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexWave",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "strawberry",
+        "tutorial_ref": "https://www.youtube.com/watch?v=6EE5W6f3tc4",
+        "selection_index": 25,
+        "selection_score": [
+          -1,
+          0.6086956521739131,
+          2,
+          -8
+        ]
+      },
+      "topology_sha": "ecbb7ca0ff1ec908d15307861751924124c2610bbcccd57bf23dab44f5dc589f",
+      "label_code_sha": "b666f6ff3b09b33c4b7e09ca2b3672a5c4f08bbba413b5fe84aed9b1b8566b1f",
+      "label_bytes": 4819,
+      "label_native_sha": "78b0d3906d4e3b0199d516b0fe676cf3e86ac0f37fb48579b091b689fb3dd993",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/strawberry/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/strawberry/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/strawberry/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 1.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          2.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/strawberry/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/strawberry/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/strawberry/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/strawberry/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.0002061660634353757,
+        "normal": 0.0007261388818733394
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "jelly",
+      "category": "Food",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "jelly",
+        "cat": "Food",
+        "path": "dataset/yt-dataset-processed/Food/jelly_program.py",
+        "code_sha": "0bc80705e5c181d3b807f15e46d8a453b159b911a7eb3118276eb97196ed7563",
+        "procedure_sha": "45e23ef4adb829a70bf3cd5d719e77c98de9bfd5b81c4de9b65f6da33d100e25",
+        "declared_nodes": 6,
+        "declared_links": 5,
+        "effective_ast_links": 5,
+        "reachable_nodes": 6,
+        "topology_sha": "50dd31bf9765fc49ffef06d85646377072e5a87680eeb70403e66b0b9826acab",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexGradient.in_vector",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexGradient.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexGradient",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color"
+        ],
+        "source_group": "jelly",
+        "tutorial_ref": "https://www.youtube.com/watch?v=cvC1MFmhj38",
+        "selection_index": 26,
+        "selection_score": [
+          -1,
+          0.5833333333333333,
+          1,
+          -10
+        ]
+      },
+      "topology_sha": "2af782b2990d03bc09ea588815ec066689040412c1aa1fd348d2deab3ce9e701",
+      "label_code_sha": "c2b539916be70e3ad0bf62065170253fd99d6efeb05156e589f4e189c9a61996",
+      "label_bytes": 1266,
+      "label_native_sha": "acdda40a9d505f7174015ec91068086e0f595195f82916d557b1cd7bcf5b05aa",
+      "fields": [
+        "base_color"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/jelly/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/jelly/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/jelly/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.05000000074505806,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.949999988079071,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.3799999952316284,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/jelly/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/jelly/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/jelly/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.0001180729377665557
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "rubber_latex",
+      "category": "Plastic",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "rubber_latex",
+        "cat": "Plastic",
+        "path": "dataset/yt-dataset-processed/Plastic/rubber_latex_program.py",
+        "code_sha": "f0a76997656889f1441affd81b459c5e8826b5aa3705b6cba24c8191e97e86e8",
+        "procedure_sha": "f160d1d3f07f511993ac9b91aff609eac5b86028b38bb25d9951d03de16f6c87",
+        "declared_nodes": 9,
+        "declared_links": 10,
+        "effective_ast_links": 10,
+        "reachable_nodes": 9,
+        "topology_sha": "eb796e287e91f444ee12bfddd375ed14f22a1eb4ffd983ff7557cce2daae68c7",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMath.out_value>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeMath.out_value>ShaderNodeBump.in_height",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMath.in_value_1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMath.in_value_2",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMath",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "rubber_latex",
+        "tutorial_ref": "https://www.youtube.com/watch?v=g4kwH0zCxK8",
+        "selection_index": 27,
+        "selection_score": [
+          -1,
+          0.5769230769230769,
+          2,
+          -7
+        ]
+      },
+      "topology_sha": "e1bfb89326c9b3b4be5b979525448a86b26afc5d32812abe38e21418246ddcb2",
+      "label_code_sha": "f96a12344356a6103bfe5704ac50d7e1a03f304dbb2b034f92b05328cacdd929",
+      "label_bytes": 1910,
+      "label_native_sha": "1041d5a95a0512d133e473f366cf729de23252313883acbfec0d873e5520327b",
+      "fields": [
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/rubber_latex/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/rubber_latex/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/rubber_latex/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": [
+          0.004999999888241291,
+          0.004999999888241291,
+          0.004999999888241291
+        ],
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.5,
+        "specular_tint": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": [
+          0.004999999888241291,
+          0.004999999888241291,
+          0.004999999888241291
+        ],
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/rubber_latex/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/rubber_latex/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/rubber_latex/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/rubber_latex/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "normal": 5.983861228742171e-08,
+        "roughness": 3.686044874484651e-05
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "bone",
+      "category": "Organic",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "bone",
+        "cat": "Organic",
+        "path": "dataset/yt-dataset-processed/Organic/bone_program.py",
+        "code_sha": "1743bfc0abaeb36ab222045ee1255769d2029d56dbb4db4a2dcbeb32dfffc79f",
+        "procedure_sha": "a9746d013def39655ccaa98565214d6eed9ef48343c572bec8ddc6ebaf16640a",
+        "declared_nodes": 17,
+        "declared_links": 19,
+        "effective_ast_links": 19,
+        "reachable_nodes": 17,
+        "topology_sha": "d11827f5b4b0ee84f4670d8abf02f048a9b6b40690f2fc3a04fcb13ac09cc32d",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBump.in_normal",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexMagic.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexNoise.in_vector",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "edge:ShaderNodeTexCoord.out_generated>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexMagic.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexNoise.out_fac>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color1",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_color2",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexMagic",
+          "node:ShaderNodeTexNoise",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_normal"
+        ],
+        "source_group": "bone",
+        "tutorial_ref": "https://www.youtube.com/watch?v=-aPXKIe5Vnc",
+        "selection_index": 28,
+        "selection_score": [
+          -1,
+          0.5555555555555556,
+          2,
+          -1
+        ]
+      },
+      "topology_sha": "3a1978f1454fe1d26678d8cb57ce06fc51dedee7176ffb583beebd8c40fe30c0",
+      "label_code_sha": "5ec51884ff5453f23ef7947e0f21872496a9e10eb42401f0d0a35a35a49444d9",
+      "label_bytes": 3799,
+      "label_native_sha": "fd66b260a63f07904b028d0bd9574c67393e86c18dbec39e24f16954ca0d05e8",
+      "fields": [
+        "base_color",
+        "normal"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/bone/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/bone/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/bone/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": 0.6000000238418579,
+        "specular": 0.5,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.0,
+        "coat_roughness": 0.029999999329447746,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/bone/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/bone/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/bone/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/bone/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00014942861162126064,
+        "normal": 9.748670890985522e-06
+      }
+    },
+    {
+      "batch": "corpus_expand_30",
+      "name": "modeling_clay",
+      "category": "Ground",
+      "status": "SUCCESS",
+      "source_provenance": {
+        "name": "modeling_clay",
+        "cat": "Ground",
+        "path": "dataset/yt-dataset-processed/Ground/modeling_clay_program.py",
+        "code_sha": "aca8a6938f3d98eebb439d274ff0f439db51c1f44b21bba43d9738f397f128cb",
+        "procedure_sha": "ddebd497fcde7edc35e88bff104bda05df607e0170851fd39a84536c072daf5f",
+        "declared_nodes": 12,
+        "declared_links": 14,
+        "effective_ast_links": 14,
+        "reachable_nodes": 11,
+        "topology_sha": "d4e5538ca55fa6cd006d2bd4bba83ec5764dd72d291c15478a436e79dc0d460a",
+        "features": [
+          "edge:ShaderNodeBsdfPrincipled.out_bsdf>ShaderNodeOutputMaterial.in_surface",
+          "edge:ShaderNodeBump.out_normal>ShaderNodeBsdfPrincipled.in_normal",
+          "edge:ShaderNodeMapping.out_vector>ShaderNodeTexVoronoi.in_vector",
+          "edge:ShaderNodeMath.out_value>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeMixRGB.out_color>ShaderNodeBsdfPrincipled.in_base_color",
+          "edge:ShaderNodeTexCoord.out_object>ShaderNodeMapping.in_vector",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeMath.in_value_1",
+          "edge:ShaderNodeTexVoronoi.out_distance>ShaderNodeValToRGB.in_fac",
+          "edge:ShaderNodeValToRGB.out_alpha>ShaderNodeBump.in_height",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_coat_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeBsdfPrincipled.in_roughness",
+          "edge:ShaderNodeValToRGB.out_color>ShaderNodeMixRGB.in_fac",
+          "node:ShaderNodeBsdfPrincipled",
+          "node:ShaderNodeBump",
+          "node:ShaderNodeMapping",
+          "node:ShaderNodeMath",
+          "node:ShaderNodeMixRGB",
+          "node:ShaderNodeOutputMaterial",
+          "node:ShaderNodeTexCoord",
+          "node:ShaderNodeTexVoronoi",
+          "node:ShaderNodeValToRGB"
+        ],
+        "connected_fields": [
+          "in_base_color",
+          "in_coat_roughness",
+          "in_normal",
+          "in_roughness"
+        ],
+        "source_group": "modeling_clay",
+        "tutorial_ref": "https://www.youtube.com/watch?v=hmrfZV75qH4",
+        "selection_index": 29,
+        "selection_score": [
+          -1,
+          0.5384615384615384,
+          3,
+          -4
+        ]
+      },
+      "topology_sha": "843f729c6ab8aad951d5abd3b698d58a3cb99e6b690d19e6f3906e2f61c3ea47",
+      "label_code_sha": "c800f9b803180ead13894fb6032824bc319bafc553ece8aa2591367efd13dcf8",
+      "label_bytes": 2788,
+      "label_native_sha": "bf0b7f83c12857ca69394e52d6c47a873c6227da99bd99eabbc55f9b9dd84916",
+      "fields": [
+        "base_color",
+        "coat_roughness",
+        "normal",
+        "roughness"
+      ],
+      "source_comparison": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/label_replay_comparison.json",
+      "label_code": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/blender_full.py",
+      "label_native": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/label_native512/named_actual_fields.npz",
+      "closure_constants": {
+        "base_color": null,
+        "metallic": 0.0,
+        "roughness": null,
+        "specular": 0.15000000596046448,
+        "specular_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transmission": 0.0,
+        "alpha": 1.0,
+        "subsurface": 0.0,
+        "translucency": 0.0,
+        "coat": 0.699999988079071,
+        "coat_roughness": null,
+        "sheen": 0.0,
+        "sheen_roughness": 0.5,
+        "sheen_tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "subsurface_radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "subsurface_scale": 0.05000000074505806,
+        "ior": 1.5,
+        "emission": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "refl_color": null,
+        "trans_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": 1.0
+      },
+      "native_field_color_spaces": {
+        "roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/label_native512/native_fields/material_plane_uv_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "coat_roughness": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/label_native512/native_fields/material_plane_uv_coat_roughness.png",
+          "Non-Color",
+          null
+        ],
+        "base_color": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/label_native512/native_fields/material_plane_uv_base_color.exr",
+          "Non-Color",
+          null
+        ],
+        "normal": [
+          "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/label_native512/native_fields/material_plane_uv_normal.png",
+          "Non-Color",
+          null
+        ]
+      },
+      "analysis": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/analysis.json",
+      "signature_dir": "/workspace/scratch/29261bd036c6/vlmaterial_original_label_qualification/qualification/common_corpus_expand_30_24_30/modeling_clay/info/node_types",
+      "constant_diffs": {},
+      "diagnostic_mae": {
+        "base_color": 0.00013975147157907486,
+        "coat_roughness": 0.0,
+        "normal": 0.0,
+        "roughness": 0.0
+      }
+    }
+  ],
+  "training_split": "NOT ASSIGNED; record source tutorial group and holdout by root before deriving variants. Source provenance only public Material Apprentice generated tutorial corpus, not independent real scanned assets. Pair label with its own authentic label_native only."
+}
