@@ -358,5 +358,62 @@
     "bytes": 8759,
     "archive_sha256_LF": "0b34025b749931ab2f5bd9fac1ea8abf2a75600b406400a350a0900e68092804",
     "archive_bytes_LF": 8756
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/independent_optical_E.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/independent_optical_E.py",
+    "sha256": "8a58cd2e6ff947bac6d6a919e4419d3601e0348704b741d7710302d1c0773a18",
+    "bytes": 3191,
+    "archive_sha256_LF": "e8fbf470b24d0e49577c6c49b3eba860a7bb03d6fe2c2bac6f180e787ee6a1ed",
+    "archive_bytes_LF": 3188
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/exploratory_E2_paid_geometry_grain.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/exploratory_E2_paid_geometry_grain.py",
+    "sha256": "f3c6773f309b0b1018325372b251a7adc43ebdad6ce3b11408e211a4bbd0da78",
+    "bytes": 11824,
+    "archive_sha256_LF": "00d42a72c3329410df9c92c0269b658cbe39da1158b9579f477e0a978b8ca825",
+    "archive_bytes_LF": 11823
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/independent_optical_E2.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/independent_optical_E2.py",
+    "sha256": "2fc5da5933023f22c05140bc87079e73c3e59c97e3b9db87f571c574af9bf771",
+    "bytes": 3193,
+    "archive_sha256_LF": "41d6fb3c49eb8b574a8ddb66692071eff5da71a5afb6fcf8b40dc3984e3cba85",
+    "archive_bytes_LF": 3188
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/preregistered_exploratory_E2.json",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/preregistered_exploratory_E2.json",
+    "sha256": "e5fb82424ce3cc6474a0ecf89bfd985ef47280dfad1c9cc2d6af06129549f4a6",
+    "bytes": 2243,
+    "archive_sha256_LF": "f91d2482c58cdf45f662500e6e6934b788f39a6d9ee10f64f7c6f561a251eaaa",
+    "archive_bytes_LF": 2242
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/mechanical_E2C_X_sign.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/mechanical_E2C_X_sign.py",
+    "sha256": "f2b25fc8b1e86e125782edcce99b71d728e5d8967086e27a0eff9bcd7ace18fe",
+    "bytes": 3003,
+    "archive_sha256_LF": "9914172576fb7a97165a581f227bc4e6c6832a89d6d820d343579360d8cebf13",
+    "archive_bytes_LF": 3000
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/preregistered_mechanical_E2C.json",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/preregistered_mechanical_E2C.json",
+    "sha256": "2302310ae6d256d65aad6d954913f8a9ec2ba5652c8e0b86d742235b91f8c2a7",
+    "bytes": 1190,
+    "archive_sha256_LF": "531e37fe3ad5c697e637c3f4027ba0bb064b583cce9941aa033941210efc729a",
+    "archive_bytes_LF": 1189
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/resume_authentic_E_mechanical.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/resume_authentic_E_mechanical.py",
+    "sha256": "832e377e95d9e9a9b359818413085d5eb442deb2bc289a8fa836a3f4689696d7",
+    "bytes": 4152,
+    "archive_sha256_LF": "089cf5607ac31dcf4c4f291c03e21155238ca694e2d373f5aec745dd10a1ff44",
+    "archive_bytes_LF": 4149,
+    "scope": "Prepared mechanical recovery adapter, original E actual37 native run completed without this needed; not claimed executed."
   }
 ]
