@@ -1,0 +1,24 @@
+{
+  "status": "PAUSED_NOT_VALIDATED",
+  "artifacts": [
+    {
+      "source_sha256": "53d9d879a23f305a3abc2350cb0e71bd25d0223566978411cd791a926dd3a9a7",
+      "archive": "run_candidate.py",
+      "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/candidate_execution/run_candidate.py",
+      "archive_lf_sha256": "2803c7ee183490fd83ccb985b1d0db9ec7d281f9e0f0ffdd3bde34f4125e812c"
+    },
+    {
+      "source_sha256": "4b29c992e72b930715fdd13d8f58a601cb4ef27a50f0bf6a50069105f24646c8",
+      "archive": "compare_candidate.py",
+      "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/candidate_execution/compare_candidate.py",
+      "archive_lf_sha256": "7d164347c83829ffc3359550c7996fc2b6b28315b8cde5934b4e7225e3b4f9df"
+    },
+    {
+      "source_sha256": "88569c35ec0473cc30105e312fa9e0395d11418d70e53729b13ff8c61edbacbf",
+      "archive": "development_cpu_qualification.py",
+      "source_artifact": "artifacts/tmp_probes/k2_multifield_proposals_20261229/development/development_cpu_qualification.py",
+      "archive_lf_sha256": "88569c35ec0473cc30105e312fa9e0395d11418d70e53729b13ff8c61edbacbf"
+    }
+  ],
+  "scope": "Actual executed source archive and unexecuted comparison entrypoint; no native work authorized by this archive; original sealed issuer source withheld from repository to preserve blindness."
+}
