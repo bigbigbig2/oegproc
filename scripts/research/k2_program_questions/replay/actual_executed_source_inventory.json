@@ -254,5 +254,109 @@
     "bytes": 11672,
     "archive_sha256_LF": "1e5d7faeb9e637d78d988de23e4e8ac345a09293adbe45a52b63c711a95b7e83",
     "archive_bytes_LF": 11671
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/D_runtime_source_audit/local_cpu_qualification/cross_api_visual/actual_candidate_renderer.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_stock_source/actual_candidate_renderer.py",
+    "sha256": "cfb48c9eb330515a47f9e5379782dd6e0b0ce1b3b74661f6f1ebe07a9f0e5ec6",
+    "bytes": 4118,
+    "archive_sha256_LF": "cfb48c9eb330515a47f9e5379782dd6e0b0ce1b3b74661f6f1ebe07a9f0e5ec6",
+    "archive_bytes_LF": 4118
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/D_runtime_source_audit/local_cpu_qualification/cross_api_visual/actual_cross_api_visual.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_stock_source/actual_cross_api_visual.py",
+    "sha256": "4f32b0da2c73e5804d51fb97f7f44cb001e1e90db4fe50c1809ba79b41d722ba",
+    "bytes": 5360,
+    "archive_sha256_LF": "67946d8be254c7b8ba1bbcf721ed21767f53f0e5ff026c25bc1a5880341ee111",
+    "archive_bytes_LF": 5359
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/authentic_source_adaptive_search.py",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/authentic_source_adaptive_search.py",
+    "sha256": "5e25d845ae055e9de3d7ee7a3e01cbadaf9c4cbb0153b933cbe59e2542c6c05c",
+    "bytes": 11589,
+    "archive_sha256_LF": "e556de5b769385135e09039d4f0e074b798cbeaa9df574e030160b9517a9663e",
+    "archive_bytes_LF": 11586
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/preregistered_authentic_E.json",
+    "archive": "scripts/research/k2_program_questions/replay/q2_authentic_E/preregistered_authentic_E.json",
+    "sha256": "cab5cab08e7e485c82647e68264268864d010f0daf5b5013f29402169e74c1fe",
+    "bytes": 3135,
+    "archive_sha256_LF": "e35f2a0ed4e7d6fd10d92905618aaf7bc767327e834db44253ae4c2c7ed08820",
+    "archive_bytes_LF": 3134
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/roof_composition.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/roof_composition.py",
+    "sha256": "9c2016bfd950dce301b590bb9b7944fa638108c9006611dbe49c2b7bd304a3f4",
+    "bytes": 10021,
+    "archive_sha256_LF": "2e237de5e74d99e87397ae47abfc7f19e135f1bd552f02ec8cd7fabeb721f1e9",
+    "archive_bytes_LF": 10020
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/roof_one_edge_carrier.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/roof_one_edge_carrier.py",
+    "sha256": "b3036aecd7e87b7b5fc7b75a4e3cb2b6b6af529f1d54b23e6c1ad07c739e6cdf",
+    "bytes": 8783,
+    "archive_sha256_LF": "c64511b158d307414c9a6750f2ac521ef13f5437f63a610e4d4ac391b0aaa056",
+    "archive_bytes_LF": 8782
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/render_roof_actual.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/render_roof_actual.py",
+    "sha256": "8ca98b4667cf6e3b667dbecd9b73f418645624ac529d462fc6e17e02addf86b1",
+    "bytes": 1194,
+    "archive_sha256_LF": "0c202895880bb010e77dacb75715bed14eea730b0b77aedec106d06b5e6abb42",
+    "archive_bytes_LF": 1193
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/render_roof_actual_candidate.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/render_roof_actual_candidate.py",
+    "sha256": "af0d468c9c9f05710ba6eb4647fde4c61e92099794e0749c48574815374f4a60",
+    "bytes": 1292,
+    "archive_sha256_LF": "5257667cf62e85f687e5532f3745c430703b6a3898c197968be05d01a53b878e",
+    "archive_bytes_LF": 1288
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/prepare_roof_near.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/prepare_roof_near.py",
+    "sha256": "997a8b902af77caeba3ae85bfb009ab49d699c8e9a606e0d610856b86a6c5c9e",
+    "bytes": 2096,
+    "archive_sha256_LF": "bf55c8cd4a7f2106c7047fa6118c5a0a6ef0fd88ab09b9aa8c70d619844dff2c",
+    "archive_bytes_LF": 2095
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/score_roof_actual.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/score_roof_actual.py",
+    "sha256": "3c9b85b2811854135e0301f4fe95e78b9e0fa2895b1f2f10c84c1dcd78668f47",
+    "bytes": 2824,
+    "archive_sha256_LF": "b2336880fc87e09afb3979b7588162576d04e021812ff55ce592a7b1794971d9",
+    "archive_bytes_LF": 2823
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/score_roof_edges.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/score_roof_edges.py",
+    "sha256": "dc6f229ac710f0703821a3e6904579182171737231510440d086508b9a8e323e",
+    "bytes": 2794,
+    "archive_sha256_LF": "76cedfb669d9cf9efc8b957054c94b07eed2412d9aba1e42e8c96af67050d025",
+    "archive_bytes_LF": 2793
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_open_topology_20261229/score_roof_edges_resume.py",
+    "archive": "scripts/research/k2_program_questions/replay/q1_roof/score_roof_edges_resume.py",
+    "sha256": "98ee3b22ff876e930b7a6e0b14d9e925ae65f5f76ca1a21577b494a56c30e5be",
+    "bytes": 2465,
+    "archive_sha256_LF": "20551c7532e1e32491efa29a14b2fc2851b43f5ec846fbc58abf46c552fe2efb",
+    "archive_bytes_LF": 2461
+  },
+  {
+    "source": "artifacts/tmp_probes/k2_semantic_local_reuse_20261229/source_semantic_local.py",
+    "archive": "scripts/research/k2_program_questions/replay/semantic_atlas/source_semantic_local.py",
+    "sha256": "1603992aaf4b42777a6ca2beddddecaa90a765fe23d6bf5ab04f1be4aa708e6e",
+    "bytes": 8759,
+    "archive_sha256_LF": "0b34025b749931ab2f5bd9fac1ea8abf2a75600b406400a350a0900e68092804",
+    "archive_bytes_LF": 8756
   }
 ]

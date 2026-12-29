@@ -1187,7 +1187,7 @@ evidence = "artifacts/tmp_probes/k2_diffmat_qualification_20261229/decision_summ
 [[algorithm]]
 name = "K2-Q2 D native stock emitted GLSL actual bounded local execution"
 family = "research-offline"
-paths = ["scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_runtime_source_audit.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_stock_shader_capture_receipt.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_stock_local.py"]
+paths = ["scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_runtime_source_audit.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_stock_shader_capture_receipt.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_stock_local.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_candidate_renderer.py", "scripts/research/k2_program_questions/replay/q2_stock_source/actual_cross_api_visual.py"]
 entrypoint = "Original installed Material Maker1.8 stock loader/get_shader_code actual four generated branches, original complete common GLSL, mechanical native UV/texel-center bindings for existing original Sobel and pointwise operators."
 runtime = "Actual Mesa26.3.1 LLVM23 llvmpipe CPU OpenGL4.6, ModernGL5.12, actual native full2048 and independent288 region typed-buffer and complete-nine equality. D stock original source archive exact fee. No production hardware or WGPU/BC/Mip certificate."
 priority = "P0"
@@ -1199,3 +1199,35 @@ license = "Original Material Maker MIT, Mesa MIT, ModernGL MIT; source inventory
 differences = "Actual same-backend local full9 exact and cost bounded using emitted original stock DAG source. Stock SwiftShader cross-API values differ; local proof not existing product quality or GPU certificate."
 parity_test = "scripts/research/k2_program_questions/replay/q2_stock_source/actual_D_stock_local.py"
 evidence = "artifacts/tmp_probes/k2_open_topology_20261229/D_runtime_source_audit/local_cpu_qualification/actual_local_runtime_receipt.json"
+
+[[algorithm]]
+name = "K2-Q1 real source directed roof composition and paid 1D seam carrier"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q1_roof/roof_composition.py", "scripts/research/k2_program_questions/replay/q1_roof/roof_one_edge_carrier.py", "scripts/research/k2_program_questions/replay/q1_roof/prepare_roof_near.py", "scripts/research/k2_program_questions/replay/q1_roof/render_roof_actual.py", "scripts/research/k2_program_questions/replay/q1_roof/render_roof_actual_candidate.py", "scripts/research/k2_program_questions/replay/q1_roof/score_roof_actual.py", "scripts/research/k2_program_questions/replay/q1_roof/score_roof_edges.py", "scripts/research/k2_program_questions/replay/q1_roof/score_roof_edges_resume.py"]
+entrypoint = "Original stock Material Maker1.8 actual native connected authored primitive compiler, actual source directional row profile, original sklearn PCA shared numeric one-dimensional source seam corrections, original independent nine-field source code and actual Blender Cycles evaluator."
+runtime = "Actual original stock CPU native4096 complete mat13 nine fields, five selected regions exact to full source edge correction, original full graph offline cache scope; true independent alias mat33 canonical colour not tested, no product runtime."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/RodZill4/material-maker"
+revision = "7d6daae3c74c09720afe4138ce09699ab3591ce1"
+upstream_files = "Original stock actual bricks3/fill_to_gradient2 and underlying source graph receipts; original actual roof_composition.py and roof_one_edge_carrier.py hashes in actual_executed_source_inventory.json."
+license = "Original Material Maker MIT, scikit-learn BSD, OpenCV Apache2, existing original render source."
+differences = "Actual low-rate source program1,852 B and single source 1D paid28,058 B candidate; source directed row optics and edge improvements proven, actual close slate face still visibly missing microstructure. Stop, no product/scene credit."
+parity_test = "scripts/research/k2_program_questions/replay/q1_roof/roof_one_edge_carrier.py"
+evidence = "artifacts/tmp_probes/k2_open_topology_20261229/roof13_33/one_edge_carrier/frozen_edge_manifest.json"
+
+[[algorithm]]
+name = "K2-Q3 genuine different-occupied-UV source local semantic reuse qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/semantic_atlas/source_semantic_local.py"]
+entrypoint = "Original official OpenCV SIFT and mutual descriptor matching/RANSAC affine, actual source same UV slot geometry occupancy, actual canonical numeric physical field sample and UV-induced tangent rotation, true target support hull."
+runtime = "Source-only actual 2048-discovery/natively sampled4K, no codec, visual judgement, complete TBN/world inverse or actual removable byte claim."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/opencv/opencv"
+revision = "Existing original OpenCV actual environment, original source stage"
+upstream_files = "Actual source_semantic_local.py SHA1603992AAF4B42777A6CA2BEDDDDECAA90A765FE23D6BF5AB04F1BE4AA708E6E and original canonical source DDS SHA recorded in both receipts."
+license = "OpenCV Apache2, original NumPy BSD."
+differences = "Actual windows15/40 no distinct-domain supported match, Vespa115–118 one limited 0.4408 percent active support; no claim general same-domain motif impossibility, no worthwhile scene scale savings."
+parity_test = "scripts/research/k2_program_questions/replay/semantic_atlas/source_semantic_local.py"
+evidence = "artifacts/gate_reports/k2_semantic_local_reuse_20261229/vespa/actual_semantic_local_capacity.json"
