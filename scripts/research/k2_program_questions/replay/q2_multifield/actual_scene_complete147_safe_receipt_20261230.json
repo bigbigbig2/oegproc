@@ -1,0 +1,199 @@
+{
+  "status": "ACTUAL_COMPLETE_SCENE_RESEARCH_M0_NOT_PRODUCT",
+  "actual_full_scene_selected": {
+    "actual_B": 9233346,
+    "sha256": "73da438ea0020cb69c86f89cc80d8253e2de6369af4972a2435290352f32b913",
+    "actual_blob_count": 322,
+    "actual_recipe_count": 147,
+    "actual_materials": 254,
+    "actual_source_slots": 329,
+    "actual_group_logical_texels": 1050988544,
+    "actual_group_old_fee_B": 32580564,
+    "actual_full_scene_complete": true,
+    "actual_directory_B": 16744,
+    "actual_meta_B": 131480,
+    "actual_header_B": 30,
+    "actual_known_negative_A_placeholder_groups": [
+      3,
+      13,
+      19,
+      42,
+      75,
+      105,
+      113,
+      115,
+      122,
+      161,
+      175,
+      194,
+      195,
+      196,
+      197,
+      198,
+      200,
+      202,
+      215
+    ],
+    "actual_remaining_upper_budget_B": -2664668
+  },
+  "actual_selected_blob_ledger": {
+    "binding": 15241,
+    "scene_shared_model": 549720,
+    "actual_component_data": 8086199,
+    "conservatively_paid_reference_code": 433932
+  },
+  "actual_cost_minimum_reject_allowed": {
+    "actual_B": 6838562,
+    "sha256": "4b74a7b78a2611d1e04b705ae1722a1fa32760820e854d48cc6fce795a063fda",
+    "actual_blob_count": 317,
+    "actual_recipe_count": 147,
+    "actual_materials": 254,
+    "actual_source_slots": 329,
+    "actual_group_logical_texels": 1050988544,
+    "actual_full_scene_complete": true,
+    "actual_directory_B": 16484,
+    "actual_meta_B": 128560,
+    "actual_header_B": 30
+  },
+  "actual_cost_minimum_blob_ledger": {
+    "binding": 15241,
+    "scene_shared_model": 549720,
+    "actual_component_data": 5854588,
+    "conservatively_paid_reference_code": 273939
+  },
+  "actual_independent_dispatch_receipt_SHA": "2cc44599df4a02b9cde80b93e4fec710785bd3aff719d2e92a6ca376d8ef3229",
+  "actual_verified_material_routes": 254,
+  "actual_verified_new_dispatch_rows": 20,
+  "actual_direct_aggregate_seek_examples": [
+    {
+      "mi": 4,
+      "B": 62035,
+      "tile_count": 12,
+      "repeat_delta": 0
+    },
+    {
+      "mi": 62,
+      "B": 30266,
+      "tile_count": 8,
+      "repeat_delta": 0
+    },
+    {
+      "mi": 2,
+      "B": 9230,
+      "tile_count": 8,
+      "repeat_delta": 0
+    },
+    {
+      "mi": 61,
+      "B": 26360,
+      "tile_count": 8,
+      "repeat_delta": 0
+    }
+  ],
+  "actual_final_four_private_B": 780685,
+  "actual_final_four_slots": 14,
+  "actual_final_four_aliases": 19,
+  "actual_final_four_independent_pages": 152,
+  "actual_final_four_manifest_SHA": "2d4009fa932f6a89e19bf7bae807e9f11d3307e1261803c6bbadbf4377abb042",
+  "actual_known_visual_negatives": [
+    {
+      "group": 5,
+      "reason": "Brick wear and other fields visibly lost"
+    },
+    {
+      "group": 8,
+      "B": 319199,
+      "DISTS": [
+        0.033888,
+        0.134741,
+        0.133296
+      ],
+      "reason": "Bright polished appearance replacing fine authored metallic structure"
+    },
+    {
+      "group": 15,
+      "B": 248061,
+      "DISTS_mat15": [
+        0.005605,
+        0.114031,
+        0.062862
+      ],
+      "DISTS_mat40": [
+        0.007796,
+        0.155517,
+        0.08939
+      ],
+      "reason": "True exact shape and major highlights, but close fake mottled highlights and different fine rod texture; not accepted"
+    },
+    {
+      "group": 46,
+      "B": 193331,
+      "representative_material": 165,
+      "DISTS": [
+        0.090094,
+        0.115332,
+        0.106105
+      ],
+      "reason": "Close fine wood strands and dense tiny highlights lost; other aliases not assessed"
+    },
+    {
+      "group": 25,
+      "B": 2576,
+      "DISTS": [
+        0.0186,
+        0.27446,
+        0.29933
+      ],
+      "reason": "Concrete grains and weathered microtexture absent"
+    },
+    {
+      "group": 231,
+      "B": 37247,
+      "DISTS": [
+        0.03181,
+        0.12569,
+        0.13157
+      ],
+      "reason": "Close corrosion and reflection artifacts; emissive outside nine fields unqualified"
+    }
+  ],
+  "actual_new_weave": {
+    "group": 191,
+    "B": 79410,
+    "old_B": 255696,
+    "source_phase_B": 35202,
+    "native_two_aliases": true,
+    "actual_local_pages_14_zero": true,
+    "recipe_SHA": "ef4aa5d115ecd7adf89509ee5cb9126a33a7f7e47acb759b10c2fc6a13fe3c7d",
+    "scope": "Genuine source non-affine Gabor phase, shared source optical waveform and real authored independent raw factors; held-out source microtile explained normal/gray37.99%/52.00%; independent mesh optics pending; small source family, not general success."
+  },
+  "actual_bc7_screen": {
+    "receipt_SHA": "3ce90b9a0f06c85f5ccfee93af6a68d810134fa3fd7179a557bb5a2acfa1f001",
+    "source_slots": [
+      29,
+      47,
+      361,
+      579
+    ],
+    "actual_unique_block_fraction": [
+      0.9581,
+      0.9542,
+      0.7706,
+      0.9877
+    ],
+    "actual_prefix_selector_marginal_bits_per_block": [
+      34.62,
+      32.98,
+      30.83,
+      35.92
+    ],
+    "actual_separate_planes_compressed_M_B_approx": [
+      14.388,
+      13.105,
+      9.782,
+      15.967
+    ],
+    "scope": "Actual BC7 syntax separated, original block exact restore/actual compression; full material container not assembled, not a theoretical perceptual rate lower bound, no product."
+  },
+  "scope": "Actual full M0 file plus cost-only actual minimum both with truthfully unresolved/known negative alternatives, no visual product or complete Mip/BC/GPU claim. Safe source and aggregate result, no paid textures, model, source data, evaluator private view/coordinates."
+}

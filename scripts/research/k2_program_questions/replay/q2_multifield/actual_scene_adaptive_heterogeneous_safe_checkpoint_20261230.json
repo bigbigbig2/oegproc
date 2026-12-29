@@ -1,0 +1,149 @@
+{
+  "actual_B": 4317759,
+  "sha256": "60159d27920bff4f7679431ef3fb61ee5d78ba8c7516faed5e3cea825c6f16d1",
+  "actual_blob_count": 172,
+  "actual_recipe_count": 95,
+  "actual_directory_B": 8944,
+  "actual_meta_B": 75096,
+  "actual_header_B": 30,
+  "actual_unique_blob_B": 4233689,
+  "actual_materials": 152,
+  "actual_source_slots": 189,
+  "actual_group_logical_texels": 560254976,
+  "actual_group_old_fee_B": 22671283,
+  "actual_full_scene_complete": false,
+  "actual_uncovered_fee_B": 9909281,
+  "actual_uncovered_texels": 490733568,
+  "actual_scene_target_B": [
+    3284339,
+    6568678
+  ],
+  "actual_remaining_upper_budget_B": 2250919,
+  "actual_known_negative_A_placeholder_groups": [
+    3,
+    8,
+    13,
+    19,
+    42,
+    46,
+    75,
+    83,
+    105,
+    111,
+    113,
+    115,
+    122,
+    158,
+    161,
+    175,
+    194,
+    195,
+    196,
+    197,
+    198,
+    200,
+    202,
+    215
+  ],
+  "actual_new_adaptive_groups": [
+    5,
+    110,
+    199,
+    207
+  ],
+  "actual_basis_groups": 67,
+  "actual_visual_product_credit_B": 0,
+  "hypothetical_required_remaining_reduction_if_selected_all_qualified": 4.402326782971755,
+  "status": "ACTUAL_RESEARCH_CHECKPOINT_NOT_PRODUCT",
+  "historical_source_free_reuse": {
+    "actual_group_ids": [
+      246,
+      51,
+      247,
+      111,
+      35
+    ],
+    "actual_private_B": 423680,
+    "actual_receipt_SHA": "9b239aa80d567614ab74ef2a6b06a0c7716dd789d6360b941b3e9e3f8306532e"
+  },
+  "real_positive_representatives": [
+    {
+      "group": 207,
+      "actual_B": 790867,
+      "old_B": 4603772,
+      "independent_DISTS": [
+        0.0093005,
+        0.0356771,
+        0.0263024
+      ],
+      "scope": "Two independent visual reviews support strong near appearance in three fixed actual consumer views; M0 only, no product"
+    },
+    {
+      "group": 110,
+      "actual_B": 246444,
+      "old_B": 547869,
+      "independent_DISTS": [
+        0.02236,
+        0.037933,
+        0.029771
+      ],
+      "scope": "Real mesh478/material210 near; full native aliases exact, other alias geometry not independently rendered"
+    },
+    {
+      "group": 199,
+      "actual_B": 312430,
+      "old_B": 648610,
+      "independent_DISTS": [
+        0.016585,
+        0.115697,
+        0.126955
+      ],
+      "scope": "Significant visual gain, second observer sees close rust smoothing/bright edge waviness; not near-lossless accepted"
+    }
+  ],
+  "new_private_candidates": [
+    {
+      "group": 8,
+      "B": 319199,
+      "old_B": 1007389,
+      "status": "complete paid native+pages, optics pending"
+    },
+    {
+      "group": 15,
+      "B": 248061,
+      "old_B": 755886,
+      "status": "exact source binary MASK and new physical residual; optics pending"
+    },
+    {
+      "group": 46,
+      "B": 193331,
+      "old_B": 564759,
+      "status": "seven real canonical materials, source raw alias payment; optics pending"
+    },
+    {
+      "group": 207,
+      "B": 606076,
+      "old_candidate_B": 790867,
+      "status": "Guarded source background and lower appearance rate, exact original mask streams, all native and pages verified, optics pending"
+    }
+  ],
+  "basis_three_batches": {
+    "groups": 112,
+    "materials": 186,
+    "slots": 234,
+    "actual_combination_B": 3650238,
+    "frozen_manifest_SHA": [
+      "e3778d296eced4413866dec91b489675e2046ead0445e5ee595ec9bad46ced47",
+      "228a60927ff8d1f8e0117d32fa41ec8414e3e9d190abd566de399d7f3200e220",
+      "b3e5cb89f1bcdfaa0d5ee7288761f24e2167dae83ae6c697fd832b8c4ad77ec2"
+    ]
+  },
+  "original_milp": {
+    "source": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
+    "implementation": "https://highs.dev/",
+    "actual_scipy": "1.18.1",
+    "actual_milp_py_SHA": "803785ebcc365d1c04967a267650953da01ed285ee8be1c7a66a9fe3dbf75c3c",
+    "actual_highs_core_SHA": "e6beb8321a4905c9bd0ba0eec2dfa7e27d76a01ab7d0abeab81fcce9ae6732e1"
+  },
+  "safe_scope": "Only source and aggregate fee/visual receipts. No private observation geometry, coordinates, data, models, texture payloads, or truth. Actual local packets stay local."
+}

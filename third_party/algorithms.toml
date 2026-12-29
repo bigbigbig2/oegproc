@@ -1595,3 +1595,35 @@ license = "Mitsuba and DrJit BSD-3-Clause (original LICENSE retained), upstream 
 differences = "Source-side legal real mesh rendering gradient instead of past flat GGX only; exact matched full-native global SGD with same frozen rate/schema/model and independent real Blender/Cycles evaluation. Actual source objective advantage not transferred to independent near visual. Geometry/TBN finite measured discrepancy, no claimed exact GI/MASK/BLEND or production generalization."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_mat122_render_domain_source_negative_repro.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC adaptive heterogeneous closed-scene actual paid dispatch"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_adaptive_heterogeneous_source_receipts_checkpoint_20261230.zip", "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_adaptive_heterogeneous_safe_checkpoint_20261230.json"]
+entrypoint = "Original scipy.optimize.milp HiGHS binary exact closed-group coverage and shared-blob activation; actual OEGHSC01 physical component serialization plus original OpenJPEG/libtiff, SG2MR, real local chart/contour and rod."
+runtime = "Actual 95 closed groups/152 materials/189 source slots 4,317,759B, 172 actual SHA/CRC blobs, actual independent native and local page dispatch. Known negative A placeholders and pending optics; partial proof not product. Actual 112 basis closure groups native proof. Whole-slot reads/Mip/BC/GTX target qualification remains."
+priority = "P0"
+status = "pending"
+upstream = "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html ; https://highs.dev/ ; https://github.com/uclouvain/openjpeg ; https://libtiff.gitlab.io/libtiff/"
+revision = "Actual SciPy1.18.1 milp.py SHA803785ebcc365d1c04967a267650953da01ed285ee8be1c7a66a9fe3dbf75c3c; HiGHS bundled _core.cp312-win_amd64.pyd SHAe6beb8321a4905c9bd0ba0eec2dfa7e27d76a01ab7d0abeab81fcce9ae6732e1. Existing Pillow13.0.0 OpenJPEG2.5.4 libtiff4.7.2 original SG2MR/physical source."
+upstream_files = "Actual source-only archive SHA 408a9bb2130c01bc0c3412a16813f7f39d1d588d437c2247e67c04c6eb3b528f; real original MILP solver and source codec reuse. Source, models, actual texture payload and independent views not in archive."
+license = "SciPy BSD, HiGHS MIT, OpenJPEG BSD-2-Clause, libtiff permissive, Pillow MIT-CMU; original prior dependency licenses retained."
+differences = "Genuine real heterogeneous scene group closure/actual shared cost; engineering glue for actual payload/metadata/dedup and exact original solver. No evaluator used in encoder or cost-only solver; old negative retained and not product credit."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_adaptive_heterogeneous_source_receipts_checkpoint_20261230.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC final actual full native restart route and Gabor weave source qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_complete147_source_safe_repro_20261230.zip", "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_complete147_safe_receipt_20261230.json"]
+entrypoint = "Real 512 native source restart tile direct aggregate offset receiver, original true SG2MR; original scikit-image Gabor phase source-only non-affine material-specific woven detail with real paid phase and measured waveform; original BC7 syntax separation and actual Zstd diagnostic."
+runtime = "Actual full scene 9,233,346B and actual cost-only minimum 6,838,562B both 147 closed groups, 254 real materials 329 slots, all actual blob CRC/SHA verified. Actual four group bounded seek 152 pages zero, 63171B max individual cold. Cloth actual 79410B native complete; optics pending. BC7 four actual high-fee source exact original partition recomposition huge cost, stop full block route. No BC/product GPU/Mip qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://scikit-image.org/docs/stable/api/skimage.filters.html ; https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html ; https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format-mode-reference ; https://github.com/BinomialLLC/basis_universal"
+revision = "Original skimage 0.26, SciPy1.18.1 and prior verified native source OpenJPEG, raw SG2MR, Zstd, actual original restart/frozen source. Actual full independent source/fee receipt and member hashes in safe archive."
+upstream_files = "Actual source-only repro archive 1d72b2df2f1bfb5f6b491d5ace7e1f093fcd939da54924c2f823152d10dc92e5; no paid/source/observer arrays or actual private model."
+license = "scikit-image BSD, SciPy BSD, HiGHS MIT, OpenJPEG BSD2, Zstandard BSD/GPL; Microsoft original syntax documented and BasisU author Apache-2.0."
+differences = "Actual true nonaffine phase/physically joint material factor, different from past full-frame harmonic and general scanned patterns; actual closed source-slot independent native restart with real aggregated file seeks. Not a product approval; BC7 exact entropy diagnostic negative, no need to rerun full codec."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_complete147_source_safe_repro_20261230.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
