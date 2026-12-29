@@ -107,15 +107,36 @@ def worker(out):
         for n,p in params:h.update(n.encode());h.update(p.detach().cpu().float().contiguous().numpy().tobytes())
         return h.hexdigest()
     initial=parameter_sha();model.train();optimizer=torch.optim.AdamW([p for _,p in params],lr=1e-4,weight_decay=0.)
+    # Only the predeclared actual OOM continuation uses host official CE.
+    cpu_loss=bool(adm.get('cpu_loss_exact_offload',False))
+    if cpu_loss:torch.cuda.empty_cache()
     mark('ACTUAL_TEXT_LORA_READY',quantized_linear_modules=len(qnames),trainable_parameters=total_trainable,
          initial_parameter_sha=initial,vision_frozen=True)
     # All source inputs from official real CPU collator move once to GPU.
     batch['labels']=sliced;batch={k:v.to('cuda:0') if hasattr(v,'to') else v for k,v in batch.items()}
-    with torch.autocast('cuda',dtype=torch.bfloat16):
-        outputs=model(**batch,logits_to_keep=keep,use_cache=False)
-    loss=outputs.loss;assert torch.isfinite(loss).item() and outputs.logits.shape==(1,keep,base.config.text_config.vocab_size)
+    if cpu_loss:
+        # Actual attempt1's 724 MiB allocation is full-vocabulary FP32 CE.
+        # Keep the exact HF Qwen logits and all target tokens; the identical
+        # official ForCausalLMLoss is evaluated on CPU via PyTorch autograd's
+        # differentiable device copy. No approximation or label truncation.
+        from transformers.loss.loss_utils import ForCausalLMLoss
+        assert base.loss_function is ForCausalLMLoss
+        labels_gpu=batch.pop('labels')
+        with torch.autocast('cuda',dtype=torch.bfloat16):
+            outputs=model(**batch,logits_to_keep=keep,use_cache=False)
+        assert outputs.logits.shape==(1,keep,base.config.text_config.vocab_size)
+        host_logits=outputs.logits.to('cpu');host_labels=labels_gpu.to('cpu')
+        loss=base.loss_function(logits=host_logits,labels=host_labels,vocab_size=base.config.text_config.vocab_size)
+        assert loss.device.type=='cpu' and loss.requires_grad
+        del host_logits,host_labels,labels_gpu
+    else:
+        with torch.autocast('cuda',dtype=torch.bfloat16):
+            outputs=model(**batch,logits_to_keep=keep,use_cache=False)
+        loss=outputs.loss
+    assert torch.isfinite(loss).item() and outputs.logits.shape==(1,keep,base.config.text_config.vocab_size)
     value=float(loss.detach().cpu());del outputs
-    mark('ACTUAL_FULL_NATIVE_LABEL_FORWARD',loss=value)
+    if cpu_loss:torch.cuda.empty_cache()
+    mark('ACTUAL_FULL_NATIVE_LABEL_FORWARD',loss=value,cpu_loss_exact_offload=cpu_loss,loss_delta_from_actual_gpu_forward=abs(value-0.5779448747634888) if cpu_loss else None)
     loss.backward()
     grads=[p.grad for _,p in params if p.grad is not None]
     assert grads and all(torch.isfinite(g).all().item() for g in grads)
@@ -128,23 +149,27 @@ def worker(out):
     result={'status':'ACTUAL_ONE_FULL_NATIVE_SOURCE_PROGRAM_QLORA_STEP','loss':value,'gradient_norm':grad_norm,'nonzero_gradient_tensors':nonzero,
             'actual_trainable_parameter_count':total_trainable,'actual_quantized_linear_modules':len(qnames),'before_sha':initial,'after_sha':after,
             'official_model_revision':REV,'actual_model_weight_sha':WEIGHT_SHA,'source_label_sha':CODE_SHA,'actual_source_native_sha':NATIVE_SHA,
-            'complete_input_tokens':2213,'supervised_completion_tokens':1248,'actual_logits_positions':keep,'all_target_tokens_retained':True,
+            'cpu_loss_exact_offload':cpu_loss,'complete_input_tokens':2213,'supervised_completion_tokens':1248,'actual_logits_positions':keep,'all_target_tokens_retained':True,
             'peak_gpu_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'peak_gpu_reserved_MiB':torch.cuda.max_memory_reserved()/2**20,
             'elapsed_s':time.monotonic()-t0,'scope':'One authentic complete source→program example hardware/algorithm-chain step; no learned generalization, no runtime weight or product claim. No adapter shipped.'}
     dump(out/'actual_qlora_one_step_receipt.json',result)
     print(json.dumps(result,indent=2),flush=True)
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--out',type=Path,required=True);p=a.parse_args();out=p.out.resolve()
+    a=argparse.ArgumentParser();a.add_argument('--out',type=Path,required=True);a.add_argument('--cpu-loss',action='store_true',help='One actual OOM continuation, exact original HF CE on host; same supervised tokens');p=a.parse_args();out=p.out.resolve()
     assert out.is_relative_to(BASE.resolve()) and not out.exists()
     verified()
+    if p.cpu_loss:
+        prior=BASE/'qwen2b_actual_one_step_attempt1';r=load(prior/'run_complete.json');logged=(prior/'actual_worker.log').read_text('utf8')
+        assert r['actual_child_exit_code']==1 and not r['actual_step_receipt_exists'] and 'Tried to allocate 724.00 MiB' in logged and 'ACTUAL_FULL_NATIVE_LABEL_FORWARD' in logged
     with gpu_lock('oegproc-qwen2b-qlora-step-qualification',timeout_sec=2):
         before=gpu();ram=psutil.virtual_memory().available/2**20
         # User explicitly allows shared spare GPU. A full real 2B QLoRA step
         # has a nontrivial memory footprint; require actual current headroom.
-        assert before[2]>=5100 and before[0]<92 and ram>=5800,'actual user memory/compute headroom insufficient'
+        assert before[2]>=5100 and before[0]<92 and ram>=(6800 if p.cpu_loss else 5800),'actual user memory/compute headroom insufficient'
         budget=before[2]-640
-        out.mkdir();dump(out/'admission.json',{'actual_gpu_before':before,'actual_host_available_MiB':ram,'actual_own_allocator_budget_MiB':budget,
+        out.mkdir();dump(out/'admission.json',{'actual_gpu_before':before,'actual_host_available_MiB':ram,'actual_own_allocator_budget_MiB':budget,'cpu_loss_exact_offload':p.cpu_loss,
+                    'actual_prior_oom_log_sha':sha(BASE/'qwen2b_actual_one_step_attempt1/actual_worker.log') if p.cpu_loss else None,
                     'actual_model_sha':WEIGHT_SHA,'sample_sha':SAMPLE_SHA,'scope':'One real offline 2B native source label step, exact full program; existing user GPU priority, no runtime/product weights.'})
         env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES='0',PYTORCH_NVML_BASED_CUDA_CHECK='1',PYTHONUTF8='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',OMP_NUM_THREADS='3',MKL_NUM_THREADS='3')
         for k in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN','OPENAI_API_KEY','ANTHROPIC_API_KEY'):env.pop(k,None)
