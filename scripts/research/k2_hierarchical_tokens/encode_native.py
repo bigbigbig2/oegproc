@@ -47,39 +47,45 @@ def choose_mask(mag,rate):
             if rate:m[np.argsort(-src,kind='stable')[:rate]]=True
             out[y:y+16,x:x+16]=m.reshape(16,16)
     return out
+def paid_qp(p,legacy_rate=None):
+    if p.qp_index is None:
+        assert legacy_rate is not None, 'legacy format-only stress stream has no model-mode claim'
+        return RATES.index(legacy_rate)
+    if legacy_rate is not None:assert p.qp_index==RATES.index(legacy_rate)
+    return p.qp_index
 @torch.inference_mode()
-def one_page_reference(r,p,x,y,device,rate):
+def one_page_reference(r,p,x,y,device,rate=None):
     ci,fi,m=p.page_tokens(x,y)
     b=torch.from_numpy(p.base.copy()).view(1,9,1,1).float().to(device)/255
     c=torch.from_numpy(p.constant.copy()).view(1,9,1,1).to(device)
-    out=r(torch.from_numpy(ci.astype(np.int64))[None].to(device),torch.from_numpy(fi.astype(np.int64))[None].to(device),torch.from_numpy(m.astype(np.float32))[None].to(device),b,c,RATES.index(rate))
+    out=r(torch.from_numpy(ci.astype(np.int64))[None].to(device),torch.from_numpy(fi.astype(np.int64))[None].to(device),torch.from_numpy(m.astype(np.float32))[None].to(device),b,c,paid_qp(p,rate))
     assert tuple(out.shape)==(1,9,384,384) and torch.isfinite(out).all()
     img=(out[0,:,48:336,48:336].permute(1,2,0)*255).round().clamp(0,255).to(torch.uint8).cpu().numpy()
     return img,dict(p.last_page_stats)
 @torch.inference_mode()
-def one_page(r,p,x,y,device,rate):
+def one_page(r,p,x,y,device,rate=None):
     ci,fi,m=p.page_tokens(x,y)
     b=torch.from_numpy(p.base.copy()).view(1,9,1,1).float().to(device)/255
     c=torch.from_numpy(p.constant.copy()).view(1,9,1,1).to(device)
-    out=r.page_forward(torch.from_numpy(ci.astype(np.int64))[None].to(device),torch.from_numpy(fi.astype(np.int64))[None].to(device),torch.from_numpy(m.astype(np.float32))[None].to(device),b,c,RATES.index(rate))
+    out=r.page_forward(torch.from_numpy(ci.astype(np.int64))[None].to(device),torch.from_numpy(fi.astype(np.int64))[None].to(device),torch.from_numpy(m.astype(np.float32))[None].to(device),b,c,paid_qp(p,rate))
     assert tuple(out.shape)==(1,9,288,288) and torch.isfinite(out).all()
     img=(out[0].permute(1,2,0)*255).round().clamp(0,255).to(torch.uint8).cpu().numpy()
     return img,dict(p.last_page_stats)
 @torch.inference_mode()
 def decode_native(packet_path,prior,out,rate,device):
-    p=Packet(packet_path,expected_model_sha=sha(prior));r=load_receiver(prior,device)
+    p=Packet(packet_path,expected_model_sha=sha(prior));assert p.qp_index==RATES.index(rate);r=load_receiver(prior,device)
     arr=np.empty((p.height,p.width,9),np.uint8)
     stats=[];t=time.monotonic()
     for y in range(0,p.height,256):
         for x in range(0,p.width,256):
-            a,s=one_page(r,p,x,y,device,rate);arr[y:y+256,x:x+256]=a[16:272,16:272]
+            a,s=one_page(r,p,x,y,device);arr[y:y+256,x:x+256]=a[16:272,16:272]
             stats.append(s)
         print('ACTUAL_INDEPENDENT_DECODE_ROW',y+256,p.height,flush=True)
     seconds=time.monotonic()-t
     # Independent local pages with repeated, wrap, and both-direction neighbor self agreement.
-    a,_=one_page(r,p,0,0,device,rate);a2,_=one_page(r,p,0,0,device,rate)
-    x,_=one_page(r,p,256,0,device,rate);y,_=one_page(r,p,0,256,device,rate)
-    xb,_=one_page(r,p,p.width-256,0,device,rate);yb,_=one_page(r,p,0,p.height-256,device,rate)
+    a,_=one_page(r,p,0,0,device);a2,_=one_page(r,p,0,0,device)
+    x,_=one_page(r,p,256,0,device);y,_=one_page(r,p,0,256,device)
+    xb,_=one_page(r,p,p.width-256,0,device);yb,_=one_page(r,p,0,p.height-256,device)
     diff=lambda l,r:int(np.abs(l.astype(np.int16)-r.astype(np.int16)).max())
     checks={'repeat_max_code':diff(a,a2),'neighbor_x_max_code':diff(a[:,256:],x[:,:32]),'neighbor_y_max_code':diff(a[256:,:],y[:32,:]),'wrap_x_max_code':diff(xb[:,256:],a[:,:32]),'wrap_y_max_code':diff(yb[256:,:],a[:32,:])}
     np.savez(out,**maps_from_u8(arr))
@@ -107,7 +113,7 @@ def main():
         for rate in a.rates:
             d=out/f'rate_{rate:03d}';d.mkdir()
             mask=choose_mask(mag,rate);path=d/'candidate.oeght'
-            ledger=write_packet(path,ci,fi,mask,base,const,sha(a.prior))
+            ledger=write_packet(path,ci,fi,mask,base,const,sha(a.prior),qp_index=RATES.index(rate))
             dec=decode_native(path,a.prior,d/'candidate_native.npz',rate,a.device)
             record={'fine_active_per_256':rate,'real_bytes':path.stat().st_size,'bpp':8*path.stat().st_size/(ci.size*1024),'source_private_packet_sha':sha(path),'actual_packet_ledger':ledger,**dec}
             dump(d/'actual_decode_receipt.json',record);receipt['fully_paid_private_packets'].append(record);print('ACTUAL_NATIVE_PAID',a.mi,rate,path.stat().st_size,record['bpp'],dec['actual_independent_page_checks'],flush=True)

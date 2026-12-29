@@ -146,6 +146,18 @@ class TestPacket(unittest.TestCase):
         with self.assertRaises(ValueError):
             pack.read_record(2,0)
 
+    def test_paid_decoder_qp(self):
+        c,f,m,b,k=example(512,512,.25)
+        m[:]=False
+        for y in range(0,m.shape[0],16):
+            for x in range(0,m.shape[1],16):m[y:y+4,x:x+16]=True
+        a=self.dir/'paid_qp'
+        ledger=p.write_packet(a,c,f,m,b,k,MODEL,qp_index=1);pack=p.Packet(a,expected_model_sha=MODEL)
+        self.assertEqual(pack.qp_index,1);self.assertEqual(ledger['paid_decoder_qp'],1)
+        np.testing.assert_array_equal(pack.read_record(0,0)[2],m[:16,:16])
+        with self.assertRaisesRegex(ValueError,'paid material QP'):
+            p.write_packet(self.dir/'bad_qp',c,f,m,b,k,MODEL,qp_index=2)
+
     def test_coarse_all_boundary_codes(self):
         a=np.resize(np.array([0,1,255,256,511,512,1022,1023],np.uint16),(8,8))
         self.assertEqual(len(p._pack_coarse(a)),80)

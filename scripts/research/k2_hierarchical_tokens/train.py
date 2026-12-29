@@ -172,32 +172,114 @@ class PhysicalTraining(_PhysicalSvbrdfLoss):
         total=struct+.15*lean+.8*render+.6*texture
         return total,pred,target,{'structure':float(struct.detach()),'lean':float(lean.detach()),'render':float(render.detach()),'texture':float(texture.detach())}
 
+class NativeRows:
+    """Use real original NPY fixed row offsets via NumPy's header parser.
+
+    Unlike memmap, no full 9GB view can accumulate in this process working set.
+    Reads exactly one verified immutable native source row into its NumPy array.
+    Caller keeps at most 80 rows in the bounded sampler; never rewrites data.
+    """
+    def __init__(self,path):
+        self.path=Path(path)
+        with self.path.open('rb') as f:
+            version=np.lib.format.read_magic(f)
+            if version==(1,0):shape,fortran,dtype=np.lib.format.read_array_header_1_0(f)
+            elif version==(2,0):shape,fortran,dtype=np.lib.format.read_array_header_2_0(f)
+            else:raise ValueError(('unsupported original NPY version',version))
+            self.offset=f.tell()
+        self.shape=shape;self.dtype=np.dtype(dtype)
+        assert not fortran and self.dtype==np.uint8 and tuple(shape[1:])==(512,512,9)
+        self.row_bytes=math.prod(shape[1:])*self.dtype.itemsize
+        assert self.path.stat().st_size==self.offset+shape[0]*self.row_bytes
+    def __len__(self):return self.shape[0]
+    def __getitem__(self,key):
+        i=key[0] if isinstance(key,tuple) else key
+        i=int(i);assert 0<=i<len(self)
+        x=np.empty(self.shape[1:],dtype=self.dtype)
+        target=memoryview(x).cast('B')
+        with self.path.open('rb',buffering=0) as f:
+            f.seek(self.offset+i*self.row_bytes);done=0
+            while done<self.row_bytes:
+                n=f.readinto(target[done:]);assert n and n>0,('truncated immutable source',i,done)
+                done+=n
+        return x[key[1:]] if isinstance(key,tuple) else x
 def read_cache():
     mpath=CACHE/'manifest.json';m=json.loads(mpath.read_bytes())
     assert m['status']=='complete' and m['train_only'] and m['verify_hashes'] and m['train_materials']==720 and m['dev_materials']==80
-    arr=np.load(CACHE/'raw_u8.npy',mmap_mode='r');assert list(arr.shape)==m['shape'] and arr.dtype==np.uint8
+    arr=NativeRows(CACHE/'raw_u8.npy');assert list(arr.shape)==m['shape'] and arr.dtype==np.uint8
     train=np.array([r['i'] for r in m['rows'] if r['partition']=='train'])
     dev=np.array([r['i'] for r in m['rows'] if r['partition']=='dev'])
     assert len(train)==3600 and len(dev)==400 and not set(train)&set(dev)
     urn=sorted(set(r['name'] for r in m['rows'] if r['partition']=='train'));dvn=sorted(set(r['name'] for r in m['rows'] if r['partition']=='dev'))
     assert len(urn)==720 and len(dvn)==80 and not set(urn)&set(dvn)
     return arr,train,dev,m
-def make_batch(arr,rows,rng,batch,device):
+def author_base_tables(manifest):
+    # Same author-specific material-wide base semantics as the charged native packet.
+    byname={}
+    for row in manifest['rows']:byname.setdefault(row['name'],[]).append(row)
+    bases=np.zeros((len(manifest['rows']),9),np.uint8);constants=np.zeros_like(bases,dtype=bool)
+    for name,rs in byname.items():
+        glob=[r for r in rs if r['tag']=='global'];assert len(glob)==1
+        base=np.asarray(glob[0]['base'],np.uint8)
+        common=np.array([all((r['constant_mask']&(1<<ch)) and r['base'][ch]==int(base[ch]) for r in rs) for ch in range(9)],bool)
+        for r in rs:bases[r['i']]=base;constants[r['i']]=common
+    return bases,constants
+def author_batch_base(rows,bases,constants,device):
+    b=torch.from_numpy(bases[rows].copy()).to(device).float().view(-1,9,1,1)/255.
+    c=torch.from_numpy(constants[rows].copy()).to(device).view(-1,9,1,1)
+    return b,c
+def make_batch(arr,rows,rng,batch,device,with_indices=False):
     idx=rng.choice(rows,size=batch,replace=False)
     # True native 320 crop with globally aligned 32px origin, center 256 supervised.
     starts=rng.integers(0,7,size=(batch,2))*32
     q=np.stack([arr[i,y:y+320,x:x+320,:] for i,(y,x) in zip(idx,starts)])
-    return torch.from_numpy(q.copy()).to(device,non_blocking=True).permute(0,3,1,2).float().mul(1./255)
+    x=torch.from_numpy(q.copy()).to(device,non_blocking=True).permute(0,3,1,2).float().mul(1./255)
+    return (x,idx) if with_indices else x
+class WindowSampler:
+    """Bounded native-source IO cache: shuffled author windows, full corpus traversal.
+
+    Source arrays remain the verified read-only memmap. Only 16 actual materials
+    (80 native crops, 180 MiB) are loaded sequentially and sampled twice at
+    independent aligned crop positions before rotating. No additional training data.
+    """
+    def __init__(self,arr,manifest,rng,state=None):
+        self.arr=arr;self.rng=rng;g={}
+        for r in manifest['rows']:
+            if r['partition']=='train':g.setdefault(r['name'],[]).append(r['i'])
+        self.groups=[g[n] for n in sorted(g)];assert len(self.groups)==720 and all(len(x)==5 for x in self.groups)
+        self.order=[];self.gcursor=0;self.epoch=0;self.queue=[];self.qcursor=0;self.ids=[];self.cache={}
+        if state is not None:
+            self.order=state['order'];self.gcursor=state['gcursor'];self.epoch=state['epoch'];self.queue=state['queue'];self.qcursor=state['qcursor'];self.ids=state['ids']
+            self.cache={i:np.array(arr[i],copy=True) for i in sorted(self.ids)}
+    def state(self):
+        return {'order':self.order,'gcursor':self.gcursor,'epoch':self.epoch,'queue':self.queue,'qcursor':self.qcursor,'ids':self.ids}
+    def refill(self):
+        if self.gcursor>=len(self.order):
+            self.order=self.rng.permutation(len(self.groups)).tolist();self.gcursor=0;self.epoch+=1
+        group_ids=self.order[self.gcursor:self.gcursor+16];self.gcursor+=len(group_ids)
+        self.ids=sorted(i for g in group_ids for i in self.groups[g]);self.cache.clear()
+        self.cache={i:np.array(self.arr[i],copy=True) for i in self.ids}
+        self.queue=self.rng.permutation(self.ids).tolist()+self.rng.permutation(self.ids).tolist();self.qcursor=0
+        print('NATIVE_SOURCE_WINDOW',self.epoch,self.gcursor,len(self.cache),flush=True)
+    def batch(self,n,device):
+        if len(self.queue)-self.qcursor<n:self.refill()
+        idx=self.queue[self.qcursor:self.qcursor+n];self.qcursor+=n
+        starts=self.rng.integers(0,7,size=(n,2))*32
+        q=np.stack([self.cache[i][y:y+320,x:x+320,:] for i,(y,x) in zip(idx,starts)])
+        return torch.from_numpy(q).to(device).permute(0,3,1,2).float()/255.,np.asarray(idx,dtype=np.int64)
 def context_crop(x):return x[...,32:288,32:288]
 def current_gpu():
     cs=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
     r=subprocess.check_output(['nvidia-smi','--query-gpu=memory.used,utilization.gpu,power.draw,memory.total,memory.free','--format=csv,noheader,nounits'],creationflags=cs,text=True,timeout=8).strip().splitlines()[0]
     return [float(v.strip()) for v in r.split(',')]
+def host_free_mib():
+    import psutil
+    return psutil.virtual_memory().available/2**20
 def active_funsim():
     import psutil
     return [p.info['pid'] for p in psutil.process_iter(['pid','name'],ad_value='') if 'funsim' in (p.info['name'] or '').lower()]
-def checkpoint(out,model,disc,opt,dopt,step,rng,summary):
-    p=out/'train_latest.pt.tmp';torch.save({'model':model.state_dict(),'disc':disc.state_dict(),'opt':opt.state_dict(),'dopt':dopt.state_dict(),'step':step,'rng':rng.bit_generator.state,'torch_rng':torch.get_rng_state(),'cuda_rng':torch.cuda.get_rng_state(),'summary':summary},p)
+def checkpoint(out,model,disc,opt,dopt,step,rng,summary,sampler=None):
+    p=out/'train_latest.pt.tmp';torch.save({'model':model.state_dict(),'disc':disc.state_dict(),'opt':opt.state_dict(),'dopt':dopt.state_dict(),'step':step,'rng':rng.bit_generator.state,'torch_rng':torch.get_rng_state(),'cuda_rng':torch.cuda.get_rng_state(),'sampler':sampler.state() if sampler else None,'summary':summary},p)
     os.replace(p,out/'train_latest.pt')
     bundle=export_receiver(model,out/f'shared_{step:06d}.oeghtprior')
     dump(out/f'checkpoint_{step:06d}.json',{'step':step,'shared':bundle,'actual_source_train_only':True,'summary':summary})
@@ -209,12 +291,12 @@ def train(a):
     else:assert not out.exists();out.mkdir()
     torch.set_num_threads(3);torch.manual_seed(20261229);rng=np.random.default_rng(20261229);torch.set_float32_matmul_precision('high')
     # User explicitly allows shared GPU with FunSim when actual spare compute and memory exist.
-    before=current_gpu();assert before[1]<88 and before[4]>=2300,('GPU genuinely close to saturation',before)
+    before=current_gpu();assert before[1]<88 and before[4]>=2300 and host_free_mib()>=2000,('GPU or system RAM genuinely close to saturation',before,host_free_mib())
     memory_limit_mib=min(before[3]*.70,before[4]-1024.)
     effective_batch=min(a.batch,4 if memory_limit_mib>=3300 else 2)
     throttle=.08 if before[1]>35 else .025
     print('SHARED_GPU_ADMISSION',before,'FunSim',active_funsim(),'training budget MiB',memory_limit_mib,'batch',effective_batch,flush=True)
-    arr,rows,drows,manifest=read_cache()
+    arr,rows,drows,manifest=read_cache();bases,constants=author_base_tables(manifest)
     if not a.resume:dump(out/'run_prereg.json',{'source_manifest_sha':sha(CACHE/'manifest.json'),'expected_raw_sha':manifest['array_sha256'],'source_rows':len(rows),'dev_rows':len(drows),'train_materials':720,'dev_materials':80,'seed':20261229,'steps':a.steps,'batch':a.batch,'rates_fine_per_256':RATES,'initial_GPU':before,'shared_memory_limit_MiB':memory_limit_mib,'initial_effective_batch':effective_batch,'actual_FunSim_pids_at_admission':active_funsim(),'scope':'Complete actual training only MatSynth training corpus, no Bistro or independent Judge inputs','source_pulse_commit':'cdb5a73508b6206676aca800fe7f5b3ffc24b218','source_vq_commit':'6684c2229eea6efbd22c0a6a29d0cb46934e0df1','source_taming_commit':'3ba01b241669f5ade541ce990f7650a3b8f65318','prereg_commit':PREV})
     dev=torch.device('cuda')
     with gpu_lock('oegproc-k2-hierarchical-tokens',timeout_sec=2):
@@ -226,32 +308,33 @@ def train(a):
             with torch.no_grad():
                 init_z=[]
                 for _ in range(4):
-                    xx=make_batch(arr,rows,rng,4,dev);bb,_=source_base(xx)
+                    xx,ids=make_batch(arr,rows,rng,4,dev,with_indices=True);bb,_=author_batch_base(ids,bases,constants,dev)
                     with torch.autocast('cuda',dtype=torch.bfloat16):init_z.append(model.encode_latent(xx,bb).float())
                 zz=torch.cat(init_z,0); aa,_,_=model.qc(F.avg_pool2d(zz,2,2)); model.qf(zz-model.expand(aa))
                 del init_z,zz,aa,xx,bb
         opt=torch.optim.AdamW(model.parameters(),lr=2e-4,betas=(.9,.99),weight_decay=.01)
         dopt=torch.optim.Adam(disc.parameters(),lr=1e-4,betas=(.5,.9))
         # No full evaluator imports; source-only mini validation same held-out author train corpus.
-        start=time.monotonic();last=0
+        start=time.monotonic();last=0;sampler_state=None
         if a.resume:
             old=json.loads((out/'run_prereg.json').read_bytes());assert old['source_manifest_sha']==sha(CACHE/'manifest.json') and old['batch']==a.batch and old['steps']==a.steps
             saved=torch.load(out/'train_latest.pt',map_location='cpu',weights_only=False)
-            model.load_state_dict(saved['model']);disc.load_state_dict(saved['disc']);opt.load_state_dict(saved['opt']);dopt.load_state_dict(saved['dopt']);last=int(saved['step']);rng.bit_generator.state=saved['rng'];torch.set_rng_state(saved['torch_rng']);torch.cuda.set_rng_state(saved['cuda_rng']);del saved
+            model.load_state_dict(saved['model']);disc.load_state_dict(saved['disc']);opt.load_state_dict(saved['opt']);dopt.load_state_dict(saved['dopt']);last=int(saved['step']);rng.bit_generator.state=saved['rng'];torch.set_rng_state(saved['torch_rng']);torch.cuda.set_rng_state(saved['cuda_rng']);sampler_state=saved.get('sampler');del saved
             print('RESUMED_FROM',last,flush=True)
+        sampler=WindowSampler(arr,manifest,rng,sampler_state)
         with (out/'train_log.jsonl').open('a',encoding='utf8') as log:
             for step in range(last+1,a.steps+1):
                 if step%25==1 and step>1:
                     # Drain own queue briefly, measuring external compute and real remaining memory.
                     torch.cuda.synchronize();time.sleep(1.2)
                     gpu=current_gpu();own=torch.cuda.memory_reserved()/2**20
-                    if gpu[1]>=90 or gpu[4]<640 or (out/'STOP').exists():
+                    if gpu[1]>=90 or gpu[4]<640 or host_free_mib()<1200 or (out/'STOP').exists():
                         print('PAUSE_FOR_USER_GPU_CAPACITY',step,gpu,own,flush=True);break
                     if gpu[4]<1400:effective_batch=2
                     elif gpu[4]>2200 and a.batch>=4 and memory_limit_mib>=3300:effective_batch=4
                     throttle=.22 if gpu[1]>65 else .10 if gpu[1]>30 else .025
                 rate=RATES[(step-1)%3]
-                model.train();x=make_batch(arr,rows,rng,effective_batch,dev);base,const=source_base(x)
+                model.train();x,ids=sampler.batch(effective_batch,dev);base,const=author_batch_base(ids,bases,constants,dev)
                 physical.lights(float(rng.uniform(0,2*math.pi)))
                 opt.zero_grad(set_to_none=True)
                 with torch.autocast('cuda',dtype=torch.bfloat16):
@@ -273,23 +356,28 @@ def train(a):
                 opt.step();last=step
                 time.sleep(throttle)
                 if step%25==0 or step==1:
-                    rec={'step':step,'mode':rate,'effective_batch':effective_batch,'source_loss':float(loss.detach()),'quant_loss':float(lossq.mean().detach()),'adv':float(adv.detach()),**details,'coarse_codes_batch':int(ci.unique().numel()),'fine_codes_batch':int(fi.unique().numel()),'elapsed':time.monotonic()-start,'gpu_allocated_MiB':torch.cuda.memory_allocated()/2**20,'gpu_reserved_MiB':torch.cuda.memory_reserved()/2**20}
+                    rec={'step':step,'mode':rate,'base_mode':'author_global','source_sampler_epoch':sampler.epoch,'source_sampler_author_cursor':sampler.gcursor,'effective_batch':effective_batch,'source_loss':float(loss.detach()),'quant_loss':float(lossq.mean().detach()),'adv':float(adv.detach()),**details,'coarse_codes_batch':int(ci.unique().numel()),'fine_codes_batch':int(fi.unique().numel()),'elapsed':time.monotonic()-start,'gpu_allocated_MiB':torch.cuda.memory_allocated()/2**20,'gpu_reserved_MiB':torch.cuda.memory_reserved()/2**20}
                     log.write(json.dumps(rec)+'\n');log.flush();print(json.dumps(rec),flush=True)
                 if step%500==0 or step==a.steps:
                     model.eval()
                     vals=[]
                     with torch.no_grad():
                         vrng=np.random.default_rng(159602)
+                        fixed=[make_batch(arr,drows,vrng,4,dev,with_indices=True) for _ in range(3)]
                         for qrate in RATES:
-                            vx=make_batch(arr,drows,vrng,4,dev);vb,vc=source_base(vx)
-                            vy,_,vcodes,vfine,vmask=model(vx,vb,vc,qrate)
-                            physical.lights(.31)
-                            vl,*_=physical(context_crop(vy),context_crop(vx))
-                            vals.append({'rate':qrate,'source_validation_loss':float(vl),'coarse_codes':int(vcodes.unique().numel()),'fine_codes':int(vfine.unique().numel())})
-                    bundle=checkpoint(out,model,disc,opt,dopt,step,rng,{'dev_source_only':vals,'elapsed':time.monotonic()-start})
+                            vl_all=[];cs=[];fs=[]
+                            for vx,ids in fixed:
+                                vb,vc=author_batch_base(ids,bases,constants,dev)
+                                vy,_,vcodes,vfine,vmask=model(vx,vb,vc,qrate)
+                                physical.lights(.31)
+                                vl,*_=physical(context_crop(vy),context_crop(vx))
+                                vl_all.append(float(vl));cs.append(vcodes.unique());fs.append(vfine.unique())
+                            vals.append({'rate':qrate,'source_validation_loss':float(np.mean(vl_all)),'coarse_codes':int(torch.cat(cs).unique().numel()),'fine_codes':int(torch.cat(fs).unique().numel()),'identical_dev_source_rows':[int(i) for _,ids in fixed for i in ids]})
+                        del fixed
+                    bundle=checkpoint(out,model,disc,opt,dopt,step,rng,{'dev_source_only':vals,'elapsed':time.monotonic()-start},sampler)
                     print('CHECKPOINT',step,bundle,'VALIDATION',vals,flush=True)
             if last and not (out/f'checkpoint_{last:06d}.json').exists():
-                checkpoint(out,model,disc,opt,dopt,last,rng,{'status':'PAUSED','elapsed':time.monotonic()-start})
+                checkpoint(out,model,disc,opt,dopt,last,rng,{'status':'PAUSED','elapsed':time.monotonic()-start},sampler)
         dump(out/'actual_train_final.json',{'completed_steps':last,'target_steps':a.steps,'actual_seconds':time.monotonic()-start,'peak_GPU_bytes':torch.cuda.max_memory_allocated(),'status':'COMPLETE' if last==a.steps else 'PAUSED'})
     print('GPU_RELEASED',flush=True)
 

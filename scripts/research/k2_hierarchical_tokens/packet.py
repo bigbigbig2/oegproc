@@ -35,6 +35,7 @@ ENTRY = struct.Struct("<QI")  # absolute record offset and actual stored length
 CRC = struct.Struct("<I")
 MODE_RAW = 0
 MODE_ZSTD = 1
+QP_RATES = (0,64,192)
 MAX_RECORD = 1 + MAX_RAW + CRC.size
 Z = zstd.ZstdCompressor(level=12)
 ZD = zstd.ZstdDecompressor()
@@ -140,7 +141,7 @@ def _decode_record(b: bytes) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return coarse, fine, mask
 
 
-def write_packet(path, coarse, fine, mask, base, constant, model_sha) -> dict:
+def write_packet(path, coarse, fine, mask, base, constant, model_sha, qp_index=None) -> dict:
     """Serialize actual complete material-token carrier, not nominal code count.
 
     coarse: integer [H/32,W/32], 0..1023
@@ -163,7 +164,13 @@ def write_packet(path, coarse, fine, mask, base, constant, model_sha) -> dict:
     cbits = sum(int(v) << i for i, v in enumerate(constant))
     nx, ny = w // MACRO, h // MACRO
     count = nx * ny
-    head = HEADER.pack(MAGIC, VERSION, 0, w, h, base.tobytes(), cbits, digest, count)
+    # Flags 0 retains historic format-only stress record; actual learned materials require paid QP flag.
+    if qp_index is not None and (not isinstance(qp_index,(int,np.integer)) or qp_index not in (0,1,2)):
+        raise ValueError('invalid paid decoder QP')
+    flags=0 if qp_index is None else (1|(int(qp_index)<<1))
+    if qp_index is not None and any(int(m[y*16:y*16+16,x*16:x*16+16].sum())!=QP_RATES[qp_index] for y in range(ny) for x in range(nx)):
+        raise ValueError('fine count disagrees with paid material QP')
+    head = HEADER.pack(MAGIC, VERSION, flags, w, h, base.tobytes(), cbits, digest, count)
     first = HEADER.size + count * ENTRY.size + CRC.size
     directory = bytearray()
     payload_b = raw_b = active_count = mode_raw = mode_zstd = 0
@@ -196,7 +203,7 @@ def write_packet(path, coarse, fine, mask, base, constant, model_sha) -> dict:
     return {
         "format": MAGIC.decode("ascii"), "version": VERSION,
         "path": str(path), "packet_sha256": packet_sha, "model_sha256": digest.hex(),
-        "native_hw": [h, w], "actual_bytes": size, "actual_bpp": 8 * size / (h * w),
+        "native_hw": [h, w], "paid_decoder_qp": qp_index, "actual_bytes": size, "actual_bpp": 8 * size / (h * w),
         "header_bytes": HEADER.size, "directory_bytes": count * ENTRY.size,
         "header_crc_bytes": CRC.size, "actual_record_bytes": payload_b,
         "record_mode_and_crc_bytes": count * (1 + CRC.size),
@@ -226,7 +233,7 @@ class Packet:
             if len(hp) != HEADER.size:
                 raise ValueError("truncated packet header")
             magic, version, flags, w, h, base, cbits, digest, count = HEADER.unpack(hp)
-            if (magic, version, flags) != (MAGIC, VERSION, 0):
+            if magic!=MAGIC or version!=VERSION or flags not in (0,1,3,5):
                 raise ValueError("unsupported packet format/version/flags")
             _validate_hw(w, h)
             if cbits & ~0x1FF or count != (w // MACRO) * (h // MACRO):
@@ -236,6 +243,7 @@ class Packet:
             if (len(idx) != count * ENTRY.size or len(crc) != CRC.size
                     or _crc(hp + idx) != CRC.unpack(crc)[0]):
                 raise ValueError("truncated or corrupt header/directory")
+        self.qp_index=None if flags==0 else flags>>1
         self.width, self.height = w, h
         self.macro_cols, self.macro_rows = w // MACRO, h // MACRO
         self.macro_count = count
@@ -270,7 +278,10 @@ class Packet:
         b = stream.read(length)
         if len(b) != length:
             raise ValueError("truncated macro record")
-        return _decode_record(b), length
+        decoded=_decode_record(b)
+        if self.qp_index is not None and int(decoded[2].sum())!=QP_RATES[self.qp_index]:
+            raise ValueError('record fine count disagrees with paid decoder QP')
+        return decoded,length
 
     def read_record(self, mx: int, my: int):
         """Return independent (coarse[8,8],fine[16,16],mask[16,16]) by macro index."""
