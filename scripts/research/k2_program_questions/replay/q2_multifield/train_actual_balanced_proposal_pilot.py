@@ -33,6 +33,9 @@ def worker(out):
     from peft import LoraConfig,get_peft_model,prepare_model_for_kbit_training,TaskType,set_peft_model_state_dict
     from safetensors.torch import load_file
     from trl.trainer.sft_trainer import DataCollatorForVisionLanguageModeling
+    # This is our own worker only. Respect existing user CPU work while using
+    # spare GPU: lower process scheduler priority, not any user process.
+    if os.name=='nt':psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
     torch.set_num_threads(3);torch.manual_seed(plan['fixed_seed']);torch.cuda.manual_seed_all(plan['fixed_seed'])
     assert torch.cuda.is_available() and torch.cuda.device_count()==1 and torch.version.cuda=='13.0'
     props=torch.cuda.get_device_properties(0);assert (props.major,props.minor)==(12,0)
@@ -132,6 +135,7 @@ def worker(out):
         # actual kept vocabulary element and 1536 MiB user/other process margin.
         # This is an admission estimate, not a measured peak; never truncate.
         chunked=i>=4
+        if chunked and torch.get_num_threads()!=2:torch.set_num_threads(2)
         vocab=base.config.text_config.vocab_size
         # BF16 full logits + gradient + possible additional BF16 buffer; at
         # most one original official 256-row FP32 CE working fragment.
@@ -155,7 +159,7 @@ def worker(out):
         grads=[p.grad for _,p in params if p.grad is not None];assert grads and all(torch.isfinite(g).all().item() for g in grads)
         nnonzero=sum(int(torch.count_nonzero(g).item()>0) for g in grads);assert nnonzero>0
         norm=float(torch.sqrt(sum(g.detach().float().square().sum() for g in grads)).cpu());optimizer.step();torch.cuda.synchronize();completed=i+1
-        row={'step':completed,'target':name,'source':source,'input_tokens':total_tokens,'complete_target_tokens':keep-1,'actual_target_token_ids_sha':token_ids_sha,'actual_loss_mode':'stock_HF_CPU_CE_checkpointed_256_token_chunks' if chunked else 'stock_HF_CPU_CE_full','estimated_host_CE_temporary_MiB':host_ce_estimate_MiB,'actual_host_available_before_MiB':current_host,'loss':value,'nonzero_gradient_tensors':nnonzero,'gradient_norm':norm,'step_elapsed_s':time.monotonic()-st,'peak_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'peak_reserved_MiB':torch.cuda.max_memory_reserved()/2**20}
+        row={'step':completed,'target':name,'source':source,'input_tokens':total_tokens,'complete_target_tokens':keep-1,'actual_target_token_ids_sha':token_ids_sha,'actual_loss_mode':'stock_HF_CPU_CE_checkpointed_256_token_chunks' if chunked else 'stock_HF_CPU_CE_full','estimated_host_CE_temporary_MiB':host_ce_estimate_MiB,'actual_host_available_before_MiB':current_host,'actual_torch_host_threads':torch.get_num_threads(),'loss':value,'nonzero_gradient_tensors':nnonzero,'gradient_norm':norm,'step_elapsed_s':time.monotonic()-st,'peak_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'peak_reserved_MiB':torch.cuda.max_memory_reserved()/2**20}
         with (out/'actual_steps.jsonl').open('a',encoding='utf8') as f:f.write(json.dumps(row)+'\n')
         print(json.dumps(row),flush=True);del batch,ll,labels,loss,grads;optimizer.zero_grad(set_to_none=True);torch.cuda.empty_cache()
         if completed%13==0 or completed==total:checkpoint(completed,'fixed progress checkpoint')
@@ -164,7 +168,7 @@ def worker(out):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plan',type=Path,required=True);p.add_argument('--arm',choices=('matched','swapped'),required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--resume-checkpoint',type=Path);a=p.parse_args()
-    out=a.out.resolve();assert out.is_relative_to(BASE.resolve()) and not out.exists();plan,root=read_plan(a.plan.resolve());verified()
+    out=a.out.resolve();assert out.is_relative_to(BASE.resolve()) and not out.exists();plan,root=read_plan(a.plan.resolve());verified(False)
     with gpu_lock('oegproc-qwen2b-balanced-real-pilot',timeout_sec=2):
         before=gpu();ram=psutil.virtual_memory().available/2**20;assert before[2]>=5100 and before[0]<92 and ram>=6800,'actual current spare GPU/host memory insufficient'
         out.mkdir();dump(out/'admission.json',{'plan':str(a.plan.resolve()),'plan_sha':sha(a.plan.resolve()),'arm':a.arm,'gpu_before':before,'host_before_MiB':ram,'budget_MiB':before[2]-640,'model_sha':WEIGHT_SHA,'resume_checkpoint':str(a.resume_checkpoint.resolve()) if a.resume_checkpoint else None})

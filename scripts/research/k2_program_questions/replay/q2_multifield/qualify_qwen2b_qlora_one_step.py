@@ -16,13 +16,21 @@ CODE_SHA='fbf2f4524ca6c99a1f0b04b71b2152cd51e9c671a1b7588e7fdb8d76e8772b7f'
 NATIVE_SHA='846e38077ee2f0596b35894348d897d3d3d0fb6736fe86ab70296f2aa4a9b8b5'
 def load(p):return json.loads(p.read_text('utf8'))
 def dump(p,x):p.write_bytes((json.dumps(x,indent=2,ensure_ascii=False)+'\n').encode('utf8'))
-def verified():
+def verified(full_model=True):
     root=BASE;model=root/'qwen3vl2b_official_bf16';deps=root/'qwen2b_qlora_deps'
     meta=load(root/'qwen2b_official_model_download_receipt.json')
     assert meta['revision']==REV and meta['license']=='apache-2.0'
+    # The original weight is 4.25GB. Parent checks admission metadata/size;
+    # actual worker always checks the full artifact SHA once before loading.
+    # Do not read the same four GB twice per call or repeatedly on admission.
+    seen_model=False
     for f in meta['files']:
-        p=model/f['name'];assert p.stat().st_size==f['bytes'] and sha(p)==f['sha256']
-    assert sha(model/'model.safetensors')==WEIGHT_SHA
+        p=model/f['name'];assert p.stat().st_size==f['bytes']
+        if f['name']=='model.safetensors':
+            assert f['sha256']==WEIGHT_SHA;seen_model=True
+            if full_model:assert sha(p)==WEIGHT_SHA
+        else:assert sha(p)==f['sha256']
+    assert seen_model
     sample=root/'qwen2b_technical_sample_embossed_copper_compact/training_sample.json';assert sha(sample)==SAMPLE_SHA
     rec=load(root/'qwen2b_actual_collator_compact_receipt.json');assert rec['sample_sha']==SAMPLE_SHA and rec['actual_full_executable_label_recovered'] and rec['untruncated_total_tokens']==2213 and rec['supervised_completion_tokens']==1248
     return model,deps,sample

@@ -89,7 +89,7 @@ def worker(out):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--anonymous',type=Path,required=True);p.add_argument('--plan',type=Path,required=True);p.add_argument('--arm',choices=('base','matched','swapped'),required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--checkpoint',type=Path);p.add_argument('--other-checkpoint',type=Path);p.add_argument('--cases',nargs='+',choices=IDS,default=IDS);a=p.parse_args()
-    o=a.out.resolve();assert o.is_relative_to(BASE.resolve()) and not o.exists() and sha(a.anonymous)==INPUT_SHA and len(a.cases)==len(set(a.cases)) and sha(a.plan.resolve())==PLAN_SHA;verified()
+    o=a.out.resolve();assert o.is_relative_to(BASE.resolve()) and not o.exists() and sha(a.anonymous)==INPUT_SHA and len(a.cases)==len(set(a.cases)) and sha(a.plan.resolve())==PLAN_SHA;verified(False)
     plan=load(a.plan.resolve());assert plan['actual_training_examples_per_arm']==52 and plan['epochs_this_comparison']==1
     completed=0;initial=None
     if a.arm=='base':assert a.checkpoint is None and a.other_checkpoint is None

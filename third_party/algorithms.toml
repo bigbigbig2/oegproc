@@ -1498,3 +1498,19 @@ upstream_files = "Exact official model and dependency receipts, actual complete 
 license = "Qwen Apache-2.0; HF Transformers/PEFT/TRL Apache-2.0, bitsandbytes MIT, PyTorch BSD; original public source graph license retained. Offline research only."
 differences = "No new training loss: standard original model causal CE; exact optional original logits_to_keep restricted to all actual supervised completion positions plus preceding predictor, preserving all context and output tokens. Quantized frozen text base, text-only LoRA; not per-material/runtime weights. Actual GPU training qualification separate from scene/product."
 evidence = "docs/research/20261229-k2-multifield-proposals.md"
+
+[[algorithm]]
+name = "K2-Q2 genuine typed source program IR exact AST qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/OEGPROC_Typed_Motif_Audit_Train26.zip", "scripts/research/k2_program_questions/replay/q2_multifield/OEGPROC_Typed_IR_Exact26.zip"]
+entrypoint = "Real VLMaterial complete train-only author code/typed graph audit, finite straight-line original DSL AST, source-independent typed schema+real program packets to exact original AST. Actual official Qwen tokenizer sequence counts."
+runtime = "26/26 actual original complete AST roundtrips, actual independent decoder identical, CRC reject. Original19803B vs IR11181B + actual schema2458B total13639B; actual qualification source if fully charged4213B gives17852B. Exact original model tokenizer target28824 to17466. Not arbitrary source inverse, visual or GPU product."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/mit-gfx/VLMaterial ; https://github.com/mlc-ai/xgrammar ; https://github.com/noamgat/lm-format-enforcer ; https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct"
+revision = "Actual fixed original VLMaterial5193dadfdd3d2e9e08f8ad8d970bc7538b2ee3f0; exact Qwen official tokenizer revision89644892e4d85e24eaac8bacfd4f463576704203; complete test source/packet receipts archived."
+upstream_files = "Original author analysis/native labels, exact full code graph AST and signature source. XGrammar/LMFE researched only, not integrated or evaluated yet."
+license = "Original MIT author code, Apache-2.0 Qwen, original author licenses retained, Python AST and real Zstd research codec."
+differences = "Deterministic lossless bounded straight-line IR and independent parser/complete syntax preservation, actual research schema paid. No shader math implementation, no fixed template, no source or labels from heldout. Avoid product runtime claim. Future typed grammar constraints only after independent learning effectiveness."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/OEGPROC_Typed_IR_Exact26.zip"
+evidence = "docs/research/20261229-k2-multifield-proposals.md"
