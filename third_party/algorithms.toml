@@ -1665,7 +1665,7 @@ name = "K2-SC original source-only Sliced Wasserstein fixed receiver matched con
 family = "research-offline"
 paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_fixed_receiver_swd_and_teacher_optics_SOURCE_SAFE.zip"]
 entrypoint = "Actual original source_optimize fixed sparse VQ token lattice, existing sharp GGX source training both arms; exact upstream Heitz author VGG19 and slicing_loss, randomized physical triplets as Chambon 2021 principle. Offline-only."
-runtime = "Actual complete native 2048x4096 material215, two full128 macro sweeps each, fixed paid scene receiver and token mask/QP; 21392/21452B actual 4x4 restart, original21115B, real independently decoded native fields and exact all128 record parity. Native source structural negative; separate real mesh optics pending. No deployment or savings credit."
+runtime = "Actual complete native 2048x4096 material215, two full128 macro sweeps each, fixed paid scene receiver and token mask/QP; 21392/21452B actual 4x4 restart, original21115B, real independently decoded native fields and exact all128 record parity. Native source structural negative; actual independent real mesh485 confirms all three candidates lose authored fine hammer texture and rust. No deployment or savings credit."
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/tchambon/A-Sliced-Wasserstein-Loss-for-Neural-Texture-Synthesis ; https://arxiv.org/abs/2105.13012"
@@ -1674,4 +1674,21 @@ upstream_files = "Only actual original project solver adapted mechanically, loca
 license = "No explicit upstream SWD repository license located; local author-supplied research implementation examined, no license asserted or external code/weight redistribution."
 differences = "Actual original author 12-layer sorted-feature loss in source encoder with fixed model/rate and equal update steps, unlike prior diagnostic Judge SWD or pointwise and low-order optical moments. No independent metric input. Source-only actual images show authored structure missing."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_fixed_receiver_swd_and_teacher_optics_SOURCE_SAFE.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+
+[[algorithm]]
+name = "K2-SC original MatFusion physical DDCM trajectory and ILVR paid source condition"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_scope_direct_physical_prior_and_ilvr_SOURCE_SAFE.zip"]
+entrypoint = "Original author MatFusion corrected V1 direct physical 10-field prior; original DDCM seeded greedy trajectory / bit packing plus original ILVR same-t low-pass constraint; actual raw SG to MR with paid AO/Aux."
+runtime = "Actual native source 256x256 ROI mat197, 293B source selection vs68B zero, then actual paid 167B condition-only vs392B joint. Actual independent decoded maximum difference0. Source shape missing across both mechanisms, visual negative; all-in model 1024440341B, encoding42.214/135.581s, two independent decodes82.677/85.467s, ~2GB alloc. No full material/Mip/Halo/BC/GTX product credential."
+priority = "P0"
+status = "pending"
+upstream = "https://www.cs.wm.edu/~ppeers/publications/Sartor2023MFA/ ; https://arxiv.org/html/2502.01189v2 ; https://github.com/jychoi118/ilvr_adm"
+revision = "MatFusion 68f74409fa14a480e49f9b8d903bef3a5b6b6804; original diffusers fork 144ee3941f5fdff58a74c7b9c0d6d0ff8a92b9a0; actual official corrected V1 model archive SHA816540aca0278203f9200d40d92b98d3e77fc248d76b37b88bc5a07f25f56ae6; DDCM original bc98c079; ILVR 9b84f264f8d7b795f1b735bb38fd810f68387c1a."
+upstream_files = "Actual upstream AST source hashes and exact original weight/config/license receipts in source-safe archive SHA 33163d8acadef1479feab121ae6022d9768177890dcb3d85c610cbb1e48e8bc1. No actual upstream model/paid private binary/source originals or independent camera data redistributed."
+license = "Official model Apache-2.0; original DDCM and ILVR MIT; original author source and licensing receipts retained. Research only."
+differences = "Direct physical-space pretraining different from historical failed MatFuse VAE and one-material Cherel prior. Actual paid source indices and actual paid 8x8 physical structural conditions, zero-index causal controls, unchanged author diffusion equations with mechanical selected-noise/condition plumbing, no independent evaluator inputs and no hidden source. Fixed mechanism negative: source causal appearance not enough to retain authored optical structure; stop."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_scope_direct_physical_prior_and_ilvr_SOURCE_SAFE.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
