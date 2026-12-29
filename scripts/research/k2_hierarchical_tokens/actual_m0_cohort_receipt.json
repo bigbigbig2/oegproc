@@ -1,0 +1,2410 @@
+{
+  "status": "ACTUAL_M0_FLAT_COHORT_NO_VISUAL_ACCEPTANCE",
+  "actual_source_receipt": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\flat_cohort_receipt.json",
+    "bytes": 112880,
+    "sha": "7ebbbcc2938e797f2235b87441338384231ebec4ab8f07b9d4331027480590a8"
+  },
+  "actual_prior": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\run_003\\shared_008000.oeghtprior",
+    "bytes": 548699,
+    "sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483"
+  },
+  "actual_representatives": 7,
+  "actual_paid_rate_cases": 14,
+  "actual_rep_native_texels": 96468992,
+  "actual_source_closed_old_group_bytes": 11476293,
+  "actual_source_closed_group_members": 11,
+  "missing_unencoded_aliases": [
+    87,
+    203,
+    106,
+    40
+  ],
+  "scene_old_bytes": 32601747,
+  "scene_native_texels": 1050988544,
+  "scene_target_bytes": [
+    3284339,
+    6568678
+  ],
+  "scene_prior_amortized_bpp": 0.004176631634150334,
+  "actual_product_accepted_savings_B": 0,
+  "rows": [
+    {
+      "label": "brick",
+      "representative": 5,
+      "native_hw": [
+        4096,
+        4096
+      ],
+      "group_members": [
+        5,
+        87
+      ],
+      "closed_original_slots": [
+        29,
+        31,
+        33
+      ],
+      "old_group_bytes_not_all_encoded": 2505495,
+      "rates": [
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 5,
+          "rate": 64,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 49479,
+          "actual_bpp": 0.023593425750732422,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\candidate.oeght",
+          "actual_packet_sha": "1c8417016115c2eb5a9023572475c51af5a39dcf58e431664d6e3ec58bb46c98",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\candidate_native.npz",
+          "actual_native_sha": "b39cdeb20d1b555b46ba3c57f0a413b446da9ce1f914a30619ad00892c25c99d",
+          "actual_source_canonical_u8_sha": "dfe31b71fe284ba6bf36a48840eb0d1fb13b09b5ce0024d010037347d9fb53bd",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "8eb3d4b8fa871e017d9354481c0e0d722edf008cc866ebba06abe031df0637d1",
+          "actual_rate_receipt_sha": "c3a7aab430d503069299594f0a655a736a711e79c09708c4473dfa41847a8d26",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\ordinary_original_native.png",
+                  "sha": "f3cf3963cd664ce0bce0c1389ca08c5fc697310b60ce5780bf9a7c5e0e188615"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "8e3882be5153b90d55388f602a4d3f6cb0ae72bf9394fe71c523d682cb485464"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "1f02cee89700d2d2ee8b050f307ac021dbe4f45e0b66533a98deae0d9f665f13"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\ordinary_original_display.png",
+                  "sha": "c02e9875fff5e23ea86ef741ac52414848fe2037f64356c93fe1e488cf0aab3a"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "72deee2d023ab6fc26f39404052a86e0b6120d832e51a764127081af8caa1178"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material5 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.30389463901519775,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 14.580221399985021,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\grazing82_original_native.png",
+                  "sha": "296bd1cf8bbde37422ba53567302656f0b4715c09a029ba24f48adec48702f2e"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "998eec41a99ad4cd519cc835c301516195014c79fe4eed457aa894a5a007f544"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "681417724d7615c62236bb7f06fea1bf93b8a7700bad9e3647c3d7d31165d325"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\grazing82_original_display.png",
+                  "sha": "2d31a7fbf66a6300842bbde0cd2598c9d7f651609f86034f32b9d7eecdf65770"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_064\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "2ab51a4765f717260aee71893e6c2aec8382d253d02da12f773ba7bb4db3268e"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material5 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.39673709869384766,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 7.14869929998531,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 53.780999999988126,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        },
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 5,
+          "rate": 192,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 81738,
+          "actual_bpp": 0.03897571563720703,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\candidate.oeght",
+          "actual_packet_sha": "919e08b328422a4d9acbc660b5f52c0b4f9cb0debe2a96e9b7cf4dc5bbad0211",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\candidate_native.npz",
+          "actual_native_sha": "d2e3f2136f28ab8ccd2c59b974c38dd7cb24b74ed83a99edfc5d9fcea94627df",
+          "actual_source_canonical_u8_sha": "dfe31b71fe284ba6bf36a48840eb0d1fb13b09b5ce0024d010037347d9fb53bd",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "8eb3d4b8fa871e017d9354481c0e0d722edf008cc866ebba06abe031df0637d1",
+          "actual_rate_receipt_sha": "d8a8817a9ee3b39cb3edaad7bf5661378500fd41f7e2ac4d0a428f32623b56bf",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\ordinary_original_native.png",
+                  "sha": "f3cf3963cd664ce0bce0c1389ca08c5fc697310b60ce5780bf9a7c5e0e188615"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "8c3633d117206640cf06abe6a9bd87351af4a1ea72926952178a897fabeb2c73"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "18baf04ed3981f54dd57645ccdc17de1381012b7bb60c183735fbff0218559a2"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\ordinary_original_display.png",
+                  "sha": "c02e9875fff5e23ea86ef741ac52414848fe2037f64356c93fe1e488cf0aab3a"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "f312e5290729ed25764c0c151811409eac14b41719a77e3c4fe7ec82e02862a6"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material5 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.28362715244293213,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.77060759998858,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\grazing82_original_native.png",
+                  "sha": "296bd1cf8bbde37422ba53567302656f0b4715c09a029ba24f48adec48702f2e"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "061f09c8df0c6225587b4f705030aa3ed06933c183ea92a03235f747cd70d14b"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "cf66ae9bb2517927fca7a7f9a9160f73b77d81978b8bc958cd7727b473be6b72"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\grazing82_original_display.png",
+                  "sha": "2d31a7fbf66a6300842bbde0cd2598c9d7f651609f86034f32b9d7eecdf65770"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\rate_192\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "954e1917468597f2486700e61fc23a8de9d0394f7cdf338481bc70591cf1522b"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material5 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.38519287109375,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 7.059335800004192,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 33.344000000011874,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        }
+      ]
+    },
+    {
+      "label": "cobblestone",
+      "representative": 202,
+      "native_hw": [
+        4096,
+        4096
+      ],
+      "group_members": [
+        202,
+        203
+      ],
+      "closed_original_slots": [
+        571,
+        573
+      ],
+      "old_group_bytes_not_all_encoded": 1046719,
+      "rates": [
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 202,
+          "rate": 64,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 49472,
+          "actual_bpp": 0.023590087890625,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\candidate.oeght",
+          "actual_packet_sha": "1d403608126b86d1c70783b1b7fe57e41f0f5f950bcfd32ff58f17a56e2b1e12",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\candidate_native.npz",
+          "actual_native_sha": "94803925c856ce801281a6e0f3b2dadb9cf3186b9a5990ab33eb653789df79e5",
+          "actual_source_canonical_u8_sha": "7b3006777c83f17cab5f08622a2021ca4820cf4e8d4ef25ddb8b842e8ead89c7",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "66bc51384745129138f1e15bf7bfa5b8f3fcd9e95b95bb6441a193f9e278fcaa",
+          "actual_rate_receipt_sha": "1f50b4f8a41972542f909e87d398ce82e134263eefabac517be907245c61ea58",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\ordinary_original_native.png",
+                  "sha": "aba2d3064aa9019d9bc942174931f5a0232fe6b88a2adfbd6d32759025970010"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "b8a62dcda553c2681afa3160531756a278a51a8e989e166f0ffeded5ca4160e1"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "20029ad7907ddc55dd6d821e4c37e56bf379072ed1a5c9eab2a9aa96c351551a"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\ordinary_original_display.png",
+                  "sha": "3d63e2f065a225fa492816b43038547a1c3d4c31aabac22c9c3821b640676388"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "ec53e9dd0b12f8304f464a78341affccb9f119e6c4af6b04fc1b1e177b5dcec8"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material202 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.3832366466522217,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 9.179685300012352,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\grazing82_original_native.png",
+                  "sha": "dc3c0fe70475283a4087c326354541e6f68078d1d8f8fe79acf008c98b19f443"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "0a5bae8e519beecc79a68d7a71a983ebf99821c08b12fdd1e193b0268707493a"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "effcf1750544454044b3e6c82ad7749eaf7929384855d5cab9ede17c81155fa1"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\grazing82_original_display.png",
+                  "sha": "6f8e13aa0b638fd1f26b923b8015a1936de0bd745a6c6ba6a022741098ba5b2c"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_064\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "8a34184702f25cd8a3db19a8587a32becc6376fdd6f427745585a557ca619614"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material202 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.33295494318008423,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 7.235879999992903,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 48.030999999988126,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        },
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 202,
+          "rate": 192,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 82031,
+          "actual_bpp": 0.03911542892456055,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\candidate.oeght",
+          "actual_packet_sha": "e9bedabda787df395cfb2be01b59ece54030778d032f1569bf2e02116d07a39a",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\candidate_native.npz",
+          "actual_native_sha": "8ac6d55c255a0c683fbe52b4e37fc85dc73a3716e36fc1decf11c0fd6e2ba383",
+          "actual_source_canonical_u8_sha": "7b3006777c83f17cab5f08622a2021ca4820cf4e8d4ef25ddb8b842e8ead89c7",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "66bc51384745129138f1e15bf7bfa5b8f3fcd9e95b95bb6441a193f9e278fcaa",
+          "actual_rate_receipt_sha": "2e40e3148f323296ce8e1a9d975d03a7261015695345fdb7e34cbcd3722c8f76",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\ordinary_original_native.png",
+                  "sha": "aba2d3064aa9019d9bc942174931f5a0232fe6b88a2adfbd6d32759025970010"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "65cb5bfeed1829a1b50c7b3f9dd4317a1fdbefa6df9c17ac97c560669e992066"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "826b24c555afe62758ca672acd23369f9b4953ea0a29605e00871e5d8c0a66aa"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\ordinary_original_display.png",
+                  "sha": "3d63e2f065a225fa492816b43038547a1c3d4c31aabac22c9c3821b640676388"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "eddeb3e00ed1958b8a1494077172346e6814210e62e480eca49c8252870fb18b"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material202 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.3965655565261841,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.860716700000921,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\grazing82_original_native.png",
+                  "sha": "dc3c0fe70475283a4087c326354541e6f68078d1d8f8fe79acf008c98b19f443"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "234aeee4d528d834bbc61db21006dc14fa3c5a3242011954ddf00860de1c6186"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "ed449be533569d3689ca9ff7dab0473684655987ad3ab4b5c326ef03d17cd1ad"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\grazing82_original_display.png",
+                  "sha": "6f8e13aa0b638fd1f26b923b8015a1936de0bd745a6c6ba6a022741098ba5b2c"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\202\\rate_192\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "30603b313b9daf06f1b7c3a9d5601999e3c3bcf2228b7731a58976ef725c5d97"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material202 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.3894929885864258,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.837419800023781,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 31.578000000008615,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        }
+      ]
+    },
+    {
+      "label": "bark",
+      "representative": 105,
+      "native_hw": [
+        2048,
+        2048
+      ],
+      "group_members": [
+        105,
+        106
+      ],
+      "closed_original_slots": [
+        325,
+        327
+      ],
+      "old_group_bytes_not_all_encoded": 773606,
+      "rates": [
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 105,
+          "rate": 64,
+          "native_hw": [
+            2048,
+            2048
+          ],
+          "actual_bytes": 12423,
+          "actual_bpp": 0.023694992065429688,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\candidate.oeght",
+          "actual_packet_sha": "2d36481cbd717819378e9f816c396655555931bf78960c0c677c617c69be52c8",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\candidate_native.npz",
+          "actual_native_sha": "1eeca577ed8ec3bc61f805465d868c59e060671be1f09f154d0a45cee063d5a8",
+          "actual_source_canonical_u8_sha": "a2163ef344cceba17139d54a2e8b36639c125c8ee9150eab2d3f3925032cb8e2",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "e330132e59b0ddd87c262018840a98828009e284bc3f736403f19b3bdf5fff92",
+          "actual_rate_receipt_sha": "2e92505c769174f383dafb7a035479774b0ae9e9582513bae6203977951cfdf9",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                2048,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\ordinary_original_native.png",
+                  "sha": "874c9262142fdfe0546c86c937f0cf873ec157faefb0c8f101f2c749e2731505"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "63a0c57654f2147e00683516709cb5ce26237621c4b06e439524bb59adbf04a5"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "786f57619e03f58bd325fae1a70201719bdf6c316e08a8762dfa9c147dd94f95"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\ordinary_original_display.png",
+                  "sha": "84184585b8f1909299fada9774bce26f0e5c5d1c1ac14d82462eead7fee180f1"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "34b0b4233a3031634dfe32a14ae8e956e14cd21c09d27a17ff7404bdfe67c456"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material105 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.3306107521057129,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.905435299995588,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                2048,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\grazing82_original_native.png",
+                  "sha": "d2781718e9b215a4734179fe9d5b3bf99af6d44116bb206d4874068d9ae38d3c"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "56a87c38b9ecab78d30dc56ed81a7dd29e9bf07eebf5941d92112e36dcaf06be"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "8da5ee3290a4d98d939bd2332f3d4a23d727fa24ea7bd1073fced48fbc4a81ea"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\grazing82_original_display.png",
+                  "sha": "e2d606dd499ff321c8f32b4ee8b2bd65d34a50dbdbdef5efedeb043c9e2c67bb"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_064\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "3c434b91e8e6ed0e22afdcd448013297890a3d7198a4e22888bf0a3de951cbed"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material105 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.3957276940345764,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.802394800004549,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 20.89100000000326,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        },
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 105,
+          "rate": 192,
+          "native_hw": [
+            2048,
+            2048
+          ],
+          "actual_bytes": 20543,
+          "actual_bpp": 0.03918266296386719,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\candidate.oeght",
+          "actual_packet_sha": "ec54d7cefb5dfb70395cda47be96258c78c9bbd581143311e06fbe0727a8c304",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\candidate_native.npz",
+          "actual_native_sha": "287e9f82d31e7b30e3d1615f1e7d977f7f3511442fd65f9eed4aba4c52376edf",
+          "actual_source_canonical_u8_sha": "a2163ef344cceba17139d54a2e8b36639c125c8ee9150eab2d3f3925032cb8e2",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "e330132e59b0ddd87c262018840a98828009e284bc3f736403f19b3bdf5fff92",
+          "actual_rate_receipt_sha": "76f668d2c52b63aac1337038c2b3e3230d84260a3bc963e6041230799aa0c82e",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                2048,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\ordinary_original_native.png",
+                  "sha": "874c9262142fdfe0546c86c937f0cf873ec157faefb0c8f101f2c749e2731505"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "6f2a43ead99ea9aabbde0b6f4c601bfef6e7a32e8ec7d2c4e40916f90fa032f9"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "e2bf7720f86199e6db9cb2c24799f245c289298b075ae021d082d6df99b927a7"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\ordinary_original_display.png",
+                  "sha": "84184585b8f1909299fada9774bce26f0e5c5d1c1ac14d82462eead7fee180f1"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "4efc683d7f73a26dacf2580b0cc2b2cb6c61d234126fbe5b9e94c347f92c428e"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material105 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.37237411737442017,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.805986099992879,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                2048,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\grazing82_original_native.png",
+                  "sha": "d2781718e9b215a4734179fe9d5b3bf99af6d44116bb206d4874068d9ae38d3c"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "58cfcffeba5d256e6695ce9b19d2fbd33070bf7b0136fca2cd8dca7a355a94f7"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "43775f280afe47cfa6892b7896e391095f085a5c6d9821f8ed7b167cf2ea765e"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\grazing82_original_display.png",
+                  "sha": "e2d606dd499ff321c8f32b4ee8b2bd65d34a50dbdbdef5efedeb043c9e2c67bb"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\105\\rate_192\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "54abb73c3b83e66f71c1ee5ee62c1338997efd8470e0bc1a035a6fa278ddb8c7"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material105 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.41910433769226074,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.829412799997954,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 18.203000000008615,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        }
+      ]
+    },
+    {
+      "label": "hammered_metal",
+      "representative": 215,
+      "native_hw": [
+        2048,
+        4096
+      ],
+      "group_members": [
+        215
+      ],
+      "closed_original_slots": [
+        599,
+        601,
+        603
+      ],
+      "old_group_bytes_not_all_encoded": 783426,
+      "rates": [
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 215,
+          "rate": 64,
+          "native_hw": [
+            2048,
+            4096
+          ],
+          "actual_bytes": 24409,
+          "actual_bpp": 0.023278236389160156,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\candidate.oeght",
+          "actual_packet_sha": "4bf11b125192403e42986faab96340aba1cbf5e719cc75806d4280ce80ece285",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\candidate_native.npz",
+          "actual_native_sha": "a737b5c52730c5dce9f1e0eb749fca829bc9d0d88ed8af1bcc05f39203ef70ff",
+          "actual_source_canonical_u8_sha": "9230753c38ffeb24c401fd08fd993010511adbc253bf8c20ad861f21649fcf42",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "437f96cf28e09a6ee7005c9cc65db57fe4ecd6fa24e35624d5f9eca20868686e",
+          "actual_rate_receipt_sha": "e6926cf8842fa57c003cab639a6ef7c9da2a3b5e9206513ac6c7444d9b261e2e",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                512
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\ordinary_original_native.png",
+                  "sha": "b5ecc7db27ddec21d9dbe09be2052dfccff39a3fb6e6d1df20559ab3c9e1249b"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "881708aca9a178dbc8b4edb081e9466f73b83b2ff7660e2a40071fa8980494a1"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "0a8377ff94d17f24750efecffec3d220bbfc745e71b9756ae8f8fee3244c397b"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\ordinary_original_display.png",
+                  "sha": "4d6e26fd94ce8fa2571547e614bd12480fe90bcd859efdf32e342fc1a77accdb"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "81cae41202a44fe2246deecdfd462222818daf09e7c11a5ddd323380272b8608"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material215 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x512 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  512
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.5297479629516602,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 3.4698020000068936,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                512
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\grazing82_original_native.png",
+                  "sha": "11d13a688dac80fabd96bbdb5c865ebb40fdb488fad8c838b725b4b4c9cc5732"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "9f7daed98124fa40ebf5723840466eaf4d1d2a8f392c34c5e604e9a2c2c3e51c"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "f5fe3957c87c0a8ebc4a97214107d54fd6ef851eb257b0d3fb34a0193c605cd7"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\grazing82_original_display.png",
+                  "sha": "8420a0bff19e36684c41e82d704892d73aa3e4f36bec89679d141cbcb281071f"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_064\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "ed655cb5ceefaf9820b1185d1f52ef14bd065337aca241bc97e757b6ff48cd1c"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material215 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x512 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  512
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.4604017734527588,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 3.5124247999920044,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 21.625,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        },
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 215,
+          "rate": 192,
+          "native_hw": [
+            2048,
+            4096
+          ],
+          "actual_bytes": 38737,
+          "actual_bpp": 0.036942481994628906,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\candidate.oeght",
+          "actual_packet_sha": "3779745a02a99e5b0a9b316363c84ca99bcf6a1a6fcef184ac56d4e05bb6d5bb",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\candidate_native.npz",
+          "actual_native_sha": "bc7f6e7b77701a9a842b0107981a8fbac666fbf6395509af5b403b443e530137",
+          "actual_source_canonical_u8_sha": "9230753c38ffeb24c401fd08fd993010511adbc253bf8c20ad861f21649fcf42",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "437f96cf28e09a6ee7005c9cc65db57fe4ecd6fa24e35624d5f9eca20868686e",
+          "actual_rate_receipt_sha": "ac53005fd6eddb0930f4c205c4c6c0cde63ff71e8222c874f36047523faaf4b4",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                512
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\ordinary_original_native.png",
+                  "sha": "b5ecc7db27ddec21d9dbe09be2052dfccff39a3fb6e6d1df20559ab3c9e1249b"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "b2153f5fd48521f5682293b15231e5c595ecd1dc811a1b828aa824186329f489"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "e79cce36f2d0e51e1faef50d8c822264c5f216dd2e6d416d41377ed8b3aa490b"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\ordinary_original_display.png",
+                  "sha": "4d6e26fd94ce8fa2571547e614bd12480fe90bcd859efdf32e342fc1a77accdb"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "02c7471c30e592b70d086e9bfcdc9d8548f0de960baf47c236af8facbedbf38c"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material215 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x512 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  512
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.504514753818512,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 3.468305899994448,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                2048
+              ],
+              "display_wh": [
+                1024,
+                512
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\grazing82_original_native.png",
+                  "sha": "11d13a688dac80fabd96bbdb5c865ebb40fdb488fad8c838b725b4b4c9cc5732"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "85b8e8250100e3eb7465ea8159a4b180540ab1d7abb5f3aab9f77eb856515d3b"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "72999f0066e4e2e28dc2f32f1e8f66a8608fb243c48cd95938e880a466355700"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\grazing82_original_display.png",
+                  "sha": "8420a0bff19e36684c41e82d704892d73aa3e4f36bec89679d141cbcb281071f"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\rate_192\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "cf6800253675beeac61d121a86dbfa4dbbdcf39c3597a0fca0eb838e9fb657fb"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material215 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x512 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  512
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.39519208669662476,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 3.484090299985837,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 15.76600000000326,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        }
+      ]
+    },
+    {
+      "label": "ironwork_atlas",
+      "representative": 15,
+      "native_hw": [
+        4096,
+        4096
+      ],
+      "group_members": [
+        15,
+        40
+      ],
+      "closed_original_slots": [
+        79,
+        81
+      ],
+      "old_group_bytes_not_all_encoded": 755886,
+      "rates": [
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 15,
+          "rate": 64,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 34326,
+          "actual_bpp": 0.01636791229248047,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\candidate.oeght",
+          "actual_packet_sha": "87c8b9270b5db49100868a12439a5e37514b7cab2126ca517774002e9aee2122",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\candidate_native.npz",
+          "actual_native_sha": "f23aed0c7a36687e20311bdb7d89d395250b01915c9047543e81d1c3a7ed2b07",
+          "actual_source_canonical_u8_sha": "6a8cdb76e74e0ce846c45e2bfa0cd6be377eb99aedce6c540b5a1b9b4dcdd250",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "04ae299f39e8253f756924c77b79b1550c67e96a17278c2430a32233878afc4a",
+          "actual_rate_receipt_sha": "a743bc7cc1aa5e6e20023d3894a99215331f77a6e8bf1096316024b34a03277e",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\ordinary_original_native.png",
+                  "sha": "b176b73ad1a92ae50cb2638afc9f3abab0f1babf575335651dfd9ed397b58f88"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "6d00f499628b7b4590e090015a75e6d78a0a1941d53214232c52be9ff8e86595"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "c63643d5bed3adff576cb446f320edf882da300add928c3469e0e66b1fd61bd2"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\ordinary_original_display.png",
+                  "sha": "379467134f2a37d5e878bc658d972351b144c2e0f07ab841a1b99676ebdf935e"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "b320a94a09192132cb989fa0417c7644d65f78bb128def34f135423069439629"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material15 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.5551022291183472,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.863343100005295,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\grazing82_original_native.png",
+                  "sha": "42f75a752f4c9715bad5cb6719ef2f5dc591a1001af0f49c7c16dfadc1cd110f"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "e99201166469befbea5704328c5b513acce7eee9f32b4eea40041fb41e9138ad"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "41b0fc2360e46baf5ce1a012127e1d5977f568f19a98e9e5325a9496c9068aaa"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\grazing82_original_display.png",
+                  "sha": "a2308edb6271bd3533756c2907f33209beceef82fef4edca16bdec584b5225ea"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_064\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "7241448ec5b1903ffd78e61ae388f368beb2e90842146ad2d2fb8f433ebf49a4"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material15 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.5615614056587219,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.835130799998296,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 39.125,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        },
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 15,
+          "rate": 192,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 47133,
+          "actual_bpp": 0.02247476577758789,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\candidate.oeght",
+          "actual_packet_sha": "af3725f44954d511431adf87539b528a0f6b2e7dcadb0b40b8deeff05b866751",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\candidate_native.npz",
+          "actual_native_sha": "e26109de3554f98c2732d2eceb98a8174306b87037ee9fe6259510e31227c65c",
+          "actual_source_canonical_u8_sha": "6a8cdb76e74e0ce846c45e2bfa0cd6be377eb99aedce6c540b5a1b9b4dcdd250",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "04ae299f39e8253f756924c77b79b1550c67e96a17278c2430a32233878afc4a",
+          "actual_rate_receipt_sha": "6504b68f9cae4a4567b3e9bcb3f51585c25a1ecdda94778a09ba01f19f22ce70",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\ordinary_original_native.png",
+                  "sha": "b176b73ad1a92ae50cb2638afc9f3abab0f1babf575335651dfd9ed397b58f88"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "5ef32cd553b25157556b929d4134c30e80b239780a5439d7b17c0a0f9d75be18"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "f3021384c9cdf079646487548b431fba20ea982fa04ae83145479c5433c67c68"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\ordinary_original_display.png",
+                  "sha": "379467134f2a37d5e878bc658d972351b144c2e0f07ab841a1b99676ebdf935e"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "70f1056869c876ef3e49064130394d2bef7ddbfeef4aa8875f94399140fe86f8"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material15 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.5230540633201599,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 12.906662699999288,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\grazing82_original_native.png",
+                  "sha": "42f75a752f4c9715bad5cb6719ef2f5dc591a1001af0f49c7c16dfadc1cd110f"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "e1fcd027bb5c42a00da63394d6367b8de12efbbfe8e8e002347446567ff2a7ae"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "8ba71f6ff2568541cf70c4d03e2652eae9ed04540cf5390d1fbf30cc1e1118ac"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\grazing82_original_display.png",
+                  "sha": "a2308edb6271bd3533756c2907f33209beceef82fef4edca16bdec584b5225ea"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\rate_192\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "97181f6996a735b24f906965c2d537df5e990bfc365cdc928eb11c6c2d06a50d"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material15 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.5829926133155823,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 11.699580999993486,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 38.70299999997951,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        }
+      ]
+    },
+    {
+      "label": "foliage_mask",
+      "representative": 207,
+      "native_hw": [
+        4096,
+        4096
+      ],
+      "group_members": [
+        207
+      ],
+      "closed_original_slots": [
+        579,
+        581
+      ],
+      "old_group_bytes_not_all_encoded": 4603772,
+      "rates": [
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 207,
+          "rate": 64,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 48760,
+          "actual_bpp": 0.023250579833984375,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\candidate.oeght",
+          "actual_packet_sha": "ed314e8cd68d8e519ffab2b01a8c3bd43500fd69e4f1aa4bfe6c71b79800d03e",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\candidate_native.npz",
+          "actual_native_sha": "2ce216343af295224c17a7528374d081a5d8c4f59e1a53ac778bbefefbd70b49",
+          "actual_source_canonical_u8_sha": "0dadf1b71a5da679f48b35c005d8bcfeca78546f46ad210719b09e610ed39ed3",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "2052615091ce43dc4655b872061a7c38b62890c132ec68f95929d7c908ea5762",
+          "actual_rate_receipt_sha": "ef14687fa58ad67896e46364f13843ff4b3dddaabed9ac6dc173ab1a68377ca4",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\ordinary_original_native.png",
+                  "sha": "3699e2ba214de25e5cc35161d0c382c106b495708839b8380b976eb22b2cb0c2"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "bb5fc54143df8be7046e2df111f2bf04e57c3028ebccfbabf47c099446fbd1f2"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "1a073244821606874e87e5e476dd923d8e002dec1dc95c829792c5e636b59f1e"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\ordinary_original_display.png",
+                  "sha": "743286b5675d7d19fb6f3e6f3192c26fecf7e69b71c0bdacd656692446c1dc71"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "7eefdf2d674811c36cca669f32c4bcbae991240ce1590ae861adda673a700cc6"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material207 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.42904311418533325,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.931805500003975,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\grazing82_original_native.png",
+                  "sha": "f8988503e201db155524eafea72b5df73e29ca7e7b78cd18a221ee01344da637"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "a5ac16bbba5d8a4269284ea7a22ad8a13fa9bde8a889537d5517ff80306d5191"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "8e56b606f6a436addd8013d34c0772efff6c4bcba283d5896b1a862e96533b58"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\grazing82_original_display.png",
+                  "sha": "11893e4a1aeff62dab8abdc66b1a51f7db8fb23d8bdb1ad8e56eb8c561c5d91e"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_064\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "b850c2a3e8491b6e3b3e5ec715ebc68c1f23bfea2c4d18f019a8894ea16f11b2"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material207 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.5291990041732788,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 7.1586836999922525,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 42.59399999998277,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        },
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 207,
+          "rate": 192,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 79456,
+          "actual_bpp": 0.0378875732421875,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\candidate.oeght",
+          "actual_packet_sha": "cceb8a1c4b2f980c4e5296d936bbc0535ca88f469152c5d8f9e37c5e7f04f374",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\candidate_native.npz",
+          "actual_native_sha": "5f165e48159f6d604fbc4ebe1f45beecc85b7c560abea46fc72f743439ba11ac",
+          "actual_source_canonical_u8_sha": "0dadf1b71a5da679f48b35c005d8bcfeca78546f46ad210719b09e610ed39ed3",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "2052615091ce43dc4655b872061a7c38b62890c132ec68f95929d7c908ea5762",
+          "actual_rate_receipt_sha": "b675229986765a6351cc6ea2789f9cebec2a26c2565053437ec58e542f4b1d5b",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\ordinary_original_native.png",
+                  "sha": "3699e2ba214de25e5cc35161d0c382c106b495708839b8380b976eb22b2cb0c2"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "c1bb7715ef6111b414ab3579845c4eb989eae757bd4d826248e42aa219d54db6"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "e5f98a6274881a9a325a2c8adaa1696a1ffd43b2b33047c1f37e37ba14257e3a"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\ordinary_original_display.png",
+                  "sha": "743286b5675d7d19fb6f3e6f3192c26fecf7e69b71c0bdacd656692446c1dc71"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "db02a3e76837c6a8e7fec4deb90dc4ca15591aff066fc183b1b1b6133ab086b7"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material207 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.425772488117218,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.9419756999996025,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\grazing82_original_native.png",
+                  "sha": "f8988503e201db155524eafea72b5df73e29ca7e7b78cd18a221ee01344da637"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "1d3f1e7844e5fc84d4335b6b94c99236f08cfc441a2c8379f9e24f22affe231f"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "c8e912778f31c952ef427f9dc94683dcac8a1aad995481519e720ac5d7079344"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\grazing82_original_display.png",
+                  "sha": "11893e4a1aeff62dab8abdc66b1a51f7db8fb23d8bdb1ad8e56eb8c561c5d91e"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\rate_192\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "1cb41cc02b429da0e92f2cd9f6c3c3b8d588b933b90ab83f096194853999a8c0"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material207 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.532886266708374,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.943449000013061,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 30.51600000000326,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        }
+      ]
+    },
+    {
+      "label": "ornament_atlas",
+      "representative": 8,
+      "native_hw": [
+        4096,
+        4096
+      ],
+      "group_members": [
+        8
+      ],
+      "closed_original_slots": [
+        47,
+        49,
+        51
+      ],
+      "old_group_bytes_not_all_encoded": 1007389,
+      "rates": [
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 8,
+          "rate": 64,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 47138,
+          "actual_bpp": 0.022477149963378906,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\candidate.oeght",
+          "actual_packet_sha": "7763c9fb163dcc27d37da3d9eff8b7b902a704e4226771a93dc5a627c1efc01d",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\candidate_native.npz",
+          "actual_native_sha": "8141968ceb4c8ea1f2963e105ac0517c1335864c0d4fb2a1ba4d64484a7d7c84",
+          "actual_source_canonical_u8_sha": "29ea519d22a8408cd16308be2a098e1ca13f651f1c68957c65ec236e175effa0",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "a406fa615295f2dbde0fae0772f50023f65e345d5a85828467a1b9317256e07f",
+          "actual_rate_receipt_sha": "492797e0053e8cab089b3f10d3b9393a748ec00e11c518929697694af7cb6dec",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\ordinary_original_native.png",
+                  "sha": "6fdff246abbfa35cc5d32bf3b4d625f3ccd0191a025f67489ee5b4de70b44005"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "1c280c028a5a48602cb6fd728644be798edc887a52ca39ccdbc9b1863f33fbbd"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "be3fdef3de4e15f8d25b4a284824169c6a75574888f920e01153c368fe06a258"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\ordinary_original_display.png",
+                  "sha": "f33d4b29e709fff85636000384cb6e4437fae5c56cfe4762434545ac203b54a6"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "95f60b2a795c332af252a8e4a2ea3e12f5e9a0dae2691b5b20b7b8e1b3e10bf6"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material8 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.46070754528045654,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 6.865477099985583,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\grazing82_original_native.png",
+                  "sha": "cfe4a30c3d265a9ce247c3be1598298454dbc03897d6e8208a91608aebaf5df7"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "4e4eab5f1ba95226c64baba81586be20a3fbd1e871200387c538bfdf2b5b7e25"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "109a082538b76bd8d7462ec7915115a790d838430d655671417537052d554de0"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\grazing82_original_display.png",
+                  "sha": "b847fbd94855ba304fe86df83819ce6d6ef0ea2557daa706f13f7be005c19344"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_064\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "8e6a52d3090250f777338a1d5e090c687b819b1ee49d08bc79ad2acbbcbce838"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material8 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.419431209564209,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 7.120762300008209,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 42.60999999998603,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        },
+        {
+          "status": "ACTUAL_FLAT_NATIVE_VISUAL_EVIDENCE_NOT_REVIEWED",
+          "material": 8,
+          "rate": 192,
+          "native_hw": [
+            4096,
+            4096
+          ],
+          "actual_bytes": 76083,
+          "actual_bpp": 0.03627920150756836,
+          "actual_packet": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\candidate.oeght",
+          "actual_packet_sha": "250b307154a289c265335ebbfbf520f45c20065a5ff6ae4fc84915dc4a87dde4",
+          "actual_native": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\candidate_native.npz",
+          "actual_native_sha": "5a4e2ab1758ee5019544fbe2bebf0747649b56c38a6f22cafb4d395e776da766",
+          "actual_source_canonical_u8_sha": "29ea519d22a8408cd16308be2a098e1ca13f651f1c68957c65ec236e175effa0",
+          "original_encoder_adapter_sha": "d38500d70bc5cf9e4ec9e8476e1196fa375f346b088717ba8bf1ad448f3da74a",
+          "actual_material_receipt_sha": "a406fa615295f2dbde0fae0772f50023f65e345d5a85828467a1b9317256e07f",
+          "actual_rate_receipt_sha": "170807319f3f7d6bab64dff9fe121af486d57b708db931bcd93e7b685d2360f7",
+          "shared_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+          "shared_prior_B": 548699,
+          "actual_page_checks": {
+            "repeat_max_code": 0,
+            "neighbor_x_max_code": 0,
+            "neighbor_y_max_code": 0,
+            "wrap_x_max_code": 0,
+            "wrap_y_max_code": 0
+          },
+          "views": [
+            {
+              "view": "ordinary",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\ordinary_original_native.png",
+                  "sha": "6fdff246abbfa35cc5d32bf3b4d625f3ccd0191a025f67489ee5b4de70b44005"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\ordinary_reconstruction_native.png",
+                  "sha": "7c94bf2133bbbbcd16f75eb04e51d5e7a2b5fbaa8bc6d0118c3df132bd203358"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\ordinary_native_AB.png",
+                  "sha": "28734c914ff965b2718ca1bab824b8441e0932c3d1144d3e77cce467c0248b88"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\ordinary_original_display.png",
+                  "sha": "f33d4b29e709fff85636000384cb6e4437fae5c56cfe4762434545ac203b54a6"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\ordinary_reconstruction_display.png",
+                  "sha": "cfd68635c075d0df3dfdcff90811e4b70a165e113eaba32a1fb84fb2c96d6f0a"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material8 flat ordinary",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.44871342182159424,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 7.316254400007892,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            },
+            {
+              "view": "grazing82",
+              "native_wh": [
+                4096,
+                4096
+              ],
+              "display_wh": [
+                1024,
+                1024
+              ],
+              "files": {
+                "original": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\grazing82_original_native.png",
+                  "sha": "cfe4a30c3d265a9ce247c3be1598298454dbc03897d6e8208a91608aebaf5df7"
+                },
+                "reconstruction": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\grazing82_reconstruction_native.png",
+                  "sha": "3d555548d481b5177709c6d2bf6b266c91a57ae0615ec472e9b074584f2c3177"
+                },
+                "comparison": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\grazing82_native_AB.png",
+                  "sha": "2f1b13272cdcdb5985fa36f6b6e1c0dcfb6b5ef20d8aa84bff0388a00ed47bf9"
+                },
+                "display_ref": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\grazing82_original_display.png",
+                  "sha": "b847fbd94855ba304fe86df83819ce6d6ef0ea2557daa706f13f7be005c19344"
+                },
+                "display_rec": {
+                  "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\8\\rate_192\\flat_eval\\grazing82_reconstruction_display.png",
+                  "sha": "1c7f1feebf16cf280186db0c37090f90b8e76134bced622d1657ceff87ea739a"
+                }
+              },
+              "DISTS": {
+                "metric": "DISTS",
+                "status": "MEASURED",
+                "lower_is_better": true,
+                "view": "material8 flat grazing82",
+                "display_scale": "same native GGX renders, explicit equal-size 1024x1024 display downsample (no hidden DISTS resize)",
+                "size_wh": [
+                  1024,
+                  1024
+                ],
+                "mode": "WHOLE_IMAGE",
+                "tile_side": null,
+                "score": 0.3558933138847351,
+                "tile_scores": [],
+                "tile_max": null,
+                "seconds": 7.797791999997571,
+                "device": "cpu",
+                "provenance": {
+                  "package": "DISTS-pytorch==0.1",
+                  "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+                  "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+                  "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+                  "vgg16_checkpoint": "vgg16-397923af.pth",
+                  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+                  "torch": "2.14.1+cu130",
+                  "torchvision": "0.29.1+cu130"
+                },
+                "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+              },
+              "visual_review": "NOT_REVIEWED"
+            }
+          ],
+          "actual_seconds": 32.703999999997905,
+          "scope": "Fixed true native source versus actual source-independent candidate. Original common.save_ab GGX flat renderer, normal/82-degree ordinary/grazing, equal explicit display size. DISTS auxiliary only, no acceptance cutoff. Flat does not substitute actual 3D authored MASK/UV/TBN or dynamic lighting. No model update, no source data/Judge leak, no accepted scene savings."
+        }
+      ]
+    }
+  ],
+  "actual_aggregate": [
+    {
+      "rate": 64,
+      "actual_representative_private_bytes": 266007,
+      "actual_native_texels": 96468992,
+      "private_bpp": 0.02205948207689368,
+      "whole_prior_B": 548699,
+      "cohort_if_whole_prior_charged_bpp": 0.06756210327148438
+    },
+    {
+      "rate": 192,
+      "actual_representative_private_bytes": 425721,
+      "actual_native_texels": 96468992,
+      "private_bpp": 0.03530427683954653,
+      "whole_prior_B": 548699,
+      "cohort_if_whole_prior_charged_bpp": 0.08080689803413722
+    }
+  ],
+  "overview_sheets": [
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_hierarchical_tokens_20261229\\actual_m0_cohort\\ordinary_overview_512.png",
+      "bytes": 8465320,
+      "sha": "c241feb691c6cfb1ab5ac65bcae4eb74cbc8f813d3760aefea096d52afda6713"
+    },
+    {
+      "path": "D:\\oegproc\\artifacts\\gate_reports\\k2_hierarchical_tokens_20261229\\actual_m0_cohort\\grazing82_overview_512.png",
+      "bytes": 10467761,
+      "sha": "8de12a1816685271f7a3af301d4fa610ced9a7aeb7fe9b6ed1280c3adf7f6503"
+    }
+  ],
+  "scope": "Real native nine-channel M0 packets only (no Mip, BC, scene integration, product performance or visual acceptance). Group source coverage is conditional; representative-only results must not remove alias group original cost. Overview is a navigation aid, not a quality test."
+}

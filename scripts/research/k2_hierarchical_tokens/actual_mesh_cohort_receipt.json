@@ -1,0 +1,1394 @@
+{
+  "status": "STOP_FROZEN_LOCAL_TOKEN_MECHANISM_AFTER_REAL_VISUAL_AND_SAME_RATE_SEARCH",
+  "actual_prior_B": 548699,
+  "actual_prior_sha": "d7cd9d336691d256f4b1d7065fd69124111b1ad70ca6e03231a74e6247344483",
+  "cases": [
+    {
+      "case": "5_64",
+      "material": 5,
+      "actual_packet_B": 49479,
+      "actual_bpp": 0.023593425750732422,
+      "actual_packet_sha": "1c8417016115c2eb5a9023572475c51af5a39dcf58e431664d6e3ec58bb46c98",
+      "actual_receipt_path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\independent_eval_receipt.json",
+      "actual_receipt_sha": "e9b5c6fbbe452f938dcb08c74d5f492242558704cdd970c6a90638c29f714c22",
+      "actual_source_control_sha": null,
+      "alpha_mode": "OPAQUE",
+      "actual_3d_rows": [
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\ordinary_source.png",
+            "actual_B": 713056,
+            "sha256": "a546b6555fe18167f286f09ee30b5981ecf50b3fa71c8166ad4df5dc803e671a"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\ordinary_reconstruction.png",
+            "actual_B": 791417,
+            "sha256": "6efb5a5436fa0243f74583b75a5656516cdc02c6f029759bcf90deb5825b1836"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\ordinary_labelled_AB.png",
+            "actual_B": 1237321,
+            "sha256": "7931b16531ef9f56401b5985bcc197544e08d8ced740f5d367f96bcf48bec71e"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.13383537530899048,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.9991142000071704,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\detail_source.png",
+            "actual_B": 862621,
+            "sha256": "05bbe164d82f01aab1a3474b136c18720520fb0944e32d24f2313f4663d0a47e"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\detail_reconstruction.png",
+            "actual_B": 1025097,
+            "sha256": "a3eff77bd2af5d558138a05bdc33a26db80173d079d418094dd968eba2fd00fa"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\detail_labelled_AB.png",
+            "actual_B": 1919716,
+            "sha256": "7972668855a422ab980f2138b07a496c531b5228ca6f1a2fc50b12d7f82258f8"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.24191629886627197,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.096252000017557,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\challenge_source.png",
+            "actual_B": 942741,
+            "sha256": "d6e494cd006a665a0282c0183505866e06993908366f32a19b8384eb1bd6c703"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\challenge_reconstruction.png",
+            "actual_B": 1127741,
+            "sha256": "78eb36253914e15f42b32c8aa5262cd9c1453389ac601d2500bd3d7ef5c9c947"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\challenge_labelled_AB.png",
+            "actual_B": 2171275,
+            "sha256": "3aa4821aec5a1660c72f48bd03fea48c69d43c7e10cd731bfc4633ddae042ff7"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.23453259468078613,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.059038000006694,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\focus_source.png",
+            "actual_B": 579498,
+            "sha256": "660aa64614775c0d7088186455f2ebd1a7946894f795546ee5728facc027b255"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\focus_reconstruction.png",
+            "actual_B": 778618,
+            "sha256": "90b16d1979c469b0bf06229fbed5fe365b7ae6a4a783d1c57f8237a3012fad44"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\focus_labelled_AB.png",
+            "actual_B": 1153321,
+            "sha256": "2e6e9acf45281e1e34b62667d9b367eb907aade9a17c2a0db64b2b75a3d40183"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "focus",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.19972729682922363,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.128211500006728,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\focus_challenge_source.png",
+            "actual_B": 877337,
+            "sha256": "dc2a5814bcc35a83d291a2eba89fcba1abf1c7516c9ecbbb445590727e69d747"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\focus_challenge_reconstruction.png",
+            "actual_B": 1065033,
+            "sha256": "20d532837b76964d79536c9f49c9f6fc1a0dbacaee3d569e47631b06f8a7d076"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\b39cdeb20d1b555b_t4\\mesh16\\focus_challenge_labelled_AB.png",
+            "actual_B": 1906948,
+            "sha256": "7aec4ce8db464617dd1f9ad3f93ef0bc65d3277ad8178e55ef107794f3bdaef7"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "focus_challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.21943771839141846,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.9243386999878567,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        }
+      ],
+      "actual_independent_agent_observation": "Original brick pits, smoother slab surfaces and local directional weathering lost; actual reconstructed brick is patterned artificial embossing with weak mortar. Ordinary arrangement preserved, near/challenge noticeably wrong.",
+      "user_visual_verdict": "NOT_REVIEWED",
+      "accepted_product": false
+    },
+    {
+      "case": "5_opt",
+      "material": 5,
+      "actual_packet_B": 49479,
+      "actual_bpp": 0.023593425750732422,
+      "actual_packet_sha": "96a71ab171ebba5809d2cfc5ccdff28a6a6c71886e3989f02ed4535b6c168c17",
+      "actual_receipt_path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\independent_eval_receipt.json",
+      "actual_receipt_sha": "72c0440c355333dbdbce1f77f4b246447e6e32895c74ec022ea0ce6a87fee1aa",
+      "actual_source_control_sha": "c25ac6e6e7a6667ea3d154270a6336ead997b9813ab06eeae1c920f15333a456",
+      "alpha_mode": "OPAQUE",
+      "actual_3d_rows": [
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\ordinary_source.png",
+            "actual_B": 713056,
+            "sha256": "a546b6555fe18167f286f09ee30b5981ecf50b3fa71c8166ad4df5dc803e671a"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\ordinary_reconstruction.png",
+            "actual_B": 789919,
+            "sha256": "dd0e79b413285f07d587647e5fc6ec06478d935a26c0e4661790b00c7f927ed1"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\ordinary_labelled_AB.png",
+            "actual_B": 1235317,
+            "sha256": "4e0c558dd04d37639419bf36504c6a9b9af73dcd62b963742b376bf033d43f1c"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.12822937965393066,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8637144999811426,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\detail_source.png",
+            "actual_B": 862621,
+            "sha256": "05bbe164d82f01aab1a3474b136c18720520fb0944e32d24f2313f4663d0a47e"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\detail_reconstruction.png",
+            "actual_B": 1021652,
+            "sha256": "62613822663dd7d9b388604a067bf579c967b98e1384fccf152adf7fc35fb037"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\detail_labelled_AB.png",
+            "actual_B": 1915718,
+            "sha256": "0f2f7f6aad53db37121491e50cbb310f51b3f904f029dff64c7d1c76d798869b"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.23975610733032227,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.7759836000041105,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\challenge_source.png",
+            "actual_B": 942741,
+            "sha256": "d6e494cd006a665a0282c0183505866e06993908366f32a19b8384eb1bd6c703"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\challenge_reconstruction.png",
+            "actual_B": 1124593,
+            "sha256": "ef607c0333cecf9fa7eb67020eceeab18e18c27f8c84b397876481975e446ae4"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\challenge_labelled_AB.png",
+            "actual_B": 2166920,
+            "sha256": "86bb51b603e04afe4c18a940d728d2230b4244fd59d27d4ed1897128662381db"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.23137247562408447,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8360187000071164,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\focus_source.png",
+            "actual_B": 579498,
+            "sha256": "660aa64614775c0d7088186455f2ebd1a7946894f795546ee5728facc027b255"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\focus_reconstruction.png",
+            "actual_B": 744365,
+            "sha256": "317f1446c1b04396aefae3f9672eb79d2bd81589691d34828012303876d205c3"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\focus_labelled_AB.png",
+            "actual_B": 1118701,
+            "sha256": "22344498ff5b0dcf5e1fea1bc047f931ab052ca3fd4b1a133ba50b2b04c27141"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "focus",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.19958007335662842,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.794845600001281,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\focus_challenge_source.png",
+            "actual_B": 877337,
+            "sha256": "dc2a5814bcc35a83d291a2eba89fcba1abf1c7516c9ecbbb445590727e69d747"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\focus_challenge_reconstruction.png",
+            "actual_B": 1062587,
+            "sha256": "42310784f267e03b0dabe2b330ca95cf501540c6db3da3a65438ea6ea0bc7db4"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\5\\independent_eval\\e52df0e026ffbd45_t4\\mesh16\\focus_challenge_labelled_AB.png",
+            "actual_B": 1902683,
+            "sha256": "64c687e3ac653eb47554ba885862d287c834091ad1a5b432e559db1727306135"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "focus_challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.21589058637619019,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8361554000002798,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 16
+        }
+      ],
+      "actual_independent_agent_observation": "Same authored close brick view remains artificial raised grid/texture and missing original edge glints. No convincing qualitative improvement after source-only code search.",
+      "user_visual_verdict": "NOT_REVIEWED",
+      "accepted_product": false
+    },
+    {
+      "case": "215_64",
+      "material": 215,
+      "actual_packet_B": 24409,
+      "actual_bpp": 0.023278236389160156,
+      "actual_packet_sha": "4bf11b125192403e42986faab96340aba1cbf5e719cc75806d4280ce80ece285",
+      "actual_receipt_path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\independent_eval_receipt.json",
+      "actual_receipt_sha": "d84acbafe6800de805f0b98dbfc2e585f79a56e27de29263398130cc7a9a519f",
+      "actual_source_control_sha": null,
+      "alpha_mode": "OPAQUE",
+      "actual_3d_rows": [
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\ordinary_source.png",
+            "actual_B": 463596,
+            "sha256": "016937e3afdfb70c43f4dacd2dd8c8dcb0d484cbf52dd423e9ea45a9bbce45d8"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\ordinary_reconstruction.png",
+            "actual_B": 508920,
+            "sha256": "5f549664ab0d931a197ddf74cef04ab52a4df495904195d5e4401580d8b93f48"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\ordinary_labelled_AB.png",
+            "actual_B": 562105,
+            "sha256": "cf6b52a1267e5c73ccdc5f0a9bbd8c5ef31eb3cf7b2ea1ffd3074fe1236372ce"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.15261602401733398,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.9132683999778237,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 485
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\challenge_source.png",
+            "actual_B": 466535,
+            "sha256": "4217c8bc758cb5dc66b1c6729668402aeb8798865d765f7c333d73c62a43e0de"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\challenge_reconstruction.png",
+            "actual_B": 515973,
+            "sha256": "c44204140bd110293b63774fdc4d41bdc795a40481a0266909ce4f7cea34364d"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\challenge_labelled_AB.png",
+            "actual_B": 572672,
+            "sha256": "25cd6990b21d8c2f39ff73959ffa4b4ff364726e04e96c021c71543819e1eae4"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.14410609006881714,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.858734799985541,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 485
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\detail_source.png",
+            "actual_B": 547540,
+            "sha256": "bccbd4ef270a80954533bb454f2c9aacfc5d2170ca121f764c8fea8898f6d393"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\detail_reconstruction.png",
+            "actual_B": 696816,
+            "sha256": "99de720bb7eb983e932b8d27a222608f4c82d8ae640187bf80e2ebcc6c3e568f"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh485\\detail_labelled_AB.png",
+            "actual_B": 918616,
+            "sha256": "8aeb1ce1852104064ff2a9fc4a325d8de4fa8f0800bdfa0118a98573bc339efa"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.20282959938049316,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.920879999990575,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 485
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\ordinary_source.png",
+            "actual_B": 415424,
+            "sha256": "cec3761867fbd70bd6a6b9475205841dc650e6627a246a2e64dc4615161d8d75"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\ordinary_reconstruction.png",
+            "actual_B": 424695,
+            "sha256": "072d48caf96cb67a3f8a04e73ddbf93b8aae1affc37e4d67c0f5eeaabe87430f"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\ordinary_labelled_AB.png",
+            "actual_B": 400208,
+            "sha256": "a983da518df51e77a813bde6c65f13de5bdd9bffc2e2ae5b03ad6c603ecca60d"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.1129903793334961,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.9033578999806195,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 486
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\challenge_source.png",
+            "actual_B": 414674,
+            "sha256": "d08a2464860ae2bcd4e43ebb80af93462fac9ae3bd33ea04c106e9b2a71de500"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\challenge_reconstruction.png",
+            "actual_B": 427244,
+            "sha256": "b1151b8a8ca7a7aab6a3c3ef47e01e81a95d4a06508363d04d0422238b17816d"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\challenge_labelled_AB.png",
+            "actual_B": 401344,
+            "sha256": "18cbee946fed2bfa630d630c4552f8f5ad34c4ba1a94c5180c272eaa1695ad15"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.1007879376411438,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8824928000103682,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 486
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\detail_source.png",
+            "actual_B": 438916,
+            "sha256": "b8dd7341d28e1c55d7b06b08e279be1ff53c4d0054c73340cc7da265195f4e3f"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\detail_reconstruction.png",
+            "actual_B": 464684,
+            "sha256": "85a3294d69265397c5a3ec9c99c6d473540539b4d8627408922c58793ac09ce0"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\a737b5c52730c5dc_t4\\mesh486\\detail_labelled_AB.png",
+            "actual_B": 470563,
+            "sha256": "f207ccef9f4485f2c219edb8d155d03bb31aa9ad3957dc91c9d5ca1f56bbec7f"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.14981555938720703,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.9005806999921333,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 486
+        }
+      ],
+      "actual_independent_agent_observation": "Actual streetlight hammered sheen changed to large false glossy glints, dark noisy ridges and spurious chromatic texture on stem; original coherent hammered finish not recovered.",
+      "user_visual_verdict": "NOT_REVIEWED",
+      "accepted_product": false
+    },
+    {
+      "case": "215_opt",
+      "material": 215,
+      "actual_packet_B": 24507,
+      "actual_bpp": 0.02337169647216797,
+      "actual_packet_sha": "96d08945179af3b5e797b77d91acb6bead209a42f89c74093c8f4b8e26fce313",
+      "actual_receipt_path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\independent_eval_receipt.json",
+      "actual_receipt_sha": "6d38b35de6c30d8760b581efe050f7dd021e00ec2bec88bd6f7aa2864113a9e9",
+      "actual_source_control_sha": "f23b4d66749aef6a6a4d0ad9a85926a385ddb8fa3616546bcdd948a621ee6aff",
+      "alpha_mode": "OPAQUE",
+      "actual_3d_rows": [
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\ordinary_source.png",
+            "actual_B": 463596,
+            "sha256": "016937e3afdfb70c43f4dacd2dd8c8dcb0d484cbf52dd423e9ea45a9bbce45d8"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\ordinary_reconstruction.png",
+            "actual_B": 508948,
+            "sha256": "9e4b40a6850fced3a26dadcfd3e6d28f60a82b927f70c818b313592eccb4b9de"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\ordinary_labelled_AB.png",
+            "actual_B": 562711,
+            "sha256": "0e24cb39b4a16fbb1271ef8b73c81c8c52b86bbdf59462498593fc57d420f58e"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.15352970361709595,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.865182800014736,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 485
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\challenge_source.png",
+            "actual_B": 466535,
+            "sha256": "4217c8bc758cb5dc66b1c6729668402aeb8798865d765f7c333d73c62a43e0de"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\challenge_reconstruction.png",
+            "actual_B": 518054,
+            "sha256": "020b08b5d5d9089bce38db2ad27169fccf31a6e8c6735d025db5113750e20e8a"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\challenge_labelled_AB.png",
+            "actual_B": 574140,
+            "sha256": "c9ff4ba6613c0d9bc85055d0670a7afc621b504019f1938403d2dd7825a17224"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.1435890793800354,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.85362469998654,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 485
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\detail_source.png",
+            "actual_B": 547540,
+            "sha256": "bccbd4ef270a80954533bb454f2c9aacfc5d2170ca121f764c8fea8898f6d393"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\detail_reconstruction.png",
+            "actual_B": 697247,
+            "sha256": "e5784f75fd53f33600cfddfd987bcc8cc54f276549ab3b7142b57e4ca9e8a190"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh485\\detail_labelled_AB.png",
+            "actual_B": 919608,
+            "sha256": "815b397cccd9e64a548d5a21d9bedbbf59991f10d5bef99bca8fd00e60dc20e3"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.2037116289138794,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8096043999830727,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 485
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\ordinary_source.png",
+            "actual_B": 415424,
+            "sha256": "cec3761867fbd70bd6a6b9475205841dc650e6627a246a2e64dc4615161d8d75"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\ordinary_reconstruction.png",
+            "actual_B": 424779,
+            "sha256": "ccccedfd552037a32c17d7d5897dbc0119f0e04aae0df4cf4c3d9eef2e18cfe2"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\ordinary_labelled_AB.png",
+            "actual_B": 400039,
+            "sha256": "a839cf5170cfc33a42eb419e863facc096ff0d6e232b2967b657c86b67c9bfcf"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.11058199405670166,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8642465000157245,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 486
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\challenge_source.png",
+            "actual_B": 414674,
+            "sha256": "d08a2464860ae2bcd4e43ebb80af93462fac9ae3bd33ea04c106e9b2a71de500"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\challenge_reconstruction.png",
+            "actual_B": 427130,
+            "sha256": "8044f821bb28a9aac00d268612ebb62158e65dca7340dca4eb45044968a0fbcb"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\challenge_labelled_AB.png",
+            "actual_B": 401587,
+            "sha256": "8b0615b8d95a23d5d80bdbf898166f0b947c464c33329ee50f9fe348e7fff8e4"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.09993678331375122,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8601246000034735,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 486
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\detail_source.png",
+            "actual_B": 438916,
+            "sha256": "b8dd7341d28e1c55d7b06b08e279be1ff53c4d0054c73340cc7da265195f4e3f"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\detail_reconstruction.png",
+            "actual_B": 465081,
+            "sha256": "0a8170e16ecc43b2c30d96d05aad5993d3ffc5a2800e299ac100524e8f388015"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\215\\independent_eval\\c46b866f9a0be3f8_t4\\mesh486\\detail_labelled_AB.png",
+            "actual_B": 470416,
+            "sha256": "4d00cbcfce28e0f4b3e9de727d9f42738e79d17dfb50dd4387427d9891d3c36b"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.14974260330200195,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.843406200001482,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 486
+        }
+      ],
+      "actual_independent_agent_observation": "Fixed-budget search shows no stable improvement of the authored mesh DISTS comparisons; source-only physical objective barely improved. Prior visible false texture remains a candidate risk, no user approval.",
+      "user_visual_verdict": "NOT_REVIEWED",
+      "accepted_product": false
+    },
+    {
+      "case": "15_192",
+      "material": 15,
+      "actual_packet_B": 47133,
+      "actual_bpp": 0.02247476577758789,
+      "actual_packet_sha": "af3725f44954d511431adf87539b528a0f6b2e7dcadb0b40b8deeff05b866751",
+      "actual_receipt_path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\independent_eval_receipt.json",
+      "actual_receipt_sha": "2fc7b7e18edcd9cf62974e3d6ec32e42e1cc4168724bd19f91d0ef823effcaab",
+      "actual_source_control_sha": null,
+      "alpha_mode": "MASK",
+      "actual_3d_rows": [
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\ordinary_source.png",
+            "actual_B": 474785,
+            "sha256": "f90c302367427bcb9e3b7bf59a2c09c5e47c50463f7e072d4f88734a0cfc43f1"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\ordinary_reconstruction.png",
+            "actual_B": 495355,
+            "sha256": "ad36e25860b1398633d86e989e81b5f3ed531e8ed569aaaadaecca733e07f0df"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\ordinary_labelled_AB.png",
+            "actual_B": 647395,
+            "sha256": "1f6c59c7f2e220a57e10e70c4c6540e11bf0414fae11e220622d8f7b550452f7"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.1642736792564392,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.9320833000238054,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 71
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\detail_source.png",
+            "actual_B": 499174,
+            "sha256": "1eb5d082eb59b3db5459b6bc046b682900e6aa4f6a0597a95e1fb21aec3ef1a8"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\detail_reconstruction.png",
+            "actual_B": 550056,
+            "sha256": "a83ad590724bdf0c959bff279d8c02913dedfc142d08ae825a0955010d7aecfa"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\detail_labelled_AB.png",
+            "actual_B": 799202,
+            "sha256": "9ca71d2d1d96d0282c69e6ce14efdf5de75a115594df2d646648d9143e473659"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.4540458917617798,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.8554993999714497,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 71
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\challenge_source.png",
+            "actual_B": 487191,
+            "sha256": "c3fa6019c617a67ff9b41ee33b71bfaeb998bddb9f24df15df42f44aa667b273"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\challenge_reconstruction.png",
+            "actual_B": 514942,
+            "sha256": "6aa70f4b98d71755db9f8453c794b70ed838d44c1f9f3509fe6a765f1b2d9b2d"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\15\\independent_eval\\e26109de3554f98c_t4\\mesh71\\challenge_labelled_AB.png",
+            "actual_B": 688479,
+            "sha256": "e1f9ec1364faef7a7c510d5b9cb8990c78be988097328bccc586062c46876349"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.49723970890045166,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.262427800014848,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 71
+        }
+      ],
+      "actual_independent_agent_observation": "Actual iron rod silhouette is severely fragmented and blown into noisy thresholded white alpha/normal fragments; continuous thin authored shapes missing even at the higher token rate.",
+      "user_visual_verdict": "NOT_REVIEWED",
+      "accepted_product": false
+    },
+    {
+      "case": "207_192",
+      "material": 207,
+      "actual_packet_B": 79456,
+      "actual_bpp": 0.0378875732421875,
+      "actual_packet_sha": "cceb8a1c4b2f980c4e5296d936bbc0535ca88f469152c5d8f9e37c5e7f04f374",
+      "actual_receipt_path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\independent_eval_receipt.json",
+      "actual_receipt_sha": "577f2b1cc061b58d805d564678b7ce8ce2516d12d5b3502575c0da18230679b2",
+      "actual_source_control_sha": null,
+      "alpha_mode": "MASK",
+      "actual_3d_rows": [
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\ordinary_source.png",
+            "actual_B": 632237,
+            "sha256": "4ff009ca13f791a121e12634b9e7812bd834cda86bfd987111f0f6090e1e3cef"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\ordinary_reconstruction.png",
+            "actual_B": 634143,
+            "sha256": "78e64004d0e07e8f810c99be08304cc212f9396ae0ecbf1581e571104b18135c"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\ordinary_labelled_AB.png",
+            "actual_B": 912729,
+            "sha256": "7f272a08f55898afd7427ded38eb37b18499d5eface3f23cc8c05ce60a0716d2"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "ordinary",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.11459553241729736,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.9064189000055194,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 464
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\challenge_source.png",
+            "actual_B": 527526,
+            "sha256": "280a9e77d2618582a70aa4982cf0463547f3f51db3802d4bdb0fea09ba718d53"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\challenge_reconstruction.png",
+            "actual_B": 523171,
+            "sha256": "74b509b6cda128a8c7c8cd9ecc7a4805a2a35c20041c021f30d8e11952d7e991"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\challenge_labelled_AB.png",
+            "actual_B": 625353,
+            "sha256": "ac6c6b464159fb4f69396e2c981970c49ba5b857574a9327f7ac9b6b0b155cf7"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "challenge",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.08867782354354858,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.026490599993849,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 464
+        },
+        {
+          "scope": "actual_authored_mesh",
+          "source": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\detail_source.png",
+            "actual_B": 913061,
+            "sha256": "807a5413b94759c68dfa06d7b626015e2e1cf2fc52ec6ed43de49230a2365553"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\detail_reconstruction.png",
+            "actual_B": 863562,
+            "sha256": "82c90084cf4f67e9ab8112d2781fab4849016f582b3523334d13b34442c3a3e1"
+          },
+          "comparison": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_hierarchical_tokens_20261229\\eval\\207\\independent_eval\\5f165e48159f6d60_t4\\mesh464\\detail_labelled_AB.png",
+            "actual_B": 1538112,
+            "sha256": "49ece29cefa319044ff195824271e0dffc35fcc417d1caa7d08ad2c4ae100153"
+          },
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "detail",
+          "display_scale": "Same actual authored mesh, fixed 768 Cycles CPU view",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.14727342128753662,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 3.94871399999829,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict",
+          "mesh": 464
+        }
+      ],
+      "actual_independent_agent_observation": "Outer hedge silhouette and general color remain, but real close authored mesh shows severe clustered block-like leaves, changed gaps and lost individual leaf microstructure.",
+      "user_visual_verdict": "NOT_REVIEWED",
+      "accepted_product": false
+    }
+  ],
+  "actual_authored_mesh_image_pairs": 28,
+  "actual_product_accepted_savings_B": 0,
+  "scope": "Actual authored scene geometry, ordinary and near/alternate lighting, real MASK opacity. All 28 native rendered source/candidate pairs use original source and paid packet output; no full-scene/gating/BC performance claims. DISTS auxiliary only; human visual judgment remains open. These specific failed shared trained decoder and fixed-mask search evidence do not restrict arbitrary different neural/program representation research."
+}

@@ -1315,9 +1315,9 @@ evidence = "artifacts/tmp_probes/k2_physical_semantic_regions_20261229/window_ro
 [[algorithm]]
 name = "K2-HT original spatial PULSE-S plus shared sparse residual material token research"
 family = "research-offline"
-paths = ["scripts/research/k2_hierarchical_tokens/train.py", "scripts/research/k2_hierarchical_tokens/encode_native.py", "scripts/research/k2_hierarchical_tokens/prepare_bistro_eval.py"]
+paths = ["scripts/research/k2_hierarchical_tokens/train.py", "scripts/research/k2_hierarchical_tokens/encode_native.py", "scripts/research/k2_hierarchical_tokens/prepare_bistro_eval.py", "scripts/research/k2_hierarchical_tokens/flat_cohort.py", "scripts/research/k2_hierarchical_tokens/source_optimize.py", "scripts/research/k2_hierarchical_tokens/run_source_controls.py", "scripts/research/k2_hierarchical_tokens/mesh_cohort.py", "scripts/research/k2_hierarchical_tokens/summarize_cohort.py"]
 entrypoint = "Original PULSE-S Encoder and Decoder DCB/AdaLN renderer, official VectorQuantize EMA/k-means/dead-code, original Taming NLayerDiscriminator, existing physical GGX/LEAN; research-only 9ch and coarse/fine adapter."
-runtime = "Actual original author implementations imported; complete CPU real-native source forward/backward, literal f16 receiver serialize/reload, GPU training separate; no C++/WGSL/BC/Mip or product pass claimed."
+runtime = "Actual original author implementation imported; CPU forward/backward and real 8000-step MatSynth training completed, f16 prior548699B, 14 actual M0 native packets and independent page overlap/wrap checks0, actual physical appearance failure in flat observations. No C++/WGSL/BC/Mip or product pass claimed."
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/microsoft/GenCodec/tree/main/PULSE ; https://github.com/lucidrains/vector-quantize-pytorch ; https://github.com/CompVis/taming-transformers"
@@ -1326,14 +1326,14 @@ upstream_files = "PULSE codec/models/modules/{encoder,decoder,blocks}.py and act
 license = "All three MIT; Torch BSD; dependencies retained under individual licenses. No pretrained private model incorporated."
 differences = "Monolithic original RGB compression not claimed; actual full author local spatial transform with nine outputs/inputs, 32px coarse 10b code and paid sparse 16px 8b residual, source-only multi-light physical structure/texture objectives. New real byte container; coarse and fine codes, explicit mask and shared prior."
 parity_test = "scripts/research/k2_hierarchical_tokens/train.py"
-evidence = "artifacts/tmp_probes/k2_hierarchical_tokens_20261229/cpu_author_qualification.oeghtprior"
+evidence = "artifacts/gate_reports/k2_hierarchical_tokens_20261229/actual_m0_cohort/actual_m0_cohort.json"
 
 [[algorithm]]
 name = "K2-HT actual sparse macro hierarchical token packet and independent random access"
 family = "research-offline"
 paths = ["scripts/research/k2_hierarchical_tokens/packet.py", "scripts/research/k2_hierarchical_tokens/test_packet.py", "scripts/research/k2_hierarchical_tokens/qualify_packet.py"]
 entrypoint = "NumPy packbits actual 10-bit token sequence and fine binary keep mask, original Zstandard per-record raw-or-compressed codec, offset directory and CRC."
-runtime = "Actual CPU6/6 packet tests, bounded seek of no more than nine source record payloads for 288 page including coarse lag and halo. Actual random token byte cost, not material visual certification."
+runtime = "Actual CPU7/7 packet tests including paid QP, bounded seek of no more than nine source record payloads for 288 page including coarse lag and halo. Actual 14 native material M0 packets independently decoded with all five repeat/neighbor/wrap zero code; no product visual certification."
 priority = "P0"
 status = "pending"
 upstream = "https://numpy.org/ ; https://github.com/facebook/zstd ; https://github.com/indygreg/python-zstandard"
@@ -1365,7 +1365,7 @@ name = "K2-HT frozen shared receiver same-budget source-only token search and fu
 family = "research-offline"
 paths = ["scripts/research/k2_hierarchical_tokens/source_optimize.py", "scripts/research/k2_hierarchical_tokens/test_source_optimize_api.py", "scripts/research/k2_hierarchical_tokens/mip_source_semantics_audit.py"]
 entrypoint = "Original VectorQuantize freeze_codebook/standard STE and PyTorch SparseAdam bounded shared-token proxies, existing OEG source-only GGX/LEAN. Actual original DDS BC7 block decode and original S2A/MapSynth physically defined Mip reference function."
-runtime = "Actual source proxy CPU author API tests 3/3; no synthetic material quality claim and no per-material runtime weights. Actual Mip source audit 17 DDS/11 materials on CPU; no production Mip proof."
+runtime = "Actual source proxy CPU author API tests 3/3; real frozen source-only fixed QP/mask optimization brick and hammered metal with independently parsed true paid output, negligible source-objective benefit and five canonical page checks0; no synthetic quality claim or per-material runtime weights. Actual Mip audit 17 DDS/11 materials; no production Mip proof."
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/lucidrains/vector-quantize-pytorch ; https://github.com/pytorch/pytorch ; https://github.com/xirtus/Mapsynth"
@@ -1375,3 +1375,51 @@ license = "VectorQuantize MIT, PyTorch BSD, MapSynth MPL-2.0; source read/unchan
 differences = "Source-only paid-token optimization is alternate offline sender, not hidden per-material network. Actual Mip source author DDS differs from physical reference, no substituted truth; raw budgeting explicitly theoretical."
 parity_test = "scripts/research/k2_hierarchical_tokens/test_source_optimize_api.py"
 evidence = "artifacts/gate_reports/k2_hierarchical_tokens_20261229/mip_source_semantics_audit.json"
+
+[[algorithm]]
+name = "K2-Q2 actual official MaterialX ShaderGen public authored graph CPU EGL field execution"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/materialx_author_marble.py", "scripts/research/k2_program_questions/replay/q2_multifield/materialx_public_author_marble_reproducibility.zip"]
+entrypoint = "Original MaterialX GlslShaderGenerator and official author marble graph, actual ModernGL EGL surfaceless llvmpipe CPU execution, original Zstd real graph carrier."
+runtime = "Actual source and independent paid734B carrier at native512 field replay, seven real output SHA equal and numeric max0, no user GUI/GPU. Native field ordering explicit, original SSS not expressible in OEG9, AO/Aux neutral integration defaults only. No product decoder or budget certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/AcademySoftwareFoundation/MaterialX ; https://github.com/moderngl/moderngl ; https://github.com/moderngl/glcontext"
+revision = "MaterialX v1.39.6 commit670d0928feb760bdc7c52f86690aa0837afe35cd; ModernGL5.12.0; glcontext3.0.0; Zstandard0.25.0; Mesa25.0.7 llvmpipe LLVM19.1.7"
+upstream_files = "Original resources/Materials/Examples/StandardSurface/standard_surface_marble_solid.mtlx SHA d62fb00987985345f6edb80279c58d53199f09927a8f3937da1f994e5be21c6c; original ShaderGen GLSL and library; reproduction ZIP SHA b89ed54555311201138cdc31f26fa1198927d8a0bafd9365ea3bba97e548f109."
+license = "MaterialX Apache-2.0 author source retained; ModernGL/glcontext MIT; Zstandard BSD/GPL dual; Mesa original licenses. Research only."
+differences = "Mechanical real program-byte packet and original field shader on actual planar coordinate source; no hidden textures, no replacement renderer math. Native module and library full research costs recorded, not free 4MiB static. Demonstrates only known author's field generation/replay, not arbitrary scan inverse or product vision."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/materialx_author_marble.py"
+evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/materialx_public_qualification/qualification_summary.json"
+
+[[algorithm]]
+name = "K2-Q2 original Infinigen Procfunc author-program trace and primitive field replay"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_stone_reproducibility.zip", "scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_cross_class_primitive_reproducibility.zip"]
+entrypoint = "Original Infinigen2 material generators and original Procfunc trace/codegen/graph_json, original Cycles USD material bake; exact original code packet and independent physical field replay."
+runtime = "Actual authentic three cross-family public sources and original primitive metal189 nodes242 refs32 base functions, true paid683/870/909/2382B at native512, actual independent field arrays and outputs identical. No user GPU/GUI, no hidden source image. Not inverse/production qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/princeton-vl/infinigen ; https://github.com/princeton-vl/procfunc ; https://www.blender.org/"
+revision = "Official PyPI Infinigen1.27.0, Procfunc0.37.1, bpy4.2.0, Python3.11.18; actual original stone.py SHA d152dee15d407c0d962cec7c9778a1e1432e16618932b3862d7cf677c14e7299; original bake.py SHA9b57f8f1807b2f510a647c16ff8350595788bcc30fd5c24f3339e50dd9ab739a."
+upstream_files = "Original stone/metal/fabric material generators, authored demo_material.py, original exporter bake.py, Procfunc trace and codegen. Exact original code/archives/typed field SHA receipts retained."
+license = "Infinigen BSD-3-Clause; author license retained, original Procfunc and Blender under their licenses; original Zstd BSD/GPL dual. Research only."
+differences = "Original trace CLI category wrapper failed; direct genuine original pf.trace avoids it with exact seed spawn and UV, no material math changes. Explicit extra coat/sheen/anisotropy beyond OEG9; full original runtime dependencies are not free 4MiB. No full scene or inverse claim."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_cross_class_primitive_reproducibility.zip"
+evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/infinigen_public_cross_class_primitive_qualification/"
+
+[[algorithm]]
+name = "K2-Q2 original Material Apprentice real offline expert-program author DSL and local blind proposal"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_918B_replay_evidence.zip", "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_local_proposal_adapter.zip", "scripts/research/k2_program_questions/replay/q2_multifield/prepare_anonymous_fields.py", "scripts/research/k2_program_questions/replay/q2_multifield/run_local_apprentice_blind.py"]
+entrypoint = "Original Material Apprentice Blender MaterialGraph typed DSL through exact processed expert program; original source/ref DSL and process/compiler prompts; adapted two-stage local Qwen visual model."
+runtime = "Actual original RustMetal 918B code carrier at native512 complete actual four variable fields and typed graph replay exact0, CPU bpy4.5.4. Independently local official VLM model loaded headless, blind source sealed; no paid API or model runtime in compressed decoder. No target GPU/BRDF/product claim."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/KunalMGupta/material-apprentice ; https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF ; https://github.com/ggml-org/llama.cpp"
+revision = "Material Apprentice MIT commit6811f6612ba6f868557a34df9b81e265439d190a; exact bpy4.5.4; Qwen official GGUF revision1cd86afb9a95c410a6038ab3b40d8b578c892266 Q4_K_M/F16 projector; llama.cpp b9000 Vulkan1a03cf47f."
+upstream_files = "Original author processed RustMetal program SHA9c38e7a6ff3607505559b1237f8b6ba3abc010f79331b42de39bcb2b82e96618; original nodes.py/prompt examples; local adapter SHA419b61386812af02fafb457f0335b8463199312c699e560adc30d47ea35e09a3."
+license = "Material Apprentice MIT; Qwen model Apache-2.0; llama.cpp MIT; original author licenses retained; Blender/Procfunc dependency licenses apply. Research only."
+differences = "Unused eager paid client initialization safely guarded for source replay; local adapted two-phase original prompt and type-check with actual allowed DSL, loopback only, no API/credentials. No claim of full original GPT5 pipeline. Source-only blind tape and first valid code freeze before truth reveal, no external file nodes."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_918B_replay_evidence.zip"
+evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/material_apprentice_public_replay_qualification/actual_replay_comparison.json"

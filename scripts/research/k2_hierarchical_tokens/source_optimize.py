@@ -12,6 +12,7 @@ import contextlib
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import time
 
@@ -33,6 +34,45 @@ DEFAULT_SWEEPS = 2
 DEFAULT_BATCH = 2
 STEP_FRACTION = .30
 EVAL_ANGLE = .31
+
+
+class PauseForGPU(RuntimeError):
+    """External compute capacity changed; do not keep running."""
+
+
+class Capacity:
+    def __init__(self, device, out):
+        self.device=device
+        self.out=out
+
+    def check(self, stage, step):
+        if (self.out/"STOP").exists():raise PauseForGPU("explicit stop marker")
+        if self.device!="cuda" or step%16:return
+        # Drain ONLY this process's own GPU queue before sampling. Mere
+        # presence of FunSim or any other user process is not a veto.
+        torch.cuda.synchronize();time.sleep(.8)
+        gpu=current_gpu()
+        q=dict(stage=stage,step=step,actual_gpu=gpu,
+            own_allocated_B=torch.cuda.memory_allocated(),
+            own_reserved_B=torch.cuda.memory_reserved(),
+            own_peak_allocated_B=torch.cuda.max_memory_allocated())
+        with (self.out/"actual_gpu_capacity.jsonl").open("a",encoding="utf8") as f:
+            f.write(json.dumps(q)+"\n")
+        if gpu[1]>=90 or gpu[4]<640:
+            raise PauseForGPU(f"measured GPU contention or insufficient memory: {gpu}")
+
+
+def save_pause(out,stage,exc,offline=None):
+    # Encoder-only diagnostic state. Never interpreted as a material weight or
+    # serialized into .oeght. Keep exact sparse-optimizer progress if interrupted.
+    report=dict(status="PAUSED_USER_GPU_CAPACITY",stage=stage,reason=str(exc),
+        offline_state_saved=offline is not None,
+        scope="Offline token search continuation only; no product/visual claim.")
+    if offline is not None:
+        f=out/"offline_source_control_resume.pt.tmp"
+        torch.save(offline,f);os.replace(f,out/"offline_source_control_resume.pt")
+    (out/"source_control_paused.json").write_text(json.dumps(report,indent=2)+"\n","utf8")
+    print("SOURCE_CONTROL_PAUSED",report,flush=True)
 
 
 def state_sha(module):
@@ -206,13 +246,18 @@ def forward_proxy(receiver, proxies, xy, base, constant, qp, device):
 
 
 @torch.inference_mode()
-def evaluate_paid(receiver,p,a,xy,batch,device,physical,save_native=None):
+def evaluate_paid(receiver,p,a,xy,batch,device,physical,save_native=None,capacity=None,stage="paid_eval"):
     """Independent read of actual paid packet, same fixed source-only objective."""
     base,const=header_tensors(p,device);physical.lights(EVAL_ANGLE)
     totals={};count=0;max_read=0;max_records=0;start=time.monotonic()
     native=None if save_native is None else np.empty((p.height,p.width,9),np.uint8)
-    for chunk in batches(xy,batch):
-        rr=[p.page_tokens(x,y) for x,y in chunk]
+    for step,chunk in enumerate(batches(xy,batch)):
+        if capacity is not None:capacity.check(stage,step)
+        rr=[]
+        for x,y in chunk:
+            rr.append(p.page_tokens(x,y))
+            max_read=max(max_read,p.last_page_stats["actual_record_read_bytes"])
+            max_records=max(max_records,p.last_page_stats["distinct_macro_records"])
         # All contexts originate from the actual bounded packet reader above.
         ci,fi,m=(np.stack([r[i] for r in rr]) for i in range(3))
         y=receiver.page_forward(torch.from_numpy(ci.astype(np.int64)).to(device),
@@ -226,8 +271,6 @@ def evaluate_paid(receiver,p,a,xy,batch,device,physical,save_native=None):
         if not torch.isfinite(v):raise FloatingPointError("nonfinite source-only paid evaluation")
         for k,s in {"total":float(v),**details}.items():totals[k]=totals.get(k,0.)+float(s)*len(chunk)
         count+=len(chunk)
-        max_read=max(max_read,p.last_page_stats["actual_record_read_bytes"])
-        max_records=max(max_records,p.last_page_stats["distinct_macro_records"])
         if native is not None:
             yi=yi.permute(0,2,3,1).cpu().numpy()
             for j,(x0,y0) in enumerate(chunk):native[y0:y0+256,x0:x0+256]=yi[j]
@@ -252,7 +295,7 @@ def evaluate_paid(receiver,p,a,xy,batch,device,physical,save_native=None):
         result["actual_independent_page_checks"]={
             "repeat":delta(a0,a1),"neighbor_x":delta(a0[:,256:],ax[:,:32]),
             "neighbor_y":delta(a0[256:,:],ay[:32,:]),
-            "wrap_x":delta(bx[:,256:],a0[:,:32]),"wrap_y":delta(by[256:,:],a0[:,:32]),
+            "wrap_x":delta(bx[:,256:],a0[:,:32]),"wrap_y":delta(by[256:,:],a0[:32,:]),
             "native_center":delta(a0[16:272,16:272],native[:256,:256])}
     return result
 
@@ -260,15 +303,17 @@ def evaluate_paid(receiver,p,a,xy,batch,device,physical,save_native=None):
 def optimize(args):
     prior=Path(args.prior);packet=Path(args.packet);source=Path(args.source)
     out=Path(args.out).resolve()
-    if not out.is_relative_to(W.resolve()) or out.exists():
-        raise ValueError("use a new isolated hierarchical-token research output directory")
+    if not out.is_relative_to(W.resolve()) or (out.exists() and not args.resume):
+        raise ValueError("use a new isolated research output, or explicitly resume its saved control")
+    if args.resume and not (out/"source_control_manifest.json").is_file():
+        raise ValueError("no saved source control manifest to resume")
     if not 2<=args.sweeps<=4 or not 1<=args.batch<=4:
         raise ValueError("qualifying fixed schedule permits 2..4 sweeps and batch 1..4")
     p=Packet(packet,expected_model_sha=sha(prior))
     if p.qp_index not in (0,1,2):
         raise ValueError("must be real versioned packet with explicit paid QP")
     a=source_array(source,p);ci,fi,mask=read_complete_tokens(p)
-    out.mkdir(parents=True);torch.set_num_threads(3);torch.manual_seed(SEED)
+    out.mkdir(parents=True,exist_ok=args.resume);torch.set_num_threads(3);torch.manual_seed(SEED);capacity=Capacity(args.device,out)
     base,const=header_tensors(p,args.device)
     xy=[(x,y) for y in range(0,p.height,256) for x in range(0,p.width,256)]
     physical=PhysicalTraining().to(args.device)
@@ -289,15 +334,73 @@ def optimize(args):
         lr_scale_rule="0.30 * actual median positive nearest code distance / sqrt(code_dim)",
         coarse_lr=lr_c,fine_lr=lr_f,coarse_spacing=dist_c,fine_spacing=dist_f,
         optimizer="torch.optim.SparseAdam; shared global embeddings; inactive fine padding fixed; original author's VQ STE/frozen book")
-    (out/"source_control_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n","utf8")
-    initial=evaluate_paid(receiver,p,a,xy,args.batch,args.device,physical)
+    current=out/"source_control_manifest.json"
+    if args.resume:
+        previous=json.loads(current.read_text("utf8"))
+        if previous!=manifest:raise ValueError("resume identity or fixed schedule differs from original")
+    else:current.write_text(json.dumps(manifest,indent=2)+"\n","utf8")
+    initial_path=out/"initial_source_only_paid.json"
+    if initial_path.is_file():
+        initial=json.loads(initial_path.read_text("utf8"))
+    else:
+        try:initial=evaluate_paid(receiver,p,a,xy,args.batch,args.device,physical,capacity=capacity,stage="initial_paid")
+        except PauseForGPU as exc:
+            save_pause(out,"initial_paid",exc);return
+        initial_path.write_text(json.dumps(initial,indent=2)+"\n","utf8")
     print("SOURCE_ONLY_INITIAL",initial,flush=True)
+    finished=out/"offline_optimization_complete.json"
+    if args.resume and finished.is_file():
+        record=json.loads(finished.read_text("utf8"));new=out/"candidate_source_optimized.oeght"
+        ledger=record["ledger"];history=record["history"]
+        if sha(new)!=ledger["packet_sha256"] or state_sha(receiver)!=fixed_sha:
+            raise RuntimeError("paused final paid state identity changed")
+        q=Packet(new,expected_model_sha=sha(prior));nc,nf,nm=read_complete_tokens(q)
+        if q.qp_index!=p.qp_index or not np.array_equal(nm,mask):
+            raise RuntimeError("paused final paid mode/mask changed")
+        del opt,pr
+        try:final=evaluate_paid(receiver,q,a,xy,args.batch,args.device,physical,out/"candidate_native.npz",capacity=capacity,stage="final_paid")
+        except PauseForGPU as exc:
+            save_pause(out,"final_paid",exc);return
+        result={**manifest,"status":"ACTUAL_PAID_FIXED_QP_SOURCE_TOKEN_OPTIMIZATION",
+            "initial_source_only_paid":initial,"final_source_only_paid":final,"optimization_history":history,
+            "actual_new_packet_ledger":ledger,"actual_optimized_packet_B":q.size,
+            "actual_storage_delta_B":q.size-p.size,"exact_token_layout_mask_qp_held":True,
+            "changed_coarse_tokens":int((nc!=ci).sum()),"changed_active_fine_tokens":int((nf[mask]!=fi[mask]).sum()),
+            "shared_receiver_and_codebooks_unchanged":True,
+            "scope":"Resumed independent paid final evaluation, without repeating optimization. Offline encoder pause checkpoint is not product data."}
+        (out/"actual_source_optimization_receipt.json").write_text(json.dumps(result,indent=2)+"\n","utf8")
+        return
     history=[];rng=np.random.default_rng(SEED);start=time.monotonic()
-    for sweep in range(args.sweeps):
-        order=[xy[i] for i in rng.permutation(len(xy))]
+    resume_file=out/"offline_source_control_resume.pt"
+    resumed=None
+    if args.resume and resume_file.is_file():
+        resumed=torch.load(resume_file,map_location="cpu",weights_only=False)
+        if resumed["manifest"]!=manifest:raise ValueError("offline pause state identity mismatch")
+        with torch.no_grad():
+            pr.coarse.weight.copy_(resumed["coarse_proxy"].to(args.device))
+            pr.fine.weight.copy_(resumed["fine_proxy"].to(args.device))
+        opt.load_state_dict(resumed["optimizer"])
+        rng.bit_generator.state=resumed["rng_state"]
+        history=resumed["history"]
+    first_sweep=0 if resumed is None else resumed["sweep"]
+    for sweep in range(first_sweep,args.sweeps):
+        active_resume=resumed is not None and sweep==first_sweep
+        if active_resume:
+            order=[tuple(v) for v in resumed["order"]];cursor=resumed["cursor"]
+            sum_loss=resumed["sum_loss"];counts=resumed["counts"];num_steps=resumed["num_steps"]
+        else:
+            order=[xy[i] for i in rng.permutation(len(xy))]
+            cursor=0;sum_loss=0.;counts=0;num_steps=0
         angle=EVAL_ANGLE+2*math.pi*sweep/args.sweeps;physical.lights(angle)
-        sum_loss=0.;counts=0;num_steps=0
-        for chunk in batches(order,args.batch):
+        for j in range(cursor,len(order),args.batch):
+            chunk=order[j:j+args.batch]
+            try:capacity.check(f"optimization_sweep_{sweep+1}",j//args.batch)
+            except PauseForGPU as exc:
+                offline=dict(manifest=manifest,sweep=sweep,order=order,cursor=j,sum_loss=sum_loss,
+                    counts=counts,num_steps=num_steps,history=history,rng_state=rng.bit_generator.state,
+                    coarse_proxy=pr.coarse.weight.detach().cpu().clone(),
+                    fine_proxy=pr.fine.weight.detach().cpu().clone(),optimizer=opt.state_dict())
+                save_pause(out,"optimization",exc,offline);return
             opt.zero_grad(set_to_none=True)
             y=forward_proxy(receiver,pr,chunk,base,const,p.qp_index,args.device)
             loss,*_=physical(y,source_targets(a,chunk,args.device))
@@ -320,6 +423,10 @@ def optimize(args):
     c,f=pr.project(mask);del opt,pr,receiver
     new=out/"candidate_source_optimized.oeght"
     ledger=write_packet(new,c,f,mask,p.base,p.constant,p.model_sha,qp_index=p.qp_index)
+    # Once the optimizer has completed, the actual discrete state suffices
+    # for a paused independent evaluation. Preserve its identity and history.
+    finished=out/"offline_optimization_complete.json"
+    finished.write_text(json.dumps(dict(history=history,ledger=ledger),indent=2)+"\n","utf8")
     # Same exact paid mask, QP, shape and headers; entropy storage may change.
     q=Packet(new,expected_model_sha=sha(prior));nc,nf,nm=read_complete_tokens(q)
     if (q.qp_index!=p.qp_index or not np.array_equal(nm,mask)
@@ -328,7 +435,9 @@ def optimize(args):
         raise RuntimeError("actual paid optimized packet does not match fixed-rate token control")
     fresh=load_receiver(prior,args.device).requires_grad_(False).eval()
     if state_sha(fresh)!=fixed_sha:raise RuntimeError("independent receiver identity mismatch")
-    final=evaluate_paid(fresh,q,a,xy,args.batch,args.device,physical,out/"candidate_native.npz")
+    try:final=evaluate_paid(fresh,q,a,xy,args.batch,args.device,physical,out/"candidate_native.npz",capacity=capacity,stage="final_paid")
+    except PauseForGPU as exc:
+        save_pause(out,"final_paid",exc);return
     result={**manifest,"status":"ACTUAL_PAID_FIXED_QP_SOURCE_TOKEN_OPTIMIZATION",
         "initial_source_only_paid":initial,"final_source_only_paid":final,"optimization_history":history,
         "actual_new_packet_ledger":ledger,"actual_optimized_packet_B":q.size,
@@ -336,7 +445,7 @@ def optimize(args):
         "changed_coarse_tokens":int((nc!=ci).sum()),"changed_active_fine_tokens":int((nf[mask]!=fi[mask]).sum()),
         "shared_receiver_and_codebooks_unchanged":True,
         "actual_optimization_seconds":time.monotonic()-start,
-        "scope":"Source-only offline search of fixed paid tokens, actual independently parsed native outputs. No proxy/per-material weights persisted. Same nominal mask/QP, actual compressed bytes may differ. Not a visual/target GPU judgment."}
+        "scope":"Source-only offline search of fixed paid tokens, actual independently parsed native outputs. No proxy/per-material weights in codec; encoder-only interruption checkpoint may be retained. Same nominal mask/QP, actual compressed bytes may differ. Not a visual/target GPU judgment."}
     (out/"actual_source_optimization_receipt.json").write_text(json.dumps(result,indent=2)+"\n","utf8")
     print("SOURCE_ONLY_FINAL",result["actual_optimized_packet_B"],result["actual_storage_delta_B"],
           result["changed_coarse_tokens"],result["changed_active_fine_tokens"],final,flush=True)
@@ -349,13 +458,19 @@ def main():
     ap.add_argument("--sweeps",type=int,default=DEFAULT_SWEEPS)
     ap.add_argument("--batch",type=int,default=DEFAULT_BATCH)
     ap.add_argument("--device",choices=("cpu","cuda"),default="cpu")
+    ap.add_argument("--resume",action="store_true",help="resume exact saved encoder-only source control")
     args=ap.parse_args();lock=contextlib.nullcontext()
     if args.device=="cuda":
         gpu=current_gpu()
         if gpu[1]>=88 or gpu[4]<2300:raise RuntimeError("GPU genuinely busy; do not start")
-        torch.cuda.set_per_process_memory_fraction(min(.70,(gpu[4]-1024.)/gpu[3]))
         lock=gpu_lock("oegproc-k2-hierarchical-tokens-source-control",timeout_sec=2)
-    with lock:optimize(args)
+    with lock:
+        if args.device=="cuda":
+            gpu=current_gpu()
+            if gpu[1]>=88 or gpu[4]<2300:raise RuntimeError("GPU became busy before actual admission")
+            if args.batch>2 and gpu[4]<3500:raise RuntimeError("requested batch exceeds available shared GPU capacity")
+            torch.cuda.set_per_process_memory_fraction(min(.70,(gpu[4]-1024.)/gpu[3]))
+        optimize(args)
 
 
 if __name__=="__main__":main()

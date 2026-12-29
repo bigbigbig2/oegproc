@@ -188,6 +188,30 @@ def build_adapter(spec,mid,r,fixed_views,cutoff,reuse,threads):
  assert "scene.cycles.device='CPU'" in code
  return code
 
+def reuse_verified_flat(mi,cand,source,hw,out,np):
+ # Existing full native A/B from the exact same held-out source/paid candidate;
+ # never regenerate an identical GGX arm solely because mesh evaluation starts.
+ f=cand.parent/'flat_eval'/'actual_flat_eval.json'
+ if not f.is_file():return None
+ q=load(f);assert q['material']==mi and q['actual_native_sha']==sha(cand) and tuple(q['native_hw'])==tuple(hw)
+ adapter=ROOT/'scripts/research/k2_hierarchical_tokens/encode_native.py'
+ assert q['original_encoder_adapter_sha']==sha(adapter)
+ tree=ast.parse(adapter.read_text('utf8'));node=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='canonical_u8')
+ ns={'np':np};exec(compile(ast.Module(body=[node],type_ignores=[]),str(adapter),'exec'),ns)
+ u=ns['canonical_u8'](source);assert hashlib.sha256(memoryview(u)).hexdigest()==q['actual_source_canonical_u8_sha'];del u
+ assert [r['view'] for r in q['views']]==['ordinary','grazing82']
+ out.mkdir(exist_ok=False);res=[]
+ for row in q['views']:
+  rec={k:row[k] for k in ('view','native_wh','display_wh')};assert tuple(row['native_wh'])==tuple(reversed(hw))
+  for key,x in row['files'].items():
+   p=Path(x['path']);assert p.resolve().is_relative_to(f.parent.resolve()) and p.is_file() and sha(p)==x['sha']
+   dst=out/p.name
+   try:os.link(p,dst)
+   except OSError:shutil.copyfile(p,dst)
+   assert sha(dst)==x['sha'];rec[key]=str(dst)
+  res.append(rec)
+ return res,actual_file(f)
+
 def prepare(mi,threads,candidate=None):
  np,cv2,canonical_source,save_ab,export=runtime_imports()
  cand,h,w=new_run(mi,threads,candidate)
@@ -199,7 +223,9 @@ def prepare(mi,threads,candidate=None):
  check_native(source,hw,'canonical source',np);check_native(reconstruction,hw,'candidate',np)
  source_hash={k:hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest() for k,a in source.items()}
  candidate_hash={k:hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest() for k,a in reconstruction.items()}
- native=save_ab(source,reconstruction,w/'visual')
+ reused=reuse_verified_flat(mi,cand,source,hw,w/'visual',np)
+ if reused: native,flat_reuse=reused
+ else: native=save_ab(source,reconstruction,w/'visual');flat_reuse=None
  # One actual physical texture export per material, reused by all authored meshes.
  texture=w/'textures';texture.mkdir(exist_ok=False)
  source_tex=export(source,texture,'source');candidate_tex=export(reconstruction,texture,'reconstruction')
@@ -252,10 +278,27 @@ def prepare(mi,threads,candidate=None):
      p=oldr/f'{view}_source.png'
      if p.is_file():
       shutil.copyfile(p,r/p.name);assert sha(p)==sha(r/p.name);reuse[view]=actual_file(p)
+  # A second actual paid candidate can reuse a source arm just rendered in
+  # this same frozen evaluation. Match source float-array identity, actual
+  # authored geometry, full camera/light config, source template and threads.
+  # Reconstructed candidate images are never shared between variant runs.
+  for other in sorted(w.parent.iterdir()):
+   if other==w or not (other/'prepare_receipt.json').is_file() or not (other/'render_receipt.json').is_file():continue
+   oldp=load(other/'prepare_receipt.json');oldr=load(other/'render_receipt.json')
+   if (oldr['actual_prepare_receipt_sha']!=sha(other/'prepare_receipt.json') or oldp['actual_canonical_source_array_sha']!=source_hash or oldp['actual_renderer_template_sha']!=sha(TEMPLATE) or oldp['actual_camera_source_sha']!=sha(VIEW_SOURCE)):continue
+   op=next((a for a in oldp['actual_source_meshes'] if a['mesh']==mid),None);rr=next((a for a in oldr['meshes'] if a['mesh']==mid),None)
+   if op is None or rr is None or op['mesh_file']['sha256']!=sha(mesh) or op['camera_views']!=fixed_views or op['actual_alpha_cutoff']!=cutoff:continue
+   conf=Path(rr['actual_render_config']['path']);assert sha(conf)==rr['actual_render_config']['sha256']
+   settings=load(conf)
+   if settings['device']!='CPU' or settings['engine']!='CYCLES' or settings['threads']!=threads or settings['camera_views']!=fixed_views:continue
+   for view in sorted(set(fixed_views)-set(reuse)):
+    a=rr['actual_outputs'][view]['source'];p=Path(a['path']);assert p.resolve().is_relative_to(other.resolve()) and sha(p)==a['sha256']
+    shutil.copyfile(p,r/p.name);assert sha(p)==sha(r/p.name);reuse[view]=actual_file(p)
+   if len(reuse)==len(fixed_views):break
   code=build_adapter(spec,mid,r,fixed_views,cutoff,reuse,threads)
   wrapper=r/'actual_renderer.py';wrapper.write_text(code,'utf8',newline='\n');compile(code,str(wrapper),'exec')
   refs.append(dict(mesh=mid,mesh_file=actual_file(mesh),vertices=vertex_count,triangles=triangle_count,actual_source_prior_config=prior['all_config_shas'] if prior else None,actual_reused_source_views=reuse,actual_source_views_to_render=sorted(set(fixed_views)-set(reuse)),camera_views=fixed_views,actual_alpha_cutoff=cutoff,key_targets_source_detail=spec['key_target'],actual_adapter=actual_file(wrapper),scope='Actual original mesh and TBN, no synthetic substitute. Prior source views reused only when exact source textures+actual original source render+same threads validated.'))
- r=dict(material=mi,group=group(mi)[0],actual_candidate_native=actual_file(cand),actual_original_gltf_sha=sha(GLTF),actual_source_dds={str(scene.gltf['images'][i]['uri']):sha(scene.base_dir/scene.gltf['images'][i]['uri']) for i in md['slots'].values()},actual_canonical_source_array_sha=source_hash,actual_candidate_array_sha=candidate_hash,actual_native_hw=list(hw),actual_source_texture_exports=source_tex,actual_candidate_texture_exports=candidate_tex,actual_flat_native_AB=native,actual_alpha_mode=md['alpha_mode'],actual_alpha_cutoff=cutoff,actual_source_meshes=refs,actual_renderer_template_sha=sha(TEMPLATE),actual_camera_source_sha=sha(VIEW_SOURCE),actual_source_and_candidate_full_native=True,scope='Independent heldout visual evaluation only. PREPARE_ONLY; no Blender was started; no product certification.')
+ r=dict(material=mi,group=group(mi)[0],actual_candidate_native=actual_file(cand),actual_original_gltf_sha=sha(GLTF),actual_source_dds={str(scene.gltf['images'][i]['uri']):sha(scene.base_dir/scene.gltf['images'][i]['uri']) for i in md['slots'].values()},actual_canonical_source_array_sha=source_hash,actual_candidate_array_sha=candidate_hash,actual_native_hw=list(hw),actual_source_texture_exports=source_tex,actual_candidate_texture_exports=candidate_tex,actual_flat_native_AB=native,actual_verified_flat_reuse=flat_reuse,actual_alpha_mode=md['alpha_mode'],actual_alpha_cutoff=cutoff,actual_source_meshes=refs,actual_renderer_template_sha=sha(TEMPLATE),actual_camera_source_sha=sha(VIEW_SOURCE),actual_source_and_candidate_full_native=True,scope='Independent heldout visual evaluation only. PREPARE_ONLY; no Blender was started; no product certification.')
  write(w/'prepare_receipt.json',r);print(w/'prepare_receipt.json',flush=True)
 def render(mi,threads,candidate=None):
  cand,h,w=new_run(mi,threads,candidate);p=load(w/'prepare_receipt.json');assert p['actual_candidate_native']['sha256']==h
