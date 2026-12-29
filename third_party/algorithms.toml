@@ -1395,9 +1395,9 @@ evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/materialx_pu
 [[algorithm]]
 name = "K2-Q2 original Infinigen Procfunc author-program trace and primitive field replay"
 family = "research-offline"
-paths = ["scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_stone_reproducibility.zip", "scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_cross_class_primitive_reproducibility.zip"]
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_stone_reproducibility.zip", "scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_cross_class_primitive_reproducibility.zip", "scripts/research/k2_program_questions/replay/q2_multifield/infinigen_public_primitive_corpus_reproducibility.zip"]
 entrypoint = "Original Infinigen2 material generators and original Procfunc trace/codegen/graph_json, original Cycles USD material bake; exact original code packet and independent physical field replay."
-runtime = "Actual authentic three cross-family public sources and original primitive metal189 nodes242 refs32 base functions, true paid683/870/909/2382B at native512, actual independent field arrays and outputs identical. No user GPU/GUI, no hidden source image. Not inverse/production qualification."
+runtime = "Actual authentic three cross-family public sources and original primitive metal189 nodes242 refs32 base functions, true paid683/870/909/2382B at native512, actual independent field arrays and outputs identical. Additional ten actual original PRIMITIVES code carriers reconstituted genuine native graphs, eight distinct topologies, including three real scratched-metal branches. Two new native1024 genuine source bakes, independent new field replay unavailable after cloud scratch reset; original512 parity retained. No inverse/production qualification."
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/princeton-vl/infinigen ; https://github.com/princeton-vl/procfunc ; https://www.blender.org/"
@@ -1411,7 +1411,7 @@ evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/infinigen_pu
 [[algorithm]]
 name = "K2-Q2 original Material Apprentice real offline expert-program author DSL and local blind proposal"
 family = "research-offline"
-paths = ["scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_918B_replay_evidence.zip", "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_local_proposal_adapter.zip", "scripts/research/k2_program_questions/replay/q2_multifield/prepare_anonymous_fields.py", "scripts/research/k2_program_questions/replay/q2_multifield/run_local_apprentice_blind.py"]
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_918B_replay_evidence.zip", "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_local_proposal_adapter.zip", "scripts/research/k2_program_questions/replay/q2_multifield/prepare_anonymous_fields.py", "scripts/research/k2_program_questions/replay/q2_multifield/run_local_apprentice_blind.py", "scripts/research/k2_program_questions/replay/q2_multifield/resume_local_apprentice_compile.py"]
 entrypoint = "Original Material Apprentice Blender MaterialGraph typed DSL through exact processed expert program; original source/ref DSL and process/compiler prompts; adapted two-stage local Qwen visual model."
 runtime = "Actual original RustMetal 918B code carrier at native512 complete actual four variable fields and typed graph replay exact0, CPU bpy4.5.4. Independently local official VLM model loaded headless, blind source sealed; no paid API or model runtime in compressed decoder. No target GPU/BRDF/product claim."
 priority = "P0"
@@ -1423,3 +1423,18 @@ license = "Material Apprentice MIT; Qwen model Apache-2.0; llama.cpp MIT; origin
 differences = "Unused eager paid client initialization safely guarded for source replay; local adapted two-phase original prompt and type-check with actual allowed DSL, loopback only, no API/credentials. No claim of full original GPT5 pipeline. Source-only blind tape and first valid code freeze before truth reveal, no external file nodes."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_918B_replay_evidence.zip"
 evidence = "artifacts/gate_reports/k2_multifield_proposals_20261229/material_apprentice_public_replay_qualification/actual_replay_comparison.json"
+
+[[algorithm]]
+name = "K2-Q2 original Material Apprentice retrieval and physical source-conditioned local proposal"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_original_RAG_corpus.zip", "scripts/research/k2_program_questions/replay/q2_multifield/Material_Apprentice_original_integration_source.zip", "scripts/research/k2_program_questions/replay/q2_multifield/run_apprentice_rag_blind.py", "scripts/research/k2_program_questions/replay/q2_multifield/describe_blind_fields.py"]
+entrypoint = "Unchanged original MIT RAG and Generator classes, actual original 158 program/procedure records, original default two full examples + retrieved procedure context and original self-refinement; same bounded original DSL adapter; actual source-only measured Gaussian-gradient statistics via SciPy."
+runtime = "Actual corpus and exact provider-independent source manifest verified, 155 unique names, 96/158 current safe AST accepted (not real execution proof), no paired renders. Source-only native1024 directional/physical descriptors measured; preregistered local RAG challenger pending actual run."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/KunalMGupta/material-apprentice ; https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF ; https://github.com/ggml-org/llama.cpp ; https://github.com/scipy/scipy"
+revision = "Original Material Apprentice commit6811f6612ba6f868557a34df9b81e265439d190a; official same Qwen GGUF rev1cd86afb9a95c410a6038ab3b40d8b578c892266; llama.cpp b9000 Vulkan1a03cf47f."
+upstream_files = "Exact core/rag.py, core/generator.py and interfaces, original six context sections, exact 158 source records and full MIT license. Archives SHA bd93811ce1c2ff90ad306eb46c6a6e76ba63e32940097a7e667cf3a0f571ab9e and b1d14324b0165a11a0924eaefde0d77445c7b953322a0e2fd3522a0a6e8745b7."
+license = "Material Apprentice MIT; Qwen Apache-2.0; llama.cpp MIT; SciPy BSD-3-Clause. Exact public source licenses retained. Research only."
+differences = "Replace only original retrieval/generator provider with local loopback, use authenticated anonymous source-derived textual description and real labeled physical fields plus source-only SciPy morphology. Retain original RAG source procedure context and self-refinement, never feed selected donor program to default compiler. Compiler remains bounded existing adapter, not full paid native SceneProgSyn. No hidden truth, no independent Judge fitting, no product/runtime claims."
+evidence = "docs/research/20261229-k2-multifield-proposals.md"

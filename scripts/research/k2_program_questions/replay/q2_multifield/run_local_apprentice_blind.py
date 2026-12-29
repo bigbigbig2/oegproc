@@ -21,7 +21,7 @@ def get_local(port,path,timeout=2):
     finally:c.close()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();out=a.out.resolve();assert out.is_relative_to(BASE.resolve()) and not out.exists()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--ctx-size',type=int,choices=(8192,16384),default=8192);a=p.parse_args();out=a.out.resolve();assert out.is_relative_to(BASE.resolve()) and not out.exists()
     modeldir=BASE/'local_open_program_model';ad=BASE/'material_apprentice_local_adapter';ob=BASE/'blind_T01_observed';obs=json.loads((ob/'source_only_observation_receipt.json').read_text('utf8'));m=json.loads((ob/'manifest.json').read_text('utf8'))
     assert obs['sealed_truth_commitment_sha']==m['sealed_truth_commitment_sha256']=='c004618b89a5aa295ea821976ac40a86f762358d6d4c0493a54f2085ad438625'
     preview=ob/'anonymous_T01_source_fields_preview.png';assert sha(preview)==obs['actual_preview_sha'];assert sha(ad/'local_two_stage_apprentice.py')=='419b61386812af02fafb457f0335b8463199312c699e560adc30d47ea35e09a3'
@@ -37,6 +37,12 @@ def main():
         # actual hardware free memory (not Vulkan's optimistic WDDM budget).
         assert host>4500 and free>1200,'actual total system/headroom too low'
         ngl=28 if free>=5200 else 20 if free>=4100 else 12 if free>=3000 else 6 if free>=1900 else 4 if free>=1600 else 0
+        # Actual attempt2: stage1 used 7276/8192 input tokens and was clipped
+        # at 916 generated; stage2 exact 10243 input was rejected before inference.
+        # Increase context solely to permit the unchanged original two-stage
+        # prompts and requested 1600/2400 outputs; reserve larger f16 KV memory.
+        if a.ctx_size==16384:
+            ngl=28 if free>=5700 else 20 if free>=4700 else 12 if free>=3500 else 6 if free>=2400 else 0
         if before[0]>90:ngl=0
         out.mkdir();port=18361
         with socket.socket() as probe:assert probe.connect_ex(('127.0.0.1',port))!=0,'port already used'
@@ -46,7 +52,7 @@ def main():
         # Preserve exact upstream/adapter bytes; set Python UTF-8 mode only.
         env['PYTHONUTF8']='1'
         for k in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','HF_TOKEN','HUGGING_FACE_HUB_TOKEN','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','http_proxy','https_proxy','all_proxy'):env.pop(k,None)
-        srv=[str(exe),'-m',str(model),'--mmproj',str(mm),'--no-mmproj-offload','--host','127.0.0.1','--port',str(port),'--no-webui','--alias','local-qwen3-vl','--ctx-size','8192','--batch-size','128','--ubatch-size','64','--threads','3','--threads-batch','3','--parallel','1','--n-gpu-layers',str(ngl),'--fit','off','--cache-ram','0']
+        srv=[str(exe),'-m',str(model),'--mmproj',str(mm),'--no-mmproj-offload','--host','127.0.0.1','--port',str(port),'--no-webui','--alias','local-qwen3-vl','--ctx-size',str(a.ctx_size),'--batch-size','128','--ubatch-size','64','--threads','3','--threads-batch','3','--parallel','1','--n-gpu-layers',str(ngl),'--fit','off','--cache-ram','0']
         cmd=[sys.executable,'-X','utf8','-B',str(ad/'local_two_stage_apprentice.py'),'--repo',str(ad/'source'),'--image',str(preview),'--out',str(out/'proposal'),'--port',str(port),'--model','local-qwen3-vl','--source-description',description]
         dump(out/'admission.json',{'source_zip_sha':obs['actual_input_zip_sha'],'source_commitment':obs['sealed_truth_commitment_sha'],'actual_preview_sha':sha(preview),'actual_model_sha':sha(model),'actual_projector_sha':sha(mm),'actual_server_exe_sha':sha(exe),'adapter_sha':sha(ad/'local_two_stage_apprentice.py'),'actual_GPU_before':before,'host_available_MiB':host,'gpu_layers':ngl,'model_scope':'official Apache-2 Qwen3-VL-4B-Instruct Q4_K_M / F16 projector, only offline sender, not shipped weights','server_command':srv,'source_only_description':description,'scope':'Adapted original author two-stage local prompt/typed DSL, no paid API. Frozen candidate AST accepted only, not execution/quality.'})
         t=time.monotonic();server=None;child=None
