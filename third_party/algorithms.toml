@@ -1519,9 +1519,9 @@ evidence = "docs/research/20261229-k2-multifield-proposals.md"
 [[algorithm]]
 name = "K2-SC actual scene-private direct joint latent/receiver optimization"
 family = "research-offline"
-paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_specialized_source_and_all45_baseline_m0_repro.zip"]
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_specialized_source_and_all45_baseline_m0_repro.zip", "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_eight_sweeps_frozen_source_and_fee_repro.zip"]
 entrypoint = "Actual scene-bound 28 transitively closed source groups /45 canonical material inputs and direct shared decoder/book + legal sparse local token optimization, original PULSE-S/VQ/packet receiver; actual fixed Q64 baseline and independent all45 scene source/paid context audit, final specialized visual evidence separate."
-runtime = "Real all6400 Q64 records and actual page contexts parsed, scene material-ID index paid; source training only, current proof of baseline not a visual/production certificate. No per-material runtime neural weights, all scene-private model bytes paid. Training checkpoint/model local source data not included in archive."
+runtime = "Real all6400 Q64 records and actual page contexts parsed, scene material-ID index paid; source training only, current proof of baseline not a visual/production certificate. No per-material runtime neural weights, all scene-private model bytes paid. Training checkpoint/model local source data not included in source archive. Final 8 full source sweeps, actual all45 M0 1,760,435B including actual private shared549720B and material index, plus full old scene-binding21183B; all6400 exact parser context, raw paid source90 u8 loss .23208554 -> .13922617. Independent native optical evaluation remains separate, no visual certificate. Final local full archive SHA933199abc1bb4eb0f4c51070d99a158e6489a50df189b71dbc69c21812eb1d73."
 priority = "P2"
 status = "pending"
 upstream = "https://github.com/wrong-nebula/afntc ; https://github.com/microsoft/GenCodec/tree/main/PULSE ; https://github.com/lucidrains/vector-quantize-pytorch ; https://research.nvidia.com/publication/2023-08_random-access-neural-compression-material-textures"
@@ -1535,9 +1535,9 @@ evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
 [[algorithm]]
 name = "K2-SC actual source-free bounded 4x4 macro entropy restart"
 family = "research-offline"
-paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_baseline_entropy_4x4_restart_repro.zip"]
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_baseline_entropy_4x4_restart_repro.zip", "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_eight_sweeps_frozen_source_and_fee_repro.zip"]
 entrypoint = "Fixed actual 4x4 macro group container around existing real OEGHTK01 Q64 coarse/mask/fine, mature Zstandard and original source-free macro context assembler."
-runtime = "Actual 45 old baseline files, all 6400 independent page token contexts exact; 1,159,530B private ->902,346B, max 4 independently seekable group dependencies, worst cold 11,112B before shared model; bounded uncompressed group bytes 11,264. No changed appearance, GPU/BC/fullMip/product claim."
+runtime = "Actual 45 old baseline files, all 6400 independent page token contexts exact; 1,159,530B private ->902,346B, max 4 independently seekable group dependencies, worst cold 11,112B before shared model; bounded uncompressed group bytes 11,264. Final new shared receiver actual all45 private 1,208,497B -> 1,015,199B, identical all6400 paid page contexts, actual worst cold11,438B excluding paid shared549,720B. No changed appearance, GPU/BC/fullMip/product claim."
 priority = "P0"
 status = "pending"
 upstream = "https://github.com/facebook/zstd"
@@ -1546,4 +1546,20 @@ upstream_files = "Original OEGHTK01 token packing and page assembly plus mature 
 license = "Zstandard BSD-3-Clause or upstream dual GPLv2; existing author licenses."
 differences = "Only lossless coded-token record organization, field-separated fixed 4x4 macro entropy groups, explicit actual directory/header/CRC and same scene-private model paid. All actual old-baseline page tokens unchanged; no learned or visual improvement claim."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_baseline_entropy_4x4_restart_repro.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC actual scene-shared typed symbolic formation program"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_symbolic_source_and_negative_receipts_repro.zip"]
+entrypoint = "Original PySR TemplateExpressionSpec / SymbolicRegression.jl ComposableExpression actual shared symbolic source search, explicit paid source-derived physical formation inputs, finite independent AST interpreter and actual 6 material complete native field packet."
+runtime = "Actual 900s fixed original search, 167936 source train and 167936 withheld spatial samples, independent native12 arms and 36 page self checks exact. 128920B total M0 incl context125224B/program3596B/index100B; actual heldout RMS improvement only .0092%; real mat8 original mesh near-light sculpted features conspicuously lost, visual negative. Stop this tested specific mechanism; no product certificate."
+priority = "P2"
+status = "pending"
+upstream = "https://github.com/MilesCranmer/PySR ; https://github.com/MilesCranmer/SymbolicRegression.jl ; https://github.com/SymbolicML/DynamicExpressions.jl"
+revision = "Actual PySR 2.7.3 official wheel SHA f60a0ed64f80ede793aaa76c8d579219000b611538f3e19d945cd57736ea76d4; Julia 1.13.6; symbolic regression 2.7.2 manifest tree 8e0d7abcac61502142da0e66ee500eef27df49be. Exact original dependency project/manifest, source and author's license in archived reproducibility evidence."
+upstream_files = "Original expression_specs.py, TemplateExpression.jl and relevant DynamicExpressions Node/OperatorEnum; actual original training search and safe finite AST native source-free receiver original prediction parity max0. Source/receipts archive SHA351a50377bebb94e46c17c3240fae4f6622580673bc2a9530d37d91979453389; complete local actual paid binary+source+receipts archive SHA37b9f0303d144d3c858db83f3eccd4ed2f5683cfa5fea170cb1222a4cb47979b."
+license = "PySR Apache-2.0; SymbolicRegression.jl Apache-2.0; dependency upstream licenses as recorded. Research-only original author use, not new production code."
+differences = "Real scene source-specific paid physical formation context and actual original shared expression, not hand-built toy regression or renaming former procedural template. Separate bounded interpreter with actual parity and complete native fields, no free source or evaluator fields. Complete quality evidence rejects current mechanism."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_symbolic_source_and_negative_receipts_repro.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
