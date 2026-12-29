@@ -1,0 +1,442 @@
+{
+  "status": "ALL_18_FIRST_DECISIONS_INDEPENDENTLY_VERIFIED",
+  "scope": "No candidate repair. Physical/optical native stages never entered; no truth escrow accessed for these evaluations. Independent graphlib check uses last-write destination link semantics, matching static gate. The byte rates are invalid-program transport costs, not material compression. Shared schema charged once per arm hypothetical successful collection, excludes runtime dependencies.",
+  "arms": {
+    "base": {
+      "attempted": 6,
+      "source_free_canonical_decode": 0,
+      "static_cycle_rejected": 0,
+      "duplicate_destinations_cases": 0,
+      "effective_self_loop_cases": 0,
+      "actual_native": 0,
+      "actual_visual": 0,
+      "private_packet_bytes": 0,
+      "shared_schema_bytes_once": null,
+      "conditional_private_packet_bpp": null,
+      "conditional_packet_plus_schema_bpp": null
+    },
+    "matched": {
+      "attempted": 6,
+      "source_free_canonical_decode": 6,
+      "static_cycle_rejected": 6,
+      "duplicate_destinations_cases": 4,
+      "effective_self_loop_cases": 4,
+      "actual_native": 0,
+      "actual_visual": 0,
+      "private_packet_bytes": 1103,
+      "shared_schema_bytes_once": 2509,
+      "conditional_private_packet_bpp": 0.005610148111979167,
+      "conditional_packet_plus_schema_bpp": 0.01837158203125
+    },
+    "swapped": {
+      "attempted": 6,
+      "source_free_canonical_decode": 6,
+      "static_cycle_rejected": 6,
+      "duplicate_destinations_cases": 4,
+      "effective_self_loop_cases": 5,
+      "actual_native": 0,
+      "actual_visual": 0,
+      "private_packet_bytes": 1134,
+      "shared_schema_bytes_once": 2509,
+      "conditional_private_packet_bpp": 0.005767822265625,
+      "conditional_packet_plus_schema_bpp": 0.018529256184895832
+    }
+  },
+  "records": [
+    {
+      "arm": "base",
+      "actual_status": "NO_COMPLETE_GRAPH",
+      "native_executed": false,
+      "case": "T05",
+      "receipt_sha256": "2b85e92933904d827310dfe7460cba0aafcbb4b679cb2a4f8c146fb402b938dd",
+      "first_decision_status": "INCOMPLETE_OR_INVALID_STAGE",
+      "completed_stage_count": 1,
+      "total_generated_tokens": 1031
+    },
+    {
+      "arm": "matched",
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 176,
+      "packet_sha": "8ac0169e267b3dec4785070d8add48cb73a3d6dfd20a4b145a0c3e2a210ae92b",
+      "decoded_code_sha": "4fda2a33643cd5bd6d5faf5158a8f65207ab54850192f3ebd7335b102274a8cb",
+      "counts": [
+        10,
+        12,
+        10
+      ],
+      "native_executed": false,
+      "case": "T05",
+      "receipt_sha256": "2b85e92933904d827310dfe7460cba0aafcbb4b679cb2a4f8c146fb402b938dd",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 365,
+      "effective_cycle_example": [
+        9,
+        9
+      ],
+      "duplicate_destination_count": 0,
+      "effective_self_loop_count": 1
+    },
+    {
+      "arm": "swapped",
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 177,
+      "packet_sha": "26bf601b2b3f860f9d509175742c5c8ac7a4e2856e8c8986719a7b003609fa89",
+      "decoded_code_sha": "09a058103dd2a669a06f93aa731004a9c19a6f9e731f7b07dd249db96e821ad9",
+      "counts": [
+        11,
+        14,
+        15
+      ],
+      "native_executed": false,
+      "case": "T05",
+      "receipt_sha256": "2b85e92933904d827310dfe7460cba0aafcbb4b679cb2a4f8c146fb402b938dd",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 497,
+      "effective_cycle_example": [
+        10,
+        10
+      ],
+      "duplicate_destination_count": 0,
+      "effective_self_loop_count": 4
+    },
+    {
+      "arm": "base",
+      "actual_status": "NO_COMPLETE_GRAPH",
+      "native_executed": false,
+      "case": "T06",
+      "receipt_sha256": "a6818977d956321c9793b1811ea6ad932681a725873c5679be993fc8bc54a849",
+      "first_decision_status": "INCOMPLETE_OR_INVALID_STAGE",
+      "completed_stage_count": 2,
+      "total_generated_tokens": 2061
+    },
+    {
+      "arm": "matched",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 160,
+      "packet_sha": "2c98e2b8c137f68f036ca4524209dbb9c43715ffeaf392479ba4c497cd22586f",
+      "decoded_code_sha": "c5b497256f69bd2f1f9758fd10286220419dcf396b1cfec95d3b7c3b0dbe1c0f",
+      "counts": [
+        10,
+        12,
+        10
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T06",
+      "receipt_sha256": "a6818977d956321c9793b1811ea6ad932681a725873c5679be993fc8bc54a849",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 375,
+      "effective_cycle_example": [
+        1,
+        1
+      ],
+      "duplicate_destination_count": 1,
+      "effective_self_loop_count": 3
+    },
+    {
+      "arm": "swapped",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 184,
+      "packet_sha": "fc2ec0975280d615141237e626769832f9ecedf65c011661c8b68c2afd99230e",
+      "decoded_code_sha": "f2320b3b71e65c2b6ab8031bb327071664af4231d1462c72fa1c341361a54339",
+      "counts": [
+        10,
+        12,
+        15
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T06",
+      "receipt_sha256": "a6818977d956321c9793b1811ea6ad932681a725873c5679be993fc8bc54a849",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 457,
+      "effective_cycle_example": [
+        1,
+        1
+      ],
+      "duplicate_destination_count": 1,
+      "effective_self_loop_count": 3
+    },
+    {
+      "arm": "base",
+      "actual_status": "NO_COMPLETE_GRAPH",
+      "native_executed": false,
+      "case": "T07",
+      "receipt_sha256": "07ca9e763240c2b646d420a3c4f13c671f00da878c55ef86173cb433af36216c",
+      "first_decision_status": "INCOMPLETE_OR_INVALID_STAGE",
+      "completed_stage_count": 1,
+      "total_generated_tokens": 1031
+    },
+    {
+      "arm": "matched",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 205,
+      "packet_sha": "e62a3c70b2be7af69ba6610be94efea4a9ec4ac10f075e71de8739d0286b6a8b",
+      "decoded_code_sha": "0881b20fd023710c4b30fe1b2cdac35d46595d7d57571abb7f70db6cfd4a9b32",
+      "counts": [
+        12,
+        17,
+        14
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T07",
+      "receipt_sha256": "07ca9e763240c2b646d420a3c4f13c671f00da878c55ef86173cb433af36216c",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 508,
+      "effective_cycle_example": [
+        10,
+        11,
+        10
+      ],
+      "duplicate_destination_count": 0,
+      "effective_self_loop_count": 4
+    },
+    {
+      "arm": "swapped",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 207,
+      "packet_sha": "4e3ddad08fbd09b24d0d650b800216e94325362426c418efd9800cb849ae13de",
+      "decoded_code_sha": "9d6c7214f39155b2f0efd85464eba63a3fcb3782acc91abd4ac6ed32da86f202",
+      "counts": [
+        12,
+        17,
+        15
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T07",
+      "receipt_sha256": "07ca9e763240c2b646d420a3c4f13c671f00da878c55ef86173cb433af36216c",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 619,
+      "effective_cycle_example": [
+        11,
+        11
+      ],
+      "duplicate_destination_count": 0,
+      "effective_self_loop_count": 6
+    },
+    {
+      "arm": "base",
+      "actual_status": "NO_COMPLETE_GRAPH",
+      "native_executed": false,
+      "case": "T08",
+      "receipt_sha256": "7766e08998ed0900cf4f2f1e098f9c1d90a36e22b2c2d474a1cdbb5ede597a2c",
+      "first_decision_status": "INCOMPLETE_OR_INVALID_STAGE",
+      "completed_stage_count": 1,
+      "total_generated_tokens": 1031
+    },
+    {
+      "arm": "matched",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 186,
+      "packet_sha": "6f9e380f2e2765b518e086a11c750daac5b2702258bb25372266461c76e5cf54",
+      "decoded_code_sha": "787499bc526bbba840b01c367d824fad5faa9643bce3c272370e0345d854eeb2",
+      "counts": [
+        10,
+        12,
+        12
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T08",
+      "receipt_sha256": "7766e08998ed0900cf4f2f1e098f9c1d90a36e22b2c2d474a1cdbb5ede597a2c",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 410,
+      "effective_cycle_example": [
+        1,
+        9,
+        8,
+        7,
+        5,
+        3,
+        1
+      ],
+      "duplicate_destination_count": 1,
+      "effective_self_loop_count": 0
+    },
+    {
+      "arm": "swapped",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 198,
+      "packet_sha": "496044734a73dcd123a720ca7ecc63e7ae77dd174514d89d4b9f2eeacb3c4ca8",
+      "decoded_code_sha": "34d3f655b3759b0614a4b051cc24132633b93f3de3dea91397c54cdb0e15fcba",
+      "counts": [
+        11,
+        14,
+        15
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T08",
+      "receipt_sha256": "7766e08998ed0900cf4f2f1e098f9c1d90a36e22b2c2d474a1cdbb5ede597a2c",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 490,
+      "effective_cycle_example": [
+        10,
+        10
+      ],
+      "duplicate_destination_count": 5,
+      "effective_self_loop_count": 1
+    },
+    {
+      "arm": "base",
+      "actual_status": "NO_COMPLETE_GRAPH",
+      "native_executed": false,
+      "case": "T09",
+      "receipt_sha256": "067eaa38df980dde5b0394b61121fa52cedaba771fc39a26e83d1689bf9bde4a",
+      "first_decision_status": "INCOMPLETE_OR_INVALID_STAGE",
+      "completed_stage_count": 1,
+      "total_generated_tokens": 1031
+    },
+    {
+      "arm": "matched",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 179,
+      "packet_sha": "034019964d08cb9b9ca1c10e9564d382538f40016ec9a335ce0f72a5924d68a1",
+      "decoded_code_sha": "6c577d6636a9fa38a990c68cbe976e98e4b34ea46738ebe1f20fea4398e15db1",
+      "counts": [
+        10,
+        12,
+        12
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T09",
+      "receipt_sha256": "067eaa38df980dde5b0394b61121fa52cedaba771fc39a26e83d1689bf9bde4a",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 418,
+      "effective_cycle_example": [
+        1,
+        9,
+        8,
+        7,
+        5,
+        3,
+        1
+      ],
+      "duplicate_destination_count": 1,
+      "effective_self_loop_count": 0
+    },
+    {
+      "arm": "swapped",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 188,
+      "packet_sha": "d3425613ffd4ee252dc75123912597986711af07bffeec9cf53997b24dc4cbac",
+      "decoded_code_sha": "97c07dcf7bcf5dc1b38467a1c8d04b2a13d26ebe89b84ce0b95460ec00b8b8ae",
+      "counts": [
+        10,
+        12,
+        15
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T09",
+      "receipt_sha256": "067eaa38df980dde5b0394b61121fa52cedaba771fc39a26e83d1689bf9bde4a",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 473,
+      "effective_cycle_example": [
+        1,
+        1
+      ],
+      "duplicate_destination_count": 1,
+      "effective_self_loop_count": 1
+    },
+    {
+      "arm": "base",
+      "actual_status": "NO_COMPLETE_GRAPH",
+      "native_executed": false,
+      "case": "T10",
+      "receipt_sha256": "77b743b5d22c30d8280626758d3eeb9d81eaaba07b8f4d608c1699c349844be1",
+      "first_decision_status": "INCOMPLETE_OR_INVALID_STAGE",
+      "completed_stage_count": 2,
+      "total_generated_tokens": 2061
+    },
+    {
+      "arm": "matched",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 197,
+      "packet_sha": "3d4420a6ba0be923d4a13bbee49aed8e20876910cb1613ae5bfb3fa02634b118",
+      "decoded_code_sha": "7c5418274024f5cd0dd784183a06687da30d3beaced5eeb4ec72f0469475c123",
+      "counts": [
+        10,
+        12,
+        12
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T10",
+      "receipt_sha256": "77b743b5d22c30d8280626758d3eeb9d81eaaba07b8f4d608c1699c349844be1",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 419,
+      "effective_cycle_example": [
+        1,
+        1
+      ],
+      "duplicate_destination_count": 1,
+      "effective_self_loop_count": 6
+    },
+    {
+      "arm": "swapped",
+      "exact_paid_packet_verified": true,
+      "packet_bytes": 180,
+      "packet_sha": "0d14a8f213648f1861fe736eaf9c160808a313b99aa492d47b118f6e4759d0c1",
+      "decoded_code_sha": "774937e1aae41fda381655c7e2f2952943788c34edd15e81292aa0a11bf66655",
+      "counts": [
+        10,
+        12,
+        15
+      ],
+      "actual_status": "STATIC_SAFETY_REJECTED",
+      "reason": "ValueError('cycle')",
+      "native_executed": false,
+      "actual_visual_evaluation": false,
+      "case": "T10",
+      "receipt_sha256": "77b743b5d22c30d8280626758d3eeb9d81eaaba07b8f4d608c1699c349844be1",
+      "first_decision_status": "ACTUAL_COMPLETE_GRAPH_FROZEN_UNVALIDATED_PHYSICS",
+      "completed_stage_count": 4,
+      "total_generated_tokens": 502,
+      "effective_cycle_example": [
+        1,
+        8,
+        9,
+        1
+      ],
+      "duplicate_destination_count": 1,
+      "effective_self_loop_count": 0
+    }
+  ]
+}

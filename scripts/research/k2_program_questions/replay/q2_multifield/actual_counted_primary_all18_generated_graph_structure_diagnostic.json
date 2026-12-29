@@ -1,0 +1,666 @@
+{
+  "status": "ACTUAL_ALL18_FROZEN_GRAPH_STRUCTURE_DIAGNOSTICS",
+  "summary": {
+    "matched": {
+      "actual_graph_count": 6,
+      "with_cycle": 6,
+      "with_duplicate_destination": 4,
+      "with_any_unreachable": 1,
+      "with_no_output": 0,
+      "with_no_principled": 0,
+      "with_any_output_incoming": 6,
+      "total_private_B": 1103,
+      "research_private_plus_single_schema_bpp": 0.01837158203125
+    },
+    "swapped": {
+      "actual_graph_count": 6,
+      "with_cycle": 6,
+      "with_duplicate_destination": 4,
+      "with_any_unreachable": 2,
+      "with_no_output": 0,
+      "with_no_principled": 0,
+      "with_any_output_incoming": 6,
+      "total_private_B": 1134,
+      "research_private_plus_single_schema_bpp": 0.018529256184895832
+    }
+  },
+  "rows": [
+    {
+      "case": "T05",
+      "arm": "matched",
+      "packet_B": 176,
+      "packet_sha": "8ac0169e267b3dec4785070d8add48cb73a3d6dfd20a4b145a0c3e2a210ae92b",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 10,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeMapping",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeBump"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 0,
+      "unreachable_nodes": 0,
+      "self_links": 1,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeValToRGB",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeBump",
+          "socket_index": 2,
+          "socket_name": "Roughness"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T05",
+      "arm": "swapped",
+      "packet_B": 177,
+      "packet_sha": "26bf601b2b3f860f9d509175742c5c8ac7a4e2856e8c8986719a7b003609fa89",
+      "node_count": 11,
+      "edge_count": 14,
+      "param_count": 15,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 0,
+      "unreachable_nodes": 0,
+      "self_links": 4,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T06",
+      "arm": "matched",
+      "packet_B": 160,
+      "packet_sha": "2c98e2b8c137f68f036ca4524209dbb9c43715ffeaf392479ba4c497cd22586f",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 10,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeValToRGB"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 1,
+      "unreachable_nodes": 0,
+      "self_links": 3,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T06",
+      "arm": "swapped",
+      "packet_B": 184,
+      "packet_sha": "fc2ec0975280d615141237e626769832f9ecedf65c011661c8b68c2afd99230e",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 15,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeBump",
+        "ShaderNodeBump",
+        "ShaderNodeBump"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 1,
+      "unreachable_nodes": 0,
+      "self_links": 3,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T07",
+      "arm": "matched",
+      "packet_B": 205,
+      "packet_sha": "e62a3c70b2be7af69ba6610be94efea4a9ec4ac10f075e71de8739d0286b6a8b",
+      "node_count": 12,
+      "edge_count": 17,
+      "param_count": 14,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeMapping",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeBump",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 0,
+      "unreachable_nodes": 0,
+      "self_links": 4,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeValToRGB",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T07",
+      "arm": "swapped",
+      "packet_B": 207,
+      "packet_sha": "4e3ddad08fbd09b24d0d650b800216e94325362426c418efd9800cb849ae13de",
+      "node_count": 12,
+      "edge_count": 17,
+      "param_count": 15,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexNoise",
+        "ShaderNodeBump",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 0,
+      "unreachable_nodes": 6,
+      "self_links": 6,
+      "repeated_parameter_assignments": 4,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T08",
+      "arm": "matched",
+      "packet_B": 186,
+      "packet_sha": "6f9e380f2e2765b518e086a11c750daac5b2702258bb25372266461c76e5cf54",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 12,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeMapping",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeBump"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 1,
+      "unreachable_nodes": 0,
+      "self_links": 0,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeValToRGB",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 2,
+          "socket_name": "Roughness"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T08",
+      "arm": "swapped",
+      "packet_B": 198,
+      "packet_sha": "496044734a73dcd123a720ca7ecc63e7ae77dd174514d89d4b9f2eeacb3c4ca8",
+      "node_count": 11,
+      "edge_count": 14,
+      "param_count": 15,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexNoise",
+        "ShaderNodeBump",
+        "ShaderNodeValToRGB"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 5,
+      "unreachable_nodes": 5,
+      "self_links": 5,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T09",
+      "arm": "matched",
+      "packet_B": 179,
+      "packet_sha": "034019964d08cb9b9ca1c10e9564d382538f40016ec9a335ce0f72a5924d68a1",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 12,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeMapping",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeBump"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 1,
+      "unreachable_nodes": 0,
+      "self_links": 0,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeValToRGB",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 2,
+          "socket_name": "Roughness"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T09",
+      "arm": "swapped",
+      "packet_B": 188,
+      "packet_sha": "d3425613ffd4ee252dc75123912597986711af07bffeec9cf53997b24dc4cbac",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 15,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeBump",
+        "ShaderNodeBump"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 1,
+      "unreachable_nodes": 0,
+      "self_links": 1,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeBump",
+          "socket_index": 2,
+          "socket_name": "Roughness"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "socket_index": 3,
+          "socket_name": "IOR"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T10",
+      "arm": "matched",
+      "packet_B": 197,
+      "packet_sha": "3d4420a6ba0be923d4a13bbee49aed8e20876910cb1613ae5bfb3fa02634b118",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 12,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeMapping",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeBump",
+        "ShaderNodeBump"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 1,
+      "unreachable_nodes": 3,
+      "self_links": 6,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    },
+    {
+      "case": "T10",
+      "arm": "swapped",
+      "packet_B": 180,
+      "packet_sha": "0d14a8f213648f1861fe736eaf9c160808a313b99aa492d47b118f6e4759d0c1",
+      "node_count": 10,
+      "edge_count": 12,
+      "param_count": 15,
+      "types": [
+        "ShaderNodeOutputMaterial",
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeMixRGB",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeMapping",
+        "ShaderNodeTexCoord",
+        "ShaderNodeValToRGB",
+        "ShaderNodeTexVoronoi",
+        "ShaderNodeBump"
+      ],
+      "output_count": 1,
+      "principled_count": 1,
+      "cycle": true,
+      "duplicate_destination_bindings": 1,
+      "unreachable_nodes": 0,
+      "self_links": 0,
+      "repeated_parameter_assignments": 0,
+      "output_incoming": [
+        {
+          "source_type": "ShaderNodeBsdfPrincipled",
+          "source": 1,
+          "destination": 0,
+          "destination_socket_index": 0,
+          "destination_socket_name": "Surface"
+        }
+      ],
+      "principled_input_links": [
+        {
+          "node": 1,
+          "source_type": "ShaderNodeMixRGB",
+          "socket_index": 0,
+          "socket_name": "Base_Color"
+        },
+        {
+          "node": 1,
+          "source_type": "ShaderNodeBump",
+          "socket_index": 1,
+          "socket_name": "Metallic"
+        }
+      ],
+      "scope": "Graph structure diagnostics only. Actual Blender dynamic port/enum/closure effects and independent output/native rendering not established. Cross-category socket coercion not treated as invalid."
+    }
+  ],
+  "scope": "No heldout truth/evaluator outcome. Pure topology to explain candidate semantic risks, not product quality or a newly imposed numerical gate. Original training actual52 graph audit had no cycle/duplicate/unreachable and one output/Principled direct Surface, but no universal requirement to use one BSDF."
+}
