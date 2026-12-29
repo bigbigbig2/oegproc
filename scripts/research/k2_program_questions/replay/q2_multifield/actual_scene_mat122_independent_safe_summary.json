@@ -1,0 +1,166 @@
+{
+  "status": "ACTUAL_SAFE_INDEPENDENT_MAT122_MESH270_SCIENTIFIC_SUMMARY",
+  "material": 122,
+  "mesh": 270,
+  "actual_view_ids": [
+    "ordinary",
+    "close_alt"
+  ],
+  "paid_arms": {
+    "initial": {
+      "packet_SHA": "fa4dbad574d24954816df1a146421fbb3c973932a7d913fb986b5d9b8f3cdcab",
+      "packet_B": 12423,
+      "native_SHA": "682e804fc3a8c8366649793944cf5dc1a577eea53ea62c1be043284ec07b05c8",
+      "native_hw9": [
+        2048,
+        2048,
+        9
+      ],
+      "macro_count": 64,
+      "independent_self_checks": {
+        "repeat_max_code": 0,
+        "neighbor_x_max_code": 0,
+        "neighbor_y_max_code": 0,
+        "wrap_x_max_code": 0,
+        "wrap_y_max_code": 0
+      }
+    },
+    "planar": {
+      "packet_SHA": "d2ecd1eeac33304a91ab45d5ebfd131a5aed80c42157962650aa79b16da4300a",
+      "packet_B": 12423,
+      "native_SHA": "f3d91fd196230372ae90564971d7cdad000ff3ccdb750a76328ae811a36f8065",
+      "native_hw9": [
+        2048,
+        2048,
+        9
+      ],
+      "macro_count": 64,
+      "independent_self_checks": {
+        "repeat_max_code": 0,
+        "neighbor_x_max_code": 0,
+        "neighbor_y_max_code": 0,
+        "wrap_x_max_code": 0,
+        "wrap_y_max_code": 0
+      }
+    },
+    "mesh": {
+      "packet_SHA": "6072bb041c7ba099a619161b087ea531b2d1c0c75136d68ae828f5ebbb28c039",
+      "packet_B": 12423,
+      "native_SHA": "56e120633407afd58fc12ed1c0a2e48ee6597cea2abb9e0dc6b20d993dda87d6",
+      "native_hw9": [
+        2048,
+        2048,
+        9
+      ],
+      "macro_count": 64,
+      "independent_self_checks": {
+        "repeat_max_code": 0,
+        "neighbor_x_max_code": 0,
+        "neighbor_y_max_code": 0,
+        "wrap_x_max_code": 0,
+        "wrap_y_max_code": 0
+      }
+    }
+  },
+  "actual_shared_model": {
+    "SHA": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+    "B": 549720
+  },
+  "actual_private_bpp": 0.023694992065429688,
+  "actual_complete_native9_verified": true,
+  "actual_independent_images": {
+    "ordinary": {
+      "source": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\ordinary_source.png",
+        "SHA": "39c9a3369258af796ff4bbe70b0d026167d4dd002843a0a04105fa69c16dc4cf"
+      },
+      "initial": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\ordinary_reconstruction.png",
+        "SHA": "489850515682731ed953bd91168d87dbee32948ff910b62ed5f854e7c7dc2d41"
+      },
+      "planar": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\ordinary_planar.png",
+        "SHA": "036fe3bba8ebb2e2389fb2665ad8ca1d102fdf255e50931855c6dac87eaac933"
+      },
+      "mesh": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\ordinary_mesh.png",
+        "SHA": "365d36600d508e6ec57c1729c42d485be9c8b84aa9c828544b2f217a8ad90f08"
+      },
+      "four_columns": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\ordinary_source_initial_planar_mesh_AB.png",
+        "SHA": "835f9686309f93a7034f3fe3338f2595a322a93a2502e8cfdf884481250fe212"
+      },
+      "AB_initial": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\ordinary_source_vs_initial_AB.png",
+        "SHA": "6f4ba3717c2a668ede14178d8b1e9e1d6ea6f4e308d52cfe2692de4b3238c189"
+      },
+      "AB_planar": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\ordinary_source_vs_planar_AB.png",
+        "SHA": "d4154245a062da94bbca9845e2ef36dad0d04066fe953dda04bb344440702d33"
+      },
+      "AB_mesh": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\ordinary_source_vs_mesh_AB.png",
+        "SHA": "a3113b58187d1d50d11fbb82c0b0353ba88f2be1a109e9a87968d3a460866441"
+      }
+    },
+    "close_alt": {
+      "source": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\close_alt_source.png",
+        "SHA": "a696cb372890839461efae6f3d858005df71ec0309b0321ee9116251aaff3984"
+      },
+      "initial": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\close_alt_reconstruction.png",
+        "SHA": "64b7ba828f93b157e8b9d3364113e80e603b1adc7616169d5390008114d0ca30"
+      },
+      "planar": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\close_alt_planar.png",
+        "SHA": "ff044f0ff235d0c4cd5166e6db1bfdb6ebcf406ecaa7f211b0bf5ff23089f64e"
+      },
+      "mesh": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\close_alt_mesh.png",
+        "SHA": "3948c64084939bc7dc2c8f423926e8803abcb84e71366f1ac96d48df45e943d1"
+      },
+      "four_columns": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\close_alt_source_initial_planar_mesh_AB.png",
+        "SHA": "496175e809e140e18e3e3894cfed31006efe881c20ed030f183cf57360c76a31"
+      },
+      "AB_initial": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\close_alt_source_vs_initial_AB.png",
+        "SHA": "2f3d10e9c105b9f2626a8824e439fdd64f3e3b4f6084dbfa835a251d14782aa7"
+      },
+      "AB_planar": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\close_alt_source_vs_planar_AB.png",
+        "SHA": "c0473efbc8828b8ed29efa1edabddc2dc3cd564f903aac94949882bccd4c0de5"
+      },
+      "AB_mesh": {
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_render_domain_independent122_20261229\\new_frozen_arms\\close_alt_source_vs_mesh_AB.png",
+        "SHA": "621ddd52c5522cd286c6108509d3336d0a2bfbd13898f09286b9a281a3dbca21"
+      }
+    }
+  },
+  "actual_DISTS_whole_image_auxiliary": {
+    "ordinary": {
+      "initial": 0.1358654499053955,
+      "planar": 0.1079757809638977,
+      "mesh": 0.11498022079467773
+    },
+    "close_alt": {
+      "initial": 0.4438630938529968,
+      "planar": 0.41942399740219116,
+      "mesh": 0.4388054609298706
+    }
+  },
+  "actual_visible_conclusion": {
+    "ordinary": "Both new arms reduce/change some cloudy broad variation versus initial, with only weak visual structural signal in ordinary heavily minified real object. The small original uniform brick pattern not clearly restored.",
+    "close_alt": "Original true red brick with continuous thin gray mortar, sharply resolved regular brick boundaries, irregular cracks and directional reflection lines. Initial, planar and mesh still lack continuous authored mortar and distinct edges; they show blurred dark strips, coarse checker-like blocks and isolated artificial specular spots. Planar slightly improves coarse appearance but both remain visibly non-equivalent; mesh does not recover missing author structure or dominate same-rate planar.",
+    "conclusion": "Neither actual equal-rate arm meets visual near-lossless. Real mesh rendering provides valid gradients and a modest source-side optimization mechanism but here no meaningful improvement over identical-planar baseline on independent true mesh. The current fixed shared decoder/low-rate token representation cannot deliver the authored structures with this finite 24-step optimizer. This does not prove all rendering-aware or scene-specific approaches impossible, and no metric threshold/pixel alignment used to veto visual equivalence. No product/BC/Mip/runtime acceptance."
+  },
+  "user_visual_acceptance": "NOT_REVIEWED_BY_USER_NO_ACCEPTANCE",
+  "product_acceptance": false,
+  "actual_manifest_SHA": "af20891c396dd1c9eb6cc1b70fc28120365c36466b7c7e6e982eb052bc067e69",
+  "actual_private_final_decision_SHA": "d1e828c0a0c52cc5a5c3404f62b3be349531288bd946a1a9e8c3f4184d6e14d0",
+  "actual_private_scoring_receipt_SHA": "a0e6c3a7d230825db6fdbee857206e3b166a7068526e9b2769a654e2fd3d38c4",
+  "actual_private_render_receipt_SHA": "3681ad8f1f2479477559c1337c6e43b1315221d8b8457cb9c07c02665a4bc8d9",
+  "actual_private_decode_preparation_receipt_SHA": "fc0add39fa6425eb65c66be98d65df12d7dea18fb0016079a491c8eb9c11eee6",
+  "scope": "Safe aggregate only; no private camera, light, sample, seed, masks, source material, images or renderer config contents. Actual locally rendered image paths and SHA commitments only. Neither paid arm is visually near-lossless; no optimizer feedback."
+}

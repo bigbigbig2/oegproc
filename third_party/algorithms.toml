@@ -1579,3 +1579,19 @@ license = "Existing author/source upstream licenses as previously recorded, no n
 differences = "Genuine scene-specific heterogeneity: independent explicit source mask replaces only paid learned Aux with explicit route cost; no hidden source appearance or quality feedback selection. Shapes alone and learned appearance alone previously failed; combination registered before independent A final images and evaluated once. Negative, no product/gpu/mip certificate."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_buxus_composite_source_negative_repro.zip"
 evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
+
+[[algorithm]]
+name = "K2-SC original Mitsuba/DrJit actual source-mesh render-domain latent optimization causal control"
+family = "research-offline"
+paths = ["scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_mat122_render_domain_source_negative_repro.zip", "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_mat122_independent_safe_summary.json"]
+entrypoint = "Original Mitsuba 3.9.0 CUDA AD direct physical integrator + DrJit 1.4.0, actual authored Bistro mat122 mesh270+canonical9 maps and explicit verified original source frame/sRGB/normal conventions. Exact source-only common original structure+.15LEAN and pooled mean/std optical formula, equal fixed paid final8 Q64 latent optimizer; actual native field VJP and original decoder/proxy/STE."
+runtime = "Real192/192 source rays match authored triangles, actual material source optical AD with mostly matching finite difference; 24 global steps,1536 gradient macros each+1536 actual optional full-native forward for mesh; two actual12,423B source-free native candidate packets with unchanged paid shared model, all128 page interfaces per arm zero. Actual paid source optical mesh beats planar45.39%/20.77%, independent real near/alternate light author visual loss remains and mesh not better than planar. Stop fixed representation/objective fitting, no GPU/BC/Mip/product credential."
+priority = "P2"
+status = "pending"
+upstream = "https://github.com/mitsuba-renderer/mitsuba3 ; https://github.com/mitsuba-renderer/drjit ; https://github.com/microsoft/GenCodec/tree/main/PULSE ; https://github.com/lucidrains/vector-quantize-pytorch"
+revision = "Actual Mitsuba3.9.0 Windows CP312 wheel 45410545B SHA821acff442e97f92749b12cbf7eab77c82ef0da7cb74f3964bdac3121ad79f54, DrJit1.4.0 Windows CP312 wheel 4215212B SHAa0dec13e7ff1f2b04cb4e8722a0dab1612ab31f40ab211cc8d711c93a3fcb4d0. Actual upstream shader/texture/frame semantics qualification; archived actual original licenses/source and source-only receipts SHA8230e9ddb16fab17f34e626058389c8bb5b643262d38558a14c3a5b788e3fc96."
+upstream_files = "Original native CUDA AD path, principled BSDF, float bitmap normalmap, actual original geometry ray/UV checks; exact original PhysicalTraining.forward SHA d7a49656b9fe410582c0eab6b1bc44c6b66badb506ed0359f4ff1d1ffca1bf83 mechanically extracts matching losses. Full local actual two paid packets and source-only replay archive SHA455377c17e8f84dc489719cc4bee294f3d37e6a718a0aac2a55f0dbfad285767."
+license = "Mitsuba and DrJit BSD-3-Clause (original LICENSE retained), upstream PULSE/VQ and Taming original licenses preserved; research-only."
+differences = "Source-side legal real mesh rendering gradient instead of past flat GGX only; exact matched full-native global SGD with same frozen rate/schema/model and independent real Blender/Cycles evaluation. Actual source objective advantage not transferred to independent near visual. Geometry/TBN finite measured discrepancy, no claimed exact GI/MASK/BLEND or production generalization."
+parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_scene_mat122_render_domain_source_negative_repro.zip"
+evidence = "docs/research/20261229-k2-scene-specialized-compiler.md"
