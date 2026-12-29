@@ -10,6 +10,16 @@ from qualify_qwen2b_qlora_one_step import verified,WEIGHT_SHA,REV,load,dump
 
 INPUT_SHA='2c1cf8c619d449dd008a43b9bf8dfa037ae54d419e90dfb0943c0fededb31a54'
 IDS=[f'T{i:02d}' for i in range(2,11)]
+PLAN_SHA='3a44f08333af6e3913d6d6a7b0d7bc8bd4c70189a7de5815fbed3640faeb8896'
+
+def verify_final_checkpoint(cp,arm,nsteps):
+    r=load(cp/'receipt.json');pr=load(cp.parent/'actual_pilot_training_receipt.json')
+    assert r['arm']==arm and r['steps_completed']==nsteps and r['plan_sha']==PLAN_SHA
+    assert pr['status']=='ACTUAL_COMPLETE_ONE_EPOCH_FULL_SOURCE_PROGRAM_ADAPTATION' and pr['arm']==arm and pr['actual_steps_completed']==nsteps and pr['actual_plan_sha']==PLAN_SHA
+    assert Path(pr['final_checkpoint']).resolve()==cp and pr['actual_final_parameter_sha']==r['parameter_sha'] and pr['actual_initial_parameter_sha']==r['initial_parameter_sha']
+    assert r['parameter_sha']!=r['initial_parameter_sha']
+    for f in r['files']:assert sha(cp/f['name'])==f['sha256']
+    return r
 def h(b):return hashlib.sha256(b).hexdigest()
 
 def read_anonymous(z,case):
@@ -24,7 +34,7 @@ def read_anonymous(z,case):
     return obj['prompt'],out,h(z.read(n))
 
 def worker(out):
-    adm=load(out/'admission.json');src=Path(adm['anonymous_zip']);assert sha(src)==INPUT_SHA
+    adm=load(out/'admission.json');src=Path(adm['anonymous_zip']);assert sha(src)==INPUT_SHA and sha(Path(adm['plan']))==PLAN_SHA
     model_dir,deps,_=verified();sys.path.insert(0,str(deps))
     import torch,zstandard as zstd
     from PIL import Image
@@ -39,8 +49,8 @@ def worker(out):
     base=Qwen3VLForConditionalGeneration.from_pretrained(str(model_dir),local_files_only=True,quantization_config=quant,device_map={'':0},dtype=torch.bfloat16,attn_implementation='sdpa',low_cpu_mem_usage=True)
     model=base
     if adm['arm']!='base':
-        cp=Path(adm['checkpoint']).resolve();assert cp.is_relative_to(BASE.resolve());r=load(cp/'receipt.json');assert r['arm']==adm['arm'] and r['steps_completed']==adm['steps_completed']
-        for f in r['files']:assert sha(cp/f['name'])==f['sha256']
+        cp=Path(adm['checkpoint']).resolve();other=Path(adm['other_checkpoint']).resolve();assert cp.is_relative_to(BASE.resolve()) and other.is_relative_to(BASE.resolve())
+        r=verify_final_checkpoint(cp,adm['arm'],52);q=verify_final_checkpoint(other,'swapped' if adm['arm']=='matched' else 'matched',52);assert r['initial_parameter_sha']==q['initial_parameter_sha']==adm['initial_parameter_sha']
         model=PeftModel.from_pretrained(base,str(cp),is_trainable=False);assert not any(p.requires_grad for p in model.parameters())
     model.eval();base.config.use_cache=True;base.config.text_config.use_cache=True
     tok=proc.tokenizer;eos=model.generation_config.eos_token_id;eos={eos} if isinstance(eos,int) else set(eos)
@@ -78,20 +88,22 @@ def worker(out):
     dump(out/'actual_complete_source_only_proposal_receipt.json',{'status':'ACTUAL_ALL_ASSIGNED_ANONYMOUS_FIRST_PROPOSALS','arm':adm['arm'],'assigned_cases':adm['cases'],'source_archive_sha':INPUT_SHA,'scope':'No evaluator/target access or repair.'})
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--anonymous',type=Path,required=True);p.add_argument('--arm',choices=('base','matched','swapped'),required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--checkpoint',type=Path);p.add_argument('--cases',nargs='+',choices=IDS,default=IDS);a=p.parse_args()
-    o=a.out.resolve();assert o.is_relative_to(BASE.resolve()) and not o.exists() and sha(a.anonymous)==INPUT_SHA and len(a.cases)==len(set(a.cases));verified()
-    completed=0
-    if a.arm=='base':assert a.checkpoint is None
+    p=argparse.ArgumentParser();p.add_argument('--anonymous',type=Path,required=True);p.add_argument('--plan',type=Path,required=True);p.add_argument('--arm',choices=('base','matched','swapped'),required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--checkpoint',type=Path);p.add_argument('--other-checkpoint',type=Path);p.add_argument('--cases',nargs='+',choices=IDS,default=IDS);a=p.parse_args()
+    o=a.out.resolve();assert o.is_relative_to(BASE.resolve()) and not o.exists() and sha(a.anonymous)==INPUT_SHA and len(a.cases)==len(set(a.cases)) and sha(a.plan.resolve())==PLAN_SHA;verified()
+    plan=load(a.plan.resolve());assert plan['actual_training_examples_per_arm']==52 and plan['epochs_this_comparison']==1
+    completed=0;initial=None
+    if a.arm=='base':assert a.checkpoint is None and a.other_checkpoint is None
     else:
-        cp=a.checkpoint.resolve();assert cp.is_relative_to(BASE.resolve());r=load(cp/'receipt.json');assert r['arm']==a.arm
-        completed=r['steps_completed'];assert completed>=26
+        cp=a.checkpoint.resolve();other=a.other_checkpoint.resolve();assert cp.is_relative_to(BASE.resolve()) and other.is_relative_to(BASE.resolve())
+        r=verify_final_checkpoint(cp,a.arm,52);q=verify_final_checkpoint(other,'swapped' if a.arm=='matched' else 'matched',52);assert r['initial_parameter_sha']==q['initial_parameter_sha']
+        completed=52;initial=r['initial_parameter_sha']
     with gpu_lock('oegproc-qwen2b-actual-anonymous-inference',timeout_sec=2):
         before=gpu();ram=psutil.virtual_memory().available/2**20;# Actual NF4 base loaded 2063.7 MiB in hardware qualification;
         # inference omits LoRA training preparation and gradient buffers. First
         # fixed T02 may qualify actual generation under 3200 free with the
         # strict free-minus-640 allocator cap. No sequence truncation on OOM.
         assert before[2]>=(3200 if a.arm=='base' else 3500) and before[0]<85 and ram>=5000,'actual spare resource insufficient'
-        o.mkdir();dump(o/'admission.json',{'anonymous_zip':str(a.anonymous.resolve()),'arm':a.arm,'cases':a.cases,'actual_model_sha':WEIGHT_SHA,'checkpoint':str(a.checkpoint.resolve()) if a.checkpoint else None,'steps_completed':completed,'gpu_before':before,'budget_MiB':before[2]-640,'host_before_MiB':ram})
+        o.mkdir();dump(o/'admission.json',{'anonymous_zip':str(a.anonymous.resolve()),'plan':str(a.plan.resolve()),'plan_sha':PLAN_SHA,'arm':a.arm,'cases':a.cases,'actual_model_sha':WEIGHT_SHA,'checkpoint':str(a.checkpoint.resolve()) if a.checkpoint else None,'other_checkpoint':str(a.other_checkpoint.resolve()) if a.other_checkpoint else None,'initial_parameter_sha':initial,'steps_completed':completed,'gpu_before':before,'budget_MiB':before[2]-640,'host_before_MiB':ram})
         env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES='0',PYTORCH_NVML_BASED_CUDA_CHECK='1',PYTHONUTF8='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',OMP_NUM_THREADS='3',MKL_NUM_THREADS='3')
         for k in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN','OPENAI_API_KEY','ANTHROPIC_API_KEY'):env.pop(k,None)
         child=None;t=time.monotonic()
@@ -105,6 +117,10 @@ def main():
                     if time.monotonic()-t>7200:raise RuntimeError('bounded actual inference process; frozen completed candidates preserved')
                     time.sleep(4)
                 dump(o/'run_complete.json',{'actual_exit_code':child.returncode,'actual_elapsed_s':time.monotonic()-t,'complete_receipt_exists':(o/'actual_complete_source_only_proposal_receipt.json').is_file()});print('ACTUAL_ANONYMOUS_INFERENCE_EXIT',child.returncode,flush=True)
+                if child.returncode!=0:raise RuntimeError('actual inference failed; previously frozen candidates preserved')
+                if not (o/'actual_complete_source_only_proposal_receipt.json').is_file():
+                    assert (o/'paused.json').is_file(),'missing actual complete or pause receipt'
+                    print('ACTUAL_ANONYMOUS_INFERENCE_PAUSED_NOT_COMPLETE',flush=True)
             finally:
                 if child and child.poll() is None:
                     child.terminate()

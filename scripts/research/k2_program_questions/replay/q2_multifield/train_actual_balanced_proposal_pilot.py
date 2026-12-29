@@ -97,6 +97,16 @@ def worker(out):
         assert keep-1==row_by_name[name]['tokens']['complete_target_tokens']
         assert proc.tokenizer.decode(ll[0,first:].tolist(),skip_special_tokens=True,clean_up_tokenization_spaces=False).strip()==tar['completion'][0]['content'][0]['text'].strip()
         labels=ll[:,-keep:].contiguous();assert labels.shape==(1,keep)
+        token_ids_sha=hashlib.sha256(ll[0,first:].contiguous().numpy().tobytes()).hexdigest()
+        # Exact official CE on host may need BF16 logits plus FP32 loss/log-
+        # softmax and gradient matrices. Reserve a conservative 14 bytes per
+        # actual kept vocabulary element and 1536 MiB user/other process margin.
+        # This is an admission estimate, not a measured peak; never truncate.
+        host_ce_estimate_MiB=keep*base.config.text_config.vocab_size*14/2**20
+        current_host=psutil.virtual_memory().available/2**20
+        if current_host<host_ce_estimate_MiB+1536:
+            checkpoint(completed,'actual host memory before complete next source label')
+            dump(out/'paused.json',{'actual_completed_steps':completed,'reason':'insufficient measured host spare for entire original CE next label','next_target':name,'actual_next_target_tokens':keep-1,'estimated_host_CE_temporary_MiB':host_ce_estimate_MiB,'actual_host_available_MiB':current_host});return
         batch={k:v.to('cuda:0') if hasattr(v,'to') else v for k,v in batch.items()};total_tokens=batch['input_ids'].shape[-1]
         optimizer.zero_grad(set_to_none=True);st=time.monotonic();torch.cuda.reset_peak_memory_stats()
         with torch.autocast('cuda',dtype=torch.bfloat16):outputs=model(**batch,logits_to_keep=keep,use_cache=False)
@@ -106,7 +116,7 @@ def worker(out):
         grads=[p.grad for _,p in params if p.grad is not None];assert grads and all(torch.isfinite(g).all().item() for g in grads)
         nnonzero=sum(int(torch.count_nonzero(g).item()>0) for g in grads);assert nnonzero>0
         norm=float(torch.sqrt(sum(g.detach().float().square().sum() for g in grads)).cpu());optimizer.step();torch.cuda.synchronize();completed=i+1
-        row={'step':completed,'target':name,'source':source,'input_tokens':total_tokens,'complete_target_tokens':keep-1,'loss':value,'nonzero_gradient_tensors':nnonzero,'gradient_norm':norm,'step_elapsed_s':time.monotonic()-st,'peak_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'peak_reserved_MiB':torch.cuda.max_memory_reserved()/2**20}
+        row={'step':completed,'target':name,'source':source,'input_tokens':total_tokens,'complete_target_tokens':keep-1,'actual_target_token_ids_sha':token_ids_sha,'estimated_host_CE_temporary_MiB':host_ce_estimate_MiB,'actual_host_available_before_MiB':current_host,'loss':value,'nonzero_gradient_tensors':nnonzero,'gradient_norm':norm,'step_elapsed_s':time.monotonic()-st,'peak_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'peak_reserved_MiB':torch.cuda.max_memory_reserved()/2**20}
         with (out/'actual_steps.jsonl').open('a',encoding='utf8') as f:f.write(json.dumps(row)+'\n')
         print(json.dumps(row),flush=True);del batch,ll,labels,loss,grads;optimizer.zero_grad(set_to_none=True);torch.cuda.empty_cache()
         if completed%13==0 or completed==total:checkpoint(completed,'fixed progress checkpoint')
@@ -132,6 +142,10 @@ def main():
                     if time.monotonic()-t>5400:raise RuntimeError('bounded actual pilot process; last checkpoint preserved')
                     time.sleep(4)
                 dump(out/'run_complete.json',{'actual_exit_code':child.returncode,'actual_elapsed_s':time.monotonic()-t,'completed_receipt_exists':(out/'actual_pilot_training_receipt.json').is_file(),'paused_receipt_exists':(out/'paused.json').is_file()});print('ACTUAL_BALANCED_PILOT_EXIT',child.returncode,flush=True)
+                if child.returncode!=0:raise RuntimeError('actual pilot worker failed; prior checkpoints preserved')
+                if not (out/'actual_pilot_training_receipt.json').is_file():
+                    assert (out/'paused.json').is_file(),'missing actual final or pause receipt'
+                    print('ACTUAL_PILOT_PAUSED_NOT_COMPLETE',flush=True)
             finally:
                 if child and child.poll() is None:
                     child.terminate()
