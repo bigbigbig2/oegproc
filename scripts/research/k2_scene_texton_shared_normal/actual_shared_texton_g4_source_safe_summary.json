@@ -1,0 +1,113 @@
+{
+  "status": "ACTUAL_G4_SHARED_TEXTON_COLD_SOURCE_INCREMENT_ARCHIVED",
+  "scope": "Exact authored/adapter source files and scalar/hash receipts only. No real PBR source, decoded image/array, scene packet, private payload, independent optics, or model. No whole-scene solve.",
+  "actual_partial_group_packet_SHA": "0592e9ef2686228c904295f93df32e19fae15cb968c8e30c3fb8301a608aed2e",
+  "actual_candidate_descriptor_SHA": "51e24c320dbb995b998981510699b21a3fcf4e4f19c27a3c81b18f76d8f07374",
+  "actual_full_scene_replacement_exact_B_NOT_SERIALIZED": 6384064,
+  "actual_full_scene_net_saving_B": 177114,
+  "actual_qualified_recipes": 172,
+  "actual_source_rows": 333,
+  "actual_support_rows": 32,
+  "new_catalog_SHA": "3bf988c5b900f8738713119ae1d3509b193da5175e63c293cda581b84e1653d3",
+  "new_source_table_SHA": "d22ae092da36491873352e0da9721affae844a8d88d5783006a50168977b59d8",
+  "new_support_table_SHA": "2b669b61d23033e58f49e33a3e9ed9c34d67bf59253e318c2ad02b4fac880d9e",
+  "source_safe_archive_SHA": "ec68fc088060a52668c3a2bdb1634d7c244f757b84d73cb8db187c61692c49d8",
+  "source_safe_archive_B": 57429,
+  "actual_archive_entries": [
+    {
+      "path": "scripts\\research\\k2_scene_texton_shared_normal\\reference_texton_cold.py",
+      "B": 6845,
+      "SHA": "321ff9aeccfad7ef91e3d5a8f476cccbd31f8f295d5b10c63f1983258d1bbd7c"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_texton_shared_normal\\build_texton_group4.py",
+      "B": 10026,
+      "SHA": "34be79162cfb333fb0e6c55719dffeef7b8277678c72542f5f0ad420ef7adac5"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_texton_shared_normal\\actual_texton_dependency_accounting_receipt.json",
+      "B": 2373,
+      "SHA": "9a8abac3157313338ace9bc574b9c25c374934832d88090b3b4074a94f36f89b"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_source_selector\\actual_texton_g4_source_increment.py",
+      "B": 13171,
+      "SHA": "09ffcab4ad14ff00a77db685a421ebf6ab64f3a9310226348fe7234f04798e91"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\fixed_basis_dependency_guard.py",
+      "B": 2669,
+      "SHA": "4ac52e46f9b6f8ba10e4c92d4c1b02ccbb6ae643c2dbfdcf227a071567b5911f"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_shared_normal_20261230\\actual_texton_group4_cold_receipt.json",
+      "B": 42271,
+      "SHA": "4c8d3c52714375c477d7d87a4dd575316eadc4c7ebe4e9dd6fb91166bf019758"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\actual_texton_source_increment_merge_receipt.json",
+      "B": 14746,
+      "SHA": "5fe2267927b272bc7c8ea72fcb63bb29bafb9be10e47d4a458a85a9408ee5995"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_004_source_increment.json",
+      "B": 5241,
+      "SHA": "abad0d575152575630b80a6c6c7c61e4459b3ba16236dad0776116eef76b175e"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_011_source_increment.json",
+      "B": 5276,
+      "SHA": "5422605330835bcd6b0841141cd0c1e4d12cb1b9103b24ff2702e1b809110613"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_016_source_increment.json",
+      "B": 5284,
+      "SHA": "14174a464418d63607f5fb7bc79543199d627dc894489ca9199a201b3a4738a6"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_023_source_increment.json",
+      "B": 5246,
+      "SHA": "efbcae26e11f04a3016ac6c5cc0e99128b1ed242cbd7228edf6bab5f2e82af68"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_032_source_increment.json",
+      "B": 5277,
+      "SHA": "6288d8a74b636ecd630ff2a7e3a77705cc18fc89063826ad7916b393f372aa01"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_034_source_increment.json",
+      "B": 5274,
+      "SHA": "f9f22e7691bb01022090e7feb9a4836f36b65ae822a6d92d770fecf8c8273159"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_039_source_increment.json",
+      "B": 5276,
+      "SHA": "8492c14f477a92b6f6131032409a78c114c23a9ba203b9c72ed439ef54d93d2f"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_065_source_increment.json",
+      "B": 5280,
+      "SHA": "328408cf9918035ae354816d4496d0b88310ea2e88dca328fc8e78a2f38881f1"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_205_source_increment.json",
+      "B": 5278,
+      "SHA": "aff8cacc2afc242f446d78754a4da1d74ed578632ac74730183d373b2e1a7b11"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_236_source_increment.json",
+      "B": 5240,
+      "SHA": "9af00d5575b5739008edb93623df84f4f239a2195f711ba30d6244f8785805a2"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_239_source_increment.json",
+      "B": 5239,
+      "SHA": "185e921259ba9e734ea869339e56524d6f65f142725fa6a80eec606b71d3d850"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\native_slot_tiled_004_shared_texton_c13_normals_252_source_increment.json",
+      "B": 5240,
+      "SHA": "fd89622f4dd1636af08acd92772eabdd1a7f15c947ffa287cdcceea97d2a6917"
+    }
+  ]
+}

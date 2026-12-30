@@ -1,0 +1,115 @@
+{
+  "status": "G4_INDEPENDENT_REAL_CONSUMER_VISIBLE_DEGRADATION_NO_PRODUCT_CREDIT",
+  "actual_pack_B": 413797,
+  "actual_pack_SHA": "0592e9ef2686228c904295f93df32e19fae15cb968c8e30c3fb8301a608aed2e",
+  "actual_replacement_net_B": 177114,
+  "measurement_SHA": "3d35e4ad655c3b2ce603d909603d2a08adb16e81f79b01961e0b425c1f3b370b",
+  "actual_materials": [
+    4,
+    239,
+    252
+  ],
+  "actual_render_count": 18,
+  "resolution": [
+    768,
+    768
+  ],
+  "samples": 24,
+  "actual_render_seconds": {
+    "4": 68.50174959993456,
+    "239": 105.91406829986954,
+    "252": 97.59906600014074
+  },
+  "rows": [
+    {
+      "material": 4,
+      "view": "detail",
+      "source_old_new_SHA": [
+        "7a7258925cfe44b96c60bf6f5eefba4e3596fc591109cb1555d5c5552fbece81",
+        "f06a3484c0cdfcfe18482db20890940bf283fae66753d00590fdc30a5a250ad6",
+        "e2023ac92042cfab672a823750fa990bafce2894b2a8e03da32d8341d219550a"
+      ],
+      "comparison_SHA": "39eb2c3e03f3379f43f611e30268cf430a0b42c21d40df9c3429143407258bf2",
+      "DISTS_old_new": [
+        0.03744858503341675,
+        0.04789859056472778
+      ]
+    },
+    {
+      "material": 4,
+      "view": "challenge",
+      "source_old_new_SHA": [
+        "9bb4744dcd99710a944baaf6f5ba8d76f92ab410024834a4a16617ea9ef6b6af",
+        "8cb47c97a701167862fb5328ff41d6cb42c213355e65d54356ba68fba8b5f34c",
+        "8cf8951e35914899709175959d8d6f5b356c935e8359f2697bd6dd43135994cb"
+      ],
+      "comparison_SHA": "8d8528eafe09f130a00754232ea92b117e1231459d3b195634a68fae5132cca0",
+      "DISTS_old_new": [
+        0.041410624980926514,
+        0.042378008365631104
+      ]
+    },
+    {
+      "material": 239,
+      "view": "detail",
+      "source_old_new_SHA": [
+        "8c8cbafebd816934f30a390224f1fd3188563d53f05d3bb1ede56e91d52b2ffa",
+        "99c623d062d625f06c541021f81c2e5b5ad9114944fd6361e91f05ae36e1a387",
+        "f3e49d2f46ee2bc12a2a5be499ff5c7b6ef0b8fc74996f2407a7be744ad43e34"
+      ],
+      "comparison_SHA": "e713b3690a41eee07219ec173220366b445d4b9d88e5d569e26d714ce38b6af9",
+      "DISTS_old_new": [
+        0.04028642177581787,
+        0.05394184589385986
+      ]
+    },
+    {
+      "material": 239,
+      "view": "challenge",
+      "source_old_new_SHA": [
+        "24e07b773ac46a59e8c6b3096e09989969871dc32483ed2c8384cf2a00833e21",
+        "f0deea502cde5de83a25e48d63347951027f155f12d6cc78ba5cf7b16a872020",
+        "98af6caf32fc6157e6e813113e82f39ebb918f4db9777ef8e6e393da0bf08aa4"
+      ],
+      "comparison_SHA": "1612241abaca510247088ebcf44f189915967b396e840508d640d1f16f34d20e",
+      "DISTS_old_new": [
+        0.014881730079650879,
+        0.012948155403137207
+      ]
+    },
+    {
+      "material": 252,
+      "view": "detail",
+      "source_old_new_SHA": [
+        "fd14b908be90860ffebd61abd6fcb401f842de86faa0cded79d8287041e74751",
+        "9697fc8b9230087b635e041ba13be267442a90f929e776d87f5b76b34dbb7c9a",
+        "123ed37e6ecb1e9679febe2ec994fbf6ebf5ac50f86d4b2d5478452336669608"
+      ],
+      "comparison_SHA": "969a613314e8429818e703aa35cfed687f9cbbb2a0f45b7fa4ab90dc97815841",
+      "DISTS_old_new": [
+        0.016976475715637207,
+        0.045762479305267334
+      ]
+    },
+    {
+      "material": 252,
+      "view": "challenge",
+      "source_old_new_SHA": [
+        "2d0fa1d2edb997659cad048eb7c8f8db5b9b88ad1a225f55f085cba7c6e405ef",
+        "d1991b54a4086c0b301f7716153039ce27e9788c59a876b4df3bff407150ee31",
+        "1df05e4af467a5ce1b9f13a726e54de4911774c98575c8f60e3ae5b1006c174d"
+      ],
+      "comparison_SHA": "8fc5f72684f56e8f15f4caa101a30eeedbf4b6d16923a190cbec8995ece08d23",
+      "DISTS_old_new": [
+        0.02694118022918701,
+        0.08772093057632446
+      ]
+    }
+  ],
+  "visual_judgments": {
+    "4": "Real source column coarse rough appearance remains, but source and old direct have irregular directional trowel/glints; new more isotropic uniform grains and continuous streak shine. Visible limited microstructure loss.",
+    "239": "Real red plaster architectural wall and black shelf region remain close at tested framing; old black ledge has somewhat more source fine irregular relief; new flatter, modest visible loss, broad wall remains close.",
+    "252": "Broad real ceiling view, near bright image clips some source highlights so not sufficient alone; challenging light exposes authored irregular trowel stroke and pit shape. New stationary sand-like grain visibly different from original and faithful old direct. No near-lossless group approval."
+  },
+  "scope": "All 12 actual new/old native SHA and seven other fields exact before render; seven unchanged aliases byte identical, three distinct changed consumers actually reviewed. Canonical float32 source and true authored geometry TBN; static two lights, no product BC/Mip/GPU, no perceptual threshold. Safe aggregate only, no source pixels or private coordinates."
+}

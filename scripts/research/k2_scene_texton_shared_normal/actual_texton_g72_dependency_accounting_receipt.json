@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_G72_COLD_AND_SOURCE_INCREMENT_COMPLETE",
+  "scope": "Exact hypothetical serialized scene replacement accounting, no scene output or solver here; actual G72 cold whole-slot partial only. No independent evaluation, runtime random access, Mip, BC or product acceptance.",
+  "actual_parent172_path": "artifacts\\tmp_probes\\k2_scene_texton_source_increment_20261230\\actual_fixed_172_compilation\\actual_primary_source_quality_0050.oegsc",
+  "actual_parent172_SHA": "72b9a53137dd14922a53fcf447a743c048553ba5526f3b8665e0ac439e957f9e",
+  "actual_parent172_B": 6508747,
+  "hypothetical_exact_replacement_B": 6442889,
+  "hypothetical_net_savings_B": 65858,
+  "new_unique_payloads": {
+    "ee442677e112ec6d8a6a8a9abcced923bd14800eadc111a0408bcb838831aef5": 345,
+    "de14872bff6b905ea84da47f0d9735d0857f491969d1500e9c49dc8266e7a15e": 5645,
+    "41d4aaf2d24ff334c92151d19c15a87bf5ff107419c2ede0051c3cbdaabea6fa": 5407
+  },
+  "removed_unique_payloads": {
+    "a69f547549bc03d48ea71098e8bfd9fe8dc450775523fcbc7e63f48386281298": 78661
+  },
+  "actual_fixed_dependency_guard_SHA": "5f08ce9c7dc7d797e67bb810847c3b40325ff2f2f9de92ab687d7a2ab29cad52",
+  "actual_fixed_omission_cases_rejected": [
+    "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+    "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252",
+    "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434",
+    "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+  ],
+  "cold_receipt_SHA": "b3c00ab9c6f3e18f41ec33cdba83b8166f10c4279a5f0db8e1488c26fb11b015",
+  "source_merge_receipt_SHA": "2d4753100ad3e31c95ec120981be6a477f68c5cf40f5cbc29c63c031ade56540",
+  "native_boundary": "whole-slot source-free CPU full native; bounded page API deliberately rejected."
+}

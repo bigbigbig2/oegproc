@@ -2048,3 +2048,51 @@ license = "NumPy BSD-3, Pillow HPND, OpenJPEG BSD-2, Zstandard BSD/GPLv2; intern
 differences = "Research-only scene-specific source adapters; no frozen judge changes, no production decoder changes, no source data or private encoded package redistributed."
 parity_test = "scripts/research/k2_scene_source_selector/actual_fixed_171_compilation_summary.json"
 evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC real paid field frontier and physical source observability / stationary eligibility"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_budget_frontier/actual_scene_paid_field_frontier.py", "scripts/research/k2_scene_budget_frontier/actual_scene_paid_field_frontier_receipt.json", "scripts/research/k2_scene_physical_observability/actual_physical_observability_source_safe_repro.zip", "scripts/research/k2_scene_normal_stochastic_eligibility/normal_stochastic_eligibility_source_safe.zip"]
+entrypoint = "Actual source-only original physical GGX function under explicit multi-view derivatives and mature numeric SVD/finite local compensation, independent real paid 326-blob field accounting and original native stationarity census."
+runtime = "Actual 12 source materials 23,503 points; direct field budget counterfactuals and 13 source slot native regularity boundary. No visual gate and no theoretical lower bound."
+priority = "P0"
+status = "pending"
+upstream = "https://www.graphics.stanford.edu/papers/invrend/ ; https://numpy.org/ ; https://pytorch.org/ ; https://docs.scipy.org/"
+revision = "a657d75a6bf23b4533fcda26519b34871403685ada7cf585e3024dfefcbd6393"
+upstream_files = "Exact reused source identities, actual inputs/protocol and original algorithm references in safe source archive and local receipt."
+license = "NumPy/SciPy BSD-3; PyTorch BSD; internal source-only diagnostic. No private source media redistributed."
+differences = "Scene-specific offline actual source diagnostics or physically scoped shared-normal composition; no changes to production ABI, frozen Judge and BC, no privacy data or actual source code stream redistributed."
+parity_test = "scripts/research/k2_scene_physical_observability/actual_observability_scope.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC original C13 shared normal-only paid physical source composition"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_texton_shared_normal/reference_texton_cold.py", "scripts/research/k2_scene_texton_shared_normal/build_texton_group4.py", "scripts/research/k2_scene_texton_shared_normal/actual_shared_texton_g4_source_safe.zip", "scripts/research/k2_scene_source_selector/actual_texton_g4_source_increment.py", "scripts/research/k2_scene_source_selector/actual_fixed_172_source_safe_repro.zip"]
+entrypoint = "Exact original C13 author 992e9be8c61f758722f73d2662513e6742faf9de and real packet/paid code, original SG2MR exact gloss and original JXL decoder environment; canonical NormalXY only."
+runtime = "Actual true native12/9 independently bounded CPU pages and 6 full-bundle smoke; independent 18-frame visual near/detail negative. Generic original runtime explicit; no product claims."
+priority = "P0"
+status = "pending"
+upstream = "https://doi.org/10.1111/cgf.13073 ; https://github.com/Pandinosaurus/TextonNoise ; https://github.com/libjxl/libjxl"
+revision = "ec68fc088060a52668c3a2bdb1634d7c244f757b84d73cb8db187c61692c49d8"
+upstream_files = "Exact reused source identities, actual inputs/protocol and original algorithm references in safe source archive and local receipt."
+license = "Original Texton author source local research only (standalone author license not independently found); libjxl BSD-3; internal research adapters; no original texture/third-party package data redistributed."
+differences = "Scene-specific offline actual source diagnostics or physically scoped shared-normal composition; no changes to production ABI, frozen Judge and BC, no privacy data or actual source code stream redistributed."
+parity_test = "scripts/research/k2_scene_source_selector/actual_fixed_172_compilation_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC actual source original C13 G72 and paid sparse source phase override"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_texton_shared_normal/reference_texton_whole_cold.py", "scripts/research/k2_scene_texton_shared_normal/build_texton_group72.py", "scripts/research/k2_scene_texton_shared_normal/actual_G72_original_source_fit_safe.zip", "scripts/research/k2_scene_texton_shared_normal/actual_shared_texton_g72_source_safe.zip", "scripts/research/k2_scene_texton_shared_normal/actual_G72_independent_optics_safe_summary.json", "scripts/research/k2_scene_source_selector/actual_texton_g72_source_increment.py", "scripts/research/k2_scene_source_selector/actual_fixed_173_source_safe_repro.zip", "scripts/research/k2_scene_normal_sparse_override/actual_sparse_override_capacity.py", "scripts/research/k2_scene_normal_sparse_override/normal_sparse_override_source_safe.zip"]
+entrypoint = "Exact original C13 source normal-only author 992e9be8c61f758722f73d2662513e6742faf9de and actual native source cold source-specific group composition; independent physical optics; separate fixed source topdecile support/value Group4/Zstandard paid diagnosis."
+runtime = "Two true source material native replay, 12 real independent near/change frames visually negative, no bounded page API; independent five full native source sparse diagnostic records, no visual threshold; full 173 M0 charge and 4 representative cold smoke."
+priority = "P0"
+status = "pending"
+upstream = "https://doi.org/10.1111/cgf.13073 ; https://github.com/Pandinosaurus/TextonNoise ; https://github.com/libjxl/libjxl ; https://github.com/python-pillow/Pillow ; https://github.com/facebook/zstd ; https://scipy.org/"
+revision = "efc49155d7c20ef9d0919f3607e0074477e316b6ddbcac675faedbabb852d835"
+upstream_files = "Exact source versions, original code lineage, actual parameters and source-only receipts in safe archives; no source pixels/private encoded artifacts redistributed."
+license = "Original Texton local-only research (standalone license not independently found); libjxl BSD-3, Pillow HPND, Zstandard BSD/GPLv2, SciPy BSD-3; internal source-specific adapters."
+differences = "Research-only normal composition and fixed sparse support/value diagnostic; no production ABI, BC, or frozen Judge changes; no claims of visual/product pass."
+parity_test = "scripts/research/k2_scene_source_selector/actual_fixed_173_compilation_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"

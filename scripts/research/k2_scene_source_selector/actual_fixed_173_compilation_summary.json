@@ -1,0 +1,114 @@
+{
+  "scope": "Actual full 173 M0 source-only scene selection plus representative cold decode. Both selected G4 and G72 independently failed near-equivalent physical visual quality. Neither is visual credit. No full scene product, all-254 cold, Mip BC GTX certification.",
+  "catalog_SHA": "a385e188c528e32e571c8a8a862df8a5aa0ad97211aed3a5b6001a2f0fbe8af4",
+  "source_score_SHA": "33cd638e19e68ac4607cd68f49bdd5ad0392b1a67fd02ddfc7316c9ed1accfa4",
+  "actual_candidates": 173,
+  "actual_source_rows": 335,
+  "support_rows": 32,
+  "min_B": 6197856,
+  "min_bpp": 0.04717734392355089,
+  "primary_B": 6531725,
+  "primary_bpp": 0.04971871510713632,
+  "primary_SHA": "e3998e6dae6720d9afc9ef6036c277a597718d5912316454aaed123d88eaf80d",
+  "primary_blob_count": 335,
+  "groups": 147,
+  "materials": 254,
+  "source_slots": 329,
+  "previous_172_B": 6508747,
+  "actual_primary_increase_B": 22978,
+  "remaining_0050_B": 36953,
+  "actual_primary_over_0025_B": 3247386,
+  "previous_172_source_mean": 0.08338176652375386,
+  "new_173_source_mean": 0.08548528953528366,
+  "previous_172_max_source_regret": 0.31196277666216093,
+  "new_173_max_source_regret": 0.1959501500823535,
+  "new_selected_routes": [
+    "A-group-158",
+    "A-group-83",
+    "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+    "adaptive_alpha_group199",
+    "native_slot_mixed_072_shared_texton_c13_normals"
+  ],
+  "old_replaced_routes": [
+    "A-group-199",
+    "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000",
+    "native_slot_mixed_072",
+    "native_slot_mixed_083",
+    "native_slot_mixed_158"
+  ],
+  "actual_cold_smoke": {
+    "scope": "Actual full M0 source-independent CPU native smoke: original G4 shared/tiled and new G72 whole Texton materials, source score arrays equality. Whole-slot G72 has no compressed bounded page API. Full254/Mip/BC/GPU/whole scene optical not certified.",
+    "actual_pack_B": 6531725,
+    "actual_pack_SHA": "e3998e6dae6720d9afc9ef6036c277a597718d5912316454aaed123d88eaf80d",
+    "actual_native_smoke": [
+      {
+        "material": 72,
+        "decoder": "oeg_hbs_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "0f0e568d565d4f12f10ed73afd29f369f7e8bbf8bc0b3a8bc379672f3b6cbda2",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 3.7660000000032596,
+        "actual_selected_route": "native_slot_mixed_072_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "0f0e568d565d4f12f10ed73afd29f369f7e8bbf8bc0b3a8bc379672f3b6cbda2",
+        "exact": true
+      },
+      {
+        "material": 243,
+        "decoder": "oeg_hbs_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "4baf052e5e3ccf9acbec6ec16b09d448dc1ad2a39bd68546591de32a50fc033c",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 1.7649999999557622,
+        "actual_selected_route": "native_slot_mixed_072_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "4baf052e5e3ccf9acbec6ec16b09d448dc1ad2a39bd68546591de32a50fc033c",
+        "exact": true
+      },
+      {
+        "material": 4,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "1a747560cbbf92bd6cfc67c51be7ad47b325283fbfc3b963c4a41fb472dab5a0",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 4.405999999959022,
+        "actual_selected_route": "native_slot_tiled_004_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "1a747560cbbf92bd6cfc67c51be7ad47b325283fbfc3b963c4a41fb472dab5a0",
+        "exact": true
+      },
+      {
+        "material": 11,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "404dccb8b753dbf87b65d1cd32fc6d824d27beaee1985ece1a9857e429c67fe8",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 1.9070000000065193,
+        "actual_selected_route": "native_slot_tiled_004_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "404dccb8b753dbf87b65d1cd32fc6d824d27beaee1985ece1a9857e429c67fe8",
+        "exact": true
+      }
+    ]
+  },
+  "actual_G4_independent_optics_SHA": "38f5cf89c7e017181381e67a0fbb2ea9c7634b1f5f14f5e791222497e5ede0ad",
+  "G4_visual_decision": "Actual three real consumers, 18 frames. Mat252 broad challenge loses authors characteristic trowel grooves/roughness/pit structures; mat4 less directional surface; Mat239 generally similar. No group near-lossless credit. Do not present source-only selected routes as accepted.",
+  "G72_actual_group_packet_B": 327851,
+  "G72_exact_only_replacement_delta_B": 65858,
+  "G72_receipt_SHA": "b3c00ab9c6f3e18f41ec33cdba83b8166f10c4279a5f0db8e1488c26fb11b015",
+  "G72_original_fit_zip_SHA": "2813a9fa20469b805eb9beacdd45d23224c64474da58b783b16cd7bd12a4add9",
+  "G72_actual_independent_optics_SHA": "b01da5760a572cb48c8f87fe1ab5b810cc79ad0e595b7fd257b90865bd98904a",
+  "G72_visual_decision": "Actual source/old/new, 12 frames two real OPAQUE meshes. New overproduces fine bright point clusters in detail and loses true clusters after light change; all 7 non-normal fields equal direct. Not near-lossless."
+}

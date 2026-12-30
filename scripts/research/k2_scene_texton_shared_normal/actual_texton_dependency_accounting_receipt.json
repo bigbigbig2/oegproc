@@ -1,0 +1,59 @@
+{
+  "status": "ACTUAL_G4_TEXTON_FIXED_DEPENDENCY_AND_BYTES_RECONCILIATION",
+  "actual_candidate_descriptor_SHA": "51e24c320dbb995b998981510699b21a3fcf4e4f19c27a3c81b18f76d8f07374",
+  "actual_group_guard_pass": true,
+  "all_four_single_missing_dependency_variants_rejected": true,
+  "actual_generic_JXL_runtime_version_output": "djxl v0.13.0 5a7da83 [_AVX2_,SSE4,SSE2] {Clang 22.1.3}\nCopyright (c) the JPEG XL Project",
+  "actual_generic_JXL_runtime_sha": "81795e834bad0c17db5d707fde1f72520834b36788ea46b54269f3469bc85a5c",
+  "actual_generic_JXL_runtime_B": 4199936,
+  "scene_prior_B": 6561178,
+  "scene_replacement_exact_B": 6384064,
+  "net_saving_B": 177114,
+  "new_unique_components": [
+    {
+      "role": "texton_normal:23",
+      "SHA": "18490f59ece70e7b2f96e5cb5474c888bf4692d3c37bd18cf865e9d7a30693f2",
+      "B": 7542
+    },
+    {
+      "role": "reference_texton_cold.py",
+      "SHA": "321ff9aeccfad7ef91e3d5a8f476cccbd31f8f295d5b10c63f1983258d1bbd7c",
+      "B": 6845
+    },
+    {
+      "role": "reference_common_texton.py",
+      "SHA": "c2e3b8ee8b080a3424b53ff2cedf5c4e606d35b3bd6d975fba271c41875e4a91",
+      "B": 7509
+    },
+    {
+      "role": "slot:23",
+      "SHA": "e287186a1a3a7ecfe27a1e48649270d63e455a4e2676d7dbeacc7cfeb612505c",
+      "B": 5758
+    },
+    {
+      "role": "reference_original_jxl_runtime.py",
+      "SHA": "e6043b6d51f8b6ea5ef2e3cf3dc54405405270fd4d16b11a9c082855d37bff84",
+      "B": 10886
+    },
+    {
+      "role": "reference_original_texton.py",
+      "SHA": "f791070e715b1d487d4fee917c9388a642cac75a69efd45edefce344471dac59",
+      "B": 13295
+    }
+  ],
+  "removed_unique_components": [
+    {
+      "role": "slot:23",
+      "SHA": "230e3eb1fcc5f844fd0b0f54c6211949da897cbb874a08a63fa99197450fa3d1",
+      "B": 230492
+    }
+  ],
+  "incremental_blob_B": -178657,
+  "incremental_directory_B": 260,
+  "incremental_meta_B": 1283,
+  "old_payload_B": 6414017,
+  "new_payload_B": 6235360,
+  "actual_cold_receipt_SHA": "4c8d3c52714375c477d7d87a4dd575316eadc4c7ebe4e9dd6fb91166bf019758",
+  "guard_code_SHA": "4ac52e46f9b6f8ba10e4c92d4c1b02ccbb6ae643c2dbfdcf227a071567b5911f",
+  "scope": "Actual immutable packet header/paid role reconciliation, no new encoding, optimization or visual. Whole-scene size is exact arithmetic replacing one route, not an emitted whole-scene packet."
+}

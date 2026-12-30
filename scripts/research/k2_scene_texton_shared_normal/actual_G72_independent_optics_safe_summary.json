@@ -1,0 +1,84 @@
+{
+  "status": "G72_INDEPENDENT_REAL_CONSUMER_CLEAR_SPECULAR_RESPONSE_FAILURE",
+  "actual_pack_B": 327851,
+  "actual_pack_SHA": "e01f09acff89d4d769fb4f870fbbabbbc00e8208f9303908b7a4256c9c0ac19f",
+  "actual_replacement_net_B": 34012,
+  "actual_native_materials": [
+    72,
+    243
+  ],
+  "actual_render_count": 12,
+  "resolution": [
+    768,
+    768
+  ],
+  "samples": 24,
+  "actual_render_seconds": {
+    "72": 90.72526789986296,
+    "243": 100.0901219000225
+  },
+  "measurement_SHA": "e01e7813c22a0d088581de624500bb4986caaf73ceca8f52bf04638ac259385b",
+  "rows": [
+    {
+      "material": 72,
+      "view": "detail",
+      "source_old_new_SHA": [
+        "3d8bcd8661bcdbd28be539ae735bcf9d13cf452fcd51acf0afde20358c83c2fe",
+        "8b197b61eeba546f3678b04c84c27c312404a33d8146ab9799bc6cfe6167a88b",
+        "e2a3ae2ff553fbf5a1d1da637208a319cb1ece552de0977aeddb8039b7d82a7e"
+      ],
+      "comparison_SHA": "2572565d17e925b5d1b5cfc69a95d9152da9c56533a9e1eb9c7d9c7c55f9f030",
+      "DISTS_old_new": [
+        0.06159484386444092,
+        0.09250569343566895
+      ]
+    },
+    {
+      "material": 72,
+      "view": "challenge",
+      "source_old_new_SHA": [
+        "9e42342c9ed7ebb173c4dbd75f158ded8c526f0916aa2cd6c560eb91483f94d8",
+        "f6fbf52534626132cc7268dd89f69a59523217076cb446c3c06d0f0053828404",
+        "6e7c90e12d4b298920780cde5f3a89ce8828eef13e9caa6ea2ef5ff2239a5066"
+      ],
+      "comparison_SHA": "a457d74c9f45d4cfe3c5dc0589f764ffadd5cae8d6c31f512140545ec5372f1b",
+      "DISTS_old_new": [
+        0.037693917751312256,
+        0.1086266040802002
+      ]
+    },
+    {
+      "material": 243,
+      "view": "detail",
+      "source_old_new_SHA": [
+        "b399bdcf028022a34e7677a21b4ab68cdf9d586d3932ca753b1faca2129d3c63",
+        "b96a86e37d1259a897c4a13900ad6f3fd8e8e44f8e9a8447d5fa45f261eccdf7",
+        "6f56b3958805726d50a4324a9ddb0dc4082deaa1f7f197317370a60d3c2e57d0"
+      ],
+      "comparison_SHA": "4a4bc036b0631de17f1a4781d4e1f0cfee78cce5c59624c4d88622079a844ed4",
+      "DISTS_old_new": [
+        0.11067909002304077,
+        0.13728642463684082
+      ]
+    },
+    {
+      "material": 243,
+      "view": "challenge",
+      "source_old_new_SHA": [
+        "6de2b399d849f2ed2d1dafeff659b9a925a31f596cc0962f1eb7cab9d457440d",
+        "9104cbdce4f700c05fea69a33a3f25fd5d4878b7fce2734fb7e21ade5bd84a08",
+        "66469bbe8f8ec040550d0c2423e2c4332619eeb2d997b6de8dada5492d3ca2a3"
+      ],
+      "comparison_SHA": "5078ab85d874705bf95a49a2d63feaf0873f95b33bd4128e6ab2e1eef18d44b1",
+      "DISTS_old_new": [
+        0.015772759914398193,
+        0.053385257720947266
+      ]
+    }
+  ],
+  "visual_judgments": {
+    "72": "Original authored bright clustered specular points, old direct largely preserves clusters but somewhat fewer. New has noticeably denser spurious highlights under near ordinary lighting and loses many genuine highlights with light change. Not merely phase shift.",
+    "243": "Close view broad actual opaque pane. New markedly more bright false points than source/old. Under alternate light actual original few bright glints remain while new almost entirely extinguishes them."
+  },
+  "scope": "Actual both paid original/native arrays SHA verified, exactly same seven nonnormal canonical fields; full actual source authored mesh, TBN and source semantics. Although source names frost glass, both declared OPAQUE with no transmission extension: no synthetic transmission/refraction added. Two static lighting views not animation certification. Source canonical float32 reference; DISTS auxiliary no threshold. No product Mip/BC/GPU/runtime certification. Safe aggregate no private coordinates or pixels."
+}

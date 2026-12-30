@@ -1,0 +1,141 @@
+{
+  "scope": "Actual paid full 172 source-only selection and 6 representative cold native smoke; complete 254 cold replay/independent optics/product Mip BC target GPU not certified. Source-proxy changes are not human visual judgements.",
+  "actual_catalog_SHA": "3bf988c5b900f8738713119ae1d3509b193da5175e63c293cda581b84e1653d3",
+  "actual_source_table_SHA": "d22ae092da36491873352e0da9721affae844a8d88d5783006a50168977b59d8",
+  "actual_candidates": 172,
+  "actual_source_score_rows": 333,
+  "actual_support_score_rows": 32,
+  "actual_min_B": 6263714,
+  "actual_min_bpp": 0.04767864719941229,
+  "actual_primary_B": 6508747,
+  "actual_primary_bpp": 0.04954380929959975,
+  "actual_primary_SHA": "72b9a53137dd14922a53fcf447a743c048553ba5526f3b8665e0ac439e957f9e",
+  "actual_primary_blob_count": 333,
+  "actual_groups": 147,
+  "actual_materials": 254,
+  "actual_source_slots": 329,
+  "actual_primary_saving_vs_prev171_B": 52431,
+  "remaining_0050_B": 59931,
+  "over_0025_B": 3224408,
+  "old_source_proxy": 0.08395689572274814,
+  "new_source_proxy": 0.08338176652375386,
+  "new_selected_routes": [
+    "native_slot_mixed_083",
+    "native_slot_mixed_158",
+    "native_slot_tiled_004_shared_texton_c13_normals"
+  ],
+  "old_replaced_routes": [
+    "A-group-158",
+    "A-group-83",
+    "native_slot_tiled_004"
+  ],
+  "actual_cold_smoke": {
+    "scope": "Actual full M0 bundle source-free representative CPU replay of changed G4 Texton aliases + one untouched and newly reassigned direct83/158. Full254/Mip/BC/target GPU or independent optics not certified.",
+    "actual_pack_B": 6508747,
+    "actual_pack_SHA": "72b9a53137dd14922a53fcf447a743c048553ba5526f3b8665e0ac439e957f9e",
+    "actual_native_smoke": [
+      {
+        "material": 83,
+        "decoder": "oeg_hbs_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "3226cb485f1340ef7688091e2dc49e4866d283ee49eb240bc9a882c780c4c8ff",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 1.9679999999934807,
+        "actual_selected_route": "native_slot_mixed_083",
+        "actual_source_score_decoded_array_SHA": "3226cb485f1340ef7688091e2dc49e4866d283ee49eb240bc9a882c780c4c8ff",
+        "exact": true
+      },
+      {
+        "material": 158,
+        "decoder": "oeg_hbs_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "a76d3dac220deb15985109c2e8c0c34a4420d59c520ba11f9a613de722620574",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 2.235000000044238,
+        "actual_selected_route": "native_slot_mixed_158",
+        "actual_source_score_decoded_array_SHA": "a76d3dac220deb15985109c2e8c0c34a4420d59c520ba11f9a613de722620574",
+        "exact": true
+      },
+      {
+        "material": 4,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "1a747560cbbf92bd6cfc67c51be7ad47b325283fbfc3b963c4a41fb472dab5a0",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 4.282000000006519,
+        "actual_selected_route": "native_slot_tiled_004_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "1a747560cbbf92bd6cfc67c51be7ad47b325283fbfc3b963c4a41fb472dab5a0",
+        "exact": true
+      },
+      {
+        "material": 239,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "14c0c83a89a395ebb2d4a232930ac70b13143f5b52c76a7af98ff2358d442ab9",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 2.26500000001397,
+        "actual_selected_route": "native_slot_tiled_004_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "14c0c83a89a395ebb2d4a232930ac70b13143f5b52c76a7af98ff2358d442ab9",
+        "exact": true
+      },
+      {
+        "material": 252,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "3d4e18e2b783733bafd9f1cb7899e9883a919d2735b28483c0934839d41e8cfb",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 1.8599999999860302,
+        "actual_selected_route": "native_slot_tiled_004_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "3d4e18e2b783733bafd9f1cb7899e9883a919d2735b28483c0934839d41e8cfb",
+        "exact": true
+      },
+      {
+        "material": 11,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "404dccb8b753dbf87b65d1cd32fc6d824d27beaee1985ece1a9857e429c67fe8",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 2.0,
+        "actual_selected_route": "native_slot_tiled_004_shared_texton_c13_normals",
+        "actual_source_score_decoded_array_SHA": "404dccb8b753dbf87b65d1cd32fc6d824d27beaee1985ece1a9857e429c67fe8",
+        "exact": true
+      }
+    ]
+  },
+  "historical_G4_partial_packet_B": 413797,
+  "actual_G4_full_scene_single_replacement_exact_calculation_B": 6384064,
+  "actual_G4_current_single_replacement_saving_before_reallocation_B": 177114,
+  "actual_G4_cold_receipt_SHA": "4c8d3c52714375c477d7d87a4dd575316eadc4c7ebe4e9dd6fb91166bf019758",
+  "paid_glyph_decoder_lineage_repair": {
+    "restored_exact_from_prior_paid_bundle": true,
+    "canonical_ast_identical": true,
+    "original_paid_SHA": "1a0c3253ade9d0afa8bd981564db59947b8a24b8978b8feccc435547f31e1f13",
+    "original_paid_B": 3059,
+    "prior_line_ending_edit_SHA": "e07efd6016f83380f8502de93112308a199728a792cb4c0551abdabd6119e4a1",
+    "current_compiler_strict_SHA_guard_verified": true
+  }
+}

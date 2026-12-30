@@ -1,0 +1,61 @@
+{
+  "status": "ACTUAL_MIXED_STOCHASTIC_ELIGIBILITY_NO_BROAD_BREAKTHROUGH",
+  "source_cohort": 903704,
+  "classes": {
+    "more_plausible_stationary_opaque_small": {
+      "slots": [
+        83,
+        63
+      ],
+      "actual_fee_B": 31842
+    },
+    "conditional_frosted_glass_transmission_needs_real_optics": {
+      "slots": [
+        209
+      ],
+      "actual_fee_B": 78318
+    },
+    "prior_C13_high_fee_sparse_trowel_not_requalified": {
+      "slots": [
+        23
+      ],
+      "actual_fee_B": 224542
+    },
+    "strong_direction_periodic_or_shared_not_free_phase": {
+      "slots": [
+        67,
+        517,
+        229
+      ],
+      "actual_fee_B": 101562
+    },
+    "strong_source_author_boundaries": {
+      "slots": [
+        97,
+        195,
+        191
+      ],
+      "actual_fee_B": 277025
+    },
+    "nonstationary_atlas": {
+      "slots": [
+        11,
+        405,
+        533
+      ],
+      "actual_fee_B": 190415
+    }
+  },
+  "scientific_interpretation": "Normalized spectral similarity is necessary, not sufficient for stochastic phase interchangeability. Main high-fee G4 slot23 already source-only statistic stable but C13 original near trowel failure and extreme source pixel energy concentration; no repeated generic phase synthesis. G72 stable but concentrated 1% spectrum and actual glass transmission need independent optic check. G79 pair deterministic high coordinate overlap distinct from phase swap. No proposal automatically qualified visually; only 83/63 opaque stationary and conditional 209 glass are candidate strata. Atlas full rect is not actual active UV coverage. JSD in zero-energy atlas tile is an empty-spectrum degeneracy, not probabilistic proof; atlas nonstationarity evident from energy and covariance. No new thresholds.",
+  "plausible_candidate_fee_B": 110160,
+  "counterfactual_all_13_scene_B": 5657474,
+  "counterfactual_all_13_0025_gap_B": 2373135,
+  "counterfactual_plausible_candidate_scene_B": 6451018,
+  "counterfactual_plausible_candidate_0025_gap_B": 3166679,
+  "C13_source_SHA": "f791070e715b1d487d4fee917c9388a642cac75a69efd45edefce344471dac59",
+  "C13_prior_packet_SHA": "18490f59ece70e7b2f96e5cb5474c888bf4692d3c37bd18cf865e9d7a30693f2",
+  "C13_prior_packet_B": 7542,
+  "C13_summary_SHA": "cc02cbd82c3d912057417f5d0d6ba85f0df73abc45a5c8ec82a6bd0511be974b",
+  "G79_pair_receipt_SHA": "0bb8fbfcdad3678e02bc09d8efb70892e8b454d740b49fcf9ddddfae2d9e1d3c",
+  "scope": "No actual new bitstreams, source pixels, renderer, or visual veto. Fee zero is deliberately extreme arithmetic only; no scene credit."
+}

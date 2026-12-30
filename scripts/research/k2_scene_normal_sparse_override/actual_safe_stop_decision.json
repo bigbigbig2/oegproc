@@ -1,0 +1,7 @@
+{
+  "status": "STOP_EXACT_SPARSE_PHASE_OVERRIDE_COST",
+  "actual_paid_topdecile_B": 3784788,
+  "actual_existing_full_XY_B": 579885,
+  "reason": "All five actual native slots require more bytes for exact selected decile supports and Q8 values than existing complete normal field, before any other fields or generated background. G4 exact selected support is scattered and almost as expensive as entire previous XY, values are more expensive still. Original C13 real scene saving overrun by 808610B. This rejects fixed explicit support+exact Q8 override, not all lossy perceptual descriptions; no new threshold, no visual veto, no theoretical lower bound.",
+  "scope": "All selected actual source masks and Q8 values decoded byte-hash exact; source float Q8 quantization reported per slot, independently cold-parsed. No native reconstruction or rendered candidate, no product. No source maps or bitstreams in archive."
+}

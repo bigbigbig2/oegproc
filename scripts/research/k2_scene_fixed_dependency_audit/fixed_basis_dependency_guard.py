@@ -10,7 +10,7 @@ REQUIRED_BASIS_GLOBAL_RESOURCE_SHA={
  '8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434':67099,
  'df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699':65983,
 }
-BASIS_DECODER_IDS=frozenset(('oeg_hbs_source_slot_v1','oeg_hbs_tiled_source_slot_v1','source_glyph_opacity_basis_v1','oeg_hbs_joint_color_layers_v1'))
+BASIS_DECODER_IDS=frozenset(('oeg_hbs_source_slot_v1','oeg_hbs_tiled_source_slot_v1','source_glyph_opacity_basis_v1','oeg_hbs_joint_color_layers_v1','oeg_hbs_shared_texton_normal_v1','oeg_hbs_shared_texton_whole_normal_v1'))
 
 def require(c,text):
  if not c:raise ValueError(text)
