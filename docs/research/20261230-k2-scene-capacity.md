@@ -426,3 +426,8 @@ field_loss.py保留原GeomLoss的完整vector Sinkhorn，不改solver。field_lo
 随后仅使用既有resource5的tile(26,28)和207的tile(1,13)，fresh固定seed共同模型、原付费条件/常量与source-scale-v2，source/candidate共享相同合法patch起点。先最小真实p8分布batch对拍，再全四尺度一次CPU forward/backward benchmark，记录组装、OT与完整时间、值/梯度、actual diameter及epsilon_schedule。原生noise和模型输入保持原语义，无optimizer或在跑权重读取。CPU源点统一子进程外timeout30秒累计，超时保留stdout/已完成证据，未测范围明确，不将CPU超时视为算法反证。
 
 CPU2/RSS≤3GiB、单进程≤180秒、总产物≤32MiB、磁盘≥40GiB。若源CPU负载影响正式训练feeding立即结束本候选CPU点测。GPU须等root显式分配时间窗口并使用gpu_lock，当前协议不授权抢占。未经真实一致性与显著加速证据，不替换在跑训练或付费decoder，不改变精度、目标或率档。
+### 共享场真实付费管线和首段实际拟合
+
+field_train.py完整目标资源点5/207实际2.578秒，峰RSS1891012608B、GPUallocated114501632B/reserved138412032B。207有266个Aux interior组，BCE实际.44402099，normal/rawscalar/body/style梯度有限，所有native常量逐位一致，optimizer update0且状态指纹不变。随后同冻结配置实际执行272次Adam更新，完整57owner均已采样，首片300.204秒自然保存并释放GPU锁，峰RSS2133221376B、allocated116831232B/reserved142606336B，输出9575623B。8192预算未完成，有限损失和训练步数不能签品质。
+
+初始step0付费管线另实际构建完成，field_paid_initial_v1 manifest SHA f989f3a62b30a3bce57905f74626203ea3d370a7f306b0cb2855dc0e96152193，真实440755080B、411045888cohort逻辑纹素下8.57821655182bpp。field_initial_packet_qualification_v1/qualification.json SHA c56f78a8e145c260889c1bf645a21a29d23361f002fe5082f8162cdd4496ca3e，CPU2、35.812秒，完整60绑定、58owner、共同283529参数的features/leaf noise0差，body/raw/native最大9.3133e-8/1.4902e-7/1.1921e-6。四288请求各16entry，两重叠0差，独立隔离60行均Torch未加载、unpaid_attempts为空，64²全常量逐位相同。构建只读initial.pt，不读live latest或私有输入，未运行新模型光学。metadata新schema对旧joint全60为0差，物理consumer保持原SHA。最终训练包须独立重做资格，当前包非目标率、非品质或产品成果。
