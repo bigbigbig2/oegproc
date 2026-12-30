@@ -167,6 +167,8 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 `joint_constants.py build`只读取已核实全源min/max审计及manifest，生成显式常量实包，`parse`分支仅需标准库。`joint_model_qualification.py`先CPU再`--gpu`，分别核对原MLP、独立联合几何/scalar、恒定字段、零sigma梯度及分块数值，GPU遵守gpu_lock。`joint_numpy.py`是后续source-free解码所用的纯NumPy算术，源loss/模型构造仍在离线端。实际VGG训练工作集需另做两owner点测，不能把小算子资格的显存数字称完整训练或生产峰值。
 
+`joint_conditions.py prepare`复用既有native cache制作真实root10条件，独立运行时`Reader.query/bbox`只读付费目录。`joint_conditions_qualification.py`核对全60绑定的paid-only与有界读取。`joint_train.py --resource-only`隔离5/43原生tile并确认五项原loss/梯度及常量，随后相同源码去该开关按300秒片段运行，自动从同目录事务checkpoint续至8192实际更新。训练参数以9b89547协议为准，每次进程记录完整代码与条件身份。`joint_packet.py --checkpoint ... --conditions-manifest ... --constants-packet ... --output ...`将冻结状态转为全费目录，不能使用训练cache完成运行时解码。新增依赖为零，实际独立decoder与光学入口资格由后续收据记录。
+
 ### K2-DT1 / CST / AC1–2　九场核心研究复验
 
 反射地址RA1/RA2的历史入口与顺序见[原研究记录](research/20261230-k2-reflection-address.md)。encode、measure、upload、evidence对应RA1，author、trials对应RA2，净输出目录要求沿原实现。历史光学锥执行身份见[源码归档记录](research/20261230-k2-optical-cone-source-record.md)。本次提交只做静态检查及既有收据读取，未重启研究、训练、全量验收或大规模渲染。

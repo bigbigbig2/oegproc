@@ -2303,3 +2303,19 @@ license = "Henzler MIT, NumPy BSD-3, PyTorch BSD-style; original packet and join
 differences = "Joint sixteen-leaf outputs replace pointwise residual heads. Explicit paid stereographic dispersion, bounded scalar means and exact native constants. Source loss unchanged. NumPy reduction removes the prior BLAS row-position dependency."
 parity_test = "joint_model_qualification.py CPU/CUDA original shared MLP, independent normal/scalar references, finite gradients, exact native constants and chunk/row parity"
 evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2 paid joint-root conditions and recoverable shared source training"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/joint_conditions.py", "scripts/research/k2_scene_capacity/joint_conditions_qualification.py", "scripts/research/k2_scene_capacity/joint_train.py", "scripts/research/k2_scene_capacity/joint_packet.py"]
+entrypoint = "joint_conditions.py prepare, joint_conditions_qualification.py; joint_train.py --resource-only then bounded recoverable 8192-update fitting; joint_packet.py frozen checkpoint bundle writer"
+runtime = "Existing Zstandard restarted containers and native source reader, original Henzler MLP, unchanged GSourceLoss and torch.optim.Adam. Pure NumPy/Zstd conditions reader."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/facebook/zstd ; https://github.com/henzler/neuraltexture ; https://pytorch.org"
+revision = "Protocols22c3243 and9b89547, model arithmetic frozen49ee793. Installed mature NumPy/Zstandard/Torch primitives and previously qualified source loss."
+upstream_files = "Faithful g_dataset Container/Payload and independent raw-block SHA checks, original archived Henzler layers, existing GSourceLoss/Khronos source identities."
+license = "Zstandard BSD/GPL dual; Henzler MIT; Khronos Apache-2.0; NumPy/PyTorch BSD-style; original stream/training/transaction glue."
+differences = "Scene-paid F32 root10 per global four-pixel atomic group, independent 128-native restarted entries. Equal shuffled owner cycles and complete optimizer/RNG/committed-log recovery. All scene model/inputs/programs/material metadata actually paid by package writer."
+parity_test = "joint_conditions_qualification.py source/paid-only/aliases/negative-wrap/288 overlap; joint_train.py isolated two-owner loss/backward qualification, no optimizer steps"
+evidence = "docs/research/20261230-k2-scene-capacity.md"
