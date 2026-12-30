@@ -111,16 +111,30 @@ def verify_seals() -> dict:
     }
 
 
+def _exact_package_file(value, expected: Path) -> bool:
+    """Do not accept an unrelated DLL just because its basename is correct."""
+    if not isinstance(value, (str, os.PathLike)) or not value:
+        return False
+    try:
+        actual = Path(value)
+        return actual.is_file() and expected.is_file() and actual.resolve() == expected.resolve()
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def verify_production_paths() -> dict:
     library = paths.SRC_ROOT / "oegproc" / "oegproc_asset.dll"
     kernel = paths.SRC_ROOT / "oegproc" / "oegproc_kernel.dll"
-    resolved = paths.REPO_ROOT / "src" / "oegproc" / "oegproc_asset.dll"
+    expected_library = paths.REPO_ROOT / "src" / "oegproc" / "oegproc_asset.dll"
+    expected_kernel = paths.REPO_ROOT / "src" / "oegproc" / "oegproc_kernel.dll"
+    loader = __import__("oegproc.asset", fromlist=["asset_library_path"]).asset_library_path()
     return {
         "asset_library": str(library),
         "kernel_library": str(kernel),
         "exists": library.is_file() and kernel.is_file(),
-        "package_owned": library.resolve() == resolved.resolve() if library.exists() else False,
-        "loader_path": str(__import__("oegproc.asset", fromlist=["asset_library_path"]).asset_library_path()),
+        "package_owned": _exact_package_file(library, expected_library) and _exact_package_file(kernel, expected_kernel),
+        "loader_path": str(loader),
+        "loader_owned": _exact_package_file(loader, expected_library),
     }
 
 
@@ -144,7 +158,7 @@ def verify_python_isolation() -> dict:
         )
     payload = json.loads(proc.stdout)
     return {
-        "passed": payload.get("root") == str(paths.REPO_ROOT) and payload.get("library", "").endswith("oegproc_asset.dll"),
+        "passed": payload.get("root") == str(paths.REPO_ROOT) and _exact_package_file(payload.get("library"), paths.REPO_ROOT / "src" / "oegproc" / "oegproc_asset.dll"),
         "stdout": proc.stdout.strip(),
     }
 
@@ -177,6 +191,7 @@ def verify_guardrails() -> dict:
         and all(item["passed"] for item in seals.values())
         and production["exists"]
         and production["package_owned"]
+        and production["loader_owned"]
         and isolation["passed"]
         and static["passed"]
     )

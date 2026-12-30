@@ -8,19 +8,19 @@ A=R/"artifacts/tmp_probes/k2_scene_incremental_source_merge_20261230"
 P=W/"actual_source_quality_post_entropy_preregister.json"
 sys.path.insert(0,str(R/"scripts/research/k2_scene_source_selector"))
 import actual_scene_quality_compiler as c
-from actual_scene_joint_entropy_diagnostic import encode,BLOCK,sha
+from actual_scene_joint_entropy_diagnostic import encode,BLOCK,sha,require
 def main():
-    pr=json.loads(P.read_text());cat=A/pr["catalog"];score=A/pr["source_scores"];support=A/pr["visible_support"]
+    require(not (W/"actual_source_quality_post_entropy_reallocation.json").exists(),"Historical actual reallocation is frozen; no silent rerun");pr=json.loads(P.read_text("utf8"));cat=A/pr["catalog"];score=A/pr["source_scores"];support=A/pr["visible_support"]
     _,pool,bd,g,N=c.load_scene(cat);c.require_catalog_anchor(pool,g)
     n=c.actual_files(pool,bd);quality,missing=c.source_scores(score,pool,g,N)
-    assert len(pool)==len(quality)==171 and not missing
+    require(len(pool)==len(quality)==171 and not missing,"Actual source candidate coverage mismatch")
     q,sd=c.support_quality(support,quality,pool,g,N,c.sha(score),c.sha(cat))
-    assert not sd["incomplete_support_rows_kept_uniform"]
+    require(not sd["incomplete_support_rows_kept_uniform"],"Incomplete source support rows")
     f=c.Portfolio(pool,g,bd,N,q,require_fixed_basis_globals=True)
     result=f.source_best(pr["raw_intermediate_only_cap_B"],minimax=True)
-    assert result["status"]=="ACTUAL_PROVEN_HIGHS_OPTIMUM"
+    require(result["status"]=="ACTUAL_PROVEN_HIGHS_OPTIMUM","Optimizer not actual proven optimum")
     o=W/"actual_original_format_source_reallocated_171.oegsc";rec=c.emit_real(o,result,pool,bd,g,N)
-    raw=o.read_bytes();assert len(raw)==result["actual_B"]
+    raw=o.read_bytes();require(len(raw)==result["actual_B"],"Raw selected scene measured bytes mismatch")
     chunks=[raw[i:i+BLOCK] for i in range(0,len(raw),BLOCK)];db=z.train_dictionary(65536,chunks,threads=2).as_bytes()
     w=W/"actual_wrapped_source_reallocated_171.oegjed"; wrapper=encode(raw,db,w)
     wrapper["cold_independent"]=json.loads(subprocess.check_output([sys.executable,"-B",str(Path(__file__).with_name("actual_scene_joint_entropy_diagnostic.py")),"--verify",str(w)]))

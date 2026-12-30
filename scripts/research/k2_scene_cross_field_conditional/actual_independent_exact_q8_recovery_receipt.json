@@ -1,0 +1,279 @@
+{
+  "status": "ACTUAL_INDEPENDENT_ALL_FOUR_EXACT_Q8_RESTORATION",
+  "scope": "Independent OEGCFO01 exact target recovery with external frozen original anchor fields and entire original trained weights. Old format is not source-independent product. Explicit original BF16 batch2/1; no CRC-selected numerical or batch alternative. Direct target stream compared after reconstruction only. No independent visual inputs, no target source-plane read in predictor, no source pixel or recovered arrays saved.",
+  "actual_protocol_SHA": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47",
+  "actual_frozen_training_receipt_SHA": "172f2987ec52f7c1def1984e6aaa93d6837477be1c7001ccf049601a98a37442",
+  "actual_frozen_heldout_receipt_SHA": "00bea898b543c9ef14eae88ebdd11013d02392cce1987a2c4ae9f8f75f21351b",
+  "actual_original_source_SHA": {
+    "basicsr/models/archs/NAFNet_arch.py": "01b22270cc93f1bb90c0e3e4490e98b023fcf73f8552860b4a9ee880ce5c6967",
+    "basicsr/models/archs/arch_util.py": "5a11af2e7c2d7a7b57c1fbd7e19cf0a50b4b4e8c7ae7dd203a915d7a707e7005",
+    "basicsr/models/archs/local_arch.py": "c4df2ba4d896442a0f6ec984accd6e68f31edce3afdf066add202c25a0d1af26",
+    "LICENSE": "a29ecef3456149898f08e4c71b11b33e7d333664e087bc212e84e18ddd6599ad",
+    "options/train/SIDD/NAFNet-width32.yml": "06e4ea3e38581e68ba16771a42994c5c1470433f6dbbc721db87bd25b3fa1307"
+  },
+  "actual_model_SHA": {
+    "paired": "ca27ace037e5f23e4c34b63d7659d45288d3d1d4af34dcaf1a9f698bb7205103",
+    "deranged": "4f7c5dc49a4279e2a0d9b73e3e8f1367ebe2b438b0668751508c40a5973055a0"
+  },
+  "actual_model_B": {
+    "paired": 116868117,
+    "deranged": 116869585
+  },
+  "actual_source_identities": [
+    {
+      "material": 5,
+      "source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+      "bytes": 603979904,
+      "shape": [
+        4096,
+        4096,
+        9
+      ]
+    },
+    {
+      "material": 202,
+      "source_SHA": "c9285613649024b326e1286f0cfc970f347327976aa7409190c2c17d83255b7f",
+      "bytes": 603979904,
+      "shape": [
+        4096,
+        4096,
+        9
+      ]
+    },
+    {
+      "material": 8,
+      "source_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+      "bytes": 603979904,
+      "shape": [
+        4096,
+        4096,
+        9
+      ]
+    },
+    {
+      "material": 215,
+      "source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+      "bytes": 301990016,
+      "shape": [
+        2048,
+        4096,
+        9
+      ]
+    },
+    {
+      "material": 105,
+      "source_SHA": "c4f0d44323a509de5e43afe57c599db189c80b275deaefb4b47dca6ad192eee9",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 207,
+      "source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+      "bytes": 603979904,
+      "shape": [
+        4096,
+        4096,
+        9
+      ]
+    },
+    {
+      "material": 4,
+      "source_SHA": "287a20c6e7c79c5d0e5dcca7ebae48a3e420c0545dcfc647e029bfcddf36c1c0",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 21,
+      "source_SHA": "166a14b7d3fd00aef953241a87725bddcba92141bd5c31d658d3bae662b08d4c",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 61,
+      "source_SHA": "81db72769f88caa12630c0a1935e75ccb957aa66a64f8686192e1406174b007b",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 62,
+      "source_SHA": "2f4a936cb8b79a6ff58a6be22c8b424aa8b0782f70225b41b531dca15e23b761",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 134,
+      "source_SHA": "0d50293497123f6075e204549c79f9cf34c318f884572964293d196ea8850dbf",
+      "bytes": 301990016,
+      "shape": [
+        2048,
+        4096,
+        9
+      ]
+    },
+    {
+      "material": 2,
+      "source_SHA": "2481adaa8379ce04359be3a87a3dda34bafa019e740303150d081a0873306ae4",
+      "bytes": 603979904,
+      "shape": [
+        4096,
+        4096,
+        9
+      ]
+    },
+    {
+      "material": 12,
+      "source_SHA": "e702918be58c326353552baadfd893489fbc023e793e4cc24d5e6953d21fe73b",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 79,
+      "source_SHA": "95ae3545025ec2cf1f8201a4f639b96d2ac7a0d5a4b4c784c823f4e6bfc59613",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 72,
+      "source_SHA": "286df657d65e12727856de7df204df9a73adf3a449fa3c4320929f1118e49214",
+      "bytes": 150995072,
+      "shape": [
+        2048,
+        2048,
+        9
+      ]
+    },
+    {
+      "material": 51,
+      "source_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+      "bytes": 603979904,
+      "shape": [
+        4096,
+        4096,
+        9
+      ]
+    }
+  ],
+  "actual_records_per_stream_completed": 1152,
+  "actual_total_records_completed": 4608,
+  "actual_results": {
+    "direct_Q8": {
+      "actual_stream_B": 78239525,
+      "actual_stream_SHA": "a13b818288bd8ac1eb103d783d850862fbc4b251ad9515ad4715260f522eec11",
+      "records": 1152,
+      "actual_residual_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "reconstructed_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "expected_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "target_sha_equal": true,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_record_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0,
+      "failures_by_material_direction": [],
+      "first_failure_no_coordinates": null
+    },
+    "paired_prediction_residual": {
+      "actual_stream_B": 120880789,
+      "actual_stream_SHA": "44b4c3b7d812b6ae013857f43d932ca61e59355ed5126a879ee26d8f9df65f73",
+      "records": 1152,
+      "actual_residual_SHA": "553c83e77396d766dc24cbb5f652bca1d373951dfad3f5506d3f410711637c78",
+      "reconstructed_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "expected_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "target_sha_equal": true,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_record_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0,
+      "failures_by_material_direction": [],
+      "first_failure_no_coordinates": null
+    },
+    "deranged_trained_residual": {
+      "actual_stream_B": 121323883,
+      "actual_stream_SHA": "42149abcea3be28c328ef4ca28cd3760f69b617bc7daa629f4ff20fffa47c329",
+      "records": 1152,
+      "actual_residual_SHA": "b69f59b1f8d7ba1f9872af80b3374b6f6e3e3835314de39b21022efd521b1644",
+      "reconstructed_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "expected_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "target_sha_equal": true,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_record_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0,
+      "failures_by_material_direction": [],
+      "first_failure_no_coordinates": null
+    },
+    "paired_model_deranged_residual": {
+      "actual_stream_B": 124241366,
+      "actual_stream_SHA": "2f88e2957a91b71a7830e471bc0fb8c2fe9adf81342d8f9797029565d55ec84f",
+      "records": 1152,
+      "actual_residual_SHA": "443ea4bc2bc17ca54ec3e2db3f3db29a497fb1fe087d442d8dd733475e82b101",
+      "reconstructed_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "expected_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "target_sha_equal": true,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_record_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0,
+      "failures_by_material_direction": [],
+      "first_failure_no_coordinates": null
+    }
+  },
+  "partial_counts": {
+    "direct_Q8": {
+      "records": 1152,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0
+    },
+    "paired_prediction_residual": {
+      "records": 1152,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0
+    },
+    "deranged_trained_residual": {
+      "records": 1152,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0
+    },
+    "paired_model_deranged_residual": {
+      "records": 1152,
+      "target_crc_failures": 0,
+      "postdecode_direct_comparator_differing_values": 0
+    }
+  },
+  "execution_failure": null,
+  "actual_gpu_reserve_required_B": 1073741824,
+  "min_sampled_free_cuda_B": 6693060608,
+  "min_sampled_free_physical_B": 2517630976,
+  "runtime": {
+    "torch": "2.14.1+cu130",
+    "numpy": "2.5.5",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "zstd": "0.26.0",
+    "exact_frozen_batch": "paired 2, deranged 1; BF16"
+  },
+  "elapsed_seconds": 525.4303528000019
+}

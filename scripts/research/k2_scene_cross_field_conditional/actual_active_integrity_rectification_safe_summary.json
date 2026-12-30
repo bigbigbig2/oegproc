@@ -1,0 +1,312 @@
+{
+  "status": "ACTUAL_ACTIVE_INTEGRITY_RECTIFICATION_VERIFIED_NOT_COMPRESSION_BREAKTHROUGH",
+  "historical_commit_preserved": "6996ce416b3e89e57f7facd6555a7d107565feb3",
+  "actual_independent_complete_target_recovery": {
+    "actual_receipt_SHA": "e7fba825f16b9924d5316f7eb890ec28fbd450f21288898f32c51f935481037e",
+    "actual_decoder_as_run_SHA": "2feaef7128e595a14089bb75c79175f5016202eab3509bc77fa39b7a673142ff",
+    "actual_records": 4608,
+    "actual_streams": 4,
+    "actual_target_CRC_failures": 0,
+    "actual_postdecode_differing_Q8_values": 0,
+    "actual_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+    "actual_source_bytes_SHA_checked": 5435820032,
+    "actual_original_source_identities": [
+      {
+        "material": 5,
+        "source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+        "bytes": 603979904,
+        "shape": [
+          4096,
+          4096,
+          9
+        ]
+      },
+      {
+        "material": 202,
+        "source_SHA": "c9285613649024b326e1286f0cfc970f347327976aa7409190c2c17d83255b7f",
+        "bytes": 603979904,
+        "shape": [
+          4096,
+          4096,
+          9
+        ]
+      },
+      {
+        "material": 8,
+        "source_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+        "bytes": 603979904,
+        "shape": [
+          4096,
+          4096,
+          9
+        ]
+      },
+      {
+        "material": 215,
+        "source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+        "bytes": 301990016,
+        "shape": [
+          2048,
+          4096,
+          9
+        ]
+      },
+      {
+        "material": 105,
+        "source_SHA": "c4f0d44323a509de5e43afe57c599db189c80b275deaefb4b47dca6ad192eee9",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 207,
+        "source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+        "bytes": 603979904,
+        "shape": [
+          4096,
+          4096,
+          9
+        ]
+      },
+      {
+        "material": 4,
+        "source_SHA": "287a20c6e7c79c5d0e5dcca7ebae48a3e420c0545dcfc647e029bfcddf36c1c0",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 21,
+        "source_SHA": "166a14b7d3fd00aef953241a87725bddcba92141bd5c31d658d3bae662b08d4c",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 61,
+        "source_SHA": "81db72769f88caa12630c0a1935e75ccb957aa66a64f8686192e1406174b007b",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 62,
+        "source_SHA": "2f4a936cb8b79a6ff58a6be22c8b424aa8b0782f70225b41b531dca15e23b761",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 134,
+        "source_SHA": "0d50293497123f6075e204549c79f9cf34c318f884572964293d196ea8850dbf",
+        "bytes": 301990016,
+        "shape": [
+          2048,
+          4096,
+          9
+        ]
+      },
+      {
+        "material": 2,
+        "source_SHA": "2481adaa8379ce04359be3a87a3dda34bafa019e740303150d081a0873306ae4",
+        "bytes": 603979904,
+        "shape": [
+          4096,
+          4096,
+          9
+        ]
+      },
+      {
+        "material": 12,
+        "source_SHA": "e702918be58c326353552baadfd893489fbc023e793e4cc24d5e6953d21fe73b",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 79,
+        "source_SHA": "95ae3545025ec2cf1f8201a4f639b96d2ac7a0d5a4b4c784c823f4e6bfc59613",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 72,
+        "source_SHA": "286df657d65e12727856de7df204df9a73adf3a449fa3c4320929f1118e49214",
+        "bytes": 150995072,
+        "shape": [
+          2048,
+          2048,
+          9
+        ]
+      },
+      {
+        "material": 51,
+        "source_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+        "bytes": 603979904,
+        "shape": [
+          4096,
+          4096,
+          9
+        ]
+      }
+    ],
+    "actual_model_B": {
+      "paired": 116868117,
+      "deranged": 116869585
+    },
+    "actual_model_SHA": {
+      "paired": "ca27ace037e5f23e4c34b63d7659d45288d3d1d4af34dcaf1a9f698bb7205103",
+      "deranged": "4f7c5dc49a4279e2a0d9b73e3e8f1367ebe2b438b0668751508c40a5973055a0"
+    },
+    "actual_elapsed_seconds": 525.4303528000019,
+    "scope": "Independent OEGCFO01 exact target recovery with external frozen original anchor fields and entire original trained weights. Old format is not source-independent product. Explicit original BF16 batch2/1; no CRC-selected numerical or batch alternative. Direct target stream compared after reconstruction only. No independent visual inputs, no target source-plane read in predictor, no source pixel or recovered arrays saved."
+  },
+  "actual_active_optimized_mode_regression": {
+    "actual_receipt_SHA": "8c6bb13b9f74b422c7a1d1c05a1fbf4fba31a4889369df11a2ff1da640f26f76",
+    "actual_test_count": 27,
+    "python_optimize": 1,
+    "first23_receipt_SHA": "6b6a60c744add3df5efbc50bd268e8f371499cfc07b90473d0de827f7cce1ac7"
+  },
+  "actual_active_training_legacy_verify": {
+    "status": "HISTORICAL_6996ce4_WEIGHT_AND_SOURCE_IDENTITY_VERIFIED_NOT_NEW_TRAINING",
+    "source_set_SHA": "ddac9e1e75118756ed929c19c817a2698442ce7d2ed538098fa19cdf8f6343c0",
+    "original_source_set_SHA": "b555b53c96cc6d3b5d03180cc698b63323e19e4a59c2e3a0b0c905798debd302",
+    "protocol_SHA": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47"
+  },
+  "actual_native_legacy_verify": {
+    "status": "HISTORICAL_NATIVE_ORACLE_ACTUAL_FILES_AND_SOURCE_FIELDS_VERIFIED_NOT_NEW_INFERENCE",
+    "actual_manifest_SHA": "24e824e3db8337affd9a7629b5e94a9f19b451c038a5e4582a9d5222f07352d9",
+    "actual_complete_native_outputs": 6,
+    "actual_untouched_fields_exact": true,
+    "actual_all_fields_finite": true
+  },
+  "actual_trusted_whole_scene_wrapper_optimized_restore": {
+    "actual_wrapper_SHA": "a9590e53df4e29f977d399e53c441931ae217db45e3991ff30e62eea8616658c",
+    "actual_wrapper_B": 6518186,
+    "actual_restored_SHA": "a88949a3c1e29d507b594a911c406d92b5d4b06f937364625f375115195d8fc4",
+    "actual_restored_B": 7122725,
+    "actual_wrapper_chunks": 109,
+    "actual_cold_material_optimized": [
+      {
+        "material": 110,
+        "recipe": "adaptive_alpha_group110",
+        "native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "native_code_sha256": "d00030152621f0a91f9eb08683a3c362ce9db9f2f99fe8b6fca62d19db5c4365",
+        "packet_B": 246444,
+        "packet_SHA": "bd2142a96fe16dc286afbc39843c3a41d1367b303c680497dca0978141aedd68",
+        "actual_body_crc_count": 64,
+        "actual_negative_controls": 2,
+        "actual_page_SHA": "8c49d6d471bab94f10d5652ce45f7ee724fac1a9eef82e2094cec3ce316f06d8",
+        "actual_page_repeat_max": 0,
+        "actual_page_vs_native_interior_max": 0,
+        "actual_decode_seconds": 0.45277419994818047
+      },
+      {
+        "material": 210,
+        "recipe": "adaptive_alpha_group110",
+        "native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "native_code_sha256": "d00030152621f0a91f9eb08683a3c362ce9db9f2f99fe8b6fca62d19db5c4365",
+        "packet_B": 246444,
+        "packet_SHA": "bd2142a96fe16dc286afbc39843c3a41d1367b303c680497dca0978141aedd68",
+        "actual_body_crc_count": 64,
+        "actual_negative_controls": 2,
+        "actual_page_SHA": "8c49d6d471bab94f10d5652ce45f7ee724fac1a9eef82e2094cec3ce316f06d8",
+        "actual_page_repeat_max": 0,
+        "actual_page_vs_native_interior_max": 0,
+        "actual_decode_seconds": 0.3791364000062458
+      },
+      {
+        "material": 199,
+        "recipe": "adaptive_alpha_group199",
+        "native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "native_code_sha256": "2d6154724f2ee686d1df2e6afdfd6f1f1d8f70645b28083c8168607f1c0854b6",
+        "packet_B": 312430,
+        "packet_SHA": "9941c47235c08803fb45fdbdb07d0dad2ca8a3161d716975c51e87e6a4667954",
+        "actual_body_crc_count": 80,
+        "actual_negative_controls": 2,
+        "actual_page_SHA": "2e713c41c4889bb4d01ac49600af12319ddf365de3bcddd91b6da5cd2a1510aa",
+        "actual_page_repeat_max": 0,
+        "actual_page_vs_native_interior_max": 0,
+        "actual_decode_seconds": 0.4273181000025943
+      }
+    ],
+    "actual_original_source_cache_read_attempts": 0,
+    "actual_cold_event_receipt_SHA": "e2cf10db8051a097dff0373a31c0f08d75486a2c5a38bbd4a4b273babe147cd4",
+    "actual_paid_runtime_files": {
+      "__init__.py": {
+        "B": 47,
+        "sha256": "40ded0a8dc13621ea8c63eb63a7b2e7f832fc58a2f3935cc8dff6172e73869ce"
+      },
+      "_lerc.py": {
+        "B": 42487,
+        "sha256": "f034b7f504334bcdaae856fd6936d7e837e397bfccf5593eac07ea84795ca3cb"
+      },
+      "Lerc.dll": {
+        "B": 530944,
+        "sha256": "10b119718fbd5c3f73c31c1284245642d77804c123d8b72443753cd567fe3b82"
+      }
+    },
+    "actual_cold_initial_receipt_SHA": "4743c87b712883afa64922f2e9a30d0f15c99cbd336e983795c23f6ac545457b",
+    "frozen_native_reference_receipt_SHA": "140c702c57f73cb3d5e2711b9f8e245a21fec7362bdac0120858d3207aad8854",
+    "actual_hand_transcribed_sha_rejected_receipt_SHA": "c75ecf4162f268583923cad16db7bed8be536b35160a559dfca1ea2116116b33",
+    "actual_hand_transcribed_sha_rejected_reason": "A manual transcription omitted two SHA characters for material 199; the explicit check rejected it after actual 110/210. Corrected by deriving all expected values from the original pinned reference receipt, not by weakening the check or changing source data; final actual run passed all3."
+  },
+  "actual_governance": {
+    "passed": true,
+    "source_errors": 0,
+    "loader_owned": true,
+    "loader_path": "D:/oegproc/src/oegproc/oegproc_asset.dll",
+    "static_production_paths": 42,
+    "violations": 0,
+    "judge_seal_SHA": "2d759fd55ead6bdb50af867b1ce1b1906a044b202320ce0b84ffe7d78df40cb3",
+    "bc_tail_seal_SHA": "557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae"
+  },
+  "active_source_SHA": {
+    "scripts/research/k2_scene_cross_field_conditional/cross_field_integrity.py": "58d8005e3a9e4ed90feaa811870506c5bd7a77397f43a871743a4d5d0e73db66",
+    "scripts/research/k2_scene_cross_field_conditional/actual_cross_field_capacity.py": "f3bb77a68262209c5bb47163546120989a929c97a3fab5bb392a9f6d729b3ef0",
+    "scripts/research/k2_scene_cross_field_conditional/actual_cross_field_oracle_native.py": "106bdfb8acb2ef9af67ad5d7356253f5aa23077a195956fbff57667961f49f39",
+    "scripts/research/k2_scene_cross_field_conditional/actual_cross_field_heldout_capacity.py": "dc9afee3cfc20c6d42b58a4c70752beb133db5c346244d0eff333f990578c8ae",
+    "scripts/research/k2_scene_cross_field_conditional/actual_independent_exact_q8_recovery.py": "2feaef7128e595a14089bb75c79175f5016202eab3509bc77fa39b7a673142ff",
+    "scripts/research/k2_scene_cross_field_conditional/verify_active_integrity_regressions.py": "25c98f61bc8facc3383b4ab2bf27c1d9e399c542321d7542d0c9b5f579611e7e",
+    "scripts/research/k2_scene_process_action_eligibility/actual_scene_joint_entropy_diagnostic.py": "fb9dd4c5bfcc23506bdd7b9c9fdd2d474721f6fa6c64e5a7efbf38acb6d221dd",
+    "scripts/research/k2_scene_process_action_eligibility/actual_post_entropy_cold_materials.py": "d6e851fb666f05d32e2279982b196d1150089721474e38fcb6b04b21779db191",
+    "scripts/research/k2_scene_process_action_eligibility/actual_source_quality_post_entropy_reallocation.py": "801a6dd924487fd11ad8b613f24bd4f09a4de3c315c424f624e77b615eadd222",
+    "scripts/research/k2_scene_process_action_eligibility/qualify_reallocated_adaptive.py": "2203adaaacde6457aaef9f7b3c69e257618d63aa3b947bd3671dbcb2e62533ad",
+    "scripts/verify_guardrails.py": "399d10cbc4829281f48176370a4b6af239cf370f174298b48a65134f7fdcd831"
+  },
+  "scope_limit": "Historical 6996ce4 raw code/receipts retained. No new model training; future V2 identity/checkpoint code exercised by targeted envelope/identity tests, not full training. OEGCFO01 new encode/resume retired fail-closed because no in-band model/anchor/predictor identity. Actual independent external-anchor recovery is not nine-field product or a paid low-rate candidate. Current scene quality/product redlines remain unverified. No production source modifications, no changed visual metrics/thresholds. Stale-dead-PID recovery race potential in existing shared GPU lock noted but not observed; frozen/shared production GPU helper was not changed."
+}

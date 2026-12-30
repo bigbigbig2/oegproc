@@ -1,0 +1,211 @@
+{
+  "status": "OPTIMIZED_MODE_ACTIVE_INTEGRITY_REGRESSION_PASSED",
+  "python_optimize": 1,
+  "actual_test_count": 27,
+  "rows": [
+    {
+      "case": "active_no_optimizable_integrity_asserts",
+      "passed": true,
+      "type": "positive",
+      "actual_scanned_paths": [
+        "scripts/research/k2_scene_cross_field_conditional/cross_field_integrity.py",
+        "scripts/research/k2_scene_cross_field_conditional/actual_cross_field_capacity.py",
+        "scripts/research/k2_scene_cross_field_conditional/actual_cross_field_heldout_capacity.py",
+        "scripts/research/k2_scene_cross_field_conditional/actual_cross_field_oracle_native.py",
+        "scripts/research/k2_scene_cross_field_conditional/actual_independent_exact_q8_recovery.py",
+        "scripts/research/k2_scene_process_action_eligibility/actual_scene_joint_entropy_diagnostic.py",
+        "scripts/research/k2_scene_process_action_eligibility/actual_post_entropy_cold_materials.py",
+        "scripts/research/k2_scene_process_action_eligibility/qualify_reallocated_adaptive.py",
+        "scripts/research/k2_scene_process_action_eligibility/actual_source_quality_post_entropy_reallocation.py",
+        "scripts/verify_guardrails.py"
+      ]
+    },
+    {
+      "case": "actual_frozen_protocol_and_5_original_source_files",
+      "passed": true,
+      "type": "positive",
+      "result": {
+        "protocol_SHA": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47",
+        "original_set_SHA": "b555b53c96cc6d3b5d03180cc698b63323e19e4a59c2e3a0b0c905798debd302",
+        "actual_source_identity": "ddac9e1e75118756ed929c19c817a2698442ce7d2ed538098fa19cdf8f6343c0",
+        "actual_independently_derived_schedule_SHA": "9e4614f276219efc517bd983c34cba0efd9e4fa6d3c6ea0e70f6f6ec4140ee59"
+      }
+    },
+    {
+      "case": "wrong_frozen_protocol_sha",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Receipt SHA mismatch: D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_cross_field_conditional_20261230\\actual_cross_field_preregister.json"
+    },
+    {
+      "case": "missing_original_arch_binding",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Original source dependency manifest changed/incomplete"
+    },
+    {
+      "case": "wrong_original_license_sha",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact SHA mismatch: D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_cross_field_conditional_20261230\\original_nafnet\\LICENSE"
+    },
+    {
+      "case": "legacy_weight_receipt_not_v2_resumable",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Unbound/legacy artifact cannot be resumed or reused"
+    },
+    {
+      "case": "strict_actual_artifact_envelope",
+      "passed": true,
+      "type": "positive",
+      "result": {
+        "actual_file_SHA": "a29ecef3456149898f08e4c71b11b33e7d333664e087bc212e84e18ddd6599ad"
+      }
+    },
+    {
+      "case": "wrong_arm",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact arm mismatch"
+    },
+    {
+      "case": "wrong_completed_step",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact training is not complete to required step"
+    },
+    {
+      "case": "wrong_training_source_binding",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact source/config/schedule/code/init binding mismatch"
+    },
+    {
+      "case": "wrong_weight_sha",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact SHA mismatch: D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_cross_field_conditional_20261230\\integrity_regression_cn6n3xut\\actual_reference_license.bin"
+    },
+    {
+      "case": "wrong_filename",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact filename identity mismatch"
+    },
+    {
+      "case": "wrong_requested_training_binding",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact source/config/schedule/code/init binding mismatch"
+    },
+    {
+      "case": "native_old_model_identity",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Native receipt source/model/shape mismatch"
+    },
+    {
+      "case": "native_old_source_identity",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Native receipt source/model/shape mismatch"
+    },
+    {
+      "case": "native_wrong_direction",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Native receipt material/field identity mismatch"
+    },
+    {
+      "case": "native_wrong_protocol_code_binding",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Native receipt protocol/code/runtime binding mismatch"
+    },
+    {
+      "case": "actual_frozen_stream_role_swap",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Artifact length mismatch: D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_cross_field_conditional_20261230\\direct_Q8_actual_heldout.oegcfo"
+    },
+    {
+      "case": "wrong_independent_complete_receipt_SHA",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Receipt SHA mismatch: D:\\oegproc\\scripts\\research\\k2_scene_cross_field_conditional\\actual_independent_exact_q8_recovery_receipt.json"
+    },
+    {
+      "case": "independent_incomplete_coverage_despite_rehash",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Independent target recovery coverage incomplete"
+    },
+    {
+      "case": "independent_failed_target_CRC_despite_rehash",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Independent complete target recovery failed: direct_Q8"
+    },
+    {
+      "case": "independent_wrong_target_SHA_despite_rehash",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "IntegrityError",
+      "reason": "Independent complete target recovery failed: direct_Q8"
+    },
+    {
+      "case": "actual_wrapper_valid_chunks_wrong_complete_sha",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "ValueError",
+      "reason": "Wrapper complete raw SHA/extent mismatch"
+    },
+    {
+      "case": "actual_wrapper_corrupt_contiguous_offset",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "ValueError",
+      "reason": "Invalid wrapper chunk index/length/mode"
+    },
+    {
+      "case": "actual_wrapper_chunk_crc_corruption",
+      "passed": true,
+      "type": "negative_rejected",
+      "error_type": "ValueError",
+      "reason": "Wrapper chunk CRC or exact decoded length mismatch"
+    },
+    {
+      "case": "real_package_loader_resolved_file",
+      "passed": true,
+      "type": "positive",
+      "result": {
+        "actual_exact_match": true
+      }
+    },
+    {
+      "case": "same_basename_external_dll_rejected",
+      "passed": true,
+      "type": "negative_rejected"
+    }
+  ],
+  "scope": "Targeted active identity, actual frozen source/stream/scene corruption checks; no training, no source change or product quality claim."
+}
