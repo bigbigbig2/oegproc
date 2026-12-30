@@ -2367,3 +2367,19 @@ license = "SciPy BSD-3-Clause control port. Google Apache-2.0 source attribution
 differences = "Fixed16 ordered pairwise reduction and fixed32 row-local control, explicit F32 bracket margin and stall diagnostics, stable signed-tail mass residual and combined p/logits implicit VJP. Original generic F32 OT inverse failed saturated K/gradient qualification and remains archived."
 parity_test = "field_scalar_qualification.py CPU/GPU original28 cases, 80-digit root witnesses, combined VJP/BCE and mu finite differences, 58 hash-frozen source blocks/60 bindings, explicit oracle inverse/constants and supplemental source Torch parity"
 evidence = "docs/research/20261230-k2-scene-capacity.md, local field_scalar_qualification_v4 receipts, no model quality or production approval"
+
+[[algorithm]]
+name = "K2 scene-shared native leaf field composition"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/field_model.py", "scripts/research/k2_scene_capacity/field_numpy.py", "scripts/research/k2_scene_capacity/field_model_qualification.py"]
+entrypoint = "FieldG.forward, field_numpy.forward_head/decode_head, field_model_qualification.py --stage cpu/gpu/source/gpu-source/windows"
+runtime = "Pure NumPy shared body/head and qualified scalar/normal composition, bounded 256 complete groups per runtime chunk. Torch is offline only."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/henzler/neuraltexture ; https://github.com/scipy/scipy"
+revision = "Henzler original95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c, original lrelu0.2 branch. Shared-leaf protocol0008a89e, stable scalar protocol8c12183."
+upstream_files = "Existing archived original MLP/blocks/license and SciPy bisect.c/BSD3 identities, qualified PCG3D noise and joint-source geometry."
+license = "Henzler MIT, SciPy BSD-3-Clause scalar control, NumPy/Torch BSD-style and original composition/qualification glue."
+differences = "One shared283529-parameter body250-to256x4-to64 plus shared per-native-leaf head160-to32-to9. Paid style is input, body64 is activation, no private neural weights. Fixed16 complete-group scalar/normal calibration and final paid native constants."
+parity_test = "field_model_qualification.py untrained CPU/GPU, independent normal geometry, scalar endpoint/zero-sigma branches, 58 actual source blocks/60 bindings forward/backward, chunk256/13 and noncontiguous row exactness, paired288 wrapped windows"
+evidence = "docs/research/20261230-k2-scene-capacity.md and field_model_qualification_v1/v2 exact code-bound receipts. No optimizer update, model capacity, physical quality or compression approval."

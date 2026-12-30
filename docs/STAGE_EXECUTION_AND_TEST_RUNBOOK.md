@@ -175,6 +175,8 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 `field_scalar_reference.py`保留原SciPy/POT独立参考及直接sum-expit饱和限定。`field_scalar_qualification.py --stage cpu`、`--stage gpu`、`--stage source`依8c12183分别运行稳定固定均值算子资格，GPU入口使用gpu_lock。最终v4收据绑定NumPy/Torch正式源码和80位mpmath原方程真值，source仅读既有58个哈希选块并核raw SHA，不重扫全部源。调用`field_scalar.calibrate`或离线`field_scalar_torch.calibrate`返回p、校准logits与diag，BCE须用diag.interior排除mu端点占位logits。全source逆使用显式oracle，常量逐位覆盖，不能将其称为模型表达或压缩成果。源free客户端仅依赖NumPy，SciPy1.18.1、POT0.9.7.post1、mpmath及Torch只用于离线参照，原版源码/许可和实际版本由冻结收据核验。各段180秒、CPU2/RSS3GiB、GPU2GiB、输出32MiB及40GiB余量按协议保护，旧失败与胶水版本保留。
 
+`field_model_qualification.py`依0008a89e核对未训练的共享原生leaf模型。先`--stage cpu`，再`--stage gpu`及`--stage gpu-source --owners 5 43`，GPU均经gpu_lock。`--stage source`覆盖冻结58源块/60绑定的实际model前后向、付费均值与最终常量，不建立optimizer。`--stage windows`核对两个负原点/周期288窗口的共同像素逐位一致，native noise每次最多256×16点，禁止先生成整288² noise张量。纯NumPy head使用optimize=False并检验256/13分块及非连续抽行。v1源任务错误调用64²全常量noise的失败保留，v2仅对付费CONST9使用显式零noise组合夹具，运行时全常量路线不需要G/noise。模型两文件与v1 GPU执行相同，CPU/source/windows按v2实际源码身份记录，不能重签旧收据。各片300秒、CPU2/RSS3GiB、GPU2GiB、产物32MiB、磁盘40GiB，未训练数值资格不代表真实材质能力或生产性能。
+
 ### K2-DT1 / CST / AC1–2　九场核心研究复验
 
 反射地址RA1/RA2的历史入口与顺序见[原研究记录](research/20261230-k2-reflection-address.md)。encode、measure、upload、evidence对应RA1，author、trials对应RA2，净输出目录要求沿原实现。历史光学锥执行身份见[源码归档记录](research/20261230-k2-optical-cone-source-record.md)。本次提交只做静态检查及既有收据读取，未重启研究、训练、全量验收或大规模渲染。
