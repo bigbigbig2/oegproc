@@ -503,3 +503,21 @@ stageA已完成，未执行新空间模型拟合。原FAMOS归档manifest SHA92b
 物理范围接口完成全58owner/60绑定源侧CPU与5/215 GPU资格，范围payload3248B、常量1472B，含代码/许可/manifest的独立小包86177B，manifest SHA5cb9b5d4be2c91c3fadfc1708adbd5e083bd8b15ab12d79f5ee5174d1e7fda91。paid-only隔离无Torch/未付费读取，常量10逐位相等。CPU全58为6.844秒/RSS722481152B，GPU.593秒/allocated11955200B/reserved14680064B。Torch/NumPy最大1.788e-7，normalized DC7.451e-8、physical DC5.961e-8，梯度有限、实际lambda最小1。显式source inverse的physical metal/Aux最大误差2.146e-6/1.413e-6，未称精确；nativeXY最大2.384e-7，回转XYZ最坏4.276e-4，对照direct-native2.027e-4，保留法线边界条件数限定。
 
 owner143真实metal范围[.9999998807907104,1]，旧物理mean先舍入再归一使mu偏差.25，证明新root必须从source-u F64面积均值直接编码。该接口资格与source逆只证明单位和算术可行，完整normalized-root包尚未生成，新空间架构、训练、真正source-free空间decoder与v6动态光学尚待实施。原v6独立评价已按8c36b9b冻结，freeze SHA684b752afabde4d859d849b5ea32fb35278d3e58f38b844d604807d0337e2808，未读取其中视图来拟合。阶段费用远高于最终整景预算，尚无新增同品质压缩收益。
+
+### stageB 完整局部条件空间共同模型预注册
+
+在新实现、normalized-root全包或拟合前锁定本段。科学假设为共享空间卷积能由邻域物理布局共同形成组内结构，避免当前条件点头的固定32维条件瓶颈；可逆scalar范围消除任意越域的近常量扰动。该假设以完整付费native9和v6独立动态光学证伪，不以训练loss下降、较大网络或高研究码率签能力。对照仍保留旧共同点头的真实包/失败及声明源的精确直接参考，本阶段不恢复该主攻家族。
+
+付费root新schema保留原joint_conditions_v1每entry normal3原字节，scalar7由同一声明native源按physical10_cpu及已核全源min/max先算source-u F64、4×4面积平均后存F32。常量范围mu明确0，不从旧physical mean反推。容器、Zstd及独立寻址复用既有实现，新schema/代码身份显式区分旧包，decoder完全独立于旧包和原源。所有58owner/60绑定、别名、头/索引/代码/范围/常量均计费。source cache和旧normal原包只供编码输入，归档身份锁定，不成为新解码依赖。完整构建CPU2/RSS2GiB、600秒事务片、总产物2GiB、磁盘保留40GiB，可恢复且先10/215点测。
+
+模型忠实保留NetG四级nearest-upsample、Conv5×5、共同BN/ReLU及最终Tanh9，nDep4/ngf80/nBlocks0。每级upsample之前concat普通root10条件C16/C8/C4/C2，输入宽度40/330/170/90，输出320/160/80/9，共同参数2001939、F32参数8007756B加BN buffers4504B。C16/C8为全局原生16/8网格对应4×4/2×2个R4向量的面积均值，逐分量均值仅是条件feature，m/sigma不冒称聚合物理矩；C4取R4原值，C2全局nearest重复。初始30维仍style20普通广播+global native16 PCG10，style作为编码输入向量共同优化，seed固定无神经权重生成。普通style20和seed10全付费，不设owner专属网络或adapter。normal2及scalar7沿已核spatial_ranges接口解码，native常量最后精确覆盖。
+
+为定义确定的独立字段，首参考按全局canonical native128微块求值，每块latent固定12×12，原生画布192×192，原点为微块原点−32。R4对应48×48显式上下文，四级条件均全局锚定，裁取中心128；288请求拆为至多16个独立canonical微块，重复工作/冷读按实际计，禁止统计缓存掩盖最坏费用。请求重复和Halo使用同一块的确定算术，不随请求形状改变卷积provider。周期、负原点、矩形及owner10常量单独覆盖。此参考昂贵，原宽模型F32字节已超Bistro最终.050总上限，完整画布与重复计算也未满足10ms/24MiB。只用于获授权的宽容量诊断，最终目标和客户端约束保持。
+
+独立无Torch CPU参考使用NumPy排列/nearest/patch视图及SciPy既有BLAS sgemm计算原Conv交叉相关，BN只读共同冻结running stats；源码、权重、BN、style、seed、条件及必要运行时信息全部进包。先以root额外通道置零/复制原作者权重的逐层对照确认适配数学，再在声明源58固定块上核Torch/独立参考、constants、group/DC、全局周期/重复/随机查询及288交集。每层差异和最大native9均报告，native2e-6沿注册，独立交集要求位相同，不放宽容差代替实现资格。CPU2/RSS3GiB、GPU经锁5GiB、180秒片、64MiB资格产物上限；若完整58超过单片则按owner事务续接。没有新拟合/私有评价输入。
+
+源目标保留FieldSourceLoss的完整ordered physical10 1/2/4/8四尺度原GeomLoss0.2.6 balanced debiased batched tensorized目标及MASK/BLEND alpha BCE。另加同位native128的physical10标准化平方误差均值，单位沿source-scale-v2 denominator，权重1，解释为同一标准化字段的平均平方误差与分布目标之和。所有loss/mean/std只读合法编译源，禁止私有view/score拟合。两项并存用于限制只匹配分布而改变实际局部结构，不把MSE设为品质门。范围接口限制生成scalar始终处于真实全源物理范围，不能把非恒定场强制常量化。
+
+训练完整固定8192次Adam更新、lr1e-4、weight_decay1e-4、seed20261230，batch8不同owner由57owner无放回洗牌周期连续取样，跨周期重复若出现则继续按既定流记录；每owner均匀native128tile、consumer按声明绑定均匀选择。原weights_init及默认BN共同统计，训练用mixed-owner batch，推理冻结共同running stats，绝不使用query窗口统计。所有8样本完整目标求平均、单次backward/update，无按owner子网。训练F32、显式IEEE、cuDNN禁用，与已核成熟ATen/CUBLAS路径一致。先batch8完整前后向零optimizer资源点，记录各场梯度、常量、有限性及实际BN变动；资源点的模型是独立新建，不复用进入正式拟合的state。资源点符合5GiB/RSS3GiB/180秒后才开始fresh8192，事务断点64步及每300秒自然释放锁、恢复身份含协议/源码/数据/模型/优化器/RNG/BN/实际samples。输出2GiB、磁盘40GiB、每次启动至少5GiB真实空闲GPU，不抢外部任务。若batch8完整路径越资源界限，记录实现/资源失败并先调整执行协议，不偷缩模型或少算loss。
+
+冻结终点后才建立全费包、paid-only独立原生60绑定及v6的5/215/207/15首四闭组动态光学。新评价仍同一consumer/源/几何与冻结轨迹，所有图由相同付费重建产生。明确可见失败即可停止该实例的19组扩展与低率扫描，保留证据并分析是空间表达、源目标、求解还是信息容量；局部正信号才扩大19闭组/完整场景覆盖。只有真实高品质成立才压缩root/权重并挑战整景同品质净收益。尚未完成C++/WGSL、目标GPU、BC/Mip/Halo和完整验收，不能称生产突破。
