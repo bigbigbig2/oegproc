@@ -533,3 +533,11 @@ stageB接口单位澄清，在实现/训练前补充。alpha BCE目标仍为nati
 在任何新拟合前修订独立容量参考的算术。模型结构、F32存储权重/BN/style/条件、训练F32 IEEE及其固定目标完全沿24c4406，独立推理将这些实际F32输入/权重精确提升F64，用原完整Torch模型.double()为对照，NumPy/SciPy原dgemm作同一Conv交叉相关、F64 BN/ReLU/Tanh，最后Tanh统一舍入F32后调用既有物理接口。八行固定stripe、canonical128、全部读取与范围保持。原始F32参考代码/收据封存，不放宽native2e-6或交集位相同要求。必须并列报告F32训练eval到F64容量参考的真实差异，不能称训练F32 eval已满足该容差；交付图/独立视觉只依据同一付费F64参考重建。
 
 此为已授权宽容量科学参考的成熟高精度累加路径，F64临时、实际峰值和执行时间全额记录，存储仍真实F32权重，不能冒称F32客户端或GTX时延/24MiB通过。先原版复制权重零条件F64对照，再同一215输入与完整58源块、周期/随机访问及两288，source-only，不做kernel/位宽扫参或读取私有视图。CPU2/RSS3GiB、每片180秒、GPU如需经锁≤5GiB/180秒、资格增量64MiB，保留原F32失败。独立参考未成立则不启动正式8192拟合，继续定位实现；科学或产品结论仍只能由实际付费原生/动态光学与完整计费得出。
+
+### stageB完整算术资格及真实混合资源点
+
+43d7e36修订后的全58源资格实际完成，cuda_report SHAee467515b827f58139d236c89c46e55a7874f3c3ef418fb786a2a1858280f6ac。原作者零条件复制权重对照0差，F64逐层误差约1e-14，最终Tanh显式F32。58固定源块与两别名覆盖60绑定，native最大1.28149986e-6@87，常量逐位同、梯度有限。独立两288各实际16canonical blocks，共82944个32px交集值0位差；负原点周期矩形13824值0差，完整网络共36个固定块重算最坏7.45e-7。16phase小probe仅测试坐标装配，不能冒称全网络逐相位测量。F32eval至F64ref实际native最坏6.49691e-6@207，保留F32非等价限定。总151.656秒、RSS1680584704B、GPUallocated861902336B/reserved1807745024B、资格目录8345271B。当前paid-only隔离只涵盖条件包，新模型完整权重包尚未构建/隔离，不能将其提前签过。
+
+spatial_train.py完整batch8实际前后向零Adam资源点通过，resource_report SHA278f1de3223337a5d3212658b952884615bec379141e7069f63b9bd2bf620492。源5/215/207/15/39/43/143/205均使用完整四尺度OT、物理alpha BCE及aligned目标；2.344秒、RSS1797996544B、GPUallocated813092864B/reserved1128267776B、输出16220B。model/style参数指纹未变，原共同BN running stats真实更新一次且各buffer差异记录。八style梯度范数.0908–.3186均非零，四层320/160/80/9个unit均已在至少两owner正激活，训练checkpoint继续累计独立owner支持。此结果只确定实际执行成本、有限梯度与共同使用，不证明可拟合的高品质表达。
+
+独立代码审查发现旧joint_train.checkpoint的2GiB累计写限制不适用于本阶段大模型，128次每64更新保存的Adam状态本身已约3.07GB。新spatial_train保留原成熟原子写/rotate/SHA，仅执行本协议resident输出2GiB和磁盘40GiB底线，累计写量照记，旧helper不变。最后未完整journal append将先按原字节归档再恢复已解析前缀，内部损坏拒绝；真实小fixture核对两种分支通过，产物仅本地。正式8192按当前完整batch2.328秒估计约5.3小时加事务开销，预计checkpoint累计写约4.5–6GB、resident代码/日志/initial/latest/previous/final约0.1–0.4GB，以实际收据为准。继续每300秒自然保存并释放gpu_lock，不占用外部作业。正式拟合fresh初始模型，不复用资源点已更新BN的state。

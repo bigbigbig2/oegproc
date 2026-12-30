@@ -188,3 +188,11 @@ field_source_scale.py按0008a89流式核完整58唯一源原生有效范围的ph
 协议8c36b9b下，仓根使用 .venv/Scripts/python.exe -B scripts/research/k2_scene_capacity/spatial_original_qualification.py --stage cpu，随后 --stage gpu。GPU入口自动gpu_lock，发射器外timeout180秒，单段GPU2GiB/RSS3GiB、CPU2、产物32MiB及磁盘40GiB。--stage gpu --ieee 在独立cuda_ieee_report.json记录当前Torch显式IEEE API，不覆盖旧CUDA结果。原始源码与许可由upstream/famos/manifest.json核验。完整NetG nDep4/ngf80/nBlocks0及原weights_init隔离加载，nc3与nc9均用原eval冻结BN，不执行模板分支、原RGB loader或optimizer。
 
 全局latent取native16格，style20普通广播，10通道既资格PCG3D高16位中心化uniform，W/H2K4K周期。逐层整数反推给出288每轴全相位上界23。reference是覆盖全部请求和guard的完整原版有限canvas，不是整幅4K物化。原GPU不同canvas形状间有约9e-4差异，显式IEEE重放保留此限定。已测CPU相同case、周期、重放及同形288 Halo32逐位相同。资格不代替完整九字段物理、任意窗口GPU一致性、C++/WGSL、24MiB或目标卡10ms。精确case、新建随机权重、SHA与实际执行源码副本仅在对应tmp_probes证据目录保留，不作为拟合成果。
+
+### K2 完整空间共同表示的宽容量参考
+
+按24c4406/4dd211a，先运行spatial_conditions.py prepare，10/215点测后全58事务准备，并执行spatial_conditions_qualification.py。新reader复用旧容器寻址，保normal3位、scalar源u-F64均值，完整cold账合并range/constant及依赖代码。随后spatial_model_qualification.py对原作者复制权重零条件强控制、独立SciPy SGEMM及全58固定源块进行资格。源码和算子资格均不代表实际材质品质。
+
+43d7e36在拟合前封存F32 SGEMM跨provider超过native2e-6的反证，独立宽容量参考改用原Torch模型.double与SciPy dgemm、F64非线性，Tanh最后统一转F32再执行原物理接口。必须记录F32训练eval到该F64参考的真实差异及F64工作集/时延，不能声称F32客户端数值通过。全58资格及交集条件沿原注册，不放宽容差。
+
+spatial_train.py --resource-only执行完整batch8混owner、原共享BN的前后向，optimizer更新0但BN running buffers会按原训练语义改变，报告变化并隔离该模型。通过后从fresh状态运行无该标志的300秒事务片，实际8192更新，lr/weight_decay1e-4、F32 IEEE/cuDNN禁用，64步及片末保存模型/共同BN/优化器/owner输入/完整RNG及样本前缀。GPU共用gpu_lock，5GiB/RSS3GiB/输出2GiB、磁盘40GiB底线。资源点默认180秒，完整样本不能缩为代理目标。最终权重全额付费、独立native9与v6动态光学在候选冻结后进行；生产GPU、C++/WGSL、BC/Mip/Halo仍需完整独立验收。

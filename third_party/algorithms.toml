@@ -2398,3 +2398,35 @@ license = "Author MIT, exact LICENSE retained. Existing PCG3D MIT provenance reu
 differences = "Isolated original definitions avoid unused template imports and CLI output side effects. nD4,m80,zGL20,zLoc10,zPeriodic0,nc3 and9; global native16 lattice PCGhigh16 replaces call-local RNG as explicit input adaptation. True all-phase bounds use up to23 latent cells per288 axis."
 parity_test = "CPU original canvases and GPU nc3/nc9 278 queries each, 256 small phase pairs and16 full288 phases, negative origins, rectangular periods, request replay, one paired288 Halo32. CPU worst-shape and explicit IEEE replay retain GPU cross-shape numerical differences."
 evidence = "Local spatial_original_qualification_v1 receipts/random state/source archives. Original eval arithmetic only, no material quality, arbitrary-shape GPU exactness,24MiB,10ms or production approval."
+
+[[algorithm]]
+name = "K2 paid normalized physical conditions and shared spatial scene capacity"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/spatial_conditions.py", "scripts/research/k2_scene_capacity/spatial_conditions_qualification.py", "scripts/research/k2_scene_capacity/spatial_model.py", "scripts/research/k2_scene_capacity/spatial_numpy.py", "scripts/research/k2_scene_capacity/spatial_model_qualification.py", "scripts/research/k2_scene_capacity/spatial_ranges.py", "scripts/research/k2_scene_capacity/spatial_ranges_torch.py", "scripts/research/k2_scene_capacity/spatial_ranges_qualification.py", "scripts/research/k2_scene_capacity/spatial_backend_control.py"]
+entrypoint = "spatial_conditions prepare, spatial_conditions_qualification, spatial_model_qualification"
+runtime = "Scene-only offline Torch original blocks, F32 SGEMM retained failed reference and F64 DGEMM capacity reference, Zstandard original independent containers"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/zalandoresearch/famos; https://github.com/scipy/scipy; existing qualified PCG3D and original Zstandard"
+revision = "FAMOS e6872853f8f3e599fdca82420a8446b4e72ead68; protocol24c4406/4dd211a and pre-fit F64 reference43d7e366630d38c1d06b39162143a01b251d5591"
+upstream_files = "Archived full NetG and original weights_init; scipy.linalg.blas.sgemm/dgemm provider path/version/SHA in actual qualification receipts"
+license = "FAMOS MIT and PCG3D MIT archives retained, SciPy BSD-3-Clause, existing NumPy and Zstandard licensing"
+differences = "Four original complete spatial blocks add ordinary ten-channel local condition inputs before each upsample. One common2001939-parameter model, style20 input vectors and paid seeds. New normalized scalar root schema copies old normal3 bits and recomputes source-u F64 means. Original F32 SGEMM reference retained after native tolerance failure. Independent F64 DGEMM Conv5 uses fixed8-row stripes and canonical128, final Tanh rounded F32; training stays F32 with its actual eval difference reported. No generated weights, per-owner subnetworks or private view input."
+parity_test = "Original zero-condition copied-weight layer/full/crop control, independent original Torch and SciPy cross-correlation, full58 source ranges/means, native9 and fixed canonical access/period/Halo; actual failures remain in receipts"
+evidence = "docs/research/20261230-k2-scene-capacity.md, local spatial_conditions_qualification_v1 and spatial_model_qualification_v1. Diagnostic capacity stage, no final-rate, physical quality or production approval."
+
+[[algorithm]]
+name = "K2 mixed-owner spatial source objective and recoverable fitting"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/spatial_loss.py", "scripts/research/k2_scene_capacity/spatial_train.py"]
+entrypoint = "spatial_train.py --resource-only, then recoverable spatial_train.py segments"
+runtime = "Torch Adam/BatchNorm common mixed-owner batch8, original GeomLoss0.2.6 tensorized balanced debiased solver"
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/jeanfeydy/geomloss; https://github.com/pytorch/pytorch"
+revision = "Existing qualified GeomLoss0.2.6 provider and Torch runtime identities bound by code and source loss receipts; protocol24c4406/4dd211a"
+upstream_files = "Existing field_loss.py complete original distributions and official torch.optim.Adam; no custom transport or optimizer"
+license = "Original GeomLoss MIT, Torch BSD-style, existing source-registered dependencies"
+differences = "Original ordered physical10 patches plus original physical alpha BCE and aligned standardized physical10 squared error. Unit-to-physical Aux logit conversion only for non-[0,1] paid ranges. One shared model with all57 nonconstant owners, common BN,8192 fixed actual updates,batch8; all scene-private inputs/model paid."
+parity_test = "Physical alpha probability/VJP, native128 group layout, exact source units SHA, complete batch8 zero-update resource point before fitting, code/data/RNG/BN transactional restore identities"
+evidence = "Sole capacity protocol and local resource/fitting receipts. Optimizer steps or reduced source objective alone do not certify expression quality, compression or product."
