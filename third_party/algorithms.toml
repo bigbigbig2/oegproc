@@ -1871,3 +1871,19 @@ license = "Stitch MIT, CrossBeam Apache-2.0 source audit; authored bridging only
 differences = "Real cross-creator reusable structure qualification after correcting scope bug, not Qwen synthesis; no sufficient real spatial operation macro transfer, stop this corpus/method, not theoretical universal limit."
 parity_test = "scripts/research/k2_program_questions/replay/q2_multifield/actual_stitch_two_rounds_source_safe.zip"
 evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC real native quantics tensor train physical capacity"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_qtt_capacity/actual_qtt.py", "scripts/research/k2_scene_qtt_capacity/actual_qtt_research_summary.json", "scripts/research/k2_scene_qtt_capacity/actual_qtt_capacity_and_visual_SOURCE_SAFE.zip"]
+entrypoint = "Original TensorLy tensor_train recursive TT-SVD with scipy gesdd and sklearn randomized_svd callback, physical Morton 4**L x C tensor, true fp16 cores/CRC and bounded independent native page contraction."
+runtime = "Actual two full nine-channel sources/4 rates: 12258/24522/48864/101288B with true native independent decode, three actual 288 pages each self consistency0. Four all visibly failed 12 true original mesh optical renders. Source float to prior original references all PNG codes0 over 20971520 native texels. No product or savings."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/tensorly/tensorly ; https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.svd.html ; https://scikit-learn.org/stable/modules/generated/sklearn.utils.extmath.randomized_svd.html ; https://github.com/sebulo/PuTT"
+revision = "Actual TensorLy0.10.0 _tt.py SHA c0c6e1ee7a785d199cbb8f435feca38ab7342cb6a2b05e68ae19fc959a380794; scipy1.18.1 sklearn1.8.0; PuTT1968a8fafb356a2879c5a1f1deb337fe6fbdf50f inspected not executed."
+upstream_files = "Actual TensorLy original SVD kernel, fixed mature numerical callback, actual real field cores independently decoded and true source-only/visual receipts. Source-safe archive SHA0733c0fd2544ba9cd34d374b9e0e32d27333f165d4ebc8cbf4fa15845928cffb; original code bytes retained inside."
+license = "TensorLy BSD-3-Clause, SciPy/scikit-learn BSD; original PuTT MIT/TTNF CC-BY-NC component source locally inspected only, no upstream redistributions or training."
+differences = "Not ordinary matrices/rank or neural material weights; multi-scale quantics factorization with explicit paid numeric cores. Real source output strongly visually negative; does not prove all PuTT or QTT impossible. No pixel veto."
+parity_test = "scripts/research/k2_scene_qtt_capacity/actual_qtt_research_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"

@@ -1,0 +1,223 @@
+{
+  "status": "ACTUAL_QTT_COMPLETE_NINE_FIELD_CAPACITY_AND_INDEPENDENT_OPTICS_VISUAL_NEGATIVE",
+  "archive_B": 34741,
+  "archive_SHA": "0733c0fd2544ba9cd34d374b9e0e32d27333f165d4ebc8cbf4fa15845928cffb",
+  "actual_executed_source_SHA": "af9bee2c9cba420edb7c134e9186000ed98c736e917bbe7381e59b85b8f4d5a8",
+  "final_LF_source_SHA": "dc83880cbf5f7792d644fbad290705e03e8c511abf36a1325bf1c11128a8e1bb",
+  "source_diagnostics_SHA": "bf4fc46b496fb9ab6a716e029f0e8c8502068dd9f02c9ed3609255e81f0c06a0",
+  "independent_visual_SHA": "0c5d7b1e2b3eb5dbe3ff524645a34a2fa375bd543f3bf89567446c9487aa935e",
+  "actual_reference_equivalence_SHA": "0ddd2ce94e3ed32ad5fa3e8aae6d46996ac209b7485c896e5958d33aa5c02f0e",
+  "source_reference_code_delta": 0,
+  "source_reference_texels": 20971520,
+  "actual_source_ref_9_png_channels_exact": true,
+  "actual_render_count": 12,
+  "packets": [
+    {
+      "material": 197,
+      "rate_endpoint": "025",
+      "packet_B": 12258,
+      "packet_SHA": "9bee88af0a8a393cf6434579fd94240fb3a5f7e7203312d697c94afc9f90ee43",
+      "native_SHA": "795e28858ab73b878bd5e8b8a084554b16004853b702804b2f8421979e1aabe1",
+      "rank": 13,
+      "source_sha": "76f7eeea0b89f0553de5cd0986ba77a4ba3a78295bc0ab22bc4a15c6fff990b2",
+      "serial_svd_capture_product": 0.1787519715131078,
+      "cold_page_cpu_ms": [
+        83.47149996552616,
+        76.48799999151379,
+        37.1955000446178
+      ]
+    },
+    {
+      "material": 197,
+      "rate_endpoint": "050",
+      "packet_B": 24522,
+      "packet_SHA": "ac7b8d02246b0f3ce31bb4697c3464545eff4b6f9ac66a9f6cb1f30638698d85",
+      "native_SHA": "cee7c1eaaabf26489d33a0aa6d455b3efc6566246ddd57bfe72688d541d923fa",
+      "rank": 19,
+      "source_sha": "76f7eeea0b89f0553de5cd0986ba77a4ba3a78295bc0ab22bc4a15c6fff990b2",
+      "serial_svd_capture_product": 0.2229466415109605,
+      "cold_page_cpu_ms": [
+        78.42279999749735,
+        79.0974999545142,
+        37.16930001974106
+      ]
+    },
+    {
+      "material": 8,
+      "rate_endpoint": "025",
+      "packet_B": 48864,
+      "packet_SHA": "12c680c41dce3d7f12f2c729da6f137be5f148946f42ec2788161f54d946f775",
+      "native_SHA": "89b4cd8d57b9b2a84f58914717ab1857d388cab7b29bed870e74073515c0ec01",
+      "rank": 26,
+      "source_sha": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+      "serial_svd_capture_product": 0.48073583476704923,
+      "cold_page_cpu_ms": [
+        77.29819999076426,
+        79.92849999573082,
+        38.03910000715405
+      ]
+    },
+    {
+      "material": 8,
+      "rate_endpoint": "050",
+      "packet_B": 101288,
+      "packet_SHA": "7aaad062bae43db9b7941c24fcd07a226b9380705f8951caa2e16f1655b5c111",
+      "native_SHA": "69715d44c383726e10b0ef01c00f2fc2598fda1e8a7ec9cc64fc605775580edf",
+      "rank": 39,
+      "source_sha": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+      "serial_svd_capture_product": 0.5928314299109636,
+      "cold_page_cpu_ms": [
+        81.06910000788048,
+        81.289800000377,
+        37.538499978836626
+      ]
+    }
+  ],
+  "visual_decision": {
+    "197": "Both rates lose authentic irregular cobble cracks, mineral grains and dynamic specular response; high rate retains coarse stone placement but adds checker rectangles and broad white highlights; low rate severely blurred.",
+    "8": "Both rates retain broad mesh outline but erase source engraved arcs, flower petals and fine metal structure; large rectangular color/highlight bands replace physical detail. Neither visually near lossless."
+  },
+  "actual_independent_scores": [
+    {
+      "mi": 197,
+      "view": "ordinary",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_qtt_independent_optics_20261230\\mat197_ordinary_source_low_high.png",
+      "comparison_SHA": "a7bf7d82b2d7c56ca16498d3dfca48aed6b8b109d5301de506ea65fd122145a1",
+      "arms": [
+        {
+          "B": 12258,
+          "DISTS": 0.1309882402420044,
+          "packet_sha": "9bee88af0a8a393cf6434579fd94240fb3a5f7e7203312d697c94afc9f90ee43",
+          "native_SHA": "795e28858ab73b878bd5e8b8a084554b16004853b702804b2f8421979e1aabe1",
+          "image_SHA": "4b690b38fe6185e68bbf4afa5d33430b97251e786190b422fb245025f9c063c1"
+        },
+        {
+          "B": 24522,
+          "DISTS": 0.1252017617225647,
+          "packet_sha": "ac7b8d02246b0f3ce31bb4697c3464545eff4b6f9ac66a9f6cb1f30638698d85",
+          "native_SHA": "cee7c1eaaabf26489d33a0aa6d455b3efc6566246ddd57bfe72688d541d923fa",
+          "image_SHA": "c30706ed8c8b19d94ca3b8df8ccce73b903e8cba38b76b99f2cf33d50a43ee05"
+        }
+      ]
+    },
+    {
+      "mi": 197,
+      "view": "focus",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_qtt_independent_optics_20261230\\mat197_focus_source_low_high.png",
+      "comparison_SHA": "f2d1357941b15e5afa3b1a338780d125a048f8361c3eede2e1311c7c98d67b1b",
+      "arms": [
+        {
+          "B": 12258,
+          "DISTS": 0.3494616150856018,
+          "packet_sha": "9bee88af0a8a393cf6434579fd94240fb3a5f7e7203312d697c94afc9f90ee43",
+          "native_SHA": "795e28858ab73b878bd5e8b8a084554b16004853b702804b2f8421979e1aabe1",
+          "image_SHA": "a79d36bb8fadfacb847372d8201bc71006bd0f8ee15ca0448c8fbfcd64a0a74b"
+        },
+        {
+          "B": 24522,
+          "DISTS": 0.32800590991973877,
+          "packet_sha": "ac7b8d02246b0f3ce31bb4697c3464545eff4b6f9ac66a9f6cb1f30638698d85",
+          "native_SHA": "cee7c1eaaabf26489d33a0aa6d455b3efc6566246ddd57bfe72688d541d923fa",
+          "image_SHA": "cda7b1854bc07ccb75a3a57ece4b6cf314e3d3cfbcd2e92fec4a89c58acbd83a"
+        }
+      ]
+    },
+    {
+      "mi": 197,
+      "view": "focus_challenge",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_qtt_independent_optics_20261230\\mat197_focus_challenge_source_low_high.png",
+      "comparison_SHA": "177876666d1d7f10e6d6b61079ad3fc35dd2becedca7b1fe830c611054dfa88b",
+      "arms": [
+        {
+          "B": 12258,
+          "DISTS": 0.38937443494796753,
+          "packet_sha": "9bee88af0a8a393cf6434579fd94240fb3a5f7e7203312d697c94afc9f90ee43",
+          "native_SHA": "795e28858ab73b878bd5e8b8a084554b16004853b702804b2f8421979e1aabe1",
+          "image_SHA": "79469ed21150068e1520f61640c44a35b1b339eb533d7b7f23767fb83115a2ff"
+        },
+        {
+          "B": 24522,
+          "DISTS": 0.36537498235702515,
+          "packet_sha": "ac7b8d02246b0f3ce31bb4697c3464545eff4b6f9ac66a9f6cb1f30638698d85",
+          "native_SHA": "cee7c1eaaabf26489d33a0aa6d455b3efc6566246ddd57bfe72688d541d923fa",
+          "image_SHA": "7d07af204571504d184873da8d6c6ab1a07cb591c6ecfd239e6dd7c64fe9ad96"
+        }
+      ]
+    },
+    {
+      "mi": 8,
+      "view": "ordinary",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_qtt_independent_optics_20261230\\mat8_ordinary_source_low_high.png",
+      "comparison_SHA": "010c6d8660b4108f08665fbc54ceee473500dda2bd254ab7e4cdf30f85809056",
+      "arms": [
+        {
+          "B": 48864,
+          "DISTS": 0.1373489499092102,
+          "packet_sha": "12c680c41dce3d7f12f2c729da6f137be5f148946f42ec2788161f54d946f775",
+          "native_SHA": "89b4cd8d57b9b2a84f58914717ab1857d388cab7b29bed870e74073515c0ec01",
+          "image_SHA": "a1be9c85326b58043a274e78670f9589a5fcab8dcb98d76cefa019c97c01fcd0"
+        },
+        {
+          "B": 101288,
+          "DISTS": 0.13695603609085083,
+          "packet_sha": "7aaad062bae43db9b7941c24fcd07a226b9380705f8951caa2e16f1655b5c111",
+          "native_SHA": "69715d44c383726e10b0ef01c00f2fc2598fda1e8a7ec9cc64fc605775580edf",
+          "image_SHA": "297e359965f2834863f2ea4f60b32d1901623308d17fe270db1675bcac9709ba"
+        }
+      ]
+    },
+    {
+      "mi": 8,
+      "view": "detail",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_qtt_independent_optics_20261230\\mat8_detail_source_low_high.png",
+      "comparison_SHA": "92c169a68a39282eb98e815748f5b5c60a68d39f96c6addd29a8f120e18fe63d",
+      "arms": [
+        {
+          "B": 48864,
+          "DISTS": 0.20539695024490356,
+          "packet_sha": "12c680c41dce3d7f12f2c729da6f137be5f148946f42ec2788161f54d946f775",
+          "native_SHA": "89b4cd8d57b9b2a84f58914717ab1857d388cab7b29bed870e74073515c0ec01",
+          "image_SHA": "6370d67062a329ee2b47c85b91be7fe8d7250edef0197820b1cf3d3fb0c74a07"
+        },
+        {
+          "B": 101288,
+          "DISTS": 0.1887645721435547,
+          "packet_sha": "7aaad062bae43db9b7941c24fcd07a226b9380705f8951caa2e16f1655b5c111",
+          "native_SHA": "69715d44c383726e10b0ef01c00f2fc2598fda1e8a7ec9cc64fc605775580edf",
+          "image_SHA": "7a5e3d5fc1cde2559d9749c6633938730dcfd65f0a54b481bc367d11567311b7"
+        }
+      ]
+    },
+    {
+      "mi": 8,
+      "view": "challenge",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_qtt_independent_optics_20261230\\mat8_challenge_source_low_high.png",
+      "comparison_SHA": "6f083d4116f089ce7968b04a9c18b117ac1c4a830803d15ea77c246a62049bda",
+      "arms": [
+        {
+          "B": 48864,
+          "DISTS": 0.12613224983215332,
+          "packet_sha": "12c680c41dce3d7f12f2c729da6f137be5f148946f42ec2788161f54d946f775",
+          "native_SHA": "89b4cd8d57b9b2a84f58914717ab1857d388cab7b29bed870e74073515c0ec01",
+          "image_SHA": "3a2cb4bcd5e3e99ef52e0d130ecaa5dcadb40a2ad83deba998b7b89621ea1411"
+        },
+        {
+          "B": 101288,
+          "DISTS": 0.12567055225372314,
+          "packet_sha": "7aaad062bae43db9b7941c24fcd07a226b9380705f8951caa2e16f1655b5c111",
+          "native_SHA": "69715d44c383726e10b0ef01c00f2fc2598fda1e8a7ec9cc64fc605775580edf",
+          "image_SHA": "4c5fc82e0013a2ac1c826413707c0360f2ad6393ed11fc30a4260fe4c94724eb"
+        }
+      ]
+    }
+  ],
+  "scope": "Original TensorLy TT-SVD using established scipy gesdd / sklearn randomized_svd, actual M0 packets and source-free native/288 self consistency. No source-score visual veto or product GPU/BC/Mip/Halo certificate. No PuTT training; negative only tested representation and actual fixed rank/quality. Source reference actual 16bit match confirms no conversion mismatch.",
+  "actual_guardrails": {
+    "receipt_SHA": "0195677863dcd39b2dc866832128757044052eb727d60813d69a31f83a5b0e0d",
+    "source_errors": 0,
+    "static_paths": 42,
+    "violations": 0,
+    "pending": 114,
+    "scope": "Existing static production guard, no product certification"
+  }
+}

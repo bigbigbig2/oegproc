@@ -66,9 +66,22 @@ NHT ECCV2026真2D自适应三角+Clough–Tocher+harmonic/MLP，原作者RGB实�
 
 ## 八、下一独立表示资格（预注册）
 
-真实既往12/25仅有TensorLy TT候选文档链接，普通矩阵低秩负证不证明坐标二进制交错层级量化张量链（QTT）的表示能力。QTT采用4^d×C坐标高位/低位层级、物理字段数值因子有界收缩，显式核/量化/头部真实计费（非逐材质神经解码权重）。4K秩16–32二进制交错核有目标级字节数量级潜力，未证明实际品质。优先真实mat8原4K雕花旧1,007,389 B、真实独立闭合mat197原2K石旧587,281 B；九字段定物理域，严格常量与非恒定标量区分。原版[TensorLy tensor_train](https://tensorly.org/stable/modules/generated/tensorly.decomposition.tensor_train.html)真实递归SVD、与原作者[PuTT ICML2024](https://github.com/sebulo/PuTT)渐进MPO不同；先基于目标字节固定两预算、实际独立全原生及页读取验证，.025和.05不另设产品阶段。原PuTT仅在具有明确实费和空间容量正信号时考虑，不把TT-SVD单点负证冒成所有层级方法失败。真工业扫描原mesh视况和独立视觉控制必须真实执行再讨论品质；尚无该结果，不提前写成功。持续开放其它机制，保持工程红线。
+真实既往12/25仅有TensorLy TT候选文档链接，普通矩阵低秩负证不证明坐标二进制交错层级量化张量链（QTT）的表示能力。QTT采用4^d×C坐标高位/低位层级、物理字段数值因子有界收缩，显式核/量化/头部真实计费（非逐材质神经解码权重）。4K秩16–32二进制交错核有目标级字节数量级潜力，未证明实际品质。优先真实mat8原4K雕花旧1,007,389 B、真实独立闭合mat197原2K石旧587,281 B；九字段定物理域，严格常量与非恒定标量区分。原版[TensorLy tensor_train](https://tensorly.org/stable/modules/generated/tensorly.decomposition.tensor_train.html)真实递归SVD、与原作者[PuTT ICML2024](https://github.com/sebulo/PuTT)渐进MPO不同；先基于目标字节固定两预算、实际独立全原生及页读取验证，.025和.05不另设产品阶段。原PuTT仅在具有明确实费和空间容量正信号时考虑，不把TT-SVD单点负证冒成所有层级方法失败。真工业扫描原mesh视况和独立视觉控制必须真实执行再讨论品质；以上为实际预注册，已得到下述独立光学实际结果。持续开放其它机制，保持工程红线。
 
 
 **实际最后整合检查。** 本轮新作者源码LF规范化18项，原执行前字节安全本地快照 SHA3953262814eeb1228b451f6d860664732be170d84db42617b4316c1632f11250；逐项AST/JSON等同，最终读取器SHA cd237cc4a50011b2f22ab6745e8b1c0aeb0c5df57292243c4713fc5473a0e412、八项A实际pin核验和原14/14 -O容器回归重新通过。原paid共享receiver精确字节以原文ZIP归档（原始源SHA3af864a0...不变），保留本地原文件；只机械读取ZIP中固定源并抽取同一原类函数，避免文本行尾规范破坏历史码身份。在实际真实费用验证后原生产verify_guardrails检查通过，source errors0、pending113（尚未认证）、42生产路径0违规/Python隔离通过；冻结Judge SHA2d759fd55ead6bdb50af867b1ce1b1906a044b202320ce0b84ffe7d78df40cb3、BC尾SHA557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae不变。原实际收据SHA33f94e26af3b15ec28f15296261d646a74a064fa0304a5ca95b76bc4e83a97db。这些是治理与可重放硬事实，不是视觉或生产验收。
 
 原共享参考ZIP最终入口真实两材质512页再冷放，全部原独立物理字段SHA一致、重复/周期/局部0（只因真实入口包装改变进行这一次针对性回归），实际收据SHA3d20afdff5642ded63ed9ec3aa19083a9c906417a6f800b956048cd2214a0e85。
+
+## 九、QTT真实原生容量及独立光学结果（停止此具体机制）
+
+原版TensorLy0.10.0递归TT-SVD（原_tt.py SHA c0c6e1ee7a785d199cbb8f435feca38ab7342cb6a2b05e68ae19fc959a380794），按实际预算定秩；SciPy1.18.1 gesdd、scikit-learn1.8.0 Halko randomized_svd（固定2次迭代、5过采样、seed42）。真实原生交错4维坐标层级+7动态字段（AO、Aux严格1仍计头），完整F16核、9源mean/domain scale、核形状和CRC真实付费；无神经网络、不训练逐材质NN。无额外M0共享模型。真实四档全部独立完整九场原生及3个288页含周期边界、重复与同全图自差0；冷读完整有限实包，最大9个256块，CPU参考单页37–83ms而非GPU认证。
+
+|真实材质|目标档|实包|实际bpp|秩|真实独立DISTS仅辅助（ordinary / detail或focus / challenge）|
+|---|---:|---:|---:|---:|---|
+|197 石2048²|.025|12,258 B|.0233803|13|.130988/.349462/.389374|
+|197|.050|24,522 B|.0467720|19|.125202/.328006/.365375|
+|8雕花4096²|.025|48,864 B|.0233002|26|.137349/.205397/.126132|
+|8|.050|101,288 B|.0482979|39|.136956/.188765/.125671|
+
+四实际完整码流与原生由独立审查者进行真实原mesh454/20三视况，12实际新Cycles渲染（CPU2/24spp/768²）+12 DISTS，四档均可见明显作者结构失败：197自然石缝、细矿粒和真实高光变成矩形棋盘、白亮带；8细刻槽、花蕊、真实金属微结构缺损，显著大块色带。高档稍好不能充当肉眼近乎无损；不以DISTS/对齐误差数值判定。真实 source float→历史16-bit原source PNG（RGB/normal/ARM三图）两源全部20,971,520纹素×9编码成分逐码最大差0，Aux严格1且真源OPAQUE。确认不是原源、通道转换或原生维度错配，实际收据 SHA0ddd2ce94e3ed32ad5fa3e8aae6d46996ac209b7485c896e5958d33aa5c02f0e。真实图路径 artifacts/tmp_probes/k2_scene_qtt_independent_optics_20261230/mat197_focus_source_low_high.png、mat8_detail_source_low_high.png（左原、中.025、右.05，同原native源与实际768²三维视况）。全四档真实源诊断SHA bf4fc46b496fb9ab6a716e029f0e8c8502068dd9f02c9ed3609255e81f0c06a0，高档197法线相邻x能量仅原0.2334%/0.2256%、8为7.1585%/4.1744%，固定TT-SVD的高频容量不足（不是视觉门或所有QTT理论下界）。原PuTT作者确用真实渐进MPO，不是当前SVD；论文未证明本场该预算量级细结构恢复、原HWC7浮点CLI不能直接使用、部分TTNF CC-BY-NC，无充分正证启动渐进训练；不否定全部QTT格式但停止当前机制。安全原源码/4档真实收据/独立光学/真值核验源包 scripts/research/k2_scene_qtt_capacity/actual_qtt_capacity_and_visual_SOURCE_SAFE.zip 34,741B SHA0733c0fd2544ba9cd34d374b9e0e32d27333f165d4ebc8cbf4fa15845928cffb；不含实际码流、图、原像素、权重或私有相机。无全场费用认证收益，不改生产。研究继续从真正不同的有证据机会出发，例如使用成熟原版Cartesian Genetic Programming开放空间DAG拓扑搜索，而不是旧标量PySR/固定模板；必须先核真实空间算子与合法有界语义，不能自制简化空间图元、不能把旧高费chart包小修当最终突破。现无该新机制实际结果。
