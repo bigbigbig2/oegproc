@@ -2335,3 +2335,19 @@ license = "Original decoder/qualification glue, NumPy BSD-3, Zstandard BSD/GPL d
 differences = "Global four-pixel atomic groups generated once and gathered in row-major leaf order; <=1024 groups per chunk, explicit cold-read accounting and exact native constants. Independent Torch-state reference and strict paid-directory filesystem audit."
 parity_test = "joint_packet_qualification.py all60 points, aliases, negative/wrapped/reordered requests, actual checkpoint tensors/heads/native, paired288 overlaps and paid-only subprocess"
 evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2 full ordered physical patch distribution original Sinkhorn qualification"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/joint_patch_loss_qualification.py"]
+entrypoint = "Pinned original GeomLoss tensorized balanced debiased SamplesLoss, original POT sinkhorn_log, independent two-atom primal/gradient and ordered physical patch controls"
+runtime = "Offline NumPy/SciPy/Torch only. No PyKeOps or runtime client dependency, no actual material fitting in this initial qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/jeanfeydy/geomloss ; https://github.com/PythonOT/POT"
+revision = "GeomLoss v0.2.6 commit5804ca57f84bd95226efd1d44929022deb9cd23a; POT0.9.7.post1 commit9932112dbb0c985f3e57e38977ecc44c02f5ffc0. Actual package/source identities recorded before execution."
+upstream_files = "Original SamplesLoss, sinkhorn_samples and sinkhorn_divergence logsumexp/epsilon/envelope branches; POT bregman/_sinkhorn.py sinkhorn_log with original backend."
+license = "GeomLoss MIT and POT MIT, exact original licenses retained in dependency receipts."
+differences = "Source-unit full spatially ordered joint10 patches and independent information controls. No Gram, covariance or low-dimensional replacement for the original empirical distributions. POT linear transport cost is not substituted for full entropy-regularized debiased primal."
+parity_test = "joint_patch_loss_qualification.py two-atom closed coupling/primal/F64 finite differences, original solver branches, same-distribution sampling versus preserved-moment spatial/cross-field counterexamples"
+evidence = "docs/research/20261230-k2-scene-capacity.md"
