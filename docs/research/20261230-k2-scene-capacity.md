@@ -488,3 +488,6 @@ v2实际8192次Adam更新已全部完成，13片共3797.126秒，57owner中41个
 同时资格一个可逆物理单位接口，使用已核source_scale_v2的全58owner完整min/max，仅取linear RGB3、AO、rough、metal、Aux七标量，a/b共14F32/owner为物理域数据，全额入后续场景包，非神经层、adapter或逐材质权重。Delta=b−a>0时u=(v−a)/Delta，Delta=0显式常量旁路；normalized group mean必须先在源u上F64归约再F32编码，不能由已舍入的物理mean再相减/相除冒称同精度。解码校准u均值后v=a+Delta*u，再linear→sRGB及原native常量精确覆盖，normal仍沿既有p mean/RMS构造。该接口不丢信息、不按肉眼指标把近常量强制判常量，也不改变物理域[0,1]或源版本。
 
 作者Tanh输出y的normal2可按同正比例缩小的source逆取值，scalar7输入既有Bernoulli raw=2L*y，L=log(2^24−1)。对于原source inverse的概率clamp epsilon=2^-23，logit边界小于L*tanh2，故2L有推导且覆盖该逆所需raw范围，端点仍按mu显式旁路。先对独立数学/退化/constant与全58已冻结源块做range→normalized root/source逆→native9、DC、实际常量位与Torch/NumPy资格，不把显式source inverse作生成结果。来源以source_manifest、scale-v2、原58 hash选块及code SHA绑定，CPU2/RSS2GiB、GPU如需≤2GiB/180秒、输出≤32MiB，无拟合/私有数据。完整新root包、共同多尺度条件架构、原GAN目标或其他源目标、混合owner BN训练及其预算在原分支/物理接口证据后再锁，stageA不预定最终架构，不冒称能力或压缩通过。
+### 原NetG跨形状CUDA差异的单一后端控制
+
+原完整NetG的CPU最坏case与full canvas为0差，CUDA跨canvas形状却有约8.47e-4的nc9偏差，显式IEEE重放未消除，不能将其当作精确有界GPU字段。下一仅作一次预定控制，复用已存同一nc9随机权重、BN、style、PCG及最坏query[35,-21,144,288]，以原CPU完整canvas为独立参考，对原PyTorch cuDNN启用与禁用的同一NetG输入做CUDA前向比较，禁用路径使用PyTorch既有ATen/CUBLAS而非自造卷积。保持F32及显式IEEE、无optimizer/源像素/私有数据，不扫其它kernel/精度档，不改原源码或网络规模。GPU≤2GiB、CPU2/RSS3GiB、单片60秒、增量证据≤2MiB；若原大canvas的fallback workspace会越界，仅算相同有界query对既存CPU真值，不放宽预算。该控制用于分离后端路径与索引/支撑问题，未定位的差异照记，不签客户端数值或性能。结果后才决定后续统一算术实现。
