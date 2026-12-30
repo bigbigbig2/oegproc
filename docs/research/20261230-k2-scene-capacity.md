@@ -252,3 +252,21 @@ joint_source.py明确产生每原子组root10。先从cache的UNORM XY恢复sign
 native9路径仍须保留实际数值限制。new-native恢复XYZ相对同源最大2.81789e-4，direct-native最大2.02656e-4，属于输出XY与nz恢复的数值条件，不能称生产Mip闭合。此为source shape全部显式给定的逆能力，并非共同G已学会、视觉近乎无损或任何净压缩收益。下一步继续真实付费条件与共同模型，停止重复几何数值变体。原始raw条件975185920B的精确cohort率为18.9796020049bpp，更正上段18.979638的算术近似。
 
 另版私有研究视图v4在新joint候选前已冻结，inputs SHA7e8c66118396e835fb54370a53937ffe562d016778c085cbf9e318870d04e0ab，freeze receipt SHAf9ad05189568c126ad0824c370c7d32548d10d4e3ab889161b273583889ad25e。首批5/215、19闭组代表计划8帧，源60绑定身份范围相同，暂未渲染/审阅。私有视图、seed与结果仅由独立评价端和root保管。
+
+### 首个真实联合共同模型能力协议
+
+本段在joint模型实现与源拟合前冻结。科学假设为付费root10约束法线立体投影离散度与七标量均值，再由一个真正共享的生成器联合产生完整16子单元，能够保留此前pointwise G缺失的多物理微结构，同时消除更改整图真实常量的目标漏洞。源逆资格仅证明自由度，实际共同模型是否学会及三维品质仍待独立判定。初始条件是实际stride4 root10宽容量控制，未付中间统计或源shape不得供解码使用；未来扩大原子覆盖或减少root费用另锁证据，不从当前条件外推终局率。
+
+模型复用已有MIT Henzler原MLP类及相同compatibility适配，唯一场景共同250→256×4→137，296841参数/F32裸1187364B。输入顺序为付费style64、既资格周期noise96、3×3 root10上下文90。noise的原生整数锚点固定为每组左上native坐标4*(cell_x,cell_y)，八octave/三seed与Q4矩阵语义完全沿用原stable_noise，不新造随机算法。没有单pixel phase输入，137头共同产生normal raw q32与七标量binary splits105，16叶row-major。normal按已资格center/RMS/单lambda构造，scalar用tanh后执行原15节点bounded split，完整linear RGB映射sRGB后再以paid原native F32常量精确覆盖。恒定AO等未激活头的零梯度属明确旁路，不签成全部头已训练。
+
+所有57非全恒定owner共享同一全部网络；每owner仅64F32 style、8×2×2 i16矩阵、24u32 seed共416B，值作为输入而非网络/adapter/权重。初始矩阵16I、seed固定，style沿作者uniform[-1,1]。本轮矩阵和seed不优化，只有共同MLP与style输入按源目标拟合。全部60绑定与唯一58源语义保留，owner10只走已核实CONST9并明确不计optimizer update，别名仅按SHA/shape精确共享。
+
+训练目标严格复用原GSourceLoss的五项、归一化、权重和三个公共NoV，避免一面改表示一面换目标掩盖归因。公共8GGX/8cosine采样代理的既知误差继续成立，无emissive/refraction拟合主张，独立动态评价保留完整语义。新decoder的显式sigma与scalar DC改变可行解空间，不能据下降的proxy自动签品质。额外逐draw记录真实lambda分布、实际输出p RMS/预算、跨4×4相邻边的源/候选连续统计、normal32/scalar105和共享trunk/style梯度，source字段常量覆盖必须逐值一致。该记录只诊断源求解，不新增视觉门。
+
+先做无源随机/边界及实际两owner一tile的Torch/NumPy forward、独立原几何/scalar对拍、有限梯度与资源点测，禁止用点测checkpoint当训练成果。NumPy解码的dense采用明确禁止BLAS路径选择的einsum optimize=False，检查同一全局组在不同chunk/邻页中的自Halo逐值相同；若不一致先修数值实现，不能引用先前失败G的解码器签新资格。任何实际运行都记录执行源码SHA，运行后的代码修订不覆盖旧证据。
+
+首实际训练固定8192次optimizer update、原生128tile；每轮57owner随机排列且各一次，保证每owner至少143次更新，每draw从其完整原生tile索引随机选取，不按私有视图、DISTS或最终评价采样。seed20261230，原torch.optim.Adam(lr=1e-4,weight_decay=1e-4)，全部样本身份、view、loss和RNG进恢复证据，不把字数或步数当收敛极限。checkpoint每64updates及片段边界原子保存共同模型/owner数据/optimizer/NumPy/Torch RNG/采样位置，恢复检查源码和输入身份及已提交日志，保留未提交尾日志。每片最多300秒，可自动在同一冻结配置上续至预算完成；至少保留initial、latest、previous及最终不可变状态，预计保留<32MiB，累计恢复写入<2GiB。
+
+运行前按实际一点预估时长，CPU2、gpu_lock独占、开发RTX5060预算5GiB/RSS3GiB、磁盘保留40GiB；条件准备与拟合总新增不超过4GiB，原生pilot及真实三维另行计量。代码在joint_model.py、joint_model_qualification.py及joint_train.py，沿用现有第三方、无需新依赖。资源失败安全保存后诊断，可恢复问题不终止整个授权任务。8192边界冻结全部付费model/owner inputs/root10/constants/metadata/reader/必要代码与许可，独立NumPy付费目录解码，不允许调用训练cache、Torch、源或离线model checkpoint。
+
+首份完整cohort付费包就绪后全部60成员做独立数值及288重叠对拍，先5/215原生导出并以v4私有输入开展真实动态A/B。仅实际观察支持的能力信号才扩展19组，不以代理分数或source逆参考替代。真实明显失败则以源侧诊断区别表达/求解/目标，不机械重复同机制；当前没有任何新联合模型品质或压缩通过结论。完整BC/Mip/Halo、C++/WGSL、目标1650Ti及最终Bistro全费仍待实际后续验证。
