@@ -1,0 +1,60 @@
+{
+  "status": "ACTUAL_WRAPPED_SOURCE_REALLOCATION_COLD_MATERIALS",
+  "scope": "Independent wrapper-to-original verified bytes then guarded original adaptive receiver. All three changed source material native and repeated local page zero differences, no source/cache reads. Not whole new rendered evaluation, production BC/Mip or target GPU.",
+  "actual_wrapper_SHA": "a9590e53df4e29f977d399e53c441931ae217db45e3991ff30e62eea8616658c",
+  "actual_source_free_restore": {
+    "actual_restored_B": 7122725,
+    "actual_restored_SHA": "a88949a3c1e29d507b594a911c406d92b5d4b06f937364625f375115195d8fc4",
+    "actual_wrapper_chunks": 109
+  },
+  "actual_cold_events": {
+    "status": "COLD_LEGACY_REPLAY_COMPLETE",
+    "actual_materials": 3,
+    "actual_original_source_cache_read_attempts": 0,
+    "actual_allowed_packet_and_runtime_opens": 384,
+    "actual_code_used": [
+      "0cbb4dfcc254ecb7a933a42ca30a7b649c973ec6d33fd6a555f8e54ef5ce0292",
+      "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252",
+      "46ef52f7cd653da13e8ff6b05a62635fa9b9e4f9eb57f4f4d72f451919884bdc",
+      "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434",
+      "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+      "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+    ],
+    "python_optimize": 1
+  },
+  "actual_changed_cold_materials": [
+    {
+      "material": 110,
+      "recipe": "adaptive_alpha_group110",
+      "actual_native_SHA": "d00030152621f0a91f9eb08683a3c362ce9db9f2f99fe8b6fca62d19db5c4365",
+      "expected_source_table_native_SHA": "d00030152621f0a91f9eb08683a3c362ce9db9f2f99fe8b6fca62d19db5c4365",
+      "actual_paid_packet_SHA": "bd2142a96fe16dc286afbc39843c3a41d1367b303c680497dca0978141aedd68",
+      "actual_packet_B": 246444,
+      "actual_page_repeat_max": 0,
+      "actual_page_vs_native_interior_max": 0,
+      "actual_decode_seconds": 0.48523689998546615
+    },
+    {
+      "material": 210,
+      "recipe": "adaptive_alpha_group110",
+      "actual_native_SHA": "d00030152621f0a91f9eb08683a3c362ce9db9f2f99fe8b6fca62d19db5c4365",
+      "expected_source_table_native_SHA": "d00030152621f0a91f9eb08683a3c362ce9db9f2f99fe8b6fca62d19db5c4365",
+      "actual_paid_packet_SHA": "bd2142a96fe16dc286afbc39843c3a41d1367b303c680497dca0978141aedd68",
+      "actual_packet_B": 246444,
+      "actual_page_repeat_max": 0,
+      "actual_page_vs_native_interior_max": 0,
+      "actual_decode_seconds": 0.3759455000399612
+    },
+    {
+      "material": 199,
+      "recipe": "adaptive_alpha_group199",
+      "actual_native_SHA": "2d6154724f2ee686d1df2e6afdfd6f1f1d8f70645b28083c8168607f1c0854b6",
+      "expected_source_table_native_SHA": "2d6154724f2ee686d1df2e6afdfd6f1f1d8f70645b28083c8168607f1c0854b6",
+      "actual_paid_packet_SHA": "9941c47235c08803fb45fdbdb07d0dad2ca8a3161d716975c51e87e6a4667954",
+      "actual_packet_B": 312430,
+      "actual_page_repeat_max": 0,
+      "actual_page_vs_native_interior_max": 0,
+      "actual_decode_seconds": 0.43146940000588074
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Post-freeze identity attribution to existing real independent optical evidence; not used in source selection, earlier previous-paid comparator is not claimed identical to newly replaced A. Same actual packet+native SHA, all existing render images verified. No new overall optical test or product.",
+  "actual_existing_prior_transfer_dists_SHA": "dc5e713207cb2a28c0e027e6aefbbe885a456d4c1e458634f7692a2fcbf19277",
+  "actual_new_wrapper_SHA": "a9590e53df4e29f977d399e53c441931ae217db45e3991ff30e62eea8616658c",
+  "groups": [
+    {
+      "group": 110,
+      "actual_packet_SHA": "bd2142a96fe16dc286afbc39843c3a41d1367b303c680497dca0978141aedd68",
+      "actual_packet_B": 246444,
+      "actual_native_SHA": "d00030152621f0a91f9eb08683a3c362ce9db9f2f99fe8b6fca62d19db5c4365",
+      "actual_earlier_independent_render_material": 210,
+      "actual_prior_prepare_SHA": "ca3c6c5c8349a3288a1e89485ad7d2d7cc04d7e3b697b3bc49ea6e89e5a5f61b",
+      "actual_prior_render_receipt_SHA": "ffcef4f8323d538ef8b5c8d9b83b896ab5d25d8ee2fa4bdbc44c595e1b404048",
+      "views": [
+        {
+          "view": "ordinary",
+          "original": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_conditional_event_information_20261229\\actual_vine_alias\\independent_mesh478_optics\\ordinary_source.png",
+            "sha256": "bd93550ffb2337494e6ef1c4a64f616f5561c0130c672b09eca6a8550e58ad3a"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group110\\ordinary_adaptive.png",
+            "sha256": "d139b892bc52a1e06c589ad93350a43ae1f1d6147eb7ce5e65d82c02d3ae400f"
+          },
+          "AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group110\\ordinary_original_vs_adaptive_AB.png",
+            "sha256": "2f5b48d3d17c81c9b3cf1293b62c7de469864225d29e0469f1e7de77f6582156"
+          },
+          "DISTS_previous_paid_comparator": 0.03037095069885254,
+          "DISTS_same_SHA_adaptive": 0.022359848022460938
+        },
+        {
+          "view": "detail",
+          "original": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_conditional_event_information_20261229\\actual_vine_alias\\independent_mesh478_optics\\detail_source.png",
+            "sha256": "7a0056064eec3e269c2bdba5c62c974ec54a1907888889fe633af009a46a62a5"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group110\\detail_adaptive.png",
+            "sha256": "a4340e563f7ae71e847052ab9fd03d32d4270adf63da945e7b163a7bbef8ed99"
+          },
+          "AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group110\\detail_original_vs_adaptive_AB.png",
+            "sha256": "3ea213e928ccfe47a35b3a6a45bb15c91fc470fbdb54d3f6cdd2d59875c1c379"
+          },
+          "DISTS_previous_paid_comparator": 0.0772397518157959,
+          "DISTS_same_SHA_adaptive": 0.037932753562927246
+        },
+        {
+          "view": "challenge",
+          "original": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_conditional_event_information_20261229\\actual_vine_alias\\independent_mesh478_optics\\challenge_source.png",
+            "sha256": "cef880d0ad3d872ace54c82a274f92487b00e5a846b9b94f82036f9a131659c7"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group110\\challenge_adaptive.png",
+            "sha256": "7f50b6100ef611f47ba4d9330d7c1b7353d5479fdbe2eb25b7c67d574c8a939a"
+          },
+          "AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group110\\challenge_original_vs_adaptive_AB.png",
+            "sha256": "2397ea61162034fca2c6f07079332218ab8aee683bec0a741355ac164a71ac6d"
+          },
+          "DISTS_previous_paid_comparator": 0.06810569763183594,
+          "DISTS_same_SHA_adaptive": 0.029770612716674805
+        }
+      ],
+      "visual_decision": "Strong previous internal near-real optical signal for the one observed vine consumer 210; alias110 not separately reviewed, no product/user decision."
+    },
+    {
+      "group": 199,
+      "actual_packet_SHA": "9941c47235c08803fb45fdbdb07d0dad2ca8a3161d716975c51e87e6a4667954",
+      "actual_packet_B": 312430,
+      "actual_native_SHA": "2d6154724f2ee686d1df2e6afdfd6f1f1d8f70645b28083c8168607f1c0854b6",
+      "actual_earlier_independent_render_material": 199,
+      "actual_prior_prepare_SHA": "7a7ed37f1a1a7347413c542908a58028834092383aae63fb277577db98b9931a",
+      "actual_prior_render_receipt_SHA": "9dbfc46bd4ecf779ca0216a4f26f8a8d4f63670f0d7f84fd610a84453f171db0",
+      "views": [
+        {
+          "view": "ordinary",
+          "original": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\ordinary_source.png",
+            "sha256": "23e6030b2b01100c1cc1f96d5796c41a8f398e079012d6086c4e1a1147dce033"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group199\\ordinary_adaptive.png",
+            "sha256": "8cc0601a8345ab4eff5ffca17e4e162f3633de08081632ba5edee4ce036758ca"
+          },
+          "AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group199\\ordinary_original_vs_adaptive_AB.png",
+            "sha256": "d727c317004282b87da9b6f56bc09201939dae9922cb801955ee7409477c6015"
+          },
+          "DISTS_previous_paid_comparator": 0.04824346303939819,
+          "DISTS_same_SHA_adaptive": 0.01658451557159424
+        },
+        {
+          "view": "detail",
+          "original": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\detail_source.png",
+            "sha256": "de8ba2d41837b02c7e3145c48762b99aee33b9b9cd6b725be251f22c094fcdf4"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group199\\detail_adaptive.png",
+            "sha256": "53d00efaf1c57b8f4ef61fae5ec8a2634ae709261404041b42c1d88d5a3ed806"
+          },
+          "AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group199\\detail_original_vs_adaptive_AB.png",
+            "sha256": "ab76ce2a994448a13e339398ccaa31efdd7f9dc394e9ad37879ad5d9a48a028e"
+          },
+          "DISTS_previous_paid_comparator": 0.4629388451576233,
+          "DISTS_same_SHA_adaptive": 0.11569660902023315
+        },
+        {
+          "view": "challenge",
+          "original": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\mat199\\challenge_source.png",
+            "sha256": "d34f39dcf5ecbc4a7e0c0af9ae4d841528684c4d0638662c0e3bf490b274a7a5"
+          },
+          "candidate": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group199\\challenge_adaptive.png",
+            "sha256": "f0ac0446f0f59b598b6410c6b9ce76270486da732cd98808ea207ead9c129be3"
+          },
+          "AB": {
+            "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_shared_independent_private_20261229\\adaptive_alpha_transfer\\group199\\challenge_original_vs_adaptive_AB.png",
+            "sha256": "2e8058b34f74bba6763a271f3cfd61f03415a9273ac21d9a21f57647168e9f95"
+          },
+          "DISTS_previous_paid_comparator": 0.46596837043762207,
+          "DISTS_same_SHA_adaptive": 0.1269548535346985
+        }
+      ],
+      "visual_decision": "Prior independent visible geometry/corrosion improvement, but fine corrosion smoothing and bright wave artifacts near/change, not near-lossless."
+    }
+  ]
+}

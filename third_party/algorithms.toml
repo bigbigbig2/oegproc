@@ -2096,3 +2096,19 @@ license = "Original Texton local-only research (standalone license not independe
 differences = "Research-only normal composition and fixed sparse support/value diagnostic; no production ABI, BC, or frozen Judge changes; no claims of visual/product pass."
 parity_test = "scripts/research/k2_scene_source_selector/actual_fixed_173_compilation_summary.json"
 evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC actual tool process source eligibility and exact Zstandard scene joint transport"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_process_action_eligibility/actual_source_action_eligibility.py", "scripts/research/k2_scene_process_action_eligibility/actual_scene_joint_entropy_diagnostic.py", "scripts/research/k2_scene_process_action_eligibility/actual_source_quality_post_entropy_reallocation.py", "scripts/research/k2_scene_process_action_eligibility/actual_post_entropy_cold_materials.py", "scripts/research/k2_scene_process_action_eligibility/qualify_reallocated_adaptive.py", "scripts/research/k2_scene_process_action_eligibility/actual_action_and_scene_transport_source_safe.zip"]
+entrypoint = "Actual native source-only tool-action qualification via mature OpenCV ellipse fit and SciPy/NumPy; original Zstandard 1.6.0 exact independent 64KiB wrapper and source-only original HiGHS reallocation; original immutable legacy adaptive native replay."
+runtime = "Actual nine source diagnostic only; exact real 101 and 109-chunk post-entropy transports, fully paid scene dictionary, independent full original pack and three changed material native/page SHA; no production GPU/Mip/BC or new whole-scene rendering."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/opencv/opencv ; https://github.com/scipy/scipy ; https://github.com/facebook/zstd ; https://github.com/ERGO-Code/HiGHS"
+revision = "67036877210e745f01d19b2778a4b80ffcd95e6a6b7a45bf3685c524ade1ebce"
+upstream_files = "Actual frozen source-only protocol and aggregate code/receipts; real Zstd 1.6.0 via zstandard 0.26.0, OpenCV 5.1.0 actual API. External CC0 EmergenTexture archive only inspected locally, not executed or redistributed."
+license = "Original OpenCV Apache-2.0, SciPy/NumPy BSD-3, Zstandard BSD/GPLv2, HiGHS MIT; internal research wrappers. External program inspection not production reuse."
+differences = "Research-only transport around actual paid whole scene; generic host codec and exact code/source trust explicitly distinguished from scene dictionary fee. No changes to protected production or source/quality/ABI. No original user private data/actual stream redistributed."
+parity_test = "scripts/research/k2_scene_process_action_eligibility/actual_post_entropy_reallocation_cold_materials.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"

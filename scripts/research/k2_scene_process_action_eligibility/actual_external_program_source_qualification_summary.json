@@ -1,0 +1,39 @@
+{
+  "scope": "Public source archive actual download and static inspection only; all 2032 LLM-generated code files untrusted and never executed. No actual source material or private data sent externally. Not source provenance of Bistro.",
+  "actual_public_archive_B": 13077926,
+  "actual_archive_SHA": "856e25ed2a8e58b08506514545421612ee4b6f83742c5c48558cfbcba381c534",
+  "actual_archive_MD5": "4f1bf002cd5613cbbeee9933495dd906",
+  "actual_members": 10107,
+  "actual_generators": 2032,
+  "actual_uncompressed_B": 31576272,
+  "source_revision": "9be2c8a31c2634c2747f77a70b2bb2584977d6b2",
+  "license": "HF metadata cc0-1.0; generated programs not mature primary implementations",
+  "source": "https://huggingface.co/datasets/FlyingFrog/EmergenTexture",
+  "primary_dataset": "https://zenodo.org/records/20723440",
+  "generator_pipeline": "https://github.com/sagieppel/Converting-Scientific-Models-and-Simulattions-To-PBR-materials-Generators-Agentic-Pipeline",
+  "qualification_decisions": [
+    "Venetian plaster actual 13227B Python, 840–3725 random overlapping sweeps plus whole-domain quantile/clamp and fBm; no known source path/pressure; arbitrary PBR mapping and no bounded receiver. Distinct process prior examined with 9 actual source materials, not executed as a validated mechanism.",
+    "Ambrosio Tortorelli 14026B code uses random data/seed gradient descent segmentation not known elastomechanical history; actual mature PhaseFieldX needs loading and initial conditions. Hydraulic erosion 21069B code starts fBm and random rain global iteration; no source initial field. Electrochemical pitting actual Python 17752B random nuclei/galvanic field with coupled diffusion. NIST FiPy actual mature model requires source chemical/electric boundary/seed fields, unavailable.",
+    "Other actual related scripts: lost wax, cast iron, hammer planishing, Hawkes corrosion, fretting, devitrification/glass hydration. Simulation names not equal source-causal recovery; much arbitrary mapping/random events. Do not use as mature accuracy evidence.",
+    "Original DiffVG Apache2.0 real curves/opacity/stroke AD available; local Windows Python3.12 and Torch2.14.1 CUDA13 but no NVCC toolkit; original pinned old pybind11 not compatible, CMake setup Windows LIBDIR issue. CPU port plausible but no actual build, GPU not demonstrated, file-level RGBA/SDF not physically coupled nine fields. Source qualification below does not justify build and new trial.",
+    "Original Bistro material artist two same-era public $0 personal program material listings verified HTTP200, not actual Bistro source and public product pages no directly available source files. No checkout or personal email submitted. Only source qualification: https://imanoldelgado.gumroad.com/l/WiplU and https://imanoldelgado.gumroad.com/l/jQwYDC."
+  ],
+  "primary_references": [
+    "https://github.com/CastillonMiguel/phasefieldx",
+    "https://doi.org/10.21105/joss.07307",
+    "https://github.com/usnistgov/fipy",
+    "https://pages.nist.gov/fipy/en/master/generated/examples.elphf.html",
+    "https://github.com/sergiolucarini/fenics_pitting_corrosion",
+    "https://github.com/ContactEngineering/ContactMechanics",
+    "https://arxiv.org/abs/2403.13439",
+    "https://people.csail.mit.edu/tzumao/diffvg/",
+    "https://github.com/BachiLi/diffvg",
+    "https://arxiv.org/abs/2505.08985",
+    "https://github.com/lwwu2/glint24",
+    "https://moritzheep.github.io/anisotropic-screen-meshing/",
+    "https://arxiv.org/abs/2606.26913",
+    "https://github.com/LuizScarlet/StableCodec",
+    "https://jankautz.com/publications/textransfer_EGSR06.pdf",
+    "https://github.com/RobinMagnet/pyFM"
+  ]
+}

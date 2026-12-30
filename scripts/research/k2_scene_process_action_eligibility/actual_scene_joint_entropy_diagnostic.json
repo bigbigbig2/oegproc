@@ -1,0 +1,56 @@
+{
+  "status": "ACTUAL_SCENE_POST_ENTROPY_LEXICAL_DIAGNOSTIC",
+  "scope": "Exact post-entropy transport diagnostics on the actually paid 171 M0 full scene. Not a new material representation, not a runtime or quality pass. Whole-file Zstd permits full history and serves as specific-codec optimistic diagnostic, not information-theoretic bound. Fixed 65536-B independent restart chunks. Compare original zstd 1.6.0 level19 no dictionary and actual 64KiB scene-trained dictionary fully paid; choose raw chunk if compressed longer; ordinary source-only dictionary fitting allowed. Actual headers, SHA, offsets, lengths, CRC32 and mode stored; independently cold parse exact whole original bytes, no free context. No new parameter scan, no GPU.",
+  "protocol_SHA": "7ea93e1c8d9b0790cd412ee2462bf4178fa581dce463bc9b7eb2e91e92757df4",
+  "actual_original_B": 6561178,
+  "actual_original_SHA": "783f16d124036c0bacc262a37a129681bb9400dd0e323a580e824c0299354378",
+  "target_0025_B": 3284339,
+  "actual_whole_file_Zstd_B": 5937264,
+  "actual_whole_file_Zstd_SHA": "e5bff19c09e7d0232663918ab897d9fd6d48655b8802069f9dc37722d268b0e7",
+  "actual_whole_file_Zstd_gain_B": 623914,
+  "actual_independent_wrappers": [
+    {
+      "B": 6023880,
+      "header_B": 60,
+      "dictionary_B": 0,
+      "index_B": 2121,
+      "payload_B": 6021699,
+      "compressed_chunks": 84,
+      "raw_chunks": 17,
+      "SHA": "4b8841e6da8b1f29063f6ae1941183970738d98a7690a270fa7f1edc143991fd",
+      "mode": "independent_no_dictionary",
+      "cold_independent": {
+        "actual_source_SHA": "783f16d124036c0bacc262a37a129681bb9400dd0e323a580e824c0299354378",
+        "actual_decoded_B": 6561178,
+        "actual_checked_chunks": 101,
+        "nonsequential_chunk_smoke": 3,
+        "max_stored_chunk_B": 65536,
+        "dictionary_B": 0
+      },
+      "net_gain_B": 537298,
+      "target_0025_gap_B": 2739541
+    },
+    {
+      "B": 5992661,
+      "header_B": 60,
+      "dictionary_B": 65536,
+      "index_B": 2121,
+      "payload_B": 5924944,
+      "compressed_chunks": 92,
+      "raw_chunks": 9,
+      "SHA": "cf9c22ee036cc9ee2299bdbad4c8d00b24a120dad1ce1d1f1e3b731ebb5f4fe5",
+      "mode": "independent_paid_scene_dictionary",
+      "cold_independent": {
+        "actual_source_SHA": "783f16d124036c0bacc262a37a129681bb9400dd0e323a580e824c0299354378",
+        "actual_decoded_B": 6561178,
+        "actual_checked_chunks": 101,
+        "nonsequential_chunk_smoke": 3,
+        "max_stored_chunk_B": 65536,
+        "dictionary_B": 65536
+      },
+      "net_gain_B": 568517,
+      "target_0025_gap_B": 2708322
+    }
+  ],
+  "errors": []
+}

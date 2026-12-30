@@ -1,0 +1,657 @@
+{
+  "status": "SOURCE_ONLY_ACTION_PROCESS_ELIGIBILITY_ACTUAL",
+  "scope": "Actual canonical native physical source. No reconstruction, packet, compression, visual test, or acceptance; ellipse fit is a restricted diagnostic, not a universal curve lower bound. Atlas, tile wrapping and unknown tool histories remain caveats.",
+  "protocol_SHA": "0366071502da276ae2be7179eb159c226e34f47ffb94c61c842a4f1f32284e29",
+  "material_count": 9,
+  "actual_old_group_total_B": 3611636,
+  "actual_current_exclusive_total_B": 1051682,
+  "rows": [
+    {
+      "material": 4,
+      "group": 4,
+      "name": "LMBR_000000b_Plaster",
+      "expected_source_SHA": "287a20c6e7c79c5d0e5dcca7ebae48a3e420c0545dcfc647e029bfcddf36c1c0",
+      "native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "old_full_group_B": 403272,
+      "current_exclusive_B": 298076,
+      "current_fields_B": {
+        "RGB_diffuse_or_basecolor": 29884,
+        "whole_or_tiled_header_index_crc": 1716,
+        "nested_tile_inner_slot_headers": 3072,
+        "normal_XY": 256384,
+        "roughness_from_gloss": 6020,
+        "RGB_specular_linked_SG2MR": 1000
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "287a20c6e7c79c5d0e5dcca7ebae48a3e420c0545dcfc647e029bfcddf36c1c0",
+      "actual_native_tiles": 64,
+      "source_16_block_count": 16384,
+      "source_roughness_variance": 0.0,
+      "source_slope_energy_roughness_spearman": null,
+      "source_slope_energy_color_spearman": -0.16151345436531328,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.6616437999882749,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.00013422438387895446,
+        "train_mean_heldout_MSE": 0.00013444502065172593,
+        "fitted_heldout_MSE": 0.0001305624230766004,
+        "heldout_gain": 0.028878701169478327
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.20115841180086136,
+      "source_coherence_p90": 0.6979619920253753,
+      "source_envelope_low_contours": {
+        "source_level": -3.1237904015016795,
+        "contour_count": 145,
+        "total_boundary_points": 2386,
+        "border_boundary_points": 928,
+        "eligible_fit_nonborder_count": 35,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 34,
+        "top32_boundary_points": 1003,
+        "top32_fraction_of_all_boundary_points": 0.4203688181056161,
+        "top32_holdout_radial_median_weighted": 0.1997223353784981,
+        "top32_holdout_radial_p90_weighted": 0.534959092266737
+      },
+      "source_envelope_high_contours": {
+        "source_level": -2.058868296473335,
+        "contour_count": 153,
+        "total_boundary_points": 2591,
+        "border_boundary_points": 552,
+        "eligible_fit_nonborder_count": 35,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 35,
+        "top32_boundary_points": 1593,
+        "top32_fraction_of_all_boundary_points": 0.6148205326128908,
+        "top32_holdout_radial_median_weighted": 0.21866311608820935,
+        "top32_holdout_radial_p90_weighted": 0.552350220633771
+      },
+      "seconds": 0.6818827000097372
+    },
+    {
+      "material": 21,
+      "group": 21,
+      "name": "LMBR_0000017_concrete_grooved_02",
+      "expected_source_SHA": "166a14b7d3fd00aef953241a87725bddcba92141bd5c31d658d3bae662b08d4c",
+      "native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "old_full_group_B": 247895,
+      "current_exclusive_B": 126721,
+      "current_fields_B": {
+        "normal_XY": 104862,
+        "roughness_from_gloss": 1,
+        "whole_or_tiled_header_index_crc": 64,
+        "RGB_diffuse_or_basecolor": 21794
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "166a14b7d3fd00aef953241a87725bddcba92141bd5c31d658d3bae662b08d4c",
+      "actual_native_tiles": 64,
+      "source_16_block_count": 16384,
+      "source_roughness_variance": 1.8914414024075636e-09,
+      "source_slope_energy_roughness_spearman": 0.12671860448448682,
+      "source_slope_energy_color_spearman": -0.0033714032546531035,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.6974095030546955,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 1.8914414024075636e-09,
+        "train_mean_heldout_MSE": 1.942813863120766e-09,
+        "fitted_heldout_MSE": 1.8341092220780769e-09,
+        "heldout_gain": 0.05595216459289387
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.00045380116985303733,
+        "train_mean_heldout_MSE": 0.00046875235845979094,
+        "fitted_heldout_MSE": 0.00044461685830647125,
+        "heldout_gain": 0.0514888079339445
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.45663486421108246,
+      "source_coherence_p90": 0.9205927789211273,
+      "source_envelope_low_contours": {
+        "source_level": -4.605427171593572,
+        "contour_count": 89,
+        "total_boundary_points": 1997,
+        "border_boundary_points": 803,
+        "eligible_fit_nonborder_count": 30,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 30,
+        "top32_boundary_points": 998,
+        "top32_fraction_of_all_boundary_points": 0.499749624436655,
+        "top32_holdout_radial_median_weighted": 0.1662380890917402,
+        "top32_holdout_radial_p90_weighted": 0.4485512187502773
+      },
+      "source_envelope_high_contours": {
+        "source_level": -2.8896093024465066,
+        "contour_count": 32,
+        "total_boundary_points": 2121,
+        "border_boundary_points": 1944,
+        "eligible_fit_nonborder_count": 5,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 5,
+        "top32_boundary_points": 121,
+        "top32_fraction_of_all_boundary_points": 0.05704856199905705,
+        "top32_holdout_radial_median_weighted": 0.10855237026266737,
+        "top32_holdout_radial_p90_weighted": 0.2875291311877829
+      },
+      "seconds": 0.6081307000131346
+    },
+    {
+      "material": 12,
+      "group": 12,
+      "name": "LMBR_000001a_wood_painted_green_01",
+      "expected_source_SHA": "e702918be58c326353552baadfd893489fbc023e793e4cc24d5e6953d21fe73b",
+      "native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "old_full_group_B": 181348,
+      "current_exclusive_B": 175814,
+      "current_fields_B": {
+        "RGB_diffuse_or_basecolor": 33556,
+        "whole_or_tiled_header_index_crc": 228,
+        "Aux_alpha_coverage": 60339,
+        "paid_reference_code": 5669,
+        "RGB_specular_linked_SG2MR": 25565,
+        "normal_XY": 47236,
+        "roughness_from_gloss": 3221
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "e702918be58c326353552baadfd893489fbc023e793e4cc24d5e6953d21fe73b",
+      "actual_native_tiles": 64,
+      "source_16_block_count": 16384,
+      "source_roughness_variance": 1.0648098696267953e-10,
+      "source_slope_energy_roughness_spearman": 0.1527967874542962,
+      "source_slope_energy_color_spearman": 0.044674276283857305,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.3776858850273692,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 1.0648098696267953e-10,
+        "train_mean_heldout_MSE": 9.141390313547299e-11,
+        "fitted_heldout_MSE": 8.879289405912407e-11,
+        "heldout_gain": 0.028671886731109764
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 1.3890188353159052e-06,
+        "train_mean_heldout_MSE": 1.4307590693193331e-06,
+        "fitted_heldout_MSE": 1.4204908948608343e-06,
+        "heldout_gain": 0.007176732042931455
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.9057772159576416,
+      "source_coherence_p90": 0.9585093855857849,
+      "source_envelope_low_contours": {
+        "source_level": -7.949136728453114,
+        "contour_count": 207,
+        "total_boundary_points": 2790,
+        "border_boundary_points": 813,
+        "eligible_fit_nonborder_count": 41,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 41,
+        "top32_boundary_points": 1237,
+        "top32_fraction_of_all_boundary_points": 0.44336917562724015,
+        "top32_holdout_radial_median_weighted": 0.1961844947777878,
+        "top32_holdout_radial_p90_weighted": 0.5029065981683396
+      },
+      "source_envelope_high_contours": {
+        "source_level": -7.523436721586513,
+        "contour_count": 178,
+        "total_boundary_points": 2736,
+        "border_boundary_points": 807,
+        "eligible_fit_nonborder_count": 32,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 31,
+        "top32_boundary_points": 1389,
+        "top32_fraction_of_all_boundary_points": 0.5076754385964912,
+        "top32_holdout_radial_median_weighted": 0.24994353827004265,
+        "top32_holdout_radial_p90_weighted": 0.5962376808256604
+      },
+      "seconds": 0.6261807000264525
+    },
+    {
+      "material": 79,
+      "group": 79,
+      "name": "LMBR_000002f_bronze_01",
+      "expected_source_SHA": "95ae3545025ec2cf1f8201a4f639b96d2ac7a0d5a4b4c784c823f4e6bfc59613",
+      "native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "old_full_group_B": 93818,
+      "current_exclusive_B": 57737,
+      "current_fields_B": {
+        "RGB_diffuse_or_basecolor": 6,
+        "whole_or_tiled_header_index_crc": 180,
+        "normal_XY": 54326,
+        "roughness_from_gloss": 2,
+        "RGB_specular_linked_SG2MR": 3223
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "95ae3545025ec2cf1f8201a4f639b96d2ac7a0d5a4b4c784c823f4e6bfc59613",
+      "actual_native_tiles": 64,
+      "source_16_block_count": 16384,
+      "source_roughness_variance": 8.571861917808872e-10,
+      "source_slope_energy_roughness_spearman": 0.09641944510023438,
+      "source_slope_energy_color_spearman": null,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.09525120069455957,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 8.571861917808872e-10,
+        "train_mean_heldout_MSE": 8.772307340299135e-10,
+        "fitted_heldout_MSE": 8.415556041866277e-10,
+        "heldout_gain": 0.040667897805401476
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.9811456501483917,
+      "source_coherence_p90": 0.9917107224464417,
+      "source_envelope_low_contours": {
+        "source_level": -6.7511482863811665,
+        "contour_count": 127,
+        "total_boundary_points": 2525,
+        "border_boundary_points": 961,
+        "eligible_fit_nonborder_count": 43,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 34,
+        "top32_boundary_points": 1154,
+        "top32_fraction_of_all_boundary_points": 0.45702970297029705,
+        "top32_holdout_radial_median_weighted": 0.47803915288441023,
+        "top32_holdout_radial_p90_weighted": 1.3885991053028113
+      },
+      "source_envelope_high_contours": {
+        "source_level": -6.436639827367948,
+        "contour_count": 121,
+        "total_boundary_points": 2625,
+        "border_boundary_points": 1008,
+        "eligible_fit_nonborder_count": 28,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 27,
+        "top32_boundary_points": 1247,
+        "top32_fraction_of_all_boundary_points": 0.47504761904761905,
+        "top32_holdout_radial_median_weighted": 2.767920020368524,
+        "top32_holdout_radial_p90_weighted": 3.8214569607048614
+      },
+      "seconds": 0.605623800016474
+    },
+    {
+      "material": 51,
+      "group": 51,
+      "name": "LMBR_000006c_bistro_main_door",
+      "expected_source_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+      "native_shape": [
+        4096,
+        4096,
+        9
+      ],
+      "old_full_group_B": 356512,
+      "current_exclusive_B": 100302,
+      "current_fields_B": {
+        "mixed_chart_private": 100302
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+      "actual_native_tiles": 256,
+      "source_16_block_count": 65536,
+      "source_roughness_variance": 2.9504143265541004e-10,
+      "source_slope_energy_roughness_spearman": 0.09974648693218756,
+      "source_slope_energy_color_spearman": 0.21847333777251673,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.7843972420625664,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 2.9504143265541004e-10,
+        "train_mean_heldout_MSE": 2.367696003467641e-10,
+        "fitted_heldout_MSE": 2.356136045036658e-10,
+        "heldout_gain": 0.004882365985351522
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.001837912266223591,
+        "train_mean_heldout_MSE": 0.0018516446524849779,
+        "fitted_heldout_MSE": 0.0017680676993332934,
+        "heldout_gain": 0.04513660493093041
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.43442046642303467,
+      "source_coherence_p90": 0.9860036969184875,
+      "source_envelope_low_contours": {
+        "source_level": -7.9322809812791855,
+        "contour_count": 219,
+        "total_boundary_points": 6557,
+        "border_boundary_points": 524,
+        "eligible_fit_nonborder_count": 110,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 101,
+        "top32_boundary_points": 3419,
+        "top32_fraction_of_all_boundary_points": 0.5214274820802196,
+        "top32_holdout_radial_median_weighted": 0.17097319962103097,
+        "top32_holdout_radial_p90_weighted": 0.4645081503013326
+      },
+      "source_envelope_high_contours": {
+        "source_level": -5.499885593246285,
+        "contour_count": 96,
+        "total_boundary_points": 8113,
+        "border_boundary_points": 3142,
+        "eligible_fit_nonborder_count": 35,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 34,
+        "top32_boundary_points": 4682,
+        "top32_fraction_of_all_boundary_points": 0.5770984839147048,
+        "top32_holdout_radial_median_weighted": 0.9134326748029428,
+        "top32_holdout_radial_p90_weighted": 1.2484610278473627
+      },
+      "seconds": 2.311259300040547
+    },
+    {
+      "material": 61,
+      "group": 61,
+      "name": "LMBR_0000024_brick_large_beige_01",
+      "expected_source_SHA": "81db72769f88caa12630c0a1935e75ccb957aa66a64f8686192e1406174b007b",
+      "native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "old_full_group_B": 301122,
+      "current_exclusive_B": 104132,
+      "current_fields_B": {
+        "RGB_diffuse_or_basecolor": 21194,
+        "whole_or_tiled_header_index_crc": 572,
+        "nested_tile_inner_slot_headers": 1024,
+        "normal_XY": 81326,
+        "roughness_from_gloss": 16
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "81db72769f88caa12630c0a1935e75ccb957aa66a64f8686192e1406174b007b",
+      "actual_native_tiles": 64,
+      "source_16_block_count": 16384,
+      "source_roughness_variance": 2.5761954627348157e-09,
+      "source_slope_energy_roughness_spearman": 0.21550652820941651,
+      "source_slope_energy_color_spearman": -0.11283788888309712,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.8846701245068832,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 2.5761954627348157e-09,
+        "train_mean_heldout_MSE": 2.6212154014281897e-09,
+        "fitted_heldout_MSE": 2.3884352310039315e-09,
+        "heldout_gain": 0.08880619665878131
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.0007103404487644553,
+        "train_mean_heldout_MSE": 0.0007034179528626035,
+        "fitted_heldout_MSE": 0.0006589132146646206,
+        "heldout_gain": 0.06326926689440904
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.2321234941482544,
+      "source_coherence_p90": 0.8233267962932587,
+      "source_envelope_low_contours": {
+        "source_level": -3.4006406539647362,
+        "contour_count": 106,
+        "total_boundary_points": 2224,
+        "border_boundary_points": 330,
+        "eligible_fit_nonborder_count": 41,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 40,
+        "top32_boundary_points": 1499,
+        "top32_fraction_of_all_boundary_points": 0.6740107913669064,
+        "top32_holdout_radial_median_weighted": 0.15813968321413321,
+        "top32_holdout_radial_p90_weighted": 0.4883023857328704
+      },
+      "source_envelope_high_contours": {
+        "source_level": -1.9611197220431056,
+        "contour_count": 43,
+        "total_boundary_points": 2882,
+        "border_boundary_points": 1577,
+        "eligible_fit_nonborder_count": 15,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 15,
+        "top32_boundary_points": 1262,
+        "top32_fraction_of_all_boundary_points": 0.43789035392088826,
+        "top32_holdout_radial_median_weighted": 0.08418182242538348,
+        "top32_holdout_radial_p90_weighted": 0.15946984010481083
+      },
+      "seconds": 0.6313132999930531
+    },
+    {
+      "material": 202,
+      "group": 202,
+      "name": "LMBR_000016a_Cobble_01_Leaves",
+      "expected_source_SHA": "c9285613649024b326e1286f0cfc970f347327976aa7409190c2c17d83255b7f",
+      "native_shape": [
+        4096,
+        4096,
+        9
+      ],
+      "old_full_group_B": 1046719,
+      "current_exclusive_B": 89095,
+      "current_fields_B": {
+        "private_joint_nine_field_latents": 89095
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "c9285613649024b326e1286f0cfc970f347327976aa7409190c2c17d83255b7f",
+      "actual_native_tiles": 256,
+      "source_16_block_count": 65536,
+      "source_roughness_variance": 1.3901929815076688e-09,
+      "source_slope_energy_roughness_spearman": 0.0034478163889332353,
+      "source_slope_energy_color_spearman": -0.008325999205882586,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.6857905574185342,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 1.3901929815076688e-09,
+        "train_mean_heldout_MSE": 1.3707987717800397e-09,
+        "fitted_heldout_MSE": 1.3023486878373312e-09,
+        "heldout_gain": 0.049934450885029014
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.0008185236454756333,
+        "train_mean_heldout_MSE": 0.0008106247153042796,
+        "fitted_heldout_MSE": 0.0007118132775270479,
+        "heldout_gain": 0.12189541709216378
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.29770492017269135,
+      "source_coherence_p90": 0.8150460422039032,
+      "source_envelope_low_contours": {
+        "source_level": -5.612146192246197,
+        "contour_count": 193,
+        "total_boundary_points": 5851,
+        "border_boundary_points": 576,
+        "eligible_fit_nonborder_count": 110,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 107,
+        "top32_boundary_points": 2137,
+        "top32_fraction_of_all_boundary_points": 0.36523671167321825,
+        "top32_holdout_radial_median_weighted": 0.10743540414497665,
+        "top32_holdout_radial_p90_weighted": 0.2905522895111297
+      },
+      "source_envelope_high_contours": {
+        "source_level": -3.89641941728891,
+        "contour_count": 250,
+        "total_boundary_points": 10624,
+        "border_boundary_points": 4818,
+        "eligible_fit_nonborder_count": 94,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 85,
+        "top32_boundary_points": 3606,
+        "top32_fraction_of_all_boundary_points": 0.33942018072289154,
+        "top32_holdout_radial_median_weighted": 0.17741043248132587,
+        "top32_holdout_radial_p90_weighted": 0.4724082224319955
+      },
+      "seconds": 2.089739400020335
+    },
+    {
+      "material": 72,
+      "group": 72,
+      "name": "LMBR_0000036_frosted_glass",
+      "expected_source_SHA": "286df657d65e12727856de7df204df9a73adf3a449fa3c4320929f1118e49214",
+      "native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "old_full_group_B": 197524,
+      "current_exclusive_B": 78690,
+      "current_fields_B": {
+        "RGB_diffuse_or_basecolor": 3,
+        "whole_or_tiled_header_index_crc": 64,
+        "normal_XY": 78318,
+        "roughness_from_gloss": 305
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "286df657d65e12727856de7df204df9a73adf3a449fa3c4320929f1118e49214",
+      "actual_native_tiles": 64,
+      "source_16_block_count": 16384,
+      "source_roughness_variance": 0.0,
+      "source_slope_energy_roughness_spearman": null,
+      "source_slope_energy_color_spearman": null,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.8801073738207786,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.28654050827026367,
+      "source_coherence_p90": 0.4944470494985581,
+      "source_envelope_low_contours": {
+        "source_level": -5.304896018791976,
+        "contour_count": 141,
+        "total_boundary_points": 2437,
+        "border_boundary_points": 825,
+        "eligible_fit_nonborder_count": 40,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 37,
+        "top32_boundary_points": 1171,
+        "top32_fraction_of_all_boundary_points": 0.4805088223225277,
+        "top32_holdout_radial_median_weighted": 0.19087116087119493,
+        "top32_holdout_radial_p90_weighted": 0.5007562736684563
+      },
+      "source_envelope_high_contours": {
+        "source_level": -4.785241383362078,
+        "contour_count": 109,
+        "total_boundary_points": 2335,
+        "border_boundary_points": 753,
+        "eligible_fit_nonborder_count": 44,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 43,
+        "top32_boundary_points": 1197,
+        "top32_fraction_of_all_boundary_points": 0.5126338329764454,
+        "top32_holdout_radial_median_weighted": 0.18540345693575858,
+        "top32_holdout_radial_p90_weighted": 0.45988342447122615
+      },
+      "seconds": 0.5365395999979228
+    },
+    {
+      "material": 215,
+      "group": 215,
+      "name": "LMBR_0000188_metal",
+      "expected_source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+      "native_shape": [
+        2048,
+        4096,
+        9
+      ],
+      "old_full_group_B": 783426,
+      "current_exclusive_B": 21115,
+      "current_fields_B": {
+        "private_joint_nine_field_latents": 21115
+      },
+      "alpha_mode": "OPAQUE",
+      "actual_source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+      "actual_native_tiles": 128,
+      "source_16_block_count": 32768,
+      "source_roughness_variance": 1.0184627611761025e-08,
+      "source_slope_energy_roughness_spearman": 0.1485276587905029,
+      "source_slope_energy_color_spearman": 0.03237687251894005,
+      "source_slope_energy_AO_spearman": null,
+      "source_slope_energy_low_slope_spearman": 0.6990999258058549,
+      "source_rough_heldout_from_physical_slope": {
+        "source_variance": 1.0184627611761025e-08,
+        "train_mean_heldout_MSE": 1.0724584000310234e-08,
+        "fitted_heldout_MSE": 1.044685842940851e-08,
+        "heldout_gain": 0.02589616258250116
+      },
+      "source_luminance_heldout_from_physical_slope": {
+        "source_variance": 0.0003184129284766759,
+        "train_mean_heldout_MSE": 0.00039465032377075725,
+        "fitted_heldout_MSE": 0.0003856420211889118,
+        "heldout_gain": 0.022826036212954315
+      },
+      "source_AO_heldout_from_physical_slope": {
+        "source_variance": 0.0,
+        "heldout_gain": null
+      },
+      "source_coherence_median": 0.5827134251594543,
+      "source_coherence_p90": 0.939248549938202,
+      "source_envelope_low_contours": {
+        "source_level": -4.4243065711499305,
+        "contour_count": 146,
+        "total_boundary_points": 3776,
+        "border_boundary_points": 1454,
+        "eligible_fit_nonborder_count": 49,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 46,
+        "top32_boundary_points": 1740,
+        "top32_fraction_of_all_boundary_points": 0.4608050847457627,
+        "top32_holdout_radial_median_weighted": 0.2415410944058921,
+        "top32_holdout_radial_p90_weighted": 0.5603714608211477
+      },
+      "source_envelope_high_contours": {
+        "source_level": -2.681397901214239,
+        "contour_count": 108,
+        "total_boundary_points": 3769,
+        "border_boundary_points": 1826,
+        "eligible_fit_nonborder_count": 44,
+        "opencv_fit_errors": 0,
+        "ellipse_fit_nonborder_count": 40,
+        "top32_boundary_points": 1548,
+        "top32_fraction_of_all_boundary_points": 0.4107190236136906,
+        "top32_holdout_radial_median_weighted": 0.12644620140874985,
+        "top32_holdout_radial_p90_weighted": 0.375808112583104
+      },
+      "seconds": 0.9772971000056714
+    }
+  ]
+}
