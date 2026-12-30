@@ -119,5 +119,3 @@ if __name__=='__main__':
  rows=[]
  for j,mi in enumerate(a.materials):rows.append(run(mi,a.rate,None if a.caps is None else a.caps[j]))
  (OUT/'actual_optical_cone_joint_receipt.json').write_text(json.dumps(rows,indent=2,allow_nan=False),encoding='utf8')
-
-
