@@ -22,6 +22,8 @@ from g_physics import canonical_normal, srgb_to_linear
 
 SIZES = (1, 2, 4, 8)
 BLUR = .1
+EXECUTION_PROTOCOL = "9b1c5bf11bc5525f40a26908042d04143fc53756"
+PADDED_DIM = 10 * max(SIZES) ** 2
 FIELDS = ("linear_R", "linear_G", "linear_B", "Nx", "Ny", "Nz", "AO", "roughness", "metallic", "Aux")
 
 
@@ -55,8 +57,9 @@ def patches(fields, xy, size):
     return values.reshape(len(starts), -1) / math.sqrt(10 * size * size)
 
 
-def transport(source, candidate):
-    diameter = max(max_diameter(source.detach(), candidate.detach()), BLUR)
+def transport(source, candidate, diameter=None):
+    if diameter is None:
+        diameter = max(max_diameter(source.detach(), candidate.detach()), BLUR)
     solver = SamplesLoss(loss="sinkhorn", p=2, blur=BLUR, reach=None, scaling=.99,
                          debias=True, backend="tensorized", diameter=diameter)
     return solver(candidate, source)
@@ -85,11 +88,14 @@ class FieldSourceLoss(nn.Module):
         modules = [importlib.import_module(name) for name in
                    ("geomloss.samples_loss", "geomloss.sinkhorn_divergence", "geomloss.sinkhorn_samples", "geomloss.utils")]
         return {"scale_manifest": self.scale_reference, "code": reference(__file__),
+                "execution_protocol_commit": EXECUTION_PROTOCOL,
                 "physical_conversion": reference(g_physics.__file__),
                 "providers": {module.__name__: reference(module.__file__) for module in modules},
                 "config": {"sizes": list(SIZES), "count": 256, "per_phase": 16,
                     "blur": BLUR, "scaling": .99, "p": 2, "debias": True,
-                    "diameter": "max(original_bbox_diameter, blur)", "alpha_weight": 1.}}
+                    "diameter": "max(four_original_bbox_diameters, blur)", "alpha_weight": 1.,
+                    "execution": "Original independent batched tensorized distributions, complete vectors zero-padded640",
+                    "padded_dimension": PADDED_DIM}}
 
     def forward(self, candidate, target, semantics, owner, rng, diagnostics, constant_mask9):
         if candidate.shape != target.shape or candidate.shape != (1, 9, 128, 128):
@@ -99,11 +105,17 @@ class FieldSourceLoss(nn.Module):
         scale = candidate.new_tensor(units["scale10"])[None, :, None, None]
         source = (physical10(target) - mean) / scale
         generated = (physical10(candidate) - mean) / scale
-        terms = {}
+        source_clouds, generated_clouds = [], []
+        diameter = BLUR
         for size in SIZES:
             xy = origins(rng, 128, 128, size)
-            terms["ordered_patch_" + str(size)] = transport(patches(source, xy, size), patches(generated, xy, size))
-        objective = torch.stack(list(terms.values())).mean()
+            x, y = patches(source, xy, size), patches(generated, xy, size)
+            diameter = max(diameter, max_diameter(x.detach(), y.detach()))
+            source_clouds.append(F.pad(x, (0, PADDED_DIM - x.shape[1])))
+            generated_clouds.append(F.pad(y, (0, PADDED_DIM - y.shape[1])))
+        scores = transport(torch.stack(source_clouds), torch.stack(generated_clouds), diameter)
+        terms = {"ordered_patch_" + str(size): value for size, value in zip(SIZES, scores.unbind())}
+        objective = scores.mean()
         alpha = candidate.sum() * 0
         if semantics["alpha_mode"] in ("MASK", "BLEND") and not bool(constant_mask9[8]):
             interior = diagnostics["scalar_interior"][:, 6]
