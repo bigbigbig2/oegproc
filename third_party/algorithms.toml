@@ -2160,3 +2160,35 @@ license = "NumPy, SciPy and scikit-learn BSD-3, OpenCV Apache2, zstd BSD or GPL,
 differences = "New paid empirical multichannel synthesis and exact block Schur reduction. AC2 uses native codepoint addresses and masks only with a new table, no historic model use at synthesis. Historical assert-based packet module requires normal mode."
 parity_test = "scripts/research/k2_angular_carrier/receipts.py"
 evidence = "docs/research/20261230-k2-angular-carrier.md"
+
+[[algorithm]]
+name = "K2-RA paid reflection address and authored nine-field line section"
+family = "research-offline"
+paths = ["scripts/research/k2_reflection_address/author.py", "scripts/research/k2_reflection_address/contour.py", "scripts/research/k2_reflection_address/encode.py", "scripts/research/k2_reflection_address/evidence.py", "scripts/research/k2_reflection_address/line.py", "scripts/research/k2_reflection_address/measure.py", "scripts/research/k2_reflection_address/trials.py", "scripts/research/k2_reflection_address/upload.py"]
+entrypoint = "RA1 encode, measure, upload, evidence; RA2 author and trials. Original OpenCV filter2D and createLineSegmentDetector(LSD_REFINE_STD); source-bound paid analytic profiles and local packet readers."
+runtime = "CPU offline source-specific research; frozen CST native parent, actual authored geometry and same-view Cycles evaluation. No production ABI, GPU or whole-scene quality certification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/opencv/opencv ; https://numpy.org/ ; https://github.com/dingkeyan93/DISTS"
+revision = "OpenCV 5.1.0, NumPy 2.5.5, Blender 4.5.3 LTS, DISTS-pytorch 0.1"
+upstream_files = "Actual RA1 bindings and evidence receipts, RA2 packet/stream/matched JSON SHA values in the research record; existing CST and AC original source lineage."
+license = "OpenCV Apache-2.0, NumPy BSD-3, Blender GPL local execution, DISTS MIT. Internal source and packet adapters; no private assets redistributed."
+differences = "Paid native coordinates and physical sections, deterministic bounded native receiver, original mature detection/correlation primitives. First invalid generated-image upload retained and excluded; corrected upload verified by full float buffer readback."
+parity_test = "scripts/research/k2_reflection_address/evidence.py"
+evidence = "docs/research/20261230-k2-reflection-address.md"
+
+[[algorithm]]
+name = "K2 optical cone numeric field transform source archive"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_optical_cone_joint/cone_decoder.py", "scripts/research/k2_scene_optical_cone_joint/run_optical_cone.py", "scripts/research/k2_scene_optical_cone_joint/as_run_source.zip"]
+entrypoint = "Original Pillow/OpenJPEG numeric component encoding and separate packet-only cone_decoder.py cold process."
+runtime = "Two native source materials, paid per-field ranges and k, tiled CPU research representation; original decoder reports three local 288 comparisons and CRC rejection. No new experiment on archival commit."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/uclouvain/openjpeg ; https://github.com/python-pillow/Pillow ; https://numpy.org/ ; https://doi.org/10.1117/12.7972479"
+revision = "Pillow 13.0.0, OpenJPEG 2.5.4, original Python binary and plugin SHA fixed in qual()."
+upstream_files = "Exact two-file execution source archive SHA dd801f84615373c52b9bc7ed7c30fb90ebc7cc00733df5f6abeb229ee4faee5c; LF working copies have identical AST."
+license = "OpenJPEG BSD-2, Pillow HPND, NumPy BSD-3. New analytic transform and packet adapter. Woodham paper cited as mathematical background."
+differences = "Known source normals transformed to (Y+k)n, MCT disabled, separate source chroma and scalar streams. No inverse photometric stereo implementation claim; missing preregistration identity explicitly disclosed in archival record."
+parity_test = "scripts/research/k2_scene_optical_cone_joint/cone_decoder.py"
+evidence = "docs/research/20261230-k2-optical-cone-source-record.md"

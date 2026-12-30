@@ -157,4 +157,6 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 ### K2-DT1 / CST / AC1–2　九场核心研究复验
 
+反射地址RA1/RA2的历史入口与顺序见[原研究记录](research/20261230-k2-reflection-address.md)。encode、measure、upload、evidence对应RA1，author、trials对应RA2，净输出目录要求沿原实现。历史光学锥执行身份见[源码归档记录](research/20261230-k2-optical-cone-source-record.md)。本次提交只做静态检查及既有收据读取，未重启研究、训练、全量验收或大规模渲染。
+
 仅本地Bistro源研究。CPU，仓根 .venv/Scripts/python.exe -B，各历史发射器使用原注册时间点的净输出目录。DT1见 [原生映射](research/20261230-k2-density-transport.md)，CST按anchor、compile_tables、assemble（调用cold）、optics、evidence执行，已付费域保留初次对拍和周期臂，CST历史代码身份以fit所列三件拟合时源码为准。AC1按analysis、carrier、views执行，若保留上次中断两份同前缀收据可按score_tail续完。AC2按projection、recover.py <元素目录> <compiled.json内的manifest摘要>、native_views、receipts；已完成实物单独校验用 `.venv/Scripts/python.exe -B scripts/research/k2_angular_carrier/receipts.py`，观察入口[判别依据](research/20261230-k2-angular-carrier.md)。业务源码和原运行时另按原依赖登记；独立页包读取复用第三方登记的原版GroupPacket和自带历史副本，历史assert保留导致只支持普通解释器。CUDA及产品验收另按合同。
