@@ -1,0 +1,412 @@
+"""Independent, evaluator-private native-M0 optical queue.
+
+Preparing a queue never starts Blender. Rendering is an explicit command after
+the paid packet and independent native decode receipt have been frozen.
+"""
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import struct
+import sys
+import time
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
+from oegproc.paths import TMP_GPU_PROBES_DIR
+
+WORK = TMP_GPU_PROBES_DIR / "k2_scene_capacity_20261230"
+OLD = TMP_GPU_PROBES_DIR / "k2_scene_full_independent_optics_20261230"
+BLENDER = (TMP_GPU_PROBES_DIR / "k2_upv_graph_20261228/blender_portable"
+           / "blender-4.5.3-windows-x64/blender.exe")
+CPU_LOCK = (TMP_GPU_PROBES_DIR / "k2_multifield_proposals_20261229"
+            / "local_bpy_runtime/authorized_research_cpu_bake.lock")
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def ref(path):
+    path = Path(path).resolve()
+    return {"path": str(path), "sha256": sha(path)}
+
+
+def checked(item):
+    path = Path(item["path"])
+    if not path.is_file() or sha(path) != item["sha256"]:
+        raise ValueError(f"Missing or changed frozen input {path}")
+    return path
+
+
+def output_path(path):
+    path = Path(path).resolve()
+    allowed = ROOT / "artifacts"
+    if not path.is_relative_to(allowed) or len(path.parts) <= len(allowed.parts) or path.parts[len(allowed.parts)] not in {
+        "tmp_probes", "gate_reports", "scene_paks", "static_bundles", "prior_checkpoints"
+    }:
+        raise ValueError("Evaluation output must stay in an allowed artifacts directory")
+    return path
+
+
+def write(path, data):
+    path = output_path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".partial")
+    temporary.write_bytes((json.dumps(data, indent=2, allow_nan=False) + "\n").encode("utf8"))
+    temporary.replace(path)
+
+
+def initialize(args):
+    """Freeze source-derived geometric observations before candidate inspection."""
+    source = read(args.source)
+    geometry = read(args.geometry)
+    mips = {r["material"]: r for r in read(args.source_mips)["rows"]}
+    semantics = {r["mi"]: r for r in geometry["materials"]}
+    materials = {r["material"]: r for r in source["materials"]}
+    selected = []
+    preferred = {5: 16, 202: 459, 8: 20, 215: 486, 105: 245, 207: 464, 15: 71}
+    for group in source["groups"]:
+        mi = group["representative"]
+        meshes = [r for r in geometry["meshes"] if r["material"] == mi]
+        if not meshes:
+            raise ValueError(f"No authored mesh for representative {mi}")
+        mesh = next((r for r in meshes if r["mesh"] == preferred.get(mi)),
+                    max(meshes, key=lambda r: r["triangles"]))
+        checked({"path": mesh["path"], "sha256": mesh["sha256"]})
+        with np.load(mesh["path"]) as native:
+            points = native["position"].astype(np.float64)
+            triangles = native["triangles"]
+            cross = np.cross(points[triangles[:, 1]] - points[triangles[:, 0]],
+                             points[triangles[:, 2]] - points[triangles[:, 0]])
+            anchor = cross[np.argmax(np.linalg.norm(cross, axis=1))]
+            aligned = cross * np.where(cross @ anchor < 0, -1., 1.)[:, None]
+            facing = aligned.sum(axis=0)
+            facing /= max(float(np.linalg.norm(facing)), 1e-12)
+        # Continuous source-geometry-derived trajectory. No candidate scores enter it.
+        up = np.array([0., 0., 1.])
+        if abs(float(facing @ up)) > .9:
+            up = np.array([0., 1., 0.])
+        right = np.cross(facing, up)
+        right /= np.linalg.norm(right)
+        up = np.cross(right, facing)
+        frames = []
+        for index in range(8):
+            fraction = index / 7
+            angle = math.radians(-12 + 24 * fraction)
+            light_angle = math.radians(-55 + 110 * fraction)
+            camera = 3. * (math.cos(angle) * facing + math.sin(angle) * right) + .25 * up
+            key = 2.4 * (math.cos(light_angle) * facing + math.sin(light_angle) * right) + .5 * up
+            frames.append({"frame": index, "camera": camera.tolist(), "target": [0., 0., 0.],
+                           "ortho_scale": 1.18, "key": key.tolist(), "key_power": 150.,
+                           "key_size": .24, "key_size_y": 1.1, "fill_power": 15., "rim_power": 25.})
+        selected.append({"group": group["group"], "material": mi, "mesh": mesh,
+                         "semantics": semantics[mi], "source_native": materials[mi],
+                         "source_texture": mips[mi], "frames": frames,
+                         "view_status": "SOURCE_GEOMETRY_PROPOSAL_NOT_YET_RENDERED_OR_VISUALLY_REVIEWED"})
+    shader = ROOT / "scripts/research/k2_scene_optics_audit/native_multifield_texture.osl"
+    data = {"schema": "OEG_CAPACITY_PRIVATE_EVALUATION_V1", "source_manifest": ref(args.source),
+            "geometry_manifest": ref(args.geometry), "source_mips": ref(args.source_mips),
+            "common_emissive": ref(args.emissive), "blender": ref(args.blender),
+            "shader": ref(shader), "observations": selected,
+            "render": {"resolution": [768, 768], "samples": 24, "threads": 2, "seed": 30428885,
+                       "view_transform": args.view_transform, "engine": "CYCLES_CPU_OSL"},
+            "scope": "Private independent local authored-mesh moving camera/light research. Canonical SG2MR source, common AO-base modulation, normalized mean normal and box Mip diagnostic. Isolated geometry and neutral world do not establish whole-scene transmission or production Mip/BC/Halo/GPU acceptance."}
+    write(args.output, data)
+    print(json.dumps({"evaluation_inputs": str(args.output), "sha256": sha(args.output),
+                      "groups": len(selected), "rendered": False}))
+
+
+def validate_native(row, expected):
+    path = checked(row)
+    if path.resolve() == Path(expected["path"]).resolve():
+        raise ValueError("Candidate source fallback is forbidden")
+    array = np.load(path, mmap_mode="r", allow_pickle=False)
+    if array.dtype != np.float32 or list(array.shape) != expected["native_shape"]:
+        raise ValueError(f"Native float32 HWC9 shape mismatch {path}")
+    if list(array.shape) != row["native_shape"]:
+        raise ValueError(f"Candidate receipt shape mismatch {path}")
+    for start in range(0, array.shape[0], 64):
+        if not np.isfinite(array[start:start + 64]).all():
+            raise ValueError(f"Nonfinite native reconstruction {path}")
+
+
+SEMANTIC_FIELDS = ("alpha_mode", "alpha_cutoff", "double_sided", "transmission",
+                   "emissive_factor", "emissive_source_image", "extra_extensions",
+                   "binding_sha256", "group")
+
+
+def paid_header(path):
+    """Read only the actual paid directory, without source or encoder execution."""
+    path = Path(path)
+    with path.open("rb") as stream:
+        prefix = stream.read(12)
+        if len(prefix) != 12 or prefix[:8] != b"OEGCAP01":
+            raise ValueError("Invalid paid capacity packet prefix")
+        length, = struct.unpack("<I", prefix[8:])
+        if not 0 < length <= 32 * 1024 * 1024 or length > path.stat().st_size - 12:
+            raise ValueError("Paid header outside actual packet bounds")
+        encoded = stream.read(length)
+    header = json.loads(encoded)
+    if header.get("schema") != "OEG_SCENE_CAPACITY_PACKET_V1":
+        raise ValueError("Unsupported actual paid packet schema")
+    return header, 12 + length
+
+
+def compare_paid_semantics(header, expected):
+    """Compare expected legal inputs, retain the paid values without substitution."""
+    rows = header["materials"]
+    paid = {r["material"]: r for r in rows}
+    if len(paid) != len(rows) or set(paid) != set(expected):
+        raise ValueError("Paid material directory differs from closed source cohort")
+    differences = []
+    semantics = {}
+    for mi, reference in expected.items():
+        item = paid[mi]
+        actual = item.get("source_semantics", {})
+        if not isinstance(actual, dict):
+            raise ValueError(f"Invalid paid semantics object for material {mi}")
+        semantics[mi] = actual
+        for key in SEMANTIC_FIELDS:
+            if key not in actual or actual[key] != reference[key]:
+                differences.append({"material": mi, "field": key,
+                                    "expected": reference[key], "paid_present": key in actual,
+                                    "paid": actual.get(key)})
+        for key, source_key in (("native_shape", "native_shape"), ("source_sha256", "sha256")):
+            if item.get(key) != reference[source_key]:
+                differences.append({"material": mi, "field": key,
+                                    "expected": reference[source_key], "paid_present": key in item,
+                                    "paid": item.get(key)})
+    return semantics, differences
+
+
+def prepare(args):
+    inputs = read(args.inputs)
+    source = read(checked(inputs["source_manifest"]))
+    candidate = read(args.candidate)
+    if candidate.get("schema") != "OEG_CAPACITY_NATIVE_M0_V1":
+        raise ValueError("Expected frozen independent native-M0 receipt")
+    packet = checked(candidate["packet"])
+    if packet.stat().st_size != candidate["packet"]["bytes"]:
+        raise ValueError("Paid packet byte count mismatch")
+    checked(candidate["decoder"])
+    expected = {r["material"]: r for r in source["materials"]}
+    header, directory_bytes = paid_header(packet)
+    semantics, differences = compare_paid_semantics(header, expected)
+    comparison = {"packet": candidate["packet"], "actual_paid_directory_bytes": directory_bytes,
+                  "materials": len(semantics), "fields": list(SEMANTIC_FIELDS),
+                  "differences": differences, "expected_source_manifest": inputs["source_manifest"],
+                  "status": "DIFFERENT" if differences else "EXACT_SEMANTIC_MATCH"}
+    out = output_path(args.output)
+    if out.exists():
+        raise FileExistsError(f"Use a fresh evaluator directory {out}")
+    if differences:
+        write(out / "paid_semantics_comparison.json", comparison)
+        raise ValueError(f"Paid optical semantics differ from legal evaluation input, see {out / 'paid_semantics_comparison.json'}")
+    rows = candidate["materials"]
+    natives = {r["material"]: r for r in rows}
+    if len(natives) != len(rows) or set(natives) != set(expected):
+        raise ValueError("Candidate must contain every distinct closed-group consumer")
+    for mi, row in natives.items():
+        validate_native(row, expected[mi])
+    out.mkdir(parents=True)
+    write(out / "paid_semantics_comparison.json", comparison)
+    jobs = []
+    evaluator = ref(Path(__file__))
+    optics = ref(Path(__file__).with_name("optics.py"))
+    for observation in inputs["observations"]:
+        mi = observation["material"]
+        job = {"schema": "OEG_CAPACITY_OPTICS_JOB_V1", "evaluation_inputs": ref(args.inputs),
+               "candidate_receipt": ref(args.candidate), "source_manifest": inputs["source_manifest"],
+               "observation": observation, "candidate_native": natives[mi],
+               "packet": candidate["packet"], "shader": inputs["shader"],
+               "common_emissive": inputs["common_emissive"], "render": inputs["render"],
+               "source_semantics": {key: expected[mi][key] for key in SEMANTIC_FIELDS},
+               "candidate_semantics": semantics[mi],
+               "paid_semantics_comparison": ref(out / "paid_semantics_comparison.json"),
+               "evaluator": evaluator, "optics": optics,
+               "output_directory": str(out / f"group_{observation['group']:03d}"),
+               "source_cache_directory": str(WORK / "independent_source_texture_cache"),
+               "source_frame_directory": str(WORK / "independent_source_frames" / sha(args.inputs)
+                                             / optics["sha256"] / f"group_{observation['group']:03d}")}
+        path = out / f"job_{observation['group']:03d}.json"
+        write(path, job)
+        jobs.append(ref(path))
+    receipt = {"schema": "OEG_CAPACITY_PREPARED_QUEUE_V1", "inputs": ref(args.inputs),
+               "candidate_receipt": ref(args.candidate), "blender": inputs["blender"],
+               "optics": optics, "evaluator": evaluator, "jobs": jobs,
+               "groups": len(jobs), "closed_group_materials": len(rows),
+               "logical_texels": source["logical_texels"], "visual_review": "NOT_REVIEWED",
+               "status": "PREPARED_NOT_RENDERED"}
+    write(out / "prepared.json", receipt)
+    print(json.dumps({"prepared": str(out / "prepared.json"), "jobs": len(jobs), "rendered": False}))
+
+
+def prepare_source(args):
+    """Prepare actual source observation without inventing a paid candidate."""
+    inputs = read(args.inputs)
+    source = read(checked(inputs["source_manifest"]))
+    references = {r["material"]: r for r in source["materials"]}
+    selected = [r for r in inputs["observations"] if r["group"] == args.group]
+    if len(selected) != 1 or not 1 <= len(args.frame) <= 2:
+        raise ValueError("Select one actual group and at most two frozen source frames")
+    observation = dict(selected[0])
+    observation["frames"] = [r for r in observation["frames"] if r["frame"] in args.frame]
+    if len(observation["frames"]) != len(set(args.frame)):
+        raise ValueError("Requested frame is outside the frozen evaluator trajectory")
+    out = output_path(args.output)
+    if out.exists():
+        raise FileExistsError("Use a fresh source-only observation directory")
+    evaluator, optics = ref(Path(__file__)), ref(Path(__file__).with_name("optics.py"))
+    mi = observation["material"]
+    job = {"schema": "OEG_CAPACITY_SOURCE_ONLY_JOB_V1", "evaluation_inputs": ref(args.inputs),
+           "source_manifest": inputs["source_manifest"], "observation": observation,
+           "shader": inputs["shader"], "common_emissive": inputs["common_emissive"],
+           "render": inputs["render"], "evaluator": evaluator, "optics": optics,
+           "source_semantics": {key: references[mi][key] for key in SEMANTIC_FIELDS},
+           "output_directory": str(out / f"group_{args.group:03d}"),
+           "source_cache_directory": str(WORK / "independent_source_texture_cache"),
+           "source_frame_directory": str(WORK / "independent_source_frames" / sha(args.inputs)
+                                         / optics["sha256"] / f"group_{args.group:03d}")}
+    path = out / f"source_job_{args.group:03d}.json"
+    write(path, job)
+    queue = {"schema": "OEG_CAPACITY_PREPARED_SOURCE_QUEUE_V1", "inputs": ref(args.inputs),
+             "blender": inputs["blender"], "optics": optics, "evaluator": evaluator,
+             "jobs": [ref(path)], "visual_review": "NOT_REVIEWED",
+             "status": "SOURCE_ONLY_PREPARED_NOT_RENDERED"}
+    write(out / "prepared.json", queue)
+    print(json.dumps({"prepared": str(out / "prepared.json"), "source_only": True, "frames": args.frame}))
+
+
+@contextmanager
+def cpu_lock():
+    import msvcrt
+    with CPU_LOCK.open("a+b") as stream:
+        stream.seek(0, os.SEEK_END)
+        if stream.tell() == 0:
+            stream.write(b"0")
+            stream.flush()
+        deadline = time.monotonic() + 900
+        while True:
+            try:
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Authorized CPU research lock busy")
+                time.sleep(2)
+        try:
+            yield
+        finally:
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def render(args):
+    queue = read(args.prepared)
+    blender = checked(queue["blender"])
+    optics = checked(queue["optics"])
+    checked(queue["evaluator"])
+    checked(queue["inputs"])
+    if queue["schema"] != "OEG_CAPACITY_PREPARED_SOURCE_QUEUE_V1":
+        checked(queue["candidate_receipt"])
+    environment = os.environ.copy()
+    environment.update(CUDA_VISIBLE_DEVICES="-1", OMP_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2",
+                       MKL_NUM_THREADS="2", PYTHONUTF8="1")
+    for item in queue["jobs"]:
+        jobpath = checked(item)
+        job = read(jobpath)
+        group = job["observation"]["group"]
+        if args.group is not None and group not in args.group:
+            continue
+        log = output_path(Path(job["output_directory"]) / f"run_{time.time_ns()}.log")
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with cpu_lock(), log.open("xb") as stream:
+            subprocess.run([str(blender), "-b", "-t", "2", "--python", str(optics), "--",
+                            "--job", str(jobpath)], env=environment, stdin=subprocess.DEVNULL,
+                           stdout=stream, stderr=subprocess.STDOUT, timeout=args.timeout,
+                           creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS,
+                           check=True)
+        print(f"GROUP_COMPLETE {group}", flush=True)
+
+
+def score(args):
+    from PIL import Image
+    from oegproc.judge.dists_metric import dists_evaluator
+    queue = read(args.prepared)
+    checked(queue["inputs"])
+    checked(queue["candidate_receipt"])
+    measurements = []
+    with dists_evaluator(device="cpu", cpu_threads=2) as evaluator:
+        for item in queue["jobs"]:
+            job = read(checked(item))
+            receipt_path = Path(job["output_directory"]) / "optics_receipt.json"
+            receipt = read(receipt_path)
+            if receipt["status"] != "COMPLETE" or receipt["job_sha256"] != item["sha256"]:
+                raise ValueError("Incomplete or unrelated actual render receipt")
+            frames = {(r["frame"], r["arm"]): r for r in receipt["frames"]}
+            for frame in job["observation"]["frames"]:
+                index = frame["frame"]
+                source = checked(frames[index, "source"])
+                candidate = checked(frames[index, "candidate"])
+                with Image.open(source) as first, Image.open(candidate) as second:
+                    value = evaluator.compare(first, second, view=f"group{job['observation']['group']}_frame{index}",
+                                              display_scale="768x768 complete authored mesh view, no resize")
+                measurements.append({"group": job["observation"]["group"], "frame": index,
+                                     "source": ref(source), "candidate": ref(candidate), "DISTS": value})
+    write(args.output, {"prepared": ref(args.prepared), "measurements": measurements,
+                        "visual_review": "NOT_REVIEWED", "scope": "Official whole-render DISTS ranking, no automatic quality verdict"})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("init-inputs")
+    init.add_argument("--source", type=Path, default=WORK / "source_manifest.json")
+    init.add_argument("--geometry", type=Path, default=OLD / "authored_scene_geometry_manifest.json")
+    init.add_argument("--source-mips", type=Path, default=OLD / "actual_full_precomputed_mips_source_directory.json")
+    init.add_argument("--emissive", type=Path, default=OLD / "common_emissive_tx/actual_common_emissive_directory.json")
+    init.add_argument("--blender", type=Path, default=BLENDER)
+    init.add_argument("--view-transform", choices=("AgX", "Standard"), default="AgX")
+    init.add_argument("--output", type=Path, default=WORK / "evaluation_inputs_agx_v2.json")
+    init.set_defaults(function=initialize)
+    prep = commands.add_parser("prepare")
+    prep.add_argument("--inputs", type=Path, required=True)
+    prep.add_argument("--candidate", type=Path, required=True)
+    prep.add_argument("--output", type=Path, required=True)
+    prep.set_defaults(function=prepare)
+    source = commands.add_parser("prepare-source")
+    source.add_argument("--inputs", type=Path, required=True)
+    source.add_argument("--output", type=Path, required=True)
+    source.add_argument("--group", type=int, required=True)
+    source.add_argument("--frame", type=int, nargs="+", default=[0])
+    source.set_defaults(function=prepare_source)
+    run = commands.add_parser("render")
+    run.add_argument("--prepared", type=Path, required=True)
+    run.add_argument("--group", type=int, nargs="*")
+    run.add_argument("--timeout", type=int, default=3600)
+    run.set_defaults(function=render)
+    metric = commands.add_parser("score")
+    metric.add_argument("--prepared", type=Path, required=True)
+    metric.add_argument("--output", type=Path, required=True)
+    metric.set_defaults(function=score)
+    args = parser.parse_args()
+    args.function(args)
+
+
+if __name__ == "__main__":
+    main()
