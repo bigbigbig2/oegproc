@@ -216,3 +216,19 @@ NTC和同coarse控制的两组各8对真实768² A/B已完成，所有16张sourc
 内部proposal在u的正交框架内表示为三个分量。球约束B直接用r*|a_parallel|，避免近切向dot消减；子预算按C_left/right=C-|delta|²∓2*r*delta_parallel更新，再得到子sigma和方向。最终法线对半幅直接用sigma，不再sqrt(1-|b|²)。有限巨大proposal先尺度归一以免平方溢出，常量sigma0是合法零自由度。该F32状态只要求明确保留分散信息，须单列实际球/正Z误差、父聚合误差及native9回转误差，不能把它自动称精确生产Mip。
 
 仅新增centroid_dispersion.py与centroid_dispersion_qualification.py，成熟NumPy/Torch基本归约和原已资格centroid几何作独立参照。复测同271簇、一般域29自由度及1e-2..1e-8微倾斜，分别比较F64真值、原F32 mean-only与新4F32状态，保存所有实际结果，不隐藏倾斜背景下native9本身的精度限制。CPU2、RSS≤1GiB、180秒、输出≤32MiB，不读私有评价，不训练、不GPU、不扫描码率。后续真实联合场还需把确实恒定的原生标量作为付费常量路由，并重新锁定源数据/模型/码流协议，不能以调整原G损失权重的重复试验代替新表示。
+
+### 显式预算状态的反证与原子联合球面坐标机制
+
+6c526f9登记的4F32方案在执行前的独立审阅即发现高离散端点反证。上半球环z=1e-4的sigma舍入为F32的1，反推r变0。即使增加独立r为5F32，内部预算相减仍有信息碰撞。前8法线取(+.3,±epsilon,c)，后8取(-.3,±epsilon,c)，c=sqrt(.91-epsilon²)。epsilon=0、1e-4、1e-6、1e-8时，root u3+r+sigma与第一delta的F32字节相同，子C计算均0，而真实子方差不同。保留原方案为数值状态反证，不实现以增加一个根字段冒称修复的训练或低率扫描。下面资格将把这些解析反例实际保存。
+
+新原子机制改在法线球面的有界立体投影坐标组织完整16子单元。对单位正Z法线定义p=n.xy/(1+n.z)，反函数n=(2p.x,2p.y,1-|p|²)/(1+|p|²)。每个全局锚定4×4原子组显式付费root m=mean(p)两字段和sigma=sqrt(mean(|p-m|²))一字段，F32共12B。sigma用独立中心化归约取得，不从根长度或上层预算相减。源sigma>0时有q=(p-m)/sigma的完整逆。给定m和sigma的一般域有29个连续自由度，三项冗余仅为32维q的平移和统一缩放。此处固定的是p均值和RMS，XYZ均值及生产物理矩另行真实验证。
+
+共同生成器将联合产生16×2原始q。先max-abs尺度保护、减16叶均值和RMS标准化，再令d=sigma*q。用唯一lambda∈[0,1]同时收缩所有d使m+lambda*d在单位盘内。每叶a=d·d、b=m·d、c=1-|m|²；正根在b≥0时用c/(sqrt(b²+a*c)+b)，b<0时用(sqrt(b²+a*c)-b)/a，a=0不限制。取所有有效正根与1的最小值。记录实际lambda和实际RMS=lambda*sigma，不把缩减前预算冒充输出离散度。sigma=0是合法常量；sigma>0而q常量必须显式拒绝，不能静默清零。盘外m、非有限值及溢出必须明示。
+
+源逆本身在实数中可行且lambda=1。F32闭盘边界仍存在反证，p=(cos epsilon,±sin epsilon)在epsilon=1e-4时m.x舍入1导致lambda0，必须保存。实际canonical源由原signed XY及sqrt(max(1e-8,1-|XY|²))后完整归一化产生，因XY在[-1,1]而在该盘边界有正余量。资格将分别报告实际可达域、一般半球与闭盘边界，不能借边界反例否定真实源，也不能以真实域通过宣称整个闭盘精确。native9输出的F32 XY及后续nz恢复误差与直接source→native9-F32对照同时记录。
+
+本次仅实现stereographic_joint.py及stereographic_joint_qualification.py。先复用独立271簇，再加入倾斜背景上1e-2至1e-8微起伏、近水平高离散、全常量、极大有限q、盘外m和非有限分支。保存源叶、root、逆q、lambda、F32/F64误差、有限差分29秩及direct-native/new-native差异，明确生成状态不等于真实源Mip。CPU2、RSS≤1GiB、180秒、证据≤32MiB，无GPU、无拟合、无私有评价。原centroid F64代码与结果保留，实际细节不再依赖层间C相减。
+
+全源字段常量路线仅复用既有baseline全源min/max审计SHA365e4dd320c66e8cc2e5e42f45a25647e007e299bc83acbfc74f50a3f8a4f977，不重扫14GB源。已核验60行源SHA/shape与source、G及coarse四方相同，58owner/390074368唯一纹素，60绑定/411045888逻辑纹素。AO全部为1，metal整图常量覆盖297799680逻辑纹素，Aux恒1覆盖352325632，RGB整图常量覆盖54530048；两轴normal同时恒定仅10/43，全部9恒定仅10。新增joint_constants.py把这些状态写成显式真实付费的owner目录、8bit字段mask与原native F32常量，独立解析及核对audit元数据。190个F32值760B，58mask58B，owner/offset/绑定/语义/代码另计，不把818B裸字段算压缩成果。无任何逐材质权重，常量不会由新G改变。
+
+数值资格成立后立即进入真实联合九字段机制的源样本及共同模型能力，不继续追求FP32精确XYZ聚合定理。下一实际源拟合仍须在本记录锁定具体模型、全部源覆盖、独立付费包及资源，并在看新候选之前冻结另版私有研究轨迹。完整Bistro与cohort费用分别命名。旧G汇总的范围补充在scope_erratum_cohort_20261230.json，SHAf9e529a9a197b2459f7d67530cfd47631608dcf8c7edcde98f8a7143500c03af，原证据数值保留。
