@@ -447,3 +447,6 @@ field_train.py完整目标资源点5/207实际2.578秒，峰RSS1891012608B、GPU
 GPU统一diameter控制B/C的owner5值max1.78814e-7、输入场gradient绝对2.11003e-10/相对L2 1.12041e-6；207为5.96046e-8、2.75122e-10/7.58314e-7。原路径A/C仍有finite annealing变化，owner5值8.64267e-7、gradient绝对1.59942e-7/相对L2 .000576209，207为4.17233e-7、1.46028e-7/.000346154。C不是旧A的逐位等同执行，不迁移旧已提交272步。
 
 实际所有起点均合法，每尺度16起点相位各16样本，完整原生patch无wrap。保存各component真实diameter、epsilon_schedule长度/终点及完整梯度数组，值与VJP全部有限。selected SamplesLoss返回损失，没有导出coupling或边际残差，因此未签耦合收敛证书。数学源目标与四独立分布不混合，继续采用方案由另锁执行协议决定。资格产物约8.70MiB，无optimizer、live checkpoint、私有图或评分输入，现行训练loss/source没有被本资格热改。
+### 新共同场的预定源侧能力归因
+
+在任何新field候选私有图或评分出现前锁定field_source_diagnostic.py，仅于v2实际8192冻结后只读initial/final权重及先前57owner源哈希选块。选样沿既有g_source_diagnostic_v1/selection.json SHA5af57ae5190f1645667b64ffddb32e3525bd44e45b8f0e59a5b8840da8857e1a，不另选失败图；source、paid root、constants、scale与训练相同，样本源块SHA全部核验。每owner的完整4尺度同patch起点按sha256(source_sha+'field-source-diagnostic-v1')前8字节little endian初始化NumPy RNG，initial/final各重置相同seed。仅比较已冻结原目标OT四项及实际alpha BCE、lambda/actual RMS、native常量、scalar DC、XYZ统计和源/候选跨4×4边界，不做optimizer/update、不更改模型或源，不读取任何私有图/评价/评分。初始/最终模型指纹及完整输入源码身份绑定，所有统计为连续归因，不作新视觉门，不以损失下降签品质。CPU2、gpu_lock独占、GPU≤2GiB/RSS3GiB、300秒外限、输出≤8MiB、磁盘保留40GiB。此预定对照用于区别实际求解变化与目标/表达缺项，不影响已有v5独立评价和运行预算。
