@@ -126,3 +126,19 @@ coarse条件采用固定64×64采样格熵重启、显式有界目录；decoder�
 离线cache按原生128×128固定tile遍历完整源，不缩放图像、不遗漏闭组成员，边界/小图用明确周期padding并记录valid extent。目标以canonical物理归一化后的9 UNORM F32无损Zstd保存，一个owner一个索引容器，避免数十万个小文件与HDD逐行随机寻道。cache仅编码训练输入，不是运行时或压缩成果，记录源SHA、转换/配置/源码身份及各块SHA、实际文件字节。必要时可由冻结源和同源码逐字再生，结束后分类处理，当前不删除有效历史证据。
 
 此步只执行数据/控制资格和完整准备，不训练G，不由coarse误差否决G。先实际64常量10、矩形215对照原生源转换、分块area和独立Q16解析，再扩展全60。CPU2/RSS3GiB、单prepare片段900秒，磁盘保留40GiB；新数据及cache实际合计预算16GiB，原始F32上界约14.1GB、coarse裸约.439GB，压缩率不先承诺。新cache不计入场景账本，任何客户端必需字段则必须进入真实包。后续G训练配置与资源另在本记录登记。
+
+### 直接九字段共同随机场的能力协议
+
+本段在G实现及源拟合前冻结。科学问题是同一场景共同非线性随机场能否在真实付费宏观九字段条件下补充相位可替代的微结构，并保持多物理字段联动和实际动态反射。它区别于固定texton、逐字段频谱和旧条件预测残差，直接产生共同九字段，采用源RGB/物理渲染的多层统计与定位约束共同训练。失败须区分算子、优化、表达与必要空间信息，不能以低率直接否决。当前没有G品质或压缩证据。
+
+初始固定Henzler原逐点MLP结构，首层和四个隐藏block各128 ReLU，无dropout/norm，末层九输出。输入为64维付费style、八octave各三seed的nearest/bilinear随机特征48维、相应两方向特征48维、付费coarse九字段3×3邻域81维及二维cell phase，共243维。单一网络98441参数，F32裸393764B。末层小非零初始化std .001，使起始输出接近coarse base同时给所有隐藏层梯度。输出为base9加MLP后clamp至[0,1]，XY映射signed后径向投影单位圆再返回UNORM。不是逐材质残差网络或私有神经权重。
+
+每唯一owner仅64维F32 style、八个2×2有符号Q4坐标矩阵与24个u32 seed，共416B，连同别名目录和全部语义真实计费。初始B=16I，矩阵和seed在本能力阶段固定，不以STE反向声称精确离散搜索。style为输入向量，模型不由style产生权重。所有60成员均进入同一共同网络，常量仅按数据包已验证的CONST9旁路。全模型、style、噪声算子、代码、coarse包及必要头均付费，离线训练cache和VGG损失网络不进入客户端。
+
+复用Henzler原Gram FF^T/(HW)和circular padding2 VGG卷积语义，透明改用已有官方VGG16 ImageNet1K_V1的五block末ReLU3/8/15/22/29。复用KhronosGroup/glTF-IBL-Sampler@bd32f8a9ae502df5797ad18c705312eda247dbfd一般视角GGX LUT分支的PDF消去贡献、相关Smith和Schlick。AO先乘linearRGB再形成metalF0，显式适配本工程canonical语义。8条GGX加8条cosine样本，使用成熟torch Sobol固定样本和源侧解析RGB环境，不访问私有评估视图或DISTS拟合。roughness=0按有限mirror分支，任意正NoV保留，不人为设置roughness或NoV下限。稳定采样代数变换和独立F64真值须资格。
+
+初始128²原生tile，microbatch1，按闭组再owner均衡采样。公共源侧条件视角NoV为1、.5、.125轮换，环境为固定seed产生的四RGB球瓣加.05常量项。五项损失等权相加，每项按source能量归一化且分母max(energy,1e-8)，该epsilon仅防零除。五项分别为4×4平均九字段MSE、RGB VGG Gram、渲染VGG Gram、同位九字段物理XYZ展开后的Gram、alpha定位MSE。MASK/BLEND渲染遵循付费语义，MASK硬前向，alpha定位项提供梯度，OPAQUE仍保留九字段输出。Gram按层分别归一化再平均，不把其匹配视为完整分布或品质证明。
+
+优化沿用原Adam lr1e-4、weight_decay1e-4。初始8192步分900秒可恢复片段，同一共同权重和输入style联合优化，固定RNG记录已抽样owner/tile/条件，步数不是收敛或极限证据。先合成物理/梯度和小真实全宽资源点测，再实际源拟合，失败保存并定位。GPU5GiB、CPU3GiB、两线程、磁盘底线40GiB，新增G恢复/包/日志2GiB，native导出另按完整既有预算核算。先静态检查，短资格预计180秒/32MiB，第一训练片段最多900秒/256MiB日志及恢复点。
+
+独立NumPy解码只读真实paid包，原生全九字段、负坐标/周期/288相邻交集和共同MLP对拍。对照为同coarse包bilinear9与原生Q16强控制，比较实际完整费用。候选冻结后交独立v3三维连续轨迹，先5/215然后扩至19组，完整同尺寸DISTS仅排序，实际观察再给结论。广泛表达成立后才研究减少coarse条件的必要信息，不能把约8.54裸bpp条件或局部生成成功冒充最终目标。所有BC/Mip/Halo/目标GTX和产品验收仍需真实完成。
