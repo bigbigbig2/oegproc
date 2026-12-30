@@ -340,3 +340,21 @@ v4两组各8对完整768²动态光学已完成，5/215渲染428.750/211.640秒�
 原版CPU点测先保留两项实际限定。全零重复原子的auto diameter=None在原epsilon_schedule遇log(0)并抛ValueError；POT纯fixed-epsilon .04在100000次log迭代后仍有约5.38e-7边际残差，未达已设1e-13收敛精度，不能宣称该参照已收敛。对应GeomLoss两原子F64值/gradient与独立closed/finite difference仍吻合，原失败源码与日志继续保留。
 
 接续资格只通过原SamplesLoss已公开的diameter参数覆盖全零原子分支，不修改原库或填写假零。追加固定diameter=2的两原子完整重放，覆盖原auto分支与新explicit-positive分支各自真实状态；2是本两原子坐标集预定已知直径上界。完整信息cases保持原已冻结参数，实际动态直径和epsilon_schedule记录，若出现新退化照实留证。POT .04有限迭代偏差保留，不盲增迭代预算来签收敛。
+
+### 原版完整patch算子资格与适用边界
+
+精确GeomLoss0.2.6/POT0.9.7.post1已在venv安装，GeomLoss五主源码及MIT与5804ca57逐byte相同；POT主sinkhorn/backend/license与9932112仅Windows CRLF不同，精确换行为LF后相同。dependency receipt SHA2081444bf9b0a8a30578152dbc59a9c892909d526358da8a58621d89ae2fac83，源码分支verification SHAa45a78b8d049059b0412e08726d8a15e09eb826429fc2abf6c562af3505b8605。实际下载829962B，含ensurepip引导和缓存的新增保留18924792B，无KeOps及其它依赖变动。
+
+公开diameter2的10个双原子case真实完成17.781秒，F64值误差最多3.33e-16、envelope gradient1.67e-16、有限差分9.26e-12，重合case实际0值/0梯度。原auto分支退化与POT .04未收敛继续保留。数值收据SHAf019254cc8ed6dc4a4d6ed0d58a4d87563292568462803336cc923069d0344cd。两family×5size×7comparison共70个信息job完成28.922秒，完整256×2560 GPU forward/backward峰allocated88098816/reserved94371840B，RSS1481302016B，GPU/CPU F64值差1.17624e-7、梯度有限。信息summary SHA2f819dd05c99e101f8b67fe289a3844b07af8e74e8b1c6eb179b2c99a89d4083，含依赖全部产物173338381B。
+
+信息结论有明确范围。global256在size2/4/8对组织和跨字段对应均有信号，size1不应识别纯空间重排。full16高维有限样本基线很大，directional独立seed .624302而period4错误.662774，只差.038472；connected_waves为.075037/.184176。单phase只有N16时还出现合法seed/phase高于已知错误的倒置，不能用这种局部口径否决，也不能把均值差解释成通用感知有效。后续源目标优先考察global256的1/2/4/8原生多尺度完整joint分布，full16及N16 phase作为诊断保留；这不是低维投影或对真实视觉的数值裁决。所有source/alternative多重集/normal二阶矩及字段边缘分布控制已逐字核实。
+
+### 共享leaf field与熵约束标量的架构重审预注册
+
+另一条源侧架构问题是固定137个输出槽的共同G仍给每个4×4位置独立的末层参数。下一候选考虑共享trunk每组生成activation，再由所有leaf共用同一个小head，以native全局坐标的既资格noise求值normal2和scalar7。trunk输出activation而非权重，不构造材质adapter/私有子网。normal继续按完整16leaf的p中心/RMS校准；scalar采用对leaf排列对称的固定均值约束。取消槽专用参数不保证跨组连续，分组条件及校准仍可能产生边界；这些必须由真实原生/Halo/光学判定。
+
+当前只预注册成熟子算子审查及CPU原版行为点测，未锁定后续模型宽度/训练或压缩档。数学标量问题为p_i=sigmoid(z_i+b)，sum(p)=16mu。有限z、0<mu<1有唯一根，bracket为[logit(mu)-max(z),logit(mu)-min(z)]；mu0/1精确常量旁路。隐式J=diag(s)-ss^T/sum(s)，s=p(1-p)。稳定BCEWithLogits须消费z+b，一般对z梯度为(p-y)-s*sum(p-y)/sum(s)，只有精确mass一致时才化简为p-y，raw head还要乘softcap导数。连续隐式导数与固定步/F32 forward偏差分别报告。
+
+成熟路径同时核SciPy1.18.1 BSD3 bisect.c revisione4e854eaa8f18d807cd3496028e257e36caa93cc、SHA0d2539874a05ac8c4ff7cdaf258969b1c418e854309aefd95fe53e40e6187c6d，及Google Research soft_topk/soft_ot.py commit5b09c22d73a9d35eb6c5d2a99b95677a45053466、Apache2、SHAe707f94d39425882f79154d4f574d9f00e0b97cfb8a287c7f4ae4fc43a078d64。先审并实际调用Google选定双列entropy OT primitive，绕开会改变cost/设备/dtype的wrapper，a_i=1/16、nu=[mu,1-mu]、C_i=[-z_i,0]、epsilon1。原F64/F32 forward、原implicit backward和非整数budget对POT及SciPy标量根核验，保留全部实际失败/必要兼容差异。存在适用的原实现即直接复用或忠实移植，具体不适用需真值证据后才选择有据的特殊化。无许可的同形gist只作数学线索，不复制源码。
+
+源逆与数值点测包含全相同logits、共同偏移、leaf排列、mu0/1及极小正mu、cap/饱和与非法域。候选softcap L=log(2^24-1)约16.6355由F32端点精度给出；source inverse可先以2^-23夹端点使logits严格位于L内，实际DC/原生误差照报，owner级已核实常量最终仍逐位覆盖。latent64方案在固定root/noise时最多64维shape流形，不能冒称任意134维组可逆；fine noise随leaf变化是另一信息输入，也不能用几何逆证明共同G已拟合。当前CPU2/RSS≤2GiB、180秒、原版点测与源码/许可≤8MiB、无GPU/源拟合/私有输入。后续完整算子/source-native及GPU资格依选定成熟分支另锁。
