@@ -27,6 +27,8 @@ uv pip install --python .venv\Scripts\python.exe --no-deps DISTS-pytorch==0.1
 
 ## 基础测试
 
+本轮场景共同容量研究入口为 scripts/research/k2_scene_capacity/，唯一协议见[容量与空间编码重审](research/20261230-k2-scene-capacity.md)。train.py qualify 做原版数值资格，smokeGPU 点测资源，train 按冻结输入/配置恢复。packet.py 生成全费M0实包，decode.py 无源且不导入PyTorch，verify_packet.py 对拍原模型及自身Halo。evaluation.py prepare/render/score 持独立私有观察，baseline.py 调原libjxl无损Modular建立同源Q16强容量对照。新增Python研究入口复用既有torch/NumPy/Zstd/DISTS/Blender/libjxl，无新增安装依赖。资格与局部M0一致性不签发品质、完整Mip/BC、C++/WGSL或目标GPU产品证书。
+
 | 套件 | 覆盖 | 证据范围 |
 |---|---|---|
 | Step 1 | 仓内环境、数据只读、16 份夹具 SHA-256、源码卫生 | 4 项通过 |
