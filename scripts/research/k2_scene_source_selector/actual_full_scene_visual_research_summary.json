@@ -1,0 +1,66 @@
+{
+  "status": "ACTUAL_SOURCE_QUALIFIED_COMPLETE_SCENE_M0_STORAGE_TARGET_VISUAL_NOT_NEAR_LOSSLESS",
+  "selected_B": 6519620,
+  "logical_native_texels": 1050988544,
+  "bpp": 0.049626573284513364,
+  "actual_prior_B": 9074724,
+  "actual_net_decrease_B": 2555104,
+  "actual_pack_SHA": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab",
+  "actual_native_route_manifest_SHA": "dbda1253f7311c47168d91b82afa35840b1678ea8f60ba49f993033f0e2cb98c",
+  "actual_Mip_manifest_SHA": "480d127a83adbc1c212587ea87b394a6404c34ba4b53a43c029a56fb17fbe121",
+  "actual_Mip_unique": 234,
+  "actual_Mip_all_native254_float0_zero": true,
+  "actual_Mip_scratch_unique_B": 26383664081,
+  "actual_Mip_scope": "Evaluation cache only, not production packet or product Mip timing.",
+  "actual_driver_SHA": "d79110cc41e4d3ba89dcca0831dd18af194066f3136a66756cf52b9dc6bc496a",
+  "actual_OSL_SHA": "1b3e98458d8535384462b63d2729c72879841a7603c6f0022cad71636ef792e7",
+  "actual_render_receipt_SHA": "18a79294e0d5e0ba1c7145a962fa7dd4fe70513b7ccc63a69b6a92d70b0894d1",
+  "actual_three_arm_receipt_SHA": "b96a691e02e5a6c45f80dec14e5e375dcff15410cba98032f065841af0b869d5",
+  "actual_DISTS_receipt_SHA": "a77c3a2a4fd9c9ee4e673504f21df7395bcee2b78663121f8b410d74802ea632",
+  "actual_ordinary": {
+    "status": "ACTUAL_FIXED_SCENE_SOURCE_PRIOR_SELECTED_QUALITY_COMPARISON",
+    "images": [
+      {
+        "label": "Original full147 float source",
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_full_scene_render_precomputed\\ordinary_source.png",
+        "sha": "702b2174b8eb99ba6b977a072ed0d208aaa9d3a6b0bba14f5027c1e7454a7a63"
+      },
+      {
+        "label": "Prior 9,074,724 B / .06908 bpp",
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_full_scene_render_incremental_2473862b3a16\\ordinary_candidate.png",
+        "sha": "bf6ecb41f6fdeefebe9d8c54d3f8ee2928f7e292c59cfff50f0ed3931ef41332"
+      },
+      {
+        "label": "Frozen new 6,519,620 B / .04963 bpp",
+        "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_full_scene_render_incremental_0ae37ba45f26\\ordinary_candidate.png",
+        "sha": "6ac98f67caf1c7bb3ca8426f6b189caaa576946f9b67772172035c5d0d675379"
+      }
+    ],
+    "actual_comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_full_scene_render_incremental_0ae37ba45f26\\ordinary_source_prior_quality_ABC.png",
+    "actual_comparison_SHA": "3a6a6eb2697ce3cff7d89401de489ef1e03e6371ae5eb1daa8cf12edc4412366",
+    "prior_B": 9074724,
+    "new_B": 6519620,
+    "prior_DISTS": 0.021790146827697754,
+    "new_DISTS": 0.023684799671173096,
+    "new_score_receipt_SHA": "a77c3a2a4fd9c9ee4e673504f21df7395bcee2b78663121f8b410d74802ea632",
+    "prior_score_receipt_SHA": "c2d14bb1a52edc12c72ddc4375dfd99d7aebe466ef11789276a3b063fa911bb8",
+    "scope": "Actual same frozen authored full scene ordinary 1280x720, 24 spp, original float reference and two paid actual candidates. Full frame score auxiliary only; not close-up or product quality certificate."
+  },
+  "actual_postfreeze_visual_coverage_SHA": "2cc78655c50d29c1c6d7c90daac8b3e781f1964b33e89c0f8297ea476d876d8b",
+  "actual_two_limited_near_cost": {
+    "status": "ACTUAL_POSTFREEZE_LIMITED_NEAR_COST_DIAGNOSTIC",
+    "frozen_primary_SHA": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab",
+    "actual_forced_two_limited_research_ids": [
+      "adaptive_buxus_guarded_background",
+      "adaptive_alpha_group110"
+    ],
+    "conditional_minimum_actual_B": 7279561,
+    "conditional_minimum_actual_bpp": 0.05541115393927643,
+    "gap_to_0050_B": 710883,
+    "gap_to_0025_B": 3995222,
+    "scope": "Postfreeze counterfactual retaining only two actual limited near representatives; all others still may fail. Does not claim quality feasible or universal bound, never refits frozen selection."
+  },
+  "actual_strict_lineage_receipt_SHA": "05ebb5c908913de1ce90681fd4e7f61bcd2d7da4fdeace70f151bce4245f6dd5",
+  "visual": "Two independent research reviewers and primary integrator saw actual ordinary triple. Overall geometry, lighting, restaurant/windows/awnings and main foliage are close. Clearly visible source saturated blue scooter is gray-blue in both paid versions; paver joints and mineral appearance are too smooth; distant walls and ornaments lose fine structures. Ordinary frame cannot override ten exact-SHA known close optical negatives. Not near-lossless, not product.",
+  "scope": "Entire scene 147/254/329 real M0 packet, complete decoder and real physical evaluation. Full byte target at upper bound only, not final product rate (runtime Mip/Halo/BC/GTX not certified). No observer data used by encoder; no new DISTS threshold."
+}

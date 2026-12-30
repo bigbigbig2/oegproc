@@ -1,0 +1,37 @@
+{
+  "status": "MECHANICAL_LF_CANONICALIZATION_ONLY",
+  "rows": [
+    {
+      "tracked_path": "scripts/research/k2_scene_author_family_audit/actual_author_family_final_scope.py",
+      "exact_executed_archive": "scripts/research/k2_scene_author_family_audit/actual_author_family_source_safe.zip",
+      "archive_member": "actual_author_family_final_scope.py",
+      "exact_original_sha256": "8ef8e03e9b86dce74b3485186274fda2d397761c541eab45b24e6fdf22ada096",
+      "tracked_lf_sha256": "56684536fe69228a6128d8af9b0acb9d6d74f58145de092f7e75ae6f0115fab5",
+      "change": "CRLF->LF only, AST exact, original archived bytes retained"
+    },
+    {
+      "tracked_path": "scripts/research/k2_scene_author_family_audit/actual_author_native_residual_capacity.py",
+      "exact_executed_archive": "scripts/research/k2_scene_author_family_audit/actual_author_family_source_safe.zip",
+      "archive_member": "actual_author_native_residual_capacity.py",
+      "exact_original_sha256": "efca4ccab6a8b1710090753f40085246091e186408fedc1b4b429fc7a31a334b",
+      "tracked_lf_sha256": "e6ec3e1ef7dac41aaab89874b72beed167adee399b038bdbb064ad6d814d3d74",
+      "change": "CRLF->LF only, AST exact, original archived bytes retained"
+    },
+    {
+      "tracked_path": "scripts/research/k2_scene_author_family_audit/actual_author_paired_source_manifest.py",
+      "exact_executed_archive": "scripts/research/k2_scene_author_family_audit/actual_author_family_source_safe.zip",
+      "archive_member": "actual_author_paired_source_manifest.py",
+      "exact_original_sha256": "6d9e9e0c703b1ade75d3b820dbdfda73ab6e0bcaedd5fd6dfca20f179b29ab0f",
+      "tracked_lf_sha256": "8c929f771d49c88cea9b709347aaa226b6b99a90790ae8748e7960b91910df06",
+      "change": "CRLF->LF only, AST exact, original archived bytes retained"
+    },
+    {
+      "tracked_path": "scripts/research/k2_scene_intrinsic_curve_capacity/actual_intrinsic_curve_capacity.py",
+      "exact_executed_archive": "scripts/research/k2_scene_intrinsic_curve_capacity/actual_intrinsic_curve_source_safe.zip",
+      "archive_member": "actual_intrinsic_curve_capacity.py",
+      "exact_original_sha256": "4cf61624262db93ecad61c1324cd07bd8551fd573ceb2f71205851ecc1366b04",
+      "tracked_lf_sha256": "698f6967cd1b9128d74f4d39dc133fa6bc88a6c6c1de8c50968b3c59e02fad63",
+      "change": "CRLF->LF only, AST exact, original archived bytes retained"
+    }
+  ]
+}

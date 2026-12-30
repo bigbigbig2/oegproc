@@ -77,14 +77,15 @@ def source_scores(table,pool,g,N):
         qualified[rid]={"scene_weighted_score":weighted,"group_means":group_means,"rows":sr}
     return qualified,missing
 
-def support_quality(shard,quality,pool,g,N):
+def support_quality(shard,quality,pool,g,N,score_table_SHA,catalog_SHA):
     """Optional actual visible-source sampling axis, never a visual gate.
     All competing rows of a material need identical source support positions.
     If any is absent, keep that material uniformly defined for every route.
     """
     t=read(shard)
     require(t.get("source_definition_parent_SHA")==PARENT_PROTOCOL_SHA and t.get("uniform_protocol_SHA")==PROTOCOL_SHA,"Unqualified visible-support source objective")
-    require(type(t.get("support_protocol_SHA")) is str and len(t["support_protocol_SHA"])==64,"Unfrozen source support protocol")
+    require(t.get("support_protocol_SHA")=="dd46a816047e239c85e99b364ab98393b214a774615ca02718789d5d1d4fc711","Unfrozen source support protocol")
+    require(t.get("score_table_SHA")==score_table_SHA and t.get("actual_catalog_SHA")==catalog_SHA,"Visible source support score table/actual catalog lineage mismatch")
     ix={}
     for r in t["rows"]:
         k=(r["recipe_id"],r["recipe_descriptor_SHA"],r["material_id"])
@@ -229,7 +230,7 @@ def main():
         cap=int(N*.05//8);out["primary_policy"]="At .050 choose exact minimum worst-group source regret, then weighted source mean, then actual bytes; use visible-support source axis where all competing rows match. No independent results used; .025 target separately assessed. No visual pass."
         primary=out["solutions"]["goal_0050"].get("minimax") if "minimax" in out["solutions"]["goal_0050"] else None
         if a.support_table:
-            sq,sd=support_quality(a.support_table,q,known,g,N)
+            sq,sd=support_quality(a.support_table,q,known,g,N,sha(a.score_table),sha(a.catalog))
             out["visible_support_source_axis"]=sd
             if primary is not None:
                 h=Portfolio(known,g,bd,N,sq)

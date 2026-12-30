@@ -1,0 +1,74 @@
+{
+  "status": "ACTUAL_NECESSARY_CAPACITY_DIAGNOSTIC_STOP_CROSS_CLASS_INTRINSIC_CURVE_HYPOTHESIS",
+  "actual_preregister_SHA": "e0bfcbd867e9decb065f66b9426b01bcf5db3bfe66a740afa29d325d31342493",
+  "actual_raw_receipt_SHA": "856e92524bcc75d2e3cd473f5c746087289c7d4164fcc219dcafd2bcbdd95dfa",
+  "actual_original_source_SHA": "4cf61624262db93ecad61c1324cd07bd8551fd573ceb2f71205851ecc1366b04",
+  "actual_prior_paid_geometry_verified": true,
+  "actual_paid_geometry": {
+    "iron_exact_mask_B": 34294,
+    "iron_exact_mask_SHA": "669d9de5cfe06ed69ee1c7f71d26448aa1e88d88fae737152b0dba48db874052",
+    "iron_exact_skeleton_B": 58684,
+    "iron_exact_skeleton_SHA": "934d1009731b264e5e249e42cdc0b03af438ee176c5e36fcaabb2b5a3a9c64f5",
+    "ivy_actual_alpha_package_B": 246444,
+    "ivy_actual_alpha_package_SHA": "bd2142a96fe16dc286afbc39843c3a41d1367b303c680497dca0978141aedd68",
+    "ivy_paid_native_SHA": "2cf91f9ca0dbdbe2099154765826e3fd9ec3a88d3d7b62f5ad840fe043cd3ac9"
+  },
+  "actual_source_native_hashes": {
+    "15": {
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_heterogeneous_scene_compiler_20261230\\full147_native_export\\source\\mat_015.npy",
+      "SHA": "7cbf3c998faabc30f7d4ffbda18a2f16bd9bb5460f8f6ba9d094541210713118"
+    },
+    "110": {
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_heterogeneous_scene_compiler_20261230\\full147_native_export\\source\\mat_110.npy",
+      "SHA": "0344cdbe512cb7baa5281e1705af1085d6536a7e430f97bd13da8f4ea0b815ed"
+    }
+  },
+  "summary": [
+    {
+      "material": 15,
+      "actual_native_size": 4096,
+      "actual_tiles": 40,
+      "actual_total_source_support": 2174120,
+      "actual_valid_intrinsic": 2120002,
+      "actual_valid_fraction": 0.9751080897098596,
+      "source_paid_shape_omitted": 0,
+      "actual_exception_native": 54118,
+      "native_order_zstd_B": 1861039,
+      "intrinsic_rotated_zstd_B": 2277627,
+      "actual_native_J2K_B": 215435,
+      "actual_order_only_J2K_B": 215535,
+      "actual_rotated_J2K_B": 216173,
+      "source_native_J2K_SSE": 95853.6468786434,
+      "source_order_only_J2K_SSE": 92712.0748004412,
+      "source_rotated_J2K_SSE": 61158.61012089355,
+      "source_local_energy_gain": 4.167729486415084e-05,
+      "source_lossless_quantized_byte_change": 0.22384700159427062,
+      "source_rate_fixed_lossy_SSE_gain": 0.3619584427671896,
+      "source_seconds": 7.26195919996826
+    },
+    {
+      "material": 110,
+      "actual_native_size": 2048,
+      "actual_tiles": 16,
+      "actual_total_source_support": 1050576,
+      "actual_valid_intrinsic": 756110,
+      "actual_valid_fraction": 0.7197099495895585,
+      "source_paid_shape_omitted": 0,
+      "actual_exception_native": 294466,
+      "native_order_zstd_B": 1552228,
+      "intrinsic_rotated_zstd_B": 1729911,
+      "actual_native_J2K_B": 104578,
+      "actual_order_only_J2K_B": 105292,
+      "actual_rotated_J2K_B": 104806,
+      "source_native_J2K_SSE": 68889.807773762,
+      "source_order_only_J2K_SSE": 66792.05689777064,
+      "source_rotated_J2K_SSE": 68249.25896098337,
+      "source_local_energy_gain": -0.0006089697393547588,
+      "source_lossless_quantized_byte_change": 0.11446965265412046,
+      "source_rate_fixed_lossy_SSE_gain": 0.00929816519277038,
+      "source_seconds": 3.1242556999786757
+    }
+  ],
+  "actual_index_bits_scope": "No free source indices: stable deterministic reorder from paid binary MASK and exact paid iron skeleton or derived source-free ivy medial-axis. Geometry existing fee separately charged; iron skeleton 58,684B would be extra versus current sparse atlas. Full branch/short/loop exceptions kept in actual same sample stream. Source mask shape support exact in tested native. Fixed OpenJPEG numerical ratio20 and Zstd12 only. UV normal XY orthonormal local basis is an invertible signal transform, not a new world-space TBN interpretation. Not a complete 9-field candidate, no claimed visual product or universal lower bound.",
+  "stop_reason": "Iron source-only rate-fixed optical normal field SSE improvement 36% is localized, lossless quantized bytes worsen and source adjacency energy unchanged; ivy independent real paid shape does not replicate benefit. No demonstrated cross-category order-of-magnitude reduction or net scene credit. Stop this broad mechanism; do not run another iron-only quality sweep."
+}

@@ -1,0 +1,128 @@
+{
+  "status": "ACTUAL_POSTFREEZE_EXACT_EVIDENCE_COVERAGE_NOT_ENCODER",
+  "selection_receipt_SHA": "1f9bd66b956349561e73a09715c2faddcd8d8a5038b6927d8681b574cd759ff3",
+  "actual_selected_pack_SHA": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab",
+  "actual_selected_B": 6519620,
+  "matched_strict_negative_candidates": 18,
+  "actual_selected_known_negative_count": 10,
+  "actual_selected_known_negative_groups": [
+    5,
+    8,
+    15,
+    25,
+    51,
+    199,
+    202,
+    207,
+    215,
+    231
+  ],
+  "actual_selected_known_negative_old_unique_B": 11783853,
+  "actual_selected_known_negative_rows": [
+    {
+      "id": "A-group-199",
+      "kind": "historical_exact_sha",
+      "groups": [
+        199
+      ],
+      "reason": "Manhole round low-frequency form retained, authored sharply defined lattice grooves and surface wear lost; glints become blown-out spots/noisy broad lattice; obvious loss.",
+      "strict": true
+    },
+    {
+      "id": "A-group-202",
+      "kind": "historical_exact_sha",
+      "groups": [
+        202
+      ],
+      "reason": "Real stone and golden rough mortar lose fine structure and become gray blurred/blocky sections, even though layout survives.; Whole path tile layout improved, but warm author mortar and surface variation visibly desaturated/flattened.",
+      "strict": true
+    },
+    {
+      "id": "A-group-207",
+      "kind": "historical_exact_sha",
+      "groups": [
+        207
+      ],
+      "reason": "Old noisy block holes improve in some views, but new is smooth/green, large block-shaped foliage masks and missing individual leaf surfaces/branch structure; alternate confirms severe loss.",
+      "strict": true
+    },
+    {
+      "id": "A-group-215",
+      "kind": "historical_exact_sha",
+      "groups": [
+        215
+      ],
+      "reason": "Streetlight cast panel and screw/ornament, random hammered texture replaced by unnaturally regular specular grid, blockwise patina and visible optical loss.",
+      "strict": true
+    },
+    {
+      "id": "A-group-5",
+      "kind": "historical_exact_sha",
+      "groups": [
+        5
+      ],
+      "reason": "New black mortar line layout much better than old, but real flaking/chipping/relief lost, visibly regular block-grid; near and alternate remain materially different.; New masonry main layout retained and stronger seams, but real aged plaster/scanned relief markedly blurred; not near-equivalent at this scale.",
+      "strict": true
+    },
+    {
+      "id": "A-group-8",
+      "kind": "historical_exact_sha",
+      "groups": [
+        8
+      ],
+      "reason": "Large sculpted crest silhouette retained by geometry; authored engraved bands/floral fine contours, aged metal appearance and small highlights lost, with glaring coarse block color/normal fields.",
+      "strict": true
+    },
+    {
+      "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+      "kind": "actual_postfreeze_current_float_source_ironwork_exact",
+      "groups": [
+        15
+      ],
+      "reason": "Both real sparse atlas rates visible fake highlights and lost author rod/flower detail in current float source real mesh, no pixel veto.",
+      "strict": true,
+      "actual_independent_decision_SHA": "c819e21ddc6d4630f6216f07d36bd278b929fe7aa487e72f484bf324b4dc796d"
+    },
+    {
+      "id": "historical_corrected_chart_51",
+      "kind": "historical_exact_sha",
+      "groups": [
+        51
+      ],
+      "reason": "Source door wood grain and wear smoother at tight source focus.",
+      "strict": true
+    },
+    {
+      "id": "native_slot_mixed_025",
+      "kind": "historical_exact_sha",
+      "groups": [
+        25
+      ],
+      "reason": "Ordinary bollard group silhouette broadly retained; original fine granular weathered concrete in close/challenge is replaced with visibly blurred smooth blotches. No near-lossless appearance.",
+      "strict": true
+    },
+    {
+      "id": "native_slot_mixed_231",
+      "kind": "historical_exact_sha",
+      "groups": [
+        231
+      ],
+      "reason": "Ordinary spiral shape/large reflectance stays; source close and challenge show fine wear/corrosion and clear reflection band boundaries, paid candidate is visibly blurred, with joined lumpy highlights. Extra source emissive slot not part of nine field test.",
+      "strict": true
+    }
+  ],
+  "actual_selected_positive_limited_ids": [],
+  "actual_selected_disputed_ids": [],
+  "strict_negative_excluded_from_actual_current_menu_missing_groups": [
+    5,
+    8,
+    15,
+    25,
+    51,
+    202,
+    215,
+    231
+  ],
+  "missing_old_unique_B": 6531471,
+  "scope": "Postfreeze join by exact role+actual fee+SHA and current float source visual review. No encoder selection/tuning, unknown is neither failure nor pass, no new production gate. Selected primary already has true visual counterevidence; full scene render still needed to characterize, not to override failed close-quality."
+}

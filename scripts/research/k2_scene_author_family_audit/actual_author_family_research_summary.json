@@ -1,0 +1,1921 @@
+{
+  "status": "ACTUAL_RAW_AUTHOR_FAMILY_DIRECT_SHARE_STOP_PAIRED_PROGRAM_INVERSE_OPPORTUNITY",
+  "raw_family_census": {
+    "active_unique": 84,
+    "unused_true_author_context": 26,
+    "actual_comparisons": 241,
+    "cross_active_group_comparisons": 211,
+    "cross_active_group_nonconstant": 147,
+    "active_unique_old_B": 11052916,
+    "actual_all_named_closure_scope": {
+      "actual_prior_complete_scene_sha": "2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e",
+      "actual_prior_complete_scene_B": 9074724,
+      "actual_touched_closed_groups": 30,
+      "actual_touched_all_private_component_B": 2246152,
+      "actual_touched_group_old_unique_B": 11193616,
+      "scope": "Upper opportunity measure for named family closure groups; not savings, includes unrelated fields/consumers within groups, shared runtime omitted here, no double-count individual slots."
+    }
+  },
+  "actual_strong_cross_group": [
+    {
+      "a": "slot83",
+      "b": "slot119",
+      "source_role": "normal",
+      "groups": [
+        4,
+        29
+      ],
+      "actual_old_B": [
+        2759,
+        2759
+      ],
+      "actual_existing_scene_slot_B": [
+        18800,
+        1011
+      ],
+      "exact_raw_SHA": true,
+      "highpass_corr512": 1.0
+    },
+    {
+      "a": "slot27",
+      "b": "slot109",
+      "source_role": "specular",
+      "groups": [
+        4,
+        25
+      ],
+      "actual_old_B": [
+        126,
+        130
+      ],
+      "actual_existing_scene_slot_B": [
+        1702,
+        213
+      ],
+      "exact_raw_SHA": false,
+      "highpass_corr512": 0.9994778248097912
+    },
+    {
+      "a": "slot67",
+      "b": "slot237",
+      "source_role": "normal",
+      "groups": [
+        12,
+        85
+      ],
+      "actual_old_B": [
+        38556,
+        409
+      ],
+      "actual_existing_scene_slot_B": [
+        50495,
+        353
+      ],
+      "exact_raw_SHA": true,
+      "highpass_corr512": 1.0000000000000002
+    },
+    {
+      "a": "slot69",
+      "b": "slot239",
+      "source_role": "diffuse",
+      "groups": [
+        12,
+        85
+      ],
+      "actual_old_B": [
+        741,
+        965
+      ],
+      "actual_existing_scene_slot_B": [
+        6324,
+        514
+      ],
+      "exact_raw_SHA": false,
+      "highpass_corr512": 0.9170025342170514
+    },
+    {
+      "a": "slot177",
+      "b": "slot239",
+      "source_role": "diffuse",
+      "groups": [
+        12,
+        85
+      ],
+      "actual_old_B": [
+        965,
+        965
+      ],
+      "actual_existing_scene_slot_B": [
+        7381,
+        514
+      ],
+      "exact_raw_SHA": true,
+      "highpass_corr512": 1.0
+    },
+    {
+      "a": "slot179",
+      "b": "slot241",
+      "source_role": "specular",
+      "groups": [
+        12,
+        85
+      ],
+      "actual_old_B": [
+        429,
+        429
+      ],
+      "actual_existing_scene_slot_B": [
+        4824,
+        226
+      ],
+      "exact_raw_SHA": true,
+      "highpass_corr512": 1.0000000000000002
+    }
+  ],
+  "actual_exact_active_original_scene_dedup": [
+    {
+      "a": "slot83",
+      "b": "slot119",
+      "groups": [
+        4,
+        29
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 18800,
+          "role": "slot:83",
+          "sha256": "2036487cc65bc187d62d8d189055b973fb174f383910772ad9fab3572a0132df"
+        },
+        {
+          "B": 1011,
+          "role": "slot:119",
+          "sha256": "c9555be8959dafaeb76c430f157babe5796edeb54331a83f3f13301463a70d5f"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        18800,
+        1011
+      ],
+      "optimistic_remove_cheap_side_B": 1011
+    },
+    {
+      "a": "slot67",
+      "b": "slot237",
+      "groups": [
+        12,
+        85
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 50495,
+          "role": "slot:67",
+          "sha256": "bcbabec238aee5229dc8de91f586b9f60a2ed19ef83abd06a64e84c92c884140"
+        },
+        {
+          "B": 353,
+          "role": "slot:237",
+          "sha256": "3ba41ee9b2737ec013edc75161560d09d163641c059e6134166ce035f57e6c4d"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        50495,
+        353
+      ],
+      "optimistic_remove_cheap_side_B": 353
+    },
+    {
+      "a": "slot177",
+      "b": "slot239",
+      "groups": [
+        12,
+        85
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 7381,
+          "role": "slot:177",
+          "sha256": "9dc9c3349a922e916ef3fec2fe2fad0efbc7f9447c74d317ee7014dad398c334"
+        },
+        {
+          "B": 514,
+          "role": "slot:239",
+          "sha256": "05f5af2c6b5002aa32e047257d35a6323aca6df7632cb98fc72b4b7753b4a9eb"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        7381,
+        514
+      ],
+      "optimistic_remove_cheap_side_B": 514
+    },
+    {
+      "a": "slot77",
+      "b": "slot225",
+      "groups": [
+        14,
+        77
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 29,
+          "role": "slot:77",
+          "sha256": "77e28546af96a1b0f8bfe1ef8bc57b207d1271507eabf183e0295f79d16fc637"
+        },
+        {
+          "B": 29,
+          "role": "slot:225",
+          "sha256": "c83222458138d12a7699b4b34ca2c5aab033032a9184988d89cdab8baf08b28a"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        29,
+        29
+      ],
+      "optimistic_remove_cheap_side_B": 29
+    },
+    {
+      "a": "slot77",
+      "b": "slot231",
+      "groups": [
+        14,
+        79
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 29,
+          "role": "slot:77",
+          "sha256": "77e28546af96a1b0f8bfe1ef8bc57b207d1271507eabf183e0295f79d16fc637"
+        },
+        {
+          "B": 29,
+          "role": "slot:231",
+          "sha256": "4bff4a3379417844ba46583a60b8cf2de05aabc27257e1927baaad6d854683b3"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        29,
+        29
+      ],
+      "optimistic_remove_cheap_side_B": 29
+    },
+    {
+      "a": "slot77",
+      "b": "slot531",
+      "groups": [
+        14,
+        79
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 29,
+          "role": "slot:77",
+          "sha256": "77e28546af96a1b0f8bfe1ef8bc57b207d1271507eabf183e0295f79d16fc637"
+        },
+        {
+          "B": 29,
+          "role": "slot:531",
+          "sha256": "3969d8d55aabdffce943671f069defbf5882ce1a1e48b9551452a4054ed267de"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        29,
+        29
+      ],
+      "optimistic_remove_cheap_side_B": 29
+    },
+    {
+      "a": "slot225",
+      "b": "slot231",
+      "groups": [
+        77,
+        79
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 29,
+          "role": "slot:225",
+          "sha256": "c83222458138d12a7699b4b34ca2c5aab033032a9184988d89cdab8baf08b28a"
+        },
+        {
+          "B": 29,
+          "role": "slot:231",
+          "sha256": "4bff4a3379417844ba46583a60b8cf2de05aabc27257e1927baaad6d854683b3"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        29,
+        29
+      ],
+      "optimistic_remove_cheap_side_B": 29
+    },
+    {
+      "a": "slot225",
+      "b": "slot531",
+      "groups": [
+        77,
+        79
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 29,
+          "role": "slot:225",
+          "sha256": "c83222458138d12a7699b4b34ca2c5aab033032a9184988d89cdab8baf08b28a"
+        },
+        {
+          "B": 29,
+          "role": "slot:531",
+          "sha256": "3969d8d55aabdffce943671f069defbf5882ce1a1e48b9551452a4054ed267de"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        29,
+        29
+      ],
+      "optimistic_remove_cheap_side_B": 29
+    },
+    {
+      "a": "slot179",
+      "b": "slot241",
+      "groups": [
+        12,
+        85
+      ],
+      "exact_raw_DDS": true,
+      "actual_paid_slots": [
+        {
+          "B": 4824,
+          "role": "slot:179",
+          "sha256": "b03e99c05add08e7841419714fa4463963f1dbda205eb66b8b27fd75530e83e3"
+        },
+        {
+          "B": 226,
+          "role": "slot:241",
+          "sha256": "a0d038fe1469d5aadcfe46afe53c4e8c61c5a9008aec40263b2e88ded33c882d"
+        }
+      ],
+      "actual_prior_scene_blob_already_exactly_shared": false,
+      "different_already_paid_codec_payload_sizes": [
+        4824,
+        226
+      ],
+      "optimistic_remove_cheap_side_B": 226
+    }
+  ],
+  "actual_optimistic_remove_cheap_side_B": 2249,
+  "actual_metal_same_group_current_original_normal_fee_B": 54404,
+  "actual_native_raw_capacity": [
+    {
+      "a": "slot229",
+      "b": "slot517",
+      "a_active": true,
+      "b_active": true,
+      "old_B": [
+        46406,
+        46564
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 1781143,
+      "actual_anchor_exact_Zstd_B": 1775293,
+      "actual_target_conditional_residual_Zstd_B": 615723,
+      "actual_exact_joint_B": 2391074,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.9422835727441258,
+        0.9927659921115762,
+        0.006613898880669988
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": {
+        "actual_direct_B": 65325,
+        "actual_joint_B": 59111,
+        "actual_direct_XY_B": [
+          24946,
+          24959
+        ],
+        "actual_joint_XY_B": [
+          24946,
+          12473
+        ],
+        "actual_gloss_direct_exact_B": [
+          11376,
+          4002
+        ],
+        "actual_gloss_joint_exact_B": [
+          11376,
+          10250
+        ],
+        "actual_direct_target_source_XY_MSE_code": 9.363253593444824,
+        "actual_joint_target_source_XY_MSE_code": 8.036029815673828,
+        "actual_anchor_XY_MSE_code": 9.31688117980957,
+        "actual_original_OpenJPEG_ratio_only_fixed": [
+          335.54432,
+          335.54432,
+          671.08864
+        ],
+        "actual_joint_source_stream_SHA": "d5b0d55fcb54a2e01419c4bea3ed8143c665595b893090c60c9fe1f38e4a5489",
+        "actual_numeric_decode_shape": [
+          2048,
+          2048,
+          2
+        ],
+        "scope": "Actual two raw normal slots and exact raw gloss only; required bindings, diffuse and runtime not included. Source-side numerical capacity, not a visual or product pass."
+      }
+    },
+    {
+      "a": "slot67",
+      "b": "slot237",
+      "a_active": true,
+      "b_active": true,
+      "old_B": [
+        38556,
+        409
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 2330623,
+      "actual_anchor_exact_Zstd_B": 2330623,
+      "actual_target_conditional_residual_Zstd_B": 402,
+      "actual_exact_joint_B": 2331083,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "slot179",
+      "b": "slot241",
+      "a_active": true,
+      "b_active": true,
+      "old_B": [
+        429,
+        429
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 1161835,
+      "actual_anchor_exact_Zstd_B": 1161835,
+      "actual_target_conditional_residual_Zstd_B": 402,
+      "actual_exact_joint_B": 1162295,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "slot177",
+      "b": "slot239",
+      "a_active": true,
+      "b_active": true,
+      "old_B": [
+        965,
+        965
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        4
+      ],
+      "actual_direct_target_Zstd_B": 2745026,
+      "actual_anchor_exact_Zstd_B": 2745026,
+      "actual_target_conditional_residual_Zstd_B": 530,
+      "actual_exact_joint_B": 2745622,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "slot83",
+      "b": "slot119",
+      "a_active": true,
+      "b_active": true,
+      "old_B": [
+        2759,
+        2759
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 6193277,
+      "actual_anchor_exact_Zstd_B": 6193277,
+      "actual_target_conditional_residual_Zstd_B": 402,
+      "actual_exact_joint_B": 6193737,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "slot27",
+      "b": "slot109",
+      "a_active": true,
+      "b_active": true,
+      "old_B": [
+        126,
+        130
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 1277,
+      "actual_anchor_exact_Zstd_B": 1242,
+      "actual_target_conditional_residual_Zstd_B": 484,
+      "actual_exact_joint_B": 1784,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.9999981978170366,
+        0.9999997026658225,
+        0.9999997026658225
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "slot69",
+      "b": "slot239",
+      "a_active": true,
+      "b_active": true,
+      "old_B": [
+        741,
+        965
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        4
+      ],
+      "actual_direct_target_Zstd_B": 2745026,
+      "actual_anchor_exact_Zstd_B": 1570899,
+      "actual_target_conditional_residual_Zstd_B": 2476674,
+      "actual_exact_joint_B": 4047639,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.9382680534161476,
+        0.9537012221882883,
+        0.9516831943008931,
+        0.9995490234068977
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_ddna.dds",
+      "b": "slot571",
+      "a_active": false,
+      "b_active": true,
+      "old_B": [
+        0,
+        962720
+      ],
+      "actual_native_shape": [
+        4096,
+        4096,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 23618051,
+      "actual_anchor_exact_Zstd_B": 23618051,
+      "actual_target_conditional_residual_Zstd_B": 1554,
+      "actual_exact_joint_B": 23619663,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_diff.dds",
+      "b": "slot573",
+      "a_active": false,
+      "b_active": true,
+      "old_B": [
+        0,
+        83999
+      ],
+      "actual_native_shape": [
+        4096,
+        4096,
+        4
+      ],
+      "actual_direct_target_Zstd_B": 29673917,
+      "actual_anchor_exact_Zstd_B": 32094054,
+      "actual_target_conditional_residual_Zstd_B": 27202294,
+      "actual_exact_joint_B": 59296414,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.890949530978278,
+        0.8547119297389218,
+        0.8250672421807057,
+        0.9803883426598534
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/pavement_cobblestone_02/cobble_02_ddna.dds",
+      "b": "slot567",
+      "a_active": false,
+      "b_active": true,
+      "old_B": [
+        0,
+        287464
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 6279789,
+      "actual_anchor_exact_Zstd_B": 6280113,
+      "actual_target_conditional_residual_Zstd_B": 31332,
+      "actual_exact_joint_B": 6311503,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.9996341497667659,
+        0.9996429265292095,
+        0.9963452306335644
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/pavement_cobblestone_02/cobble_02_diff.dds",
+      "b": "slot569",
+      "a_active": false,
+      "b_active": true,
+      "old_B": [
+        0,
+        24508
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        4
+      ],
+      "actual_direct_target_Zstd_B": 7707252,
+      "actual_anchor_exact_Zstd_B": 8537960,
+      "actual_target_conditional_residual_Zstd_B": 6713720,
+      "actual_exact_joint_B": 15251746,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.9236590632287447,
+        0.9326854112985755,
+        0.9436889498420189,
+        0.98397822920126
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/brick_large_03/brick_large_03b_ddna.dds",
+      "b": "slot191",
+      "status": "different_native_shape_no_joint",
+      "a_shape": [
+        4096,
+        4096,
+        3
+      ],
+      "b_shape": [
+        2048,
+        2048,
+        3
+      ]
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/brick_large_03/brick_large_03b_diff.dds",
+      "b": "slot193",
+      "a_active": false,
+      "b_active": true,
+      "old_B": [
+        0,
+        24574
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        4
+      ],
+      "actual_direct_target_Zstd_B": 6980599,
+      "actual_anchor_exact_Zstd_B": 6414009,
+      "actual_target_conditional_residual_Zstd_B": 5976534,
+      "actual_exact_joint_B": 12390609,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.9249955206730242,
+        0.9319117058248856,
+        0.9354559462146524,
+        0.9409038381678613
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/brick_small_03/brick_small_03b_ddna.dds",
+      "b": "slot195",
+      "a_active": false,
+      "b_active": true,
+      "old_B": [
+        0,
+        351687
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "actual_direct_target_Zstd_B": 6411772,
+      "actual_anchor_exact_Zstd_B": 6824056,
+      "actual_target_conditional_residual_Zstd_B": 6209644,
+      "actual_exact_joint_B": 13033758,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.5539268357154439,
+        0.5141519379065858,
+        -0.0006722820635109983
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/brick_small_03/brick_small_03b_diff.dds",
+      "b": "slot197",
+      "a_active": false,
+      "b_active": true,
+      "old_B": [
+        0,
+        40779
+      ],
+      "actual_native_shape": [
+        2048,
+        2048,
+        4
+      ],
+      "actual_direct_target_Zstd_B": 8196292,
+      "actual_anchor_exact_Zstd_B": 8472259,
+      "actual_target_conditional_residual_Zstd_B": 7909864,
+      "actual_exact_joint_B": 16382189,
+      "actual_exact_joint_independent_native_equal": true,
+      "actual_source_residual_R2": [
+        0.7956567394114993,
+        0.5853208053276707,
+        0.3958872069519176,
+        0.9493283708542003
+      ],
+      "actual_fixed_lossy_numeric_diagnostic": null
+    },
+    {
+      "a": "author_unused:textures/shared/tiling/brick_large_01/brick_large_01b_diff.dds",
+      "b": "slot31",
+      "status": "different_native_shape_no_joint",
+      "a_shape": [
+        2048,
+        2048,
+        4
+      ],
+      "b_shape": [
+        4096,
+        4096,
+        4
+      ]
+    }
+  ],
+  "actual_canonical_crosschecks": [
+    {
+      "a": "slot67",
+      "b": "slot237",
+      "materials": [
+        12,
+        85
+      ],
+      "source_native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "source_file_SHA": [
+        "e702918be58c326353552baadfd893489fbc023e793e4cc24d5e6953d21fe73b",
+        "c9d3f5305feef5050a4965d599cde404fd64fb06ed058f805782d354b712a901"
+      ],
+      "actual_full_canonical_max_abs": [
+        0.057584621012210846,
+        0.0709662139415741,
+        0.12094756960868835,
+        0.0,
+        0.0,
+        0.0,
+        0.27994096279144287,
+        0.0,
+        0.0
+      ],
+      "actual_full_canonical_nonzero_count": [
+        4194304,
+        4194304,
+        4194304,
+        0,
+        0,
+        0,
+        4194304,
+        0,
+        0
+      ],
+      "actual_full_canonical_mean_abs": [
+        0.048681228455745185,
+        0.03443652437380962,
+        0.08757353890084119,
+        0.0,
+        0.0,
+        0.0,
+        0.2799405456076727,
+        0.0,
+        0.0
+      ],
+      "scope": "Current actual canonical physical SG2MR distinct binding material outputs; field order RGB,NxNy,AO,Rough,Metal,Aux. Same raw source can be tinted or physical-factor changed."
+    },
+    {
+      "a": "slot177",
+      "b": "slot239",
+      "materials": [
+        56,
+        85
+      ],
+      "source_native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "source_file_SHA": [
+        "273c065e3890d2dac4d09e8475cc81df90bdfdae04f6f80f708d53fa2b1165b7",
+        "c9d3f5305feef5050a4965d599cde404fd64fb06ed058f805782d354b712a901"
+      ],
+      "actual_full_canonical_max_abs": [
+        0.1636236608028412,
+        0.021168380975723267,
+        0.02989819645881653,
+        0.0,
+        0.0,
+        0.0,
+        0.09411698579788208,
+        0.0,
+        0.0
+      ],
+      "actual_full_canonical_nonzero_count": [
+        4194304,
+        4194304,
+        4194304,
+        0,
+        0,
+        0,
+        4194304,
+        0,
+        0
+      ],
+      "actual_full_canonical_mean_abs": [
+        0.14103811131777277,
+        0.014150502575454027,
+        0.023379690728333458,
+        0.0,
+        0.0,
+        0.0,
+        0.09411684555871602,
+        0.0,
+        0.0
+      ],
+      "scope": "Current actual canonical physical SG2MR distinct binding material outputs; field order RGB,NxNy,AO,Rough,Metal,Aux. Same raw source can be tinted or physical-factor changed."
+    },
+    {
+      "a": "slot83",
+      "b": "slot119",
+      "materials": [
+        16,
+        29
+      ],
+      "source_native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "source_file_SHA": [
+        "bf33b3aa0277e09f26a5e38b98f6dfc071669e3c0ed9434f3c6cb43d0cb46b2f",
+        "e45c6ebcb9e13a5be930ec226af9cdac28bb30a4b25845d4d21c00f9b3b41d6a"
+      ],
+      "actual_full_canonical_max_abs": [
+        0.26871415972709656,
+        0.19759073853492737,
+        0.24344322085380554,
+        0.0,
+        0.0,
+        0.0,
+        0.10000002384185791,
+        0.0,
+        0.0
+      ],
+      "actual_full_canonical_nonzero_count": [
+        4194304,
+        4194304,
+        4194304,
+        0,
+        0,
+        0,
+        4194304,
+        0,
+        0
+      ],
+      "actual_full_canonical_mean_abs": [
+        0.12417797426851962,
+        0.047159152326486264,
+        0.1298986021991908,
+        0.0,
+        0.0,
+        0.0,
+        0.09999991350846926,
+        0.0,
+        0.0
+      ],
+      "scope": "Current actual canonical physical SG2MR distinct binding material outputs; field order RGB,NxNy,AO,Rough,Metal,Aux. Same raw source can be tinted or physical-factor changed."
+    },
+    {
+      "a": "slot229",
+      "b": "slot517",
+      "materials": [
+        79,
+        186
+      ],
+      "source_native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "source_file_SHA": [
+        "95ae3545025ec2cf1f8201a4f639b96d2ac7a0d5a4b4c784c823f4e6bfc59613",
+        "65958ebafc267487446be1db848dc07d68ebabc526b2f70933f577d426e08338"
+      ],
+      "actual_full_canonical_max_abs": [
+        0.0571972131729126,
+        0.07978534698486328,
+        0.07249191403388977,
+        0.10196077823638916,
+        0.11764705181121826,
+        0.0,
+        0.060980379581451416,
+        0.0,
+        0.0
+      ],
+      "actual_full_canonical_nonzero_count": [
+        4194304,
+        4194304,
+        4194304,
+        334313,
+        411945,
+        0,
+        4194304,
+        0,
+        0
+      ],
+      "actual_full_canonical_mean_abs": [
+        0.0571972131729126,
+        0.07978534698486328,
+        0.07249191403388977,
+        0.0006860657825313865,
+        0.0009244824775151983,
+        0.0,
+        0.04999170612758519,
+        0.0,
+        0.0
+      ],
+      "scope": "Current actual canonical physical SG2MR distinct binding material outputs; field order RGB,NxNy,AO,Rough,Metal,Aux. Same raw source can be tinted or physical-factor changed."
+    },
+    {
+      "a": "slot27",
+      "b": "slot109",
+      "materials": [
+        4,
+        25
+      ],
+      "source_native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "source_file_SHA": [
+        "287a20c6e7c79c5d0e5dcca7ebae48a3e420c0545dcfc647e029bfcddf36c1c0",
+        "574357403a00959075523e95f33fd37a4f23de74a3f88da607a521c64a33af4a"
+      ],
+      "actual_full_canonical_max_abs": [
+        0.42845115065574646,
+        0.44828322529792786,
+        0.44238728284835815,
+        1.1407842636108398,
+        1.145098090171814,
+        0.0,
+        0.15324857831001282,
+        0.15134160220623016,
+        0.0
+      ],
+      "actual_full_canonical_nonzero_count": [
+        4194304,
+        4194304,
+        4194304,
+        4099304,
+        4104221,
+        0,
+        4194304,
+        4194304,
+        0
+      ],
+      "actual_full_canonical_mean_abs": [
+        0.10847293668151536,
+        0.10007738314151737,
+        0.11022141194650459,
+        0.13496042454146107,
+        0.1372698584306704,
+        0.0,
+        0.14039329122684308,
+        0.061148536748566684,
+        0.0
+      ],
+      "scope": "Current actual canonical physical SG2MR distinct binding material outputs; field order RGB,NxNy,AO,Rough,Metal,Aux. Same raw source can be tinted or physical-factor changed."
+    },
+    {
+      "a": "slot69",
+      "b": "slot239",
+      "materials": [
+        12,
+        85
+      ],
+      "source_native_shape": [
+        2048,
+        2048,
+        9
+      ],
+      "source_file_SHA": [
+        "e702918be58c326353552baadfd893489fbc023e793e4cc24d5e6953d21fe73b",
+        "c9d3f5305feef5050a4965d599cde404fd64fb06ed058f805782d354b712a901"
+      ],
+      "actual_full_canonical_max_abs": [
+        0.057584621012210846,
+        0.0709662139415741,
+        0.12094756960868835,
+        0.0,
+        0.0,
+        0.0,
+        0.27994096279144287,
+        0.0,
+        0.0
+      ],
+      "actual_full_canonical_nonzero_count": [
+        4194304,
+        4194304,
+        4194304,
+        0,
+        0,
+        0,
+        4194304,
+        0,
+        0
+      ],
+      "actual_full_canonical_mean_abs": [
+        0.048681228455745185,
+        0.03443652437380962,
+        0.08757353890084119,
+        0.0,
+        0.0,
+        0.0,
+        0.2799405456076727,
+        0.0,
+        0.0
+      ],
+      "scope": "Current actual canonical physical SG2MR distinct binding material outputs; field order RGB,NxNy,AO,Rough,Metal,Aux. Same raw source can be tinted or physical-factor changed."
+    }
+  ],
+  "actual_paired_training_sources": [
+    {
+      "family": "brick",
+      "author_base_stem": "brick_large_01",
+      "actual_pair_raw_srcs": {
+        "a": {
+          "ddna": {
+            "id": "slot29",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_01\\brick_large_01_ddna.dds",
+            "uri": "textures/shared/tiling/brick_large_01/brick_large_01_ddna.dds",
+            "active": true,
+            "slot": 29,
+            "group": 5,
+            "actual_native_wh": [
+              4096,
+              4096
+            ],
+            "source_file_SHA": "d78f4ea3811e374d94530efe891f2dafd7e519818908cb72798f7d094f93c878",
+            "actual_source_slot_old_B": 2478640
+          },
+          "diff": {
+            "id": "slot31",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_01\\brick_large_01_diff.dds",
+            "uri": "textures/shared/tiling/brick_large_01/brick_large_01_diff.dds",
+            "active": true,
+            "slot": 31,
+            "group": 5,
+            "actual_native_wh": [
+              4096,
+              4096
+            ],
+            "source_file_SHA": "ad92839238cac13769a92a3c5ead5e09815953ca02292ae6404ea663a1b6c9dc",
+            "actual_source_slot_old_B": 24461
+          },
+          "spec": {
+            "id": "slot33",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_01\\brick_large_01_spec.dds",
+            "uri": "textures/shared/tiling/brick_large_01/brick_large_01_spec.dds",
+            "active": true,
+            "slot": 33,
+            "group": 5,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "55c6bdf75948851f32292b8d8f20d0004bce0b933079cb0ffa1d96e0c90fdf0e",
+            "actual_source_slot_old_B": 2394
+          }
+        },
+        "b": {
+          "diff": {
+            "id": "author_unused:textures/shared/tiling/brick_large_01/brick_large_01b_diff.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_01\\brick_large_01b_diff.dds",
+            "uri": "textures/shared/tiling/brick_large_01/brick_large_01b_diff.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "e9f806d7771555f6891f8ce659e37cefb373814014a900f9aea30ae90d8ec310",
+            "actual_source_slot_old_B": 0
+          }
+        }
+      },
+      "actual_source_only_relation": {
+        "diff": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 1.5020370483398438e-05,
+          "actual_continuous_base_corr_low": 0.7469640970230103,
+          "actual_continuous_base_corr_high": 0.8884826898574829,
+          "actual_color_or_XY_affine_params": [
+            [
+              1.5087789297103882,
+              -120.55757141113281
+            ],
+            [
+              1.5058965682983398,
+              -120.24952697753906
+            ],
+            [
+              1.4895528554916382,
+              -120.4333724975586
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.7032150840454274,
+            0.7135510316402517,
+            0.7395190638046587
+          ],
+          "actual_residual_magnitude_mean": 15.01557731628418,
+          "actual_residual_magnitude_gt5_fraction": 0.7729556560516357,
+          "actual_residual_magnitude_gt20_fraction": 0.20853018760681152,
+          "actual_residual_top10pct_energy_fraction": 0.6868658587549642
+        }
+      },
+      "actual_cross_field_variant_residual_relation": null
+    },
+    {
+      "family": "brick",
+      "author_base_stem": "brick_large_03",
+      "actual_pair_raw_srcs": {
+        "a": {
+          "ddna": {
+            "id": "slot191",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_03\\brick_large_03_ddna.dds",
+            "uri": "textures/shared/tiling/brick_large_03/brick_large_03_ddna.dds",
+            "active": true,
+            "slot": 191,
+            "group": 61,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "d9518917a1ab3c55686461358010a739e26761a48e39eab8268c94652fe75272",
+            "actual_source_slot_old_B": 276548
+          },
+          "diff": {
+            "id": "slot193",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_03\\brick_large_03_diff.dds",
+            "uri": "textures/shared/tiling/brick_large_03/brick_large_03_diff.dds",
+            "active": true,
+            "slot": 193,
+            "group": 61,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "4ef049324fb37810701223babb09b2821aa099f6002ee0d8bacd9727e5acfbf6",
+            "actual_source_slot_old_B": 24574
+          }
+        },
+        "b": {
+          "ddna": {
+            "id": "author_unused:textures/shared/tiling/brick_large_03/brick_large_03b_ddna.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_03\\brick_large_03b_ddna.dds",
+            "uri": "textures/shared/tiling/brick_large_03/brick_large_03b_ddna.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              4096,
+              4096
+            ],
+            "source_file_SHA": "2fd3edb995a1b610704eb991bccb7a99055f60d30e0d67f57381a48d0d26cac2",
+            "actual_source_slot_old_B": 0
+          },
+          "diff": {
+            "id": "author_unused:textures/shared/tiling/brick_large_03/brick_large_03b_diff.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_large_03\\brick_large_03b_diff.dds",
+            "uri": "textures/shared/tiling/brick_large_03/brick_large_03b_diff.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "a81757eb81deeeb4a77e8b69438aa26260f57aa2a2675841821d7539d5ee66a5",
+            "actual_source_slot_old_B": 0
+          }
+        }
+      },
+      "actual_source_only_relation": {
+        "ddna": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.0027048587799072266,
+          "actual_continuous_base_corr_low": 0.9088020920753479,
+          "actual_continuous_base_corr_high": 0.284329891204834,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.7998940348625183,
+              26.870695114135742
+            ],
+            [
+              0.7073508501052856,
+              37.34860610961914
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.37358131892413293,
+            0.4764482472762198
+          ],
+          "actual_residual_magnitude_mean": 33.153656005859375,
+          "actual_residual_magnitude_gt5_fraction": 0.9732191562652588,
+          "actual_residual_magnitude_gt20_fraction": 0.688819408416748,
+          "actual_residual_top10pct_energy_fraction": 0.48568825124635145
+        },
+        "diff": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.0,
+          "actual_continuous_base_corr_low": 0.9749352335929871,
+          "actual_continuous_base_corr_high": 0.9457716941833496,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.874089241027832,
+              -16.759708404541016
+            ],
+            [
+              0.8682291507720947,
+              -15.851701736450195
+            ],
+            [
+              0.8561480045318604,
+              -12.911248207092285
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.9256310512697017,
+            0.9321500107753989,
+            0.935654613995882
+          ],
+          "actual_residual_magnitude_mean": 4.339975357055664,
+          "actual_residual_magnitude_gt5_fraction": 0.316957950592041,
+          "actual_residual_magnitude_gt20_fraction": 0.004088640213012695,
+          "actual_residual_top10pct_energy_fraction": 0.5124676766149843
+        }
+      },
+      "actual_cross_field_variant_residual_relation": {
+        "actual_source_normal_color_layer_residual_magnitude_corr": 0.16291764378547668,
+        "normal_pressure_change_fraction": 0.9732191562652588,
+        "color_layer_change_fraction": 0.316957950592041,
+        "overlap_fraction": 0.3072998523712158,
+        "scope": "Descriptive source-only apparent layer support; not a visual threshold or exact authored mask. Equal normal can coexist with distinct tint/dirt color branches."
+      }
+    },
+    {
+      "family": "brick",
+      "author_base_stem": "brick_small_03",
+      "actual_pair_raw_srcs": {
+        "a": {
+          "ddna": {
+            "id": "slot195",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_03\\brick_small_03_ddna.dds",
+            "uri": "textures/shared/tiling/brick_small_03/brick_small_03_ddna.dds",
+            "active": true,
+            "slot": 195,
+            "group": 62,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "cc90d4f5f260944838c8249a67367e8f569a83ed1b1cd795aeedc75173054f29",
+            "actual_source_slot_old_B": 351687
+          },
+          "diff": {
+            "id": "slot197",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_03\\brick_small_03_diff.dds",
+            "uri": "textures/shared/tiling/brick_small_03/brick_small_03_diff.dds",
+            "active": true,
+            "slot": 197,
+            "group": 62,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "ccb4848f18790cd0628a610372e939ec55ceeba1c5667008b10dca8a40584efe",
+            "actual_source_slot_old_B": 40779
+          }
+        },
+        "b": {
+          "ddna": {
+            "id": "author_unused:textures/shared/tiling/brick_small_03/brick_small_03b_ddna.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_03\\brick_small_03b_ddna.dds",
+            "uri": "textures/shared/tiling/brick_small_03/brick_small_03b_ddna.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "f689a5d114ec446a434fcf40c2a50ed4ac4de91443501b758531c5789a1ba5c5",
+            "actual_source_slot_old_B": 0
+          },
+          "diff": {
+            "id": "author_unused:textures/shared/tiling/brick_small_03/brick_small_03b_diff.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_03\\brick_small_03b_diff.dds",
+            "uri": "textures/shared/tiling/brick_small_03/brick_small_03b_diff.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "037d2fb0162634df4f619f18fe35240b7573e8a8914916d2157988ff33d15fce",
+            "actual_source_slot_old_B": 0
+          }
+        }
+      },
+      "actual_source_only_relation": {
+        "ddna": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.015913963317871094,
+          "actual_continuous_base_corr_low": 0.9529954195022583,
+          "actual_continuous_base_corr_high": 0.4992331266403198,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.7491649985313416,
+              31.931610107421875
+            ],
+            [
+              0.6200284957885742,
+              47.744659423828125
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.5560795504610101,
+            0.5167958028261125
+          ],
+          "actual_residual_magnitude_mean": 16.951486587524414,
+          "actual_residual_magnitude_gt5_fraction": 0.7581527233123779,
+          "actual_residual_magnitude_gt20_fraction": 0.24989843368530273,
+          "actual_residual_top10pct_energy_fraction": 0.7252504719654969
+        },
+        "diff": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.0002391338348388672,
+          "actual_continuous_base_corr_low": 0.8729770183563232,
+          "actual_continuous_base_corr_high": 0.7466707825660706,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.7979688048362732,
+              -1.2589447498321533
+            ],
+            [
+              0.767522931098938,
+              8.674921989440918
+            ],
+            [
+              0.5475664138793945,
+              25.736087799072266
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.795226023858182,
+            0.5856025876142519,
+            0.3960168359350674
+          ],
+          "actual_residual_magnitude_mean": 14.180830001831055,
+          "actual_residual_magnitude_gt5_fraction": 0.828169584274292,
+          "actual_residual_magnitude_gt20_fraction": 0.20449137687683105,
+          "actual_residual_top10pct_energy_fraction": 0.6301320644519766
+        }
+      },
+      "actual_cross_field_variant_residual_relation": {
+        "actual_source_normal_color_layer_residual_magnitude_corr": 0.45066240429878235,
+        "normal_pressure_change_fraction": 0.7581527233123779,
+        "color_layer_change_fraction": 0.828169584274292,
+        "overlap_fraction": 0.6419675350189209,
+        "scope": "Descriptive source-only apparent layer support; not a visual threshold or exact authored mask. Equal normal can coexist with distinct tint/dirt color branches."
+      }
+    },
+    {
+      "family": "pavement",
+      "author_base_stem": "cobble_02",
+      "actual_pair_raw_srcs": {
+        "b": {
+          "ddna": {
+            "id": "slot567",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_02\\cobble_02b_ddna.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_02/cobble_02b_ddna.dds",
+            "active": true,
+            "slot": 567,
+            "group": 200,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "795564a5e70ff55ed1bd186488799148b1d7cc86e0978b2a89e561291fe0991f",
+            "actual_source_slot_old_B": 287464
+          },
+          "diff": {
+            "id": "slot569",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_02\\cobble_02b_diff.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_02/cobble_02b_diff.dds",
+            "active": true,
+            "slot": 569,
+            "group": 200,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "d536b3b2ec80d7b230774184c0ec8f69cac21c2264e492ae937c2ee3088d68be",
+            "actual_source_slot_old_B": 24508
+          }
+        },
+        "a": {
+          "ddna": {
+            "id": "author_unused:textures/shared/tiling/pavement_cobblestone_02/cobble_02_ddna.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_02\\cobble_02_ddna.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_02/cobble_02_ddna.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "220ca46760889b1c69386b5a72b5338ee18763fbacccc9d71b164198680e2a69",
+            "actual_source_slot_old_B": 0
+          },
+          "diff": {
+            "id": "author_unused:textures/shared/tiling/pavement_cobblestone_02/cobble_02_diff.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_02\\cobble_02_diff.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_02/cobble_02_diff.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "145c828bcb468db00b7cb7817848950bb71a5cb7433df57f76db38d570aa23c6",
+            "actual_source_slot_old_B": 0
+          }
+        }
+      },
+      "actual_source_only_relation": {
+        "ddna": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.9952569007873535,
+          "actual_continuous_base_corr_low": 0.999843955039978,
+          "actual_continuous_base_corr_high": 0.9996418952941895,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.9999741315841675,
+              -0.0002447724109515548
+            ],
+            [
+              1.0000189542770386,
+              0.003350367769598961
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.9996341619749127,
+            0.9996429925172983
+          ],
+          "actual_residual_magnitude_mean": 0.04427483305335045,
+          "actual_residual_magnitude_gt5_fraction": 0.0025222301483154297,
+          "actual_residual_magnitude_gt20_fraction": 0.0003504753112792969,
+          "actual_residual_top10pct_energy_fraction": 0.9999409997462084
+        },
+        "diff": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.0008628368377685547,
+          "actual_continuous_base_corr_low": 0.9718279242515564,
+          "actual_continuous_base_corr_high": 0.9493263363838196,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.7557479739189148,
+              11.195426940917969
+            ],
+            [
+              0.773775577545166,
+              8.819409370422363
+            ],
+            [
+              0.7952477931976318,
+              6.032976150512695
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.9237509252225772,
+            0.932965056725767,
+            0.9438496804313269
+          ],
+          "actual_residual_magnitude_mean": 7.589089393615723,
+          "actual_residual_magnitude_gt5_fraction": 0.60666823387146,
+          "actual_residual_magnitude_gt20_fraction": 0.03393864631652832,
+          "actual_residual_top10pct_energy_fraction": 0.4608073686200324
+        }
+      },
+      "actual_cross_field_variant_residual_relation": {
+        "actual_source_normal_color_layer_residual_magnitude_corr": 0.04373503103852272,
+        "normal_pressure_change_fraction": 0.0025222301483154297,
+        "color_layer_change_fraction": 0.60666823387146,
+        "overlap_fraction": 0.0019402503967285156,
+        "scope": "Descriptive source-only apparent layer support; not a visual threshold or exact authored mask. Equal normal can coexist with distinct tint/dirt color branches."
+      }
+    },
+    {
+      "family": "pavement",
+      "author_base_stem": "pavement_cobblestone_01",
+      "actual_pair_raw_srcs": {
+        "b": {
+          "ddna": {
+            "id": "slot571",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_01\\pavement_cobblestone_01_b_ddna.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_b_ddna.dds",
+            "active": true,
+            "slot": 571,
+            "group": 202,
+            "actual_native_wh": [
+              4096,
+              4096
+            ],
+            "source_file_SHA": "7b72e8d3a150b93b5d703eeecabd6739051d35982a427b5c66083a8890dee5a7",
+            "actual_source_slot_old_B": 962720
+          },
+          "diff": {
+            "id": "slot573",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_01\\pavement_cobblestone_01_b_diff.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_b_diff.dds",
+            "active": true,
+            "slot": 573,
+            "group": 202,
+            "actual_native_wh": [
+              4096,
+              4096
+            ],
+            "source_file_SHA": "03905125112965b68b6faeee2bbd3c3f6c4bbdab199d55b49a48450b27a25f5c",
+            "actual_source_slot_old_B": 83999
+          }
+        },
+        "a": {
+          "ddna": {
+            "id": "author_unused:textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_ddna.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_01\\pavement_cobblestone_01_ddna.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_ddna.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              4096,
+              4096
+            ],
+            "source_file_SHA": "7b72e8d3a150b93b5d703eeecabd6739051d35982a427b5c66083a8890dee5a7",
+            "actual_source_slot_old_B": 0
+          },
+          "diff": {
+            "id": "author_unused:textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_diff.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\pavement_cobblestone_01\\pavement_cobblestone_01_diff.dds",
+            "uri": "textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_diff.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              4096,
+              4096
+            ],
+            "source_file_SHA": "1b699cdfe3d2208ddff370e29fb16d947716695a4e9683d0045011aab1f08cf2",
+            "actual_source_slot_old_B": 0
+          }
+        }
+      },
+      "actual_source_only_relation": {
+        "ddna": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": true,
+          "actual_common_scale_raw_exact_equal_fraction": 1.0,
+          "actual_continuous_base_corr_low": 0.9999999403953552,
+          "actual_continuous_base_corr_high": 1.0000001192092896,
+          "actual_color_or_XY_affine_params": [
+            [
+              1.0,
+              -2.250006440318304e-15
+            ],
+            [
+              1.0,
+              1.1649626347205841e-15
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            1.0,
+            1.0
+          ],
+          "actual_residual_magnitude_mean": 3.444084418225305e-20,
+          "actual_residual_magnitude_gt5_fraction": 0.0,
+          "actual_residual_magnitude_gt20_fraction": 0.0,
+          "actual_residual_top10pct_energy_fraction": 1.6828510512066844e-20
+        },
+        "diff": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 7.152557373046875e-06,
+          "actual_continuous_base_corr_low": 0.8961279392242432,
+          "actual_continuous_base_corr_high": 0.9246408939361572,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.6241981387138367,
+              22.720956802368164
+            ],
+            [
+              0.6352316737174988,
+              19.227519989013672
+            ],
+            [
+              0.7199112772941589,
+              6.949168682098389
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.8714609364168074,
+            0.827708060375705,
+            0.8202568203294248
+          ],
+          "actual_residual_magnitude_mean": 8.042104721069336,
+          "actual_residual_magnitude_gt5_fraction": 0.622971773147583,
+          "actual_residual_magnitude_gt20_fraction": 0.044304847717285156,
+          "actual_residual_top10pct_energy_fraction": 0.46179989881864775
+        }
+      },
+      "actual_cross_field_variant_residual_relation": {
+        "actual_source_normal_color_layer_residual_magnitude_corr": 0.0,
+        "normal_pressure_change_fraction": 0.0,
+        "color_layer_change_fraction": 0.622971773147583,
+        "overlap_fraction": 0.0,
+        "scope": "Descriptive source-only apparent layer support; not a visual threshold or exact authored mask. Equal normal can coexist with distinct tint/dirt color branches."
+      }
+    },
+    {
+      "family": "brick",
+      "author_base_stem": "brick_small_01",
+      "actual_pair_raw_srcs": {
+        "b": {
+          "ddna": {
+            "id": "author_unused:textures/shared/tiling/brick_small_01/brick_small_01b_ddna.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_01\\brick_small_01b_ddna.dds",
+            "uri": "textures/shared/tiling/brick_small_01/brick_small_01b_ddna.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "b7d898bf664b664557baffdd1eda965141744cba3d52681bcb3c6d306cdca28a",
+            "actual_source_slot_old_B": 0
+          },
+          "diff": {
+            "id": "author_unused:textures/shared/tiling/brick_small_01/brick_small_01b_diff.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_01\\brick_small_01b_diff.dds",
+            "uri": "textures/shared/tiling/brick_small_01/brick_small_01b_diff.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "e034bec353a5d1bd14fafa05b88dcbbefb0584cce410cf86e42ebdf29558fdb7",
+            "actual_source_slot_old_B": 0
+          }
+        },
+        "a": {
+          "ddna": {
+            "id": "author_unused:textures/shared/tiling/brick_small_01/brick_small_01_ddna.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_01\\brick_small_01_ddna.dds",
+            "uri": "textures/shared/tiling/brick_small_01/brick_small_01_ddna.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "ef3733ae76abf71a10d6276e37a8783319e8fac0a757c22ccbebbfebe289cb77",
+            "actual_source_slot_old_B": 0
+          },
+          "diff": {
+            "id": "author_unused:textures/shared/tiling/brick_small_01/brick_small_01_diff.dds",
+            "path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\brick_small_01\\brick_small_01_diff.dds",
+            "uri": "textures/shared/tiling/brick_small_01/brick_small_01_diff.dds",
+            "active": false,
+            "slot": null,
+            "group": null,
+            "actual_native_wh": [
+              2048,
+              2048
+            ],
+            "source_file_SHA": "12cb921fec864c432ad766d37bf315d3fcaef9e91aad54b41e6ddda5d45e272a",
+            "actual_source_slot_old_B": 0
+          }
+        }
+      },
+      "actual_source_only_relation": {
+        "ddna": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.001856088638305664,
+          "actual_continuous_base_corr_low": 0.9409965872764587,
+          "actual_continuous_base_corr_high": 0.4277800917625427,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.8083050847053528,
+              24.26541519165039
+            ],
+            [
+              0.7019999027252197,
+              38.003116607666016
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.4420619426520894,
+            0.46894664604991443
+          ],
+          "actual_residual_magnitude_mean": 20.946929931640625,
+          "actual_residual_magnitude_gt5_fraction": 0.8915183544158936,
+          "actual_residual_magnitude_gt20_fraction": 0.3277413845062256,
+          "actual_residual_top10pct_energy_fraction": 0.6919969007138603
+        },
+        "diff": {
+          "actual_source_only_common_scale": [
+            2048,
+            2048
+          ],
+          "same_source_DDS_file_SHA": false,
+          "actual_common_scale_raw_exact_equal_fraction": 0.00019097328186035156,
+          "actual_continuous_base_corr_low": 0.7177730798721313,
+          "actual_continuous_base_corr_high": 0.733498215675354,
+          "actual_color_or_XY_affine_params": [
+            [
+              0.7677594423294067,
+              11.504021644592285
+            ],
+            [
+              0.6591914296150208,
+              21.27073860168457
+            ],
+            [
+              0.43094244599342346,
+              35.166629791259766
+            ]
+          ],
+          "actual_affine_explained_R2": [
+            0.655732541005991,
+            0.49029098327992837,
+            0.2929016281049396
+          ],
+          "actual_residual_magnitude_mean": 16.281509399414062,
+          "actual_residual_magnitude_gt5_fraction": 0.8580045700073242,
+          "actual_residual_magnitude_gt20_fraction": 0.2568032741546631,
+          "actual_residual_top10pct_energy_fraction": 0.5950075119491647
+        }
+      },
+      "actual_cross_field_variant_residual_relation": {
+        "actual_source_normal_color_layer_residual_magnitude_corr": 0.4146454632282257,
+        "normal_pressure_change_fraction": 0.8915183544158936,
+        "color_layer_change_fraction": 0.8580045700073242,
+        "overlap_fraction": 0.7678594589233398,
+        "scope": "Descriptive source-only apparent layer support; not a visual threshold or exact authored mask. Equal normal can coexist with distinct tint/dirt color branches."
+      }
+    }
+  ],
+  "actual_paired_training_manifest_SHA": "bd02f4fb95eaddab67f8e133a9713d04bcbc75b0acbd756fcd1e86badbe57f35",
+  "actual_raw_audit_SHA": "25e285144d49714d4a718570684c57321ff10acab789c1682ef8c63af04fad59",
+  "actual_native_residual_SHA": "7cbbe0b526eb3275a65fd9d1b667bc67a542e766dce0629800b81be833a0f068",
+  "actual_final_scope_SHA": "c968bd0bf004c7d4958d320a3aca65e4c8e05790d9566ccafdac676a69363a5a",
+  "actual_prior_scene_dedup_audit_SHA": "606fd5979557f4da3422ee142729f0379d51ed1fd57e9b3331e3be04c0a6685a",
+  "source_author_links": [
+    "https://imanoldelgado.artstation.com/projects/bnJrE",
+    "https://80.lv/articles/elite3d-breaks-down-the-lumberyard-bistro"
+  ],
+  "initial_nondata_error": "Before any experiment results, Python encoding alias utf8-sig had no registered codec; corrected to utf-8-sig and retained the exact actual result source.",
+  "decision": "Stop direct spatial sharing mechanism for quantity: high fee author a/b relation mostly active vs unused, unused base must be charged; strong active different closure raw duplicate cheap-side upper only2104B in earlier actual complete scene, no realized savings. Same-phase metal pair useful source numerical signal but actual fixed joint raw numeric fee59,111B > previous actual selected normal fee54,404B. New scientific opportunity is true paired source-only multi-observation procedural inversion, geometry and appearance/physical layer disentanglement from actual author source family, not source data free at decode. Shared generator existence at target remains unproven."
+}
