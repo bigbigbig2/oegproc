@@ -2351,3 +2351,19 @@ license = "GeomLoss MIT and POT MIT, exact original licenses retained in depende
 differences = "Source-unit full spatially ordered joint10 patches and independent information controls. No Gram, covariance or low-dimensional replacement for the original empirical distributions. POT linear transport cost is not substituted for full entropy-regularized debiased primal."
 parity_test = "joint_patch_loss_qualification.py two-atom closed coupling/primal/F64 finite differences, original solver branches, same-distribution sampling versus preserved-moment spatial/cross-field counterexamples"
 evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2 stable fixed-mean Bernoulli native leaf field"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/field_scalar.py", "scripts/research/k2_scene_capacity/field_scalar_torch.py", "scripts/research/k2_scene_capacity/field_scalar_reference.py", "scripts/research/k2_scene_capacity/field_scalar_qualification.py", "scripts/research/k2_scene_capacity/upstream/scipy_bisect", "scripts/research/k2_scene_capacity/upstream/soft_topk"]
+entrypoint = "field_scalar.calibrate and field_scalar_torch.calibrate, field_scalar_qualification.py --stage cpu/gpu/source"
+runtime = "Source-free NumPy fixed32 row-local bisection. Torch autograd and SciPy/POT/mpmath independent references are offline only."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/scipy/scipy ; https://github.com/google-research/google-research ; https://github.com/PythonOT/POT"
+revision = "SciPy bisect.c e4e854eaa8f18d807cd3496028e257e36caa93cc SHA0d2539874a05ac8c4ff7cdaf258969b1c418e854309aefd95fe53e40e6187c6d. Google soft_topk 5b09c22d73a9d35eb6c5d2a99b95677a45053466. Protocol8c12183."
+upstream_files = "Exact original bisect.c/BSD3 and soft_topk soft_ot.py/Apache2 with manifests. Original SciPy1.18.1, POT0.9.7.post1 and mpmath80-digit roots are independently called by qualification."
+license = "SciPy BSD-3-Clause control port. Google Apache-2.0 source attribution retained. Original stable Bernoulli algebra and qualification glue."
+differences = "Fixed16 ordered pairwise reduction and fixed32 row-local control, explicit F32 bracket margin and stall diagnostics, stable signed-tail mass residual and combined p/logits implicit VJP. Original generic F32 OT inverse failed saturated K/gradient qualification and remains archived."
+parity_test = "field_scalar_qualification.py CPU/GPU original28 cases, 80-digit root witnesses, combined VJP/BCE and mu finite differences, 58 hash-frozen source blocks/60 bindings, explicit oracle inverse/constants and supplemental source Torch parity"
+evidence = "docs/research/20261230-k2-scene-capacity.md, local field_scalar_qualification_v4 receipts, no model quality or production approval"

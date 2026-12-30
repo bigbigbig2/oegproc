@@ -1,0 +1,115 @@
+"""Source-only complete ordered physical patch objective, protocol 0008a89.
+
+GeomLoss is called unchanged through its public tensorized balanced branch.
+Source units are frozen per unique owner. No private renderer input is read.
+"""
+from __future__ import annotations
+
+import importlib.metadata
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+from torch.nn import functional as F
+from geomloss import SamplesLoss
+from geomloss.sinkhorn_divergence import max_diameter
+from g_dataset import reference
+from g_physics import canonical_normal, srgb_to_linear
+
+SIZES = (1, 2, 4, 8)
+BLUR = .1
+FIELDS = ("linear_R", "linear_G", "linear_B", "Nx", "Ny", "Nz", "AO", "roughness", "metallic", "Aux")
+
+
+def physical10(value):
+    return torch.cat((srgb_to_linear(value[:, :3]), canonical_normal(value), value[:, 5:]), dim=1)
+
+
+def origins(rng, height, width, size):
+    """Sixteen valid native starts per 4x4 phase, without tile wrap."""
+    coordinates = []
+    for py in range(4):
+        for px in range(4):
+            xs = np.arange(px, width - size + 1, 4)
+            ys = np.arange(py, height - size + 1, 4)
+            if len(xs) == 0 or len(ys) == 0:
+                raise ValueError("Tile cannot provide all sixteen starting phases")
+            x = xs[rng.integers(len(xs), size=16)]
+            y = ys[rng.integers(len(ys), size=16)]
+            coordinates.append(np.stack((x, y), axis=1))
+    return np.concatenate(coordinates)
+
+
+def patches(fields, xy, size):
+    if fields.ndim != 4 or fields.shape[0:2] != (1, 10):
+        raise ValueError("Expected one complete physical10 tile")
+    starts = torch.as_tensor(xy, device=fields.device, dtype=torch.long)
+    axis = torch.arange(size, device=fields.device)
+    y = starts[:, 1, None, None] + axis[None, :, None]
+    x = starts[:, 0, None, None] + axis[None, None, :]
+    values = fields[0].permute(1, 2, 0)[y, x]
+    return values.reshape(len(starts), -1) / math.sqrt(10 * size * size)
+
+
+def transport(source, candidate):
+    diameter = max(max_diameter(source.detach(), candidate.detach()), BLUR)
+    solver = SamplesLoss(loss="sinkhorn", p=2, blur=BLUR, reach=None, scaling=.99,
+                         debias=True, backend="tensorized", diameter=diameter)
+    return solver(candidate, source)
+
+
+class FieldSourceLoss(nn.Module):
+    def __init__(self, scale_manifest):
+        super().__init__()
+        if importlib.metadata.version("geomloss") != "0.2.6":
+            raise ValueError("Requires qualified GeomLoss0.2.6")
+        self.scale_path = Path(scale_manifest).resolve()
+        manifest = json.loads(self.scale_path.read_bytes())
+        if manifest.get("format") != "OEG_FIELD_SOURCE_SCALE_V1":
+            raise ValueError("Unexpected source units format")
+        self.owners = manifest["owners"]
+        self.scale_reference = reference(self.scale_path)
+        for row in self.owners.values():
+            mean, scale = np.asarray(row["mean10"]), np.asarray(row["scale10"])
+            if mean.shape != (10,) or scale.shape != (10,) or not np.isfinite(mean).all() or not np.isfinite(scale).all() or (scale <= 0).any():
+                raise ValueError("Invalid frozen source units")
+
+    def source_identity(self):
+        import geomloss.samples_loss
+        import geomloss.sinkhorn_divergence
+        import geomloss.sinkhorn_samples
+        import g_physics
+        return {"scale_manifest": self.scale_reference, "code": reference(__file__),
+                "physical_conversion": reference(g_physics.__file__),
+                "providers": {module.__name__: reference(module.__file__) for module in
+                    (geomloss.samples_loss, geomloss.sinkhorn_divergence, geomloss.sinkhorn_samples)},
+                "config": {"sizes": list(SIZES), "count": 256, "per_phase": 16,
+                    "blur": BLUR, "scaling": .99, "p": 2, "debias": True,
+                    "diameter": "max(original_bbox_diameter, blur)", "alpha_weight": 1.}}
+
+    def forward(self, candidate, target, semantics, owner, rng, diagnostics, constant_mask9):
+        if candidate.shape != target.shape or candidate.shape != (1, 9, 128, 128):
+            raise ValueError("Training requires paired native128 nine-channel tiles")
+        units = self.owners[str(owner)]
+        mean = candidate.new_tensor(units["mean10"])[None, :, None, None]
+        scale = candidate.new_tensor(units["scale10"])[None, :, None, None]
+        source = (physical10(target) - mean) / scale
+        generated = (physical10(candidate) - mean) / scale
+        terms = {}
+        for size in SIZES:
+            xy = origins(rng, 128, 128, size)
+            terms["ordered_patch_" + str(size)] = transport(patches(source, xy, size), patches(generated, xy, size))
+        objective = torch.stack(list(terms.values())).mean()
+        alpha = candidate.sum() * 0
+        if semantics["alpha_mode"] in ("MASK", "BLEND") and not bool(constant_mask9[8]):
+            interior = diagnostics["scalar_interior"][:, 6]
+            if bool(interior.any()):
+                alpha_target = target[0, 8].reshape(32, 4, 32, 4).permute(0, 2, 1, 3).reshape(-1, 16)
+                logits = diagnostics["scalar_logits"][:, :, 6]
+                alpha = F.binary_cross_entropy_with_logits(logits[interior], alpha_target[interior])
+        terms["alpha_bce"] = alpha
+        terms["ordered_patch_mean"] = objective
+        return objective + alpha, terms
