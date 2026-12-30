@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/KhronosGroup/glTF-IBL-Sampler",
+  "revision": "bd32f8a9ae502df5797ad18c705312eda247dbfd",
+  "license": "Apache-2.0; embedded Hammersley has explicit Holger Dammertz CC-BY-3.0 attribution, retained in original source. This port uses PyTorch Sobol instead.",
+  "normalization": "UTF-8 LF only",
+  "selected_branches": [
+    "GGX half-vector directions",
+    "generateTBN",
+    "Lambertian",
+    "V_SmithGGXCorrelated",
+    "general-view LUT PDF-cancelled contribution"
+  ],
+  "adaptations": [
+    "Sobol 4D input sequence",
+    "stable equivalent sin/cos algebra",
+    "unused D/pdf eliminated",
+    "analytic RGB environment",
+    "canonical nine-field material wrapper and exact mirror branch"
+  ],
+  "files": [
+    {
+      "file": "filter.frag",
+      "upstream_path": "lib/source/shaders/filter.frag",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-IBL-Sampler/bd32f8a9ae502df5797ad18c705312eda247dbfd/lib/source/shaders/filter.frag",
+      "original_sha256": "aa805186746c2a71135a95639056e2827afcdef8811a7977dbb9f658a055bc5c",
+      "lf_sha256": "aa805186746c2a71135a95639056e2827afcdef8811a7977dbb9f658a055bc5c",
+      "bytes": 15789
+    },
+    {
+      "file": "LICENSE",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-IBL-Sampler/bd32f8a9ae502df5797ad18c705312eda247dbfd/LICENSE",
+      "original_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "lf_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    }
+  ]
+}

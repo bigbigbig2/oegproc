@@ -156,3 +156,11 @@ style初始化采用作者uniform[-1,1]，全部随机参数由固定公开训�
 离线native cache为23809块，实际容器1562863039B，全部raw块SHA/压缩长度/valid extent与绑定索引在本地all_cache_block_receipts.json，新增完整数据1927443197B。全60 paid-only独立进程六点查询/别名一致，禁止源/cache/Torch访问实际0尝试。最坏有限3×3 tile集合实际bbox于owner207(x224,y480)查询，9 entries、局部压缩500711B、解码663552B，含完整目录及reader冷读1714993B。此目录冷读与客户端效率仍需后续工程设计，不能借有界声明已满足目标性能。
 
 首次17个owner后progress.json原子替换发生Windows拒绝访问，原异常日志保留。同一冻结代码从已提交1280行恢复，未提交尾部重算，已发布owner保持原样，后续448.484秒片段完成全部58。OS PeakWorkingSet1284046848B，CPU2，未OOM或触及配额。未因这次IO失败改算法或重跑全套源验证。真实收据位于g_data_full_v1/full_prepare_accounting.json。
+
+### F32能力边界及新生成器算子证据
+
+共同NTC已实际完成全58源各1331步，共77198步，F32边界SHA753df2055d3213becbbc3cbf11eb24f4b20d5512de3ac0475f97466d53ee6ca3，保护58分片9654552946B。独立付费F32实包2849675058B，SHA21ff2803b2586a5630cd3220d0b997f107b5e834f91016aadbcc76742ecbf4ab，411045888纹素为55.4619353448bpp，含目录4589724B和完整付费decoder。它是宽能力参照，未由训练MSE获得品质证书，不直接进入低率扫描。真实原生/光学及全部60独立对拍在后续收据记录。
+
+新整数随机场真实CPU/C++/WGSL共207040点/70配置的八word全逐位相同，含F32位模式，RTX5060/Vulkan/wgpu0.33.0，逻辑GPU buffers9940176B、1.25秒。14项shader域/资源非法控制全部拒绝。qualified shader SHA c7d56f68e918aea2d800c8cad5f16edf06411f798c7dd774083a62b9e3feb764。CPU原报告未改，失败cast、第一次mismatch及最小动态signed remainder反例全部保留。实际后端对动态(-4097)%4096给4095而division为-1，故shader显式以n-(n/d)*d获得截断余数再floor，数学定义及CPU/C++真值不变。这是后端实现修复，未增加PBR表达或压缩证据。
+
+G原MLP CPU/GPU六层真实调用及九头梯度资格通过，98441共享参数，GPU point/tile误差9.6043e-8、峰allocated3179008B。源侧physics/loss实际F64核心对拍最大6.39e-15，rough0与NoV1e-8镜向端点有效，原生128九头梯度全部finite/nonzero，VGG冻结且source无梯度。CPU最终报告SHA0cd77f0bb11f4fa260b29d89b9bcf041975516fb1d5b8a55b595730823a12f2e。必须保留低采样积分限制，rough .8/NoV .125实际8ray估计.6231434，而独立直接积分.8082661，差约.18512；65536ray估计差约4e-6。该训练代理不构成高精度物理参考，固定少射线误差不能隐藏，也不能签发视觉合格。实际三维全语义评价仍独立执行。

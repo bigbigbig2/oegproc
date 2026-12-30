@@ -17,8 +17,8 @@ fn pcg3d(input:vec3<u32>)->vec3<u32>{
     v.x=v.x+v.y*v.z;v.y=v.y+v.z*v.x;v.z=v.z+v.x*v.y;
     return v;
 }
-fn floor_positive(n:i32,d:i32)->i32{return n/d-select(0,1,n%d<0);}
-fn wrap(x:i32,p:i32)->i32{let r=x%p;return select(r,r+p,r<0);}
+fn floor_positive(n:i32,d:i32)->i32{let q=n/d;let r=n-q*d;return q-select(0,1,r<0);}
+fn wrap(x:i32,p:i32)->i32{let r=x-(x/p)*p;return select(r,r+p,r<0);}
 fn signed_round(n:i32)->i32{if(n<0){return -((-n+2048)/4096);}return (n+2048)/4096;}
 fn valid(c:Configuration)->bool{
     if((c.width!=2048&&c.width!=4096)||(c.height!=2048&&c.height!=4096)||c.octave<0||c.octave>7||c.reserved!=0){return false;}
@@ -60,6 +60,6 @@ fn main(@builtin(global_invocation_id) id:vec3<u32>){
     let native=vec2<i32>(gx*c.b.x+gy*c.b.z,gx*c.b.y+gy*c.b.w);
     if(any(abs(native)>=vec2<i32>(16777216))){return;}
     let dn=vec2<f32>(native)*0.000000059604644775390625;
-    let centered=vec2<f32>(2*i32(nearest)-65536,2*i32(linear)-65536)*0.0000152587890625;
+    let centered=vec2<f32>(vec2<i32>(2*i32(nearest)-65536,2*i32(linear)-65536))*0.0000152587890625;
     results[index].values=array<u32,8>(nearest,linear,bitcast<u32>(gx),bitcast<u32>(gy),bitcast<u32>(dn.x),bitcast<u32>(dn.y),bitcast<u32>(centered.x),bitcast<u32>(centered.y));
 }
