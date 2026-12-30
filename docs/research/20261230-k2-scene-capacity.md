@@ -450,3 +450,4 @@ GPU统一diameter控制B/C的owner5值max1.78814e-7、输入场gradient绝对2.1
 ### 新共同场的预定源侧能力归因
 
 在任何新field候选私有图或评分出现前锁定field_source_diagnostic.py，仅于v2实际8192冻结后只读initial/final权重及先前57owner源哈希选块。选样沿既有g_source_diagnostic_v1/selection.json SHA5af57ae5190f1645667b64ffddb32e3525bd44e45b8f0e59a5b8840da8857e1a，不另选失败图；source、paid root、constants、scale与训练相同，样本源块SHA全部核验。每owner的完整4尺度同patch起点按sha256(source_sha+'field-source-diagnostic-v1')前8字节little endian初始化NumPy RNG，initial/final各重置相同seed。仅比较已冻结原目标OT四项及实际alpha BCE、lambda/actual RMS、native常量、scalar DC、XYZ统计和源/候选跨4×4边界，不做optimizer/update、不更改模型或源，不读取任何私有图/评价/评分。初始/最终模型指纹及完整输入源码身份绑定，所有统计为连续归因，不作新视觉门，不以损失下降签品质。CPU2、gpu_lock独占、GPU≤2GiB/RSS3GiB、300秒外限、输出≤8MiB、磁盘保留40GiB。此预定对照用于区别实际求解变化与目标/表达缺项，不影响已有v5独立评价和运行预算。
+源归因入口的路径更正，eb290ed所锁SHA5af57ae5190f1645667b64ffddb32e3525bd44e45b8f0e59a5b8840da8857e1a实际对应g_source_diagnostic_v2/selection.json，段落中的v1目录名是笔误。执行严格按该不变SHA和原57owner清单，不改选样、不覆盖v1；旧joint归因已使用同SHA的v2清单。
