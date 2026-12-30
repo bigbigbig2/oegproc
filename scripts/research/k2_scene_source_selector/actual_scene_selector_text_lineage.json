@@ -1,0 +1,26 @@
+{
+  "scope": "Only trailing blank-line normalization for review; exact executed source bytes archived; actual frozen protocol/source scores untouched.",
+  "execution_source_archive_SHA": "68d790c9bc7f1bc3647a21a2ca316c40423d91af357f6241abe002ac134fe662",
+  "changes": [
+    {
+      "path": "actual_frozen_source_mask_support.py",
+      "original_execution_SHA": "f948879dee7216033dbaec8dadbd5738836fcba3862762a855cc0ebf3539b96e",
+      "tracked_review_SHA": "29980ae27f39136cbdaedbaa728c190c28af5bc516e0023f65af4e0f7c119916"
+    },
+    {
+      "path": "assemble_source_score_table.py",
+      "original_execution_SHA": "2c2d8b5030e147fb21d2d7a7e22fab488fe46d4d608891f0baf03bf6b3f99f40",
+      "tracked_review_SHA": "ecc298acebff4dc200853060977b38f8729233fda9319d86d4acb53687c85843"
+    },
+    {
+      "path": "decode_alternate_A_native.py",
+      "original_execution_SHA": "e495d83f2dcada2864c8a6acbe1408766a46ba355c7ce97fce93ed76fc964581",
+      "tracked_review_SHA": "ff85005358a45b828a69585c3d66f7a8e908daf2ce04021a4667304b0d9c2f09"
+    },
+    {
+      "path": "score_existing_alternatives.py",
+      "original_execution_SHA": "8fc6ccfca2dc545179fdc74aa2a27caf0941421732c6a21feb58bb1610a52a3a",
+      "tracked_review_SHA": "381197de16d5697a875c90a8603e30dcf0c51be3180ccda54eed479a419a53d4"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "status": "ACTUAL_SCENE_ALPHA_SEMANTIC_CANDIDATES_SOURCE_FREE_NATIVE",
+  "scene_input_B": 9074724,
+  "scene_unique_source_slot_blobs": 234,
+  "alpha_fields": 97,
+  "actual_alpha_payload_B": 907459,
+  "by_semantic": {
+    "GLOSS": {
+      "count": 82,
+      "B": 36352
+    },
+    "MASK": {
+      "count": 13,
+      "B": 668466
+    },
+    "BLEND": {
+      "count": 2,
+      "B": 202641
+    }
+  },
+  "unconsumed_actual_bit3_B": 0,
+  "closed_group_candidates": [
+    {
+      "id": "native_slot_mixed_012_mask187_alpha4",
+      "groups": [
+        12
+      ],
+      "materials": [
+        12,
+        36,
+        38,
+        56,
+        57,
+        58,
+        60,
+        67,
+        74,
+        81,
+        82,
+        181,
+        240
+      ],
+      "decoder": "oeg_hbs_source_slot_v1",
+      "components": [
+        {
+          "role": "shared_sg2mr_binding",
+          "B": 15241,
+          "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+        },
+        {
+          "role": "slot:67",
+          "B": 50495,
+          "sha256": "bcbabec238aee5229dc8de91f586b9f60a2ed19ef83abd06a64e84c92c884140"
+        },
+        {
+          "role": "slot:69",
+          "B": 6324,
+          "sha256": "e1b611dfdf7b8dc6e006ba4dd80eb48e521c1bfec3da66119b2a9df9dc81b43f"
+        },
+        {
+          "role": "slot:177",
+          "B": 7381,
+          "sha256": "9dc9c3349a922e916ef3fec2fe2fad0efbc7f9447c74d317ee7014dad398c334"
+        },
+        {
+          "role": "slot:179",
+          "B": 4824,
+          "sha256": "b03e99c05add08e7841419714fa4463963f1dbda205eb66b8b27fd75530e83e3"
+        },
+        {
+          "role": "slot:187",
+          "B": 125078,
+          "sha256": "4857ed3210471740b00f1adaa83f916b217e4d5d87655b5a3abd05e2f3ee50e1"
+        },
+        {
+          "role": "slot:189",
+          "B": 20793,
+          "sha256": "30366e7b562c9a07b1638338855c733c01a1b286b3badd57975e58ddc756c829"
+        },
+        {
+          "role": "reference_basis_decoder.py",
+          "B": 3448,
+          "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+        },
+        {
+          "role": "reference_slot_decoder.py",
+          "B": 9537,
+          "sha256": "0732d71d97e0e7327ea0b3c3616578d3883ca63201229e0333269c521e2b425c"
+        },
+        {
+          "role": "reference_original_binding.py",
+          "B": 67099,
+          "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+        },
+        {
+          "role": "reference_original_maps.py",
+          "B": 65983,
+          "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        }
+      ]
+    },
+    {
+      "id": "native_slot_mixed_043_continuous_alpha_j2k",
+      "groups": [
+        43
+      ],
+      "materials": [
+        43
+      ],
+      "decoder": "oeg_hbs_source_slot_v1",
+      "components": [
+        {
+          "role": "shared_sg2mr_binding",
+          "B": 15241,
+          "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+        },
+        {
+          "role": "slot:135",
+          "B": 122896,
+          "sha256": "2833ac13d06a342a36afada61946bec93a5be8367a5560c2e6523e87965ff685"
+        },
+        {
+          "role": "reference_basis_decoder.py",
+          "B": 3448,
+          "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+        },
+        {
+          "role": "reference_slot_decoder.py",
+          "B": 9537,
+          "sha256": "0732d71d97e0e7327ea0b3c3616578d3883ca63201229e0333269c521e2b425c"
+        },
+        {
+          "role": "reference_original_binding.py",
+          "B": 67099,
+          "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+        },
+        {
+          "role": "reference_original_maps.py",
+          "B": 65983,
+          "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        }
+      ]
+    },
+    {
+      "id": "native_slot_mixed_209_mask583_alpha4",
+      "groups": [
+        209
+      ],
+      "materials": [
+        209
+      ],
+      "decoder": "oeg_hbs_source_slot_v1",
+      "components": [
+        {
+          "role": "shared_sg2mr_binding",
+          "B": 15241,
+          "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+        },
+        {
+          "role": "slot:583",
+          "B": 63714,
+          "sha256": "508b9e18270af8e5b65c144df6c4bf36f69ded1ce5e058fb2d7d92cc5246224d"
+        },
+        {
+          "role": "reference_basis_decoder.py",
+          "B": 3448,
+          "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+        },
+        {
+          "role": "reference_slot_decoder.py",
+          "B": 9537,
+          "sha256": "0732d71d97e0e7327ea0b3c3616578d3883ca63201229e0333269c521e2b425c"
+        },
+        {
+          "role": "reference_original_binding.py",
+          "B": 67099,
+          "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+        },
+        {
+          "role": "reference_original_maps.py",
+          "B": 65983,
+          "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        }
+      ]
+    },
+    {
+      "id": "native_slot_mixed_220_mask615_alpha4",
+      "groups": [
+        220
+      ],
+      "materials": [
+        220
+      ],
+      "decoder": "oeg_hbs_source_slot_v1",
+      "components": [
+        {
+          "role": "shared_sg2mr_binding",
+          "B": 15241,
+          "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+        },
+        {
+          "role": "slot:615",
+          "B": 18511,
+          "sha256": "bd8618d926b602c5ebe9f4120e7f0e65f48c81d66cefe6152a7379179b5083a5"
+        },
+        {
+          "role": "slot:617",
+          "B": 4201,
+          "sha256": "02332692c0515d2fa2d3ca8da1db7d1537d51e09dd89eb675ac95fb4bc0e8b4d"
+        },
+        {
+          "role": "slot:619",
+          "B": 4016,
+          "sha256": "0008cc379f529f7368cb5706ecfaac23ef55808d91f9cd7cba0565ab8305b55b"
+        },
+        {
+          "role": "reference_basis_decoder.py",
+          "B": 3448,
+          "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+        },
+        {
+          "role": "reference_slot_decoder.py",
+          "B": 9537,
+          "sha256": "0732d71d97e0e7327ea0b3c3616578d3883ca63201229e0333269c521e2b425c"
+        },
+        {
+          "role": "reference_original_binding.py",
+          "B": 67099,
+          "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+        },
+        {
+          "role": "reference_original_maps.py",
+          "B": 65983,
+          "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        }
+      ]
+    },
+    {
+      "id": "native_slot_mixed_109_mask335_alpha4",
+      "groups": [
+        109
+      ],
+      "materials": [
+        109,
+        208
+      ],
+      "decoder": "oeg_hbs_source_slot_v1",
+      "components": [
+        {
+          "role": "shared_sg2mr_binding",
+          "B": 15241,
+          "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+        },
+        {
+          "role": "slot:333",
+          "B": 15282,
+          "sha256": "374a0ca46733d4217961d91b6e3ded681ba87915873f67ed02e31cdb1fddd5a4"
+        },
+        {
+          "role": "slot:335",
+          "B": 31243,
+          "sha256": "144b5999959a47de5b47883e612ba2a5ba2e4309d912e4c5d232ed17b6111b4d"
+        },
+        {
+          "role": "reference_basis_decoder.py",
+          "B": 3448,
+          "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+        },
+        {
+          "role": "reference_slot_decoder.py",
+          "B": 9537,
+          "sha256": "0732d71d97e0e7327ea0b3c3616578d3883ca63201229e0333269c521e2b425c"
+        },
+        {
+          "role": "reference_original_binding.py",
+          "B": 67099,
+          "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+        },
+        {
+          "role": "reference_original_maps.py",
+          "B": 65983,
+          "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        }
+      ]
+    }
+  ],
+  "actual_private_candidate_reductions_B": {
+    "group12": 126654,
+    "group43": 52764,
+    "slot583": 47115,
+    "slot615": 44104,
+    "slot335": 27974,
+    "total_conditional": 298611
+  },
+  "source_scored_shard_SHA": "47b16f2dd2f7f1d23b80e08217679b04e9f4b2aea91ef9a388c2e556435f3482",
+  "raw_census_receipt_SHA": "5d753f5cd79644e16ba71beb2d37094f8b4a4d88ce3bb9878deff579b4747a76",
+  "actual_candidate_receipts_SHA": "13aa9a4dc43dc308f8889a42e9eb5d6494b235de923df534fbb068c0ae2f32eb",
+  "source_safe_archive_SHA": "46aaac8e1be97742a16836967894800964f77b05c6916b5b14d2f91442c0a017",
+  "scope": "Actual unique paid slot alpha usage and real five candidates, source-free native nine fields and zero actual other eight field/canonical MASK class change where applicable. Savings actual conditional candidate deltas, not final accepted scene savings. Full visible/product Mip/BC/GPU unqualified; never delete gloss."
+}

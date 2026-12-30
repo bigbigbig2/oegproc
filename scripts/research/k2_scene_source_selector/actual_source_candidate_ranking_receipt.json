@@ -1,0 +1,632 @@
+{
+  "scope": "Source-only ranking; no frozen Judge coordinates, observer labels or DISTS read. Existing scalar objective is a training preference, NOT perceptual gate; alpha semantic adapter, fixed strata. Scores only M0 native source samples, no geometry shading beyond pointwise GGX/LEAN and no Post-BC/Mip/production claim.",
+  "preregistration_SHA": "a79f5febf734baa56c102556828933ad43568e595cc6d5158953b93e74d56b27",
+  "actual_candidates": 11,
+  "elapsed_s": 21.064649100007955,
+  "rows": [
+    {
+      "material": 8,
+      "label": "QTT025",
+      "source_native_file_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+      "native_file_SHA": "89b4cd8d57b9b2a84f58914717ab1857d388cab7b29bed870e74073515c0ec01",
+      "actual_packet_SHA": "12c680c41dce3d7f12f2c729da6f137be5f148946f42ec2788161f54d946f775",
+      "private_body_B": 48864,
+      "shared_body_B": 0,
+      "fee_scope": "Actual prior standalone research packet; no integrated route/directory/Mip/runtime code certification",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.0503853191039525,
+            "lean": 0.5534058967605233,
+            "render": 0.1532991077983752,
+            "texture": 0.07645428366959095,
+            "existing_PhysicalTraining_total": 0.30190807254984975,
+            "ordinary_coarse_render_L1": 0.06105536193354055,
+            "ordinary_local_render_std_L1": 0.042584957111102995,
+            "grazing_coarse_render_L1": 0.24554285244084895,
+            "grazing_local_render_std_L1": 0.11032360995886847,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.08502409607172012,
+            "lean": 0.8852746188640594,
+            "render": 0.22572703659534454,
+            "texture": 0.09512828290462494,
+            "existing_PhysicalTraining_total": 0.4253077730536461,
+            "ordinary_coarse_render_L1": 0.10383126651868224,
+            "ordinary_local_render_std_L1": 0.061243474716320634,
+            "grazing_coarse_render_L1": 0.3673047721385956,
+            "grazing_local_render_std_L1": 0.13459218572825193,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 8,
+      "label": "QTT050",
+      "source_native_file_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+      "native_file_SHA": "69715d44c383726e10b0ef01c00f2fc2598fda1e8a7ec9cc64fc605775580edf",
+      "actual_packet_SHA": "7aaad062bae43db9b7941c24fcd07a226b9380705f8951caa2e16f1655b5c111",
+      "private_body_B": 101288,
+      "shared_body_B": 0,
+      "fee_scope": "Actual prior standalone research packet; no integrated route/directory/Mip/runtime code certification",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.04431052342988551,
+            "lean": 0.5468858033418655,
+            "render": 0.12609425280243158,
+            "texture": 0.06868569948710501,
+            "existing_PhysicalTraining_total": 0.26843022694811225,
+            "ordinary_coarse_render_L1": 0.05653229035669938,
+            "ordinary_local_render_std_L1": 0.04038416602270445,
+            "grazing_coarse_render_L1": 0.19565621647052467,
+            "grazing_local_render_std_L1": 0.09698723198380321,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.07389730587601662,
+            "lean": 0.8788938224315643,
+            "render": 0.17535776644945145,
+            "texture": 0.08394218422472477,
+            "existing_PhysicalTraining_total": 0.3795335069298744,
+            "ordinary_coarse_render_L1": 0.09462023433297873,
+            "ordinary_local_render_std_L1": 0.056627769488841295,
+            "grazing_coarse_render_L1": 0.2778204418718815,
+            "grazing_local_render_std_L1": 0.12724623829126358,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 8,
+      "label": "scene:adaptive_ornament_raw_group8",
+      "source_native_file_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+      "native_file_SHA": "ebd83f1b6260f3afbb35fdb2ebe7db60006449cff06f42cff8f70bfeccb82a94",
+      "actual_packet_SHA": "2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e",
+      "private_body_B": 319199,
+      "shared_body_B": 161552,
+      "fee_scope": "Exact current scene recipe body; shared bodies deduplicated by SHA across recipes; global binding/header/directory/route metadata separate, no Mip/BC",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.008231486965087242,
+            "lean": 0.14860532828606665,
+            "render": 0.04365346860140562,
+            "texture": 0.04829745594179258,
+            "existing_PhysicalTraining_total": 0.09442353679332882,
+            "ordinary_coarse_render_L1": 0.013921722144004889,
+            "ordinary_local_render_std_L1": 0.020904078330204356,
+            "grazing_coarse_render_L1": 0.07338521502970252,
+            "grazing_local_render_std_L1": 0.07569083370617591,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.010402391664683819,
+            "lean": 0.25698260962963104,
+            "render": 0.07944756746292114,
+            "texture": 0.09167367964982986,
+            "existing_PhysicalTraining_total": 0.13523406721651554,
+            "ordinary_coarse_render_L1": 0.020811734080780298,
+            "ordinary_local_render_std_L1": 0.03571748221293092,
+            "grazing_coarse_render_L1": 0.1452465057373047,
+            "grazing_local_render_std_L1": 0.15324654895812273,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 51,
+      "label": "chart_low",
+      "source_native_file_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+      "native_file_SHA": "5aca68baf57b571b8c99403c7cd8143e658987e8a6db82552b61b7cb5d8a7a5b",
+      "actual_packet_SHA": "cdc977548c2b63177639644f5eb024295875bc9e13ae6803508d1ce3a0943ad4",
+      "private_body_B": 37771,
+      "shared_body_B": 0,
+      "fee_scope": "Actual prior standalone research packet; no integrated route/directory/Mip/runtime code certification",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.01442933952785097,
+            "lean": 0.186358573846519,
+            "render": 0.10851469908084255,
+            "texture": 0.04236071908962913,
+            "existing_PhysicalTraining_total": 0.15461132093332708,
+            "ordinary_coarse_render_L1": 0.02845279326356831,
+            "ordinary_local_render_std_L1": 0.022239949928916758,
+            "grazing_coarse_render_L1": 0.18857660723733716,
+            "grazing_local_render_std_L1": 0.06248148787562968,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.024979830719530582,
+            "lean": 0.30306820571422577,
+            "render": 0.19764076173305511,
+            "texture": 0.06259318627417088,
+            "existing_PhysicalTraining_total": 0.2672785520553589,
+            "ordinary_coarse_render_L1": 0.04504904802888632,
+            "ordinary_local_render_std_L1": 0.034534119185991585,
+            "grazing_coarse_render_L1": 0.35665640234947205,
+            "grazing_local_render_std_L1": 0.09682878572493792,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        },
+        "active_support": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.00596425989351701,
+            "lean": 0.11572499165777117,
+            "render": 0.03449630216346122,
+            "texture": 0.02425218652933836,
+            "existing_PhysicalTraining_total": 0.06547136476729065,
+            "ordinary_coarse_render_L1": 0.011265941948295222,
+            "ordinary_local_render_std_L1": 0.012359768254100345,
+            "grazing_coarse_render_L1": 0.057726663264475064,
+            "grazing_local_render_std_L1": 0.036144605561275966,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.011789288371801376,
+            "lean": 0.273021399974823,
+            "render": 0.08345546759665012,
+            "texture": 0.055120985954999924,
+            "existing_PhysicalTraining_total": 0.15369033068418503,
+            "ordinary_coarse_render_L1": 0.026376651600003242,
+            "ordinary_local_render_std_L1": 0.022453089826740324,
+            "grazing_coarse_render_L1": 0.13548880349844694,
+            "grazing_local_render_std_L1": 0.08445882005617023,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 51,
+      "label": "CGP",
+      "source_native_file_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+      "native_file_SHA": "304e4176e6e2e979c844d6cfad390b2e51e18f9c8cda1543e6315d4716858a32",
+      "actual_packet_SHA": "96ae5cade0dc5a8bd721f5efbc151732a4119650054597ee2292e9e06293e0f0",
+      "private_body_B": 38057,
+      "shared_body_B": 0,
+      "fee_scope": "Actual prior standalone research packet; no integrated route/directory/Mip/runtime code certification",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.01463720589526929,
+            "lean": 0.18642018479295075,
+            "render": 0.1084698281774763,
+            "texture": 0.04050982515036594,
+            "existing_PhysicalTraining_total": 0.15368199592921883,
+            "ordinary_coarse_render_L1": 0.028683187352726236,
+            "ordinary_local_render_std_L1": 0.01973043318321288,
+            "grazing_coarse_render_L1": 0.1882564721199742,
+            "grazing_local_render_std_L1": 0.06128921529307263,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.024979830719530582,
+            "lean": 0.30311405658721924,
+            "render": 0.19764076173305511,
+            "texture": 0.061515457928180695,
+            "existing_PhysicalTraining_total": 0.2666623517870903,
+            "ordinary_coarse_render_L1": 0.04504904802888632,
+            "ordinary_local_render_std_L1": 0.03331606974825263,
+            "grazing_coarse_render_L1": 0.35665640234947205,
+            "grazing_local_render_std_L1": 0.09531619818881154,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        },
+        "active_support": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.006371233888785355,
+            "lean": 0.11603803507750854,
+            "render": 0.0345300642438815,
+            "texture": 0.021996964067511726,
+            "existing_PhysicalTraining_total": 0.06459917101892643,
+            "ordinary_coarse_render_L1": 0.011913613801880274,
+            "ordinary_local_render_std_L1": 0.00889522413854138,
+            "grazing_coarse_render_L1": 0.05714651651760505,
+            "grazing_local_render_std_L1": 0.0350987051424454,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.01205079723149538,
+            "lean": 0.274297833442688,
+            "render": 0.08373225294053555,
+            "texture": 0.055275180377066135,
+            "existing_PhysicalTraining_total": 0.15375778451561928,
+            "ordinary_coarse_render_L1": 0.026317737065255642,
+            "ordinary_local_render_std_L1": 0.022312410874292254,
+            "grazing_coarse_render_L1": 0.1358676990494132,
+            "grazing_local_render_std_L1": 0.08485081791877747,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 51,
+      "label": "scene:historical_corrected_chart_51",
+      "source_native_file_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+      "native_file_SHA": "c8656d5171e4929c7e8ef9008a3f4153bd39990f51b864e73d3833fa26e4a682",
+      "actual_packet_SHA": "2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e",
+      "private_body_B": 100302,
+      "shared_body_B": 32229,
+      "fee_scope": "Exact current scene recipe body; shared bodies deduplicated by SHA across recipes; global binding/header/directory/route metadata separate, no Mip/BC",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.013450892074615695,
+            "lean": 0.1753620186354965,
+            "render": 0.1021991263696691,
+            "texture": 0.038444177131168544,
+            "existing_PhysicalTraining_total": 0.14458100707270205,
+            "ordinary_coarse_render_L1": 0.026146939326281426,
+            "ordinary_local_render_std_L1": 0.020516154952929355,
+            "grazing_coarse_render_L1": 0.17825131468998734,
+            "grazing_local_render_std_L1": 0.05637219855270814,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.024979830719530582,
+            "lean": 0.2934063673019409,
+            "render": 0.19764076173305511,
+            "texture": 0.058859579265117645,
+            "existing_PhysicalTraining_total": 0.2624409943819046,
+            "ordinary_coarse_render_L1": 0.04504904802888632,
+            "ordinary_local_render_std_L1": 0.03331606974825263,
+            "grazing_coarse_render_L1": 0.35665640234947205,
+            "grazing_local_render_std_L1": 0.09100589947775006,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        },
+        "active_support": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.004794889369804878,
+            "lean": 0.08673060405999422,
+            "render": 0.02758540736977011,
+            "texture": 0.01847463233571034,
+            "existing_PhysicalTraining_total": 0.050957587343873456,
+            "ordinary_coarse_render_L1": 0.00836059461653349,
+            "ordinary_local_render_std_L1": 0.010435030308144633,
+            "grazing_coarse_render_L1": 0.046810220654151635,
+            "grazing_local_render_std_L1": 0.02651423489805893,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.009344969410449266,
+            "lean": 0.23302794992923737,
+            "render": 0.07288543321192265,
+            "texture": 0.044611615128815174,
+            "existing_PhysicalTraining_total": 0.11745935119688511,
+            "ordinary_coarse_render_L1": 0.01950100646354258,
+            "ordinary_local_render_std_L1": 0.01734550588298589,
+            "grazing_coarse_render_L1": 0.12626986484974623,
+            "grazing_local_render_std_L1": 0.07187772681936622,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 197,
+      "label": "QTT025",
+      "source_native_file_SHA": "76f7eeea0b89f0553de5cd0986ba77a4ba3a78295bc0ab22bc4a15c6fff990b2",
+      "native_file_SHA": "795e28858ab73b878bd5e8b8a084554b16004853b702804b2f8421979e1aabe1",
+      "actual_packet_SHA": "9bee88af0a8a393cf6434579fd94240fb3a5f7e7203312d697c94afc9f90ee43",
+      "private_body_B": 12258,
+      "shared_body_B": 0,
+      "fee_scope": "Actual prior standalone research packet; no integrated route/directory/Mip/runtime code certification",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.03453363594599068,
+            "lean": 0.5497896987944841,
+            "render": 0.17907760804519057,
+            "texture": 0.08100124378688633,
+            "existing_PhysicalTraining_total": 0.3088649306446314,
+            "ordinary_coarse_render_L1": 0.05520521095604636,
+            "ordinary_local_render_std_L1": 0.05772255238844082,
+            "grazing_coarse_render_L1": 0.30295000155456364,
+            "grazing_local_render_std_L1": 0.10427993419580162,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.039040835574269295,
+            "lean": 0.6102694869041443,
+            "render": 0.21915457397699356,
+            "texture": 0.09367963299155235,
+            "existing_PhysicalTraining_total": 0.3511675223708153,
+            "ordinary_coarse_render_L1": 0.06748786009848118,
+            "ordinary_local_render_std_L1": 0.0666165673173964,
+            "grazing_coarse_render_L1": 0.3825114816427231,
+            "grazing_local_render_std_L1": 0.12456406187266111,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 197,
+      "label": "QTT050",
+      "source_native_file_SHA": "76f7eeea0b89f0553de5cd0986ba77a4ba3a78295bc0ab22bc4a15c6fff990b2",
+      "native_file_SHA": "cee7c1eaaabf26489d33a0aa6d455b3efc6566246ddd57bfe72688d541d923fa",
+      "actual_packet_SHA": "ac7b8d02246b0f3ce31bb4697c3464545eff4b6f9ac66a9f6cb1f30638698d85",
+      "private_body_B": 24522,
+      "shared_body_B": 0,
+      "fee_scope": "Actual prior standalone research packet; no integrated route/directory/Mip/runtime code certification",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.03174591332208365,
+            "lean": 0.5394730400294065,
+            "render": 0.16003954224288464,
+            "texture": 0.07718461693730205,
+            "existing_PhysicalTraining_total": 0.2870092843659222,
+            "ordinary_coarse_render_L1": 0.05025937323807739,
+            "ordinary_local_render_std_L1": 0.05441274924669415,
+            "grazing_coarse_render_L1": 0.2698197131976485,
+            "grazing_local_render_std_L1": 0.09995648491894826,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.0369237307459116,
+            "lean": 0.5951534807682037,
+            "render": 0.19721190631389618,
+            "texture": 0.08893385156989098,
+            "existing_PhysicalTraining_total": 0.33292269706726074,
+            "ordinary_coarse_render_L1": 0.06063123536296189,
+            "ordinary_local_render_std_L1": 0.06273486604914069,
+            "grazing_coarse_render_L1": 0.3452248200774193,
+            "grazing_local_render_std_L1": 0.1190252024680376,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 197,
+      "label": "scene:A-group-197",
+      "source_native_file_SHA": "76f7eeea0b89f0553de5cd0986ba77a4ba3a78295bc0ab22bc4a15c6fff990b2",
+      "native_file_SHA": "b5b9a398ab926855d29e9124a5e8cefc70a1277609d4dac336a004a6a1cf32be",
+      "actual_packet_SHA": "2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e",
+      "private_body_B": 11271,
+      "shared_body_B": 549720,
+      "fee_scope": "Exact current scene recipe body; shared bodies deduplicated by SHA across recipes; global binding/header/directory/route metadata separate, no Mip/BC",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.03414733812678605,
+            "lean": 0.47547142766416073,
+            "render": 0.05877304123714566,
+            "texture": 0.03827193862525746,
+            "existing_PhysicalTraining_total": 0.17544965399429202,
+            "ordinary_coarse_render_L1": 0.03971578544587828,
+            "ordinary_local_render_std_L1": 0.028194658865686506,
+            "grazing_coarse_render_L1": 0.077830299094785,
+            "grazing_local_render_std_L1": 0.048349217453505844,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.03763515688478947,
+            "lean": 0.4994751960039139,
+            "render": 0.06776156090199947,
+            "texture": 0.0474167400971055,
+            "existing_PhysicalTraining_total": 0.18652255460619926,
+            "ordinary_coarse_render_L1": 0.047066249419003725,
+            "ordinary_local_render_std_L1": 0.03182843327522278,
+            "grazing_coarse_render_L1": 0.08796517550945282,
+            "grazing_local_render_std_L1": 0.06360588502138853,
+            "raw_aux_L1_diag": 0.0,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 207,
+      "label": "buxus_highbudget",
+      "source_native_file_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+      "native_file_SHA": "b28603a02008d93cee33faa967155baa283edae2d91285a66beb5df1e0a24240",
+      "actual_packet_SHA": "5b82e23adc124f81be69ba5ce6a663680f7e8aa1c3ea10da976e0024fb28dae1",
+      "private_body_B": 790867,
+      "shared_body_B": 0,
+      "fee_scope": "Actual prior standalone research packet; no integrated route/directory/Mip/runtime code certification",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.014864580385619774,
+            "lean": 0.29605709691531956,
+            "render": 0.011940468068132759,
+            "texture": 0.0065697372519935016,
+            "existing_PhysicalTraining_total": 0.0727673633955419,
+            "ordinary_coarse_render_L1": 0.008483392087327957,
+            "ordinary_local_render_std_L1": 0.005360959642530361,
+            "grazing_coarse_render_L1": 0.015397544187180756,
+            "grazing_local_render_std_L1": 0.007778515049722046,
+            "raw_aux_L1_diag": 6.887376844133541e-05,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.023460418917238712,
+            "lean": 0.38454169034957886,
+            "render": 0.019256500527262688,
+            "texture": 0.010019964771345258,
+            "existing_PhysicalTraining_total": 0.10049227811396122,
+            "ordinary_coarse_render_L1": 0.013186060008592904,
+            "ordinary_local_render_std_L1": 0.008018519205506891,
+            "grazing_coarse_render_L1": 0.025265648728236556,
+            "grazing_local_render_std_L1": 0.012648286763578653,
+            "raw_aux_L1_diag": 0.00011800086940638721,
+            "cutoff_support_difference_diag": 0.0
+          }
+        },
+        "active_support": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.020498847879935056,
+            "lean": 0.3704884797334671,
+            "render": 0.02050817708368413,
+            "texture": 0.010954770754324272,
+            "existing_PhysicalTraining_total": 0.09905152698047459,
+            "ordinary_coarse_render_L1": 0.014401943553821184,
+            "ordinary_local_render_std_L1": 0.008785985803115182,
+            "grazing_coarse_render_L1": 0.02661441039526835,
+            "grazing_local_render_std_L1": 0.013123555912898155,
+            "raw_aux_L1_diag": 4.797501287612249e-05,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.025510013103485107,
+            "lean": 0.4170735478401184,
+            "render": 0.023099966812878847,
+            "texture": 0.012428943999111652,
+            "existing_PhysicalTraining_total": 0.11060332879424095,
+            "ordinary_coarse_render_L1": 0.01740961300674826,
+            "ordinary_local_render_std_L1": 0.010158418852370232,
+            "grazing_coarse_render_L1": 0.030361457262188196,
+            "grazing_local_render_std_L1": 0.015154261025600135,
+            "raw_aux_L1_diag": 7.6114090916235e-05,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    },
+    {
+      "material": 207,
+      "label": "scene:adaptive_buxus_guarded_background",
+      "source_native_file_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+      "native_file_SHA": "68edefca951d9cb4ed84f6d8045f2748543fe4b63a87756f138fc63bc94c2567",
+      "actual_packet_SHA": "2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e",
+      "private_body_B": 606076,
+      "shared_body_B": 12987,
+      "fee_scope": "Exact current scene recipe body; shared bodies deduplicated by SHA across recipes; global binding/header/directory/route metadata separate, no Mip/BC",
+      "strata": {
+        "uniform": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.017885765118990093,
+            "lean": 0.3445455334149301,
+            "render": 0.014470505582721671,
+            "texture": 0.007847514782042708,
+            "existing_PhysicalTraining_total": 0.08585251064505428,
+            "ordinary_coarse_render_L1": 0.010305123051693954,
+            "ordinary_local_render_std_L1": 0.006359991685712885,
+            "grazing_coarse_render_L1": 0.018635887198797718,
+            "grazing_local_render_std_L1": 0.009335037698292581,
+            "raw_aux_L1_diag": 6.887376844133541e-05,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.02386581990867853,
+            "lean": 0.4336346983909607,
+            "render": 0.021128658205270767,
+            "texture": 0.011393151944503188,
+            "existing_PhysicalTraining_total": 0.11154082790017128,
+            "ordinary_coarse_render_L1": 0.014290065853856504,
+            "ordinary_local_render_std_L1": 0.009122170798946172,
+            "grazing_coarse_render_L1": 0.027521996991708875,
+            "grazing_local_render_std_L1": 0.013113002409227192,
+            "raw_aux_L1_diag": 0.00011800086940638721,
+            "cutoff_support_difference_diag": 0.0
+          }
+        },
+        "active_support": {
+          "patches": 16,
+          "mean": {
+            "structure": 0.022566399653442204,
+            "lean": 0.4048108272254467,
+            "render": 0.023130412795580924,
+            "texture": 0.012305620650295168,
+            "existing_PhysicalTraining_total": 0.10917573072947562,
+            "ordinary_coarse_render_L1": 0.01616701777675189,
+            "ordinary_local_render_std_L1": 0.00994443851232063,
+            "grazing_coarse_render_L1": 0.030093807697994635,
+            "grazing_local_render_std_L1": 0.014666802879219176,
+            "raw_aux_L1_diag": 4.797501287612249e-05,
+            "cutoff_support_difference_diag": 0.0
+          },
+          "p90": {
+            "structure": 0.02793006505817175,
+            "lean": 0.45084986090660095,
+            "render": 0.025768627412617207,
+            "texture": 0.01359089300967753,
+            "existing_PhysicalTraining_total": 0.12324471399188042,
+            "ordinary_coarse_render_L1": 0.018626972450874746,
+            "ordinary_local_render_std_L1": 0.011262617481406778,
+            "grazing_coarse_render_L1": 0.03394198673777282,
+            "grazing_local_render_std_L1": 0.01625842379871756,
+            "raw_aux_L1_diag": 7.6114090916235e-05,
+            "cutoff_support_difference_diag": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "mat8_source_preference_uniform": [
+    "scene:adaptive_ornament_raw_group8",
+    "QTT050",
+    "QTT025"
+  ],
+  "mat51_source_preference_uniform": [
+    "scene:historical_corrected_chart_51",
+    "CGP",
+    "chart_low"
+  ],
+  "mat51_source_preference_active": [
+    "scene:historical_corrected_chart_51",
+    "CGP",
+    "chart_low"
+  ],
+  "mat197_source_preference_uniform": [
+    "scene:A-group-197",
+    "QTT050",
+    "QTT025"
+  ],
+  "mat207_source_preference_uniform": [
+    "buxus_highbudget",
+    "scene:adaptive_buxus_guarded_background"
+  ],
+  "mat207_source_preference_active": [
+    "buxus_highbudget",
+    "scene:adaptive_buxus_guarded_background"
+  ]
+}

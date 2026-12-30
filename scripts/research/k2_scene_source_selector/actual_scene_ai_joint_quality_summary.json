@@ -1,0 +1,378 @@
+{
+  "status": "ACTUAL_SOURCE_QUALITY_FULL_SCENE_OPTIMIZED_SERIALIZED_0050_VISUAL_NOT_YET_ACCEPTED",
+  "original_catalog_actual_min_B": 6838562,
+  "current_actual_visual_research_bundle_B": 9074724,
+  "target_scene_B_0050": 6568678,
+  "target_scene_B_0025": 3284339,
+  "actual_catalog_stages": [
+    {
+      "name": "catalog_stage1",
+      "catalog_SHA": "08fd53f2ce060e4ddbaa5d08601f2148da7182645055afdd68fe8fec56d5f9b3",
+      "merge_receipt_SHA": "a9fd057cdbf08b28c84a40d1b6b33336b4aa7de588ab7b79e3072fbfb06a5cf5",
+      "actual_candidates": 164,
+      "actual_verified_unique_blobs": 349,
+      "actual_new_candidate_ids": [
+        {
+          "id": "native_slot_mixed_012_mask187_alpha4",
+          "recipe_descriptor_SHA": "f6034460499a4bcc7f8a017bdd7c53018a1edc72bafbd01569198f374bbb7e7d",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        },
+        {
+          "id": "native_slot_mixed_043_continuous_alpha_j2k",
+          "recipe_descriptor_SHA": "55a591a861ad51d27a09e98664cf4139fece32576ef69ec8c5088ba86cee4b0a",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        }
+      ],
+      "minimum_B": 6685298,
+      "minimum_bpp": 0.050887694547505934
+    },
+    {
+      "name": "catalog_stage2",
+      "catalog_SHA": "776b54e146c4839edac2e1f8234b52deaf616164d29202f0ddf798f1b83e1b7b",
+      "merge_receipt_SHA": "ae79ed8a7a2602b9b2562c17341e64075583ab5c7cade6cfb6ce78436f577b17",
+      "actual_candidates": 166,
+      "actual_verified_unique_blobs": 355,
+      "actual_new_candidate_ids": [
+        {
+          "id": "native_slot_mixed_012_mask187_alpha4",
+          "recipe_descriptor_SHA": "f6034460499a4bcc7f8a017bdd7c53018a1edc72bafbd01569198f374bbb7e7d",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        },
+        {
+          "id": "native_slot_mixed_043_continuous_alpha_j2k",
+          "recipe_descriptor_SHA": "55a591a861ad51d27a09e98664cf4139fece32576ef69ec8c5088ba86cee4b0a",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+          "recipe_descriptor_SHA": "2eb61e4a0646e2a934ef898b548baf37bd5e042bcd6f5859f473153b11e49d74",
+          "actual_candidate_directory_SHA": "560f334ce0acb0a4cfded9e912d075c5047adb496d2a34127b5dec8293659ecd"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000",
+          "recipe_descriptor_SHA": "ef1964a52be11ff24b58d153ed686490e489f0de6b3dcc9a0c768cbc087e291d",
+          "actual_candidate_directory_SHA": "560f334ce0acb0a4cfded9e912d075c5047adb496d2a34127b5dec8293659ecd"
+        }
+      ],
+      "minimum_B": 6571226,
+      "minimum_bpp": 0.0500193920286918
+    },
+    {
+      "name": "catalog_stage3",
+      "catalog_SHA": "86c3516a8346cb02411775951508c7ebb5fb23fc1cda8926b7f0680ad234c928",
+      "merge_receipt_SHA": "e12167d0345a58a62f37d3b037164c19f97e767e0988687f43baf2ee24f63164",
+      "actual_candidates": 169,
+      "actual_verified_unique_blobs": 358,
+      "actual_new_candidate_ids": [
+        {
+          "id": "native_slot_mixed_012_mask187_alpha4",
+          "recipe_descriptor_SHA": "f6034460499a4bcc7f8a017bdd7c53018a1edc72bafbd01569198f374bbb7e7d",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        },
+        {
+          "id": "native_slot_mixed_043_continuous_alpha_j2k",
+          "recipe_descriptor_SHA": "55a591a861ad51d27a09e98664cf4139fece32576ef69ec8c5088ba86cee4b0a",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+          "recipe_descriptor_SHA": "2eb61e4a0646e2a934ef898b548baf37bd5e042bcd6f5859f473153b11e49d74",
+          "actual_candidate_directory_SHA": "560f334ce0acb0a4cfded9e912d075c5047adb496d2a34127b5dec8293659ecd"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000",
+          "recipe_descriptor_SHA": "ef1964a52be11ff24b58d153ed686490e489f0de6b3dcc9a0c768cbc087e291d",
+          "actual_candidate_directory_SHA": "560f334ce0acb0a4cfded9e912d075c5047adb496d2a34127b5dec8293659ecd"
+        },
+        {
+          "id": "native_slot_mixed_209_mask583_alpha4",
+          "recipe_descriptor_SHA": "e12d3ff5269035cc02685888f9648d9dd48badcf6f330f15efe6eb34e9d47760",
+          "actual_candidate_directory_SHA": "355ed2b4a658f5353d85ca2f853e44a12b50b09370de0602ad8201fc196caaf4"
+        },
+        {
+          "id": "native_slot_mixed_220_mask615_alpha4",
+          "recipe_descriptor_SHA": "3f2fdd24857957d0c456156b21f971a82c55446060915edb3421bbe7750f2bcd",
+          "actual_candidate_directory_SHA": "355ed2b4a658f5353d85ca2f853e44a12b50b09370de0602ad8201fc196caaf4"
+        },
+        {
+          "id": "native_slot_mixed_109_mask335_alpha4",
+          "recipe_descriptor_SHA": "67cd659ea1306736f3e68bfc5162635dcdff80bbce677aadfdb2fc41ef55e945",
+          "actual_candidate_directory_SHA": "355ed2b4a658f5353d85ca2f853e44a12b50b09370de0602ad8201fc196caaf4"
+        }
+      ],
+      "minimum_B": 6452077,
+      "minimum_bpp": 0.049112443988732955
+    },
+    {
+      "name": "catalog_stage4_cold",
+      "catalog_SHA": "473ad0359c6623a2da39bc362e5809460b19e1c0a149fb39413e5b60eecc326c",
+      "merge_receipt_SHA": "1c563d8fc516ff49b47019f558dd7a15ba177da8e4d3f01b28dbe69bd98659e5",
+      "actual_candidates": 169,
+      "actual_verified_unique_blobs": 359,
+      "actual_new_candidate_ids": [
+        {
+          "id": "native_slot_mixed_012_mask187_alpha4",
+          "recipe_descriptor_SHA": "f6034460499a4bcc7f8a017bdd7c53018a1edc72bafbd01569198f374bbb7e7d",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        },
+        {
+          "id": "native_slot_mixed_043_continuous_alpha_j2k",
+          "recipe_descriptor_SHA": "55a591a861ad51d27a09e98664cf4139fece32576ef69ec8c5088ba86cee4b0a",
+          "actual_candidate_directory_SHA": "dcb88d48c0c8c0ac1fa876000267f3d13839334b2ea7ce9aef33c4e1fd66dc8e"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+          "recipe_descriptor_SHA": "ce5192ee7a240e5a82ead06d7cf0cc84d8074dfce86ab9cb8e2ef70780cb3d6a",
+          "actual_candidate_directory_SHA": "b239b8d216000fe6ab5beef08b4f21a06f884484aeaddba99125e5d1b5558b5d"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000",
+          "recipe_descriptor_SHA": "ef919237020971e02e0f80bfdb4d900f6ec90cd88f815ede33a89a98b4521ed2",
+          "actual_candidate_directory_SHA": "b239b8d216000fe6ab5beef08b4f21a06f884484aeaddba99125e5d1b5558b5d"
+        },
+        {
+          "id": "native_slot_mixed_209_mask583_alpha4",
+          "recipe_descriptor_SHA": "e12d3ff5269035cc02685888f9648d9dd48badcf6f330f15efe6eb34e9d47760",
+          "actual_candidate_directory_SHA": "355ed2b4a658f5353d85ca2f853e44a12b50b09370de0602ad8201fc196caaf4"
+        },
+        {
+          "id": "native_slot_mixed_220_mask615_alpha4",
+          "recipe_descriptor_SHA": "3f2fdd24857957d0c456156b21f971a82c55446060915edb3421bbe7750f2bcd",
+          "actual_candidate_directory_SHA": "355ed2b4a658f5353d85ca2f853e44a12b50b09370de0602ad8201fc196caaf4"
+        },
+        {
+          "id": "native_slot_mixed_109_mask335_alpha4",
+          "recipe_descriptor_SHA": "67cd659ea1306736f3e68bfc5162635dcdff80bbce677aadfdb2fc41ef55e945",
+          "actual_candidate_directory_SHA": "355ed2b4a658f5353d85ca2f853e44a12b50b09370de0602ad8201fc196caaf4"
+        }
+      ],
+      "minimum_B": 6458857,
+      "minimum_bpp": 0.04916405254365931
+    }
+  ],
+  "cost_diagnostic_pre_cold": {
+    "B": 6452077,
+    "pack_SHA": "3f4909be809e3be4ea2018f6a9d245d3c0087e34964f40f1c70628081d123818",
+    "receipt_SHA": "b509d38fde10d4bb4f6772dccaea522f31f46b159df6612a6b279c86452801f0",
+    "scope": "Actual earlier pre-cold-adapter fee comparator, superseded."
+  },
+  "cold_accounted_cost_diagnostic": {
+    "B": 6458857,
+    "pack_SHA": "4b69583af0664b345c30ca3a3037e53a2d81544c6c9f26fd0a1598892c5f409a",
+    "receipt_SHA": "c68c52a0bf4a944b4d9adac2735fe3b2fdb4f26d2658a755ee7ca6a62b57615a",
+    "verified_blob_count": 319
+  },
+  "actual_private_fee_by_decoder_at_min": {
+    "direct_slot_mixed": 3215315,
+    "tiled_slot": 780685,
+    "scene_A": 1015199,
+    "historical_chart": 305970,
+    "sparse_ironwork_all_components_exclusive": 181306,
+    "crack_events": 53770
+  },
+  "actual_unique_shared_blob_B": 761226,
+  "actual_source_table_SHA": "adb0d7c669d570ac62828b7837092fd45145314e4ec6d27b3d5404fb84538122",
+  "actual_source_rows": 305,
+  "actual_all_catalog_recipes_scored": 169,
+  "actual_current_materials_scored": 254,
+  "actual_current_uniform_score": 0.07846717856224453,
+  "source_protocol_SHA": "08457feb44a6d6011bcecb8d37f39b77b036768e7a3e037e77bd943a34ce3fad",
+  "actual_visible_support_shard_SHA": "0cc6de46f539dfcd73930c4c70c78c60ea2f94ac913e5af13a53b6c4f08337fa",
+  "actual_visible_support_rows": 31,
+  "actual_visible_support_materials": [
+    15,
+    40,
+    43,
+    60,
+    109,
+    110,
+    170,
+    199,
+    207,
+    208,
+    209,
+    210,
+    220
+  ],
+  "source_quality_selection_SHA": "1f9bd66b956349561e73a09715c2faddcd8d8a5038b6927d8681b574cd759ff3",
+  "primary": {
+    "status": "ACTUAL_PROVEN_HIGHS_OPTIMUM",
+    "mode": "MINIMAX_REGRET_THEN_MEAN_THEN_BYTES",
+    "budget_B": 6568678,
+    "actual_B": 6519620,
+    "actual_bpp": 0.049626573284513364,
+    "weighted_source_proxy": 0.08527645622370907,
+    "maximum_group_regret_proxy": 0.31196277666216093,
+    "selected": [
+      "A-group-3",
+      "A-group-5",
+      "A-group-8",
+      "A-group-13",
+      "A-group-19",
+      "A-group-42",
+      "A-group-46",
+      "A-group-75",
+      "A-group-83",
+      "A-group-105",
+      "A-group-110",
+      "A-group-111",
+      "A-group-113",
+      "A-group-115",
+      "A-group-122",
+      "A-group-161",
+      "A-group-175",
+      "A-group-194",
+      "A-group-195",
+      "A-group-196",
+      "A-group-197",
+      "A-group-198",
+      "A-group-199",
+      "A-group-200",
+      "A-group-202",
+      "A-group-207",
+      "A-group-215",
+      "native_slot_mixed_010",
+      "native_slot_mixed_031",
+      "native_slot_mixed_053",
+      "native_slot_mixed_054",
+      "native_slot_mixed_063",
+      "native_slot_mixed_098",
+      "native_slot_mixed_145",
+      "native_slot_mixed_147",
+      "native_slot_mixed_153",
+      "native_slot_mixed_159",
+      "native_slot_mixed_163",
+      "native_slot_mixed_182",
+      "native_slot_mixed_190",
+      "native_slot_mixed_213",
+      "native_slot_mixed_245",
+      "native_slot_mixed_091",
+      "native_slot_mixed_150",
+      "native_slot_mixed_216",
+      "native_slot_mixed_222",
+      "native_slot_mixed_154",
+      "native_slot_mixed_027",
+      "native_slot_mixed_085",
+      "native_slot_mixed_006",
+      "native_slot_mixed_029",
+      "native_slot_mixed_025",
+      "native_slot_mixed_124",
+      "native_slot_mixed_151",
+      "native_slot_mixed_064",
+      "native_slot_mixed_206",
+      "native_slot_mixed_119",
+      "native_slot_mixed_171",
+      "native_slot_mixed_102",
+      "native_slot_mixed_049",
+      "native_slot_mixed_088",
+      "native_slot_mixed_101",
+      "native_slot_mixed_126",
+      "native_slot_mixed_009",
+      "native_slot_mixed_155",
+      "native_slot_mixed_001",
+      "native_slot_mixed_108",
+      "native_slot_mixed_107",
+      "native_slot_mixed_167",
+      "native_slot_mixed_092",
+      "native_slot_mixed_242",
+      "native_slot_mixed_100",
+      "native_slot_mixed_123",
+      "native_slot_mixed_162",
+      "native_slot_mixed_059",
+      "native_slot_mixed_188",
+      "native_slot_mixed_169",
+      "native_slot_mixed_104",
+      "native_slot_mixed_103",
+      "native_slot_mixed_139",
+      "native_slot_mixed_097",
+      "native_slot_mixed_090",
+      "native_slot_mixed_170_mask4",
+      "native_slot_mixed_230",
+      "native_slot_mixed_253",
+      "native_slot_mixed_048",
+      "native_slot_mixed_099",
+      "native_slot_mixed_076",
+      "native_slot_mixed_096",
+      "native_slot_mixed_212",
+      "native_slot_mixed_187",
+      "native_slot_mixed_047",
+      "native_slot_mixed_211",
+      "native_slot_mixed_231",
+      "native_slot_mixed_218",
+      "native_slot_mixed_235",
+      "native_slot_mixed_173",
+      "native_slot_mixed_089",
+      "native_slot_mixed_000",
+      "native_slot_mixed_094",
+      "native_slot_mixed_014",
+      "native_slot_mixed_079",
+      "native_slot_mixed_160",
+      "native_slot_mixed_248",
+      "native_slot_mixed_037",
+      "native_slot_mixed_112",
+      "native_slot_mixed_120",
+      "native_slot_mixed_148",
+      "native_slot_mixed_093",
+      "native_slot_mixed_017",
+      "native_slot_mixed_185",
+      "native_slot_mixed_095",
+      "native_slot_mixed_044",
+      "native_slot_mixed_050",
+      "native_slot_mixed_077",
+      "native_slot_mixed_133",
+      "native_slot_mixed_022",
+      "native_slot_mixed_172",
+      "native_slot_mixed_114",
+      "native_slot_mixed_232",
+      "native_slot_mixed_068",
+      "native_slot_mixed_193",
+      "native_slot_mixed_007",
+      "native_slot_mixed_244",
+      "native_slot_mixed_134",
+      "native_slot_mixed_070",
+      "native_slot_mixed_072",
+      "native_slot_mixed_121",
+      "native_slot_mixed_149",
+      "native_slot_mixed_125",
+      "native_slot_mixed_021",
+      "native_slot_mixed_191",
+      "native_slot_mixed_158",
+      "native_slot_tiled_004",
+      "native_slot_tiled_062",
+      "native_slot_tiled_002",
+      "native_slot_tiled_061",
+      "historical_corrected_chart_246",
+      "historical_corrected_chart_51",
+      "historical_corrected_chart_247",
+      "historical_crack_profile_35",
+      "native_slot_mixed_012_mask187_alpha4",
+      "native_slot_mixed_043_continuous_alpha_j2k",
+      "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+      "native_slot_mixed_209_mask583_alpha4",
+      "native_slot_mixed_220_mask615_alpha4",
+      "native_slot_mixed_109_mask335_alpha4"
+    ]
+  },
+  "primary_actual_pack": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_quality_scene_20261230\\actual_primary_source_quality_0050.oegsc",
+    "actual_B": 6519620,
+    "sha256": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab",
+    "actual_blob_count": 321,
+    "actual_recipe_count": 147,
+    "actual_directory_B": 16692,
+    "actual_meta_B": 129475,
+    "actual_header_B": 30,
+    "actual_unique_blob_B": 6373423,
+    "actual_materials": 254,
+    "actual_source_slots": 329,
+    "actual_group_logical_texels": 1050988544,
+    "verified_actual_blob_count": 321
+  },
+  "goal_0025": {
+    "status": "ACTUAL_CATALOG_BUDGET_INFEASIBLE",
+    "budget_B": 3284339,
+    "actual_comparable_min_B": 6458857,
+    "actual_shortfall_B": 3174518
+  },
+  "scope": "Actual source-only HiGHS quality regret and full paid target-bounded M0 serialization, no independent final evaluation accessed. Both original uniform and actual source-support preference frozen before selection. Entire scene source-quality preference is not visual acceptance; selected includes known risky renderer classes, actual independent scene review required. Product Mip/BC/Halo/GTX not certified."
+}

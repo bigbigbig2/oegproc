@@ -1,0 +1,37 @@
+{
+  "scope": "Research source preference only. No independent perceptual labels/score/coordinate, no final quality gate. Full complete actual native M0 candidate routes; no BC/Mip product certification. Real source file path/table retained local in artifacts, only aggregate references here.",
+  "source_protocol_SHA": "08457feb44a6d6011bcecb8d37f39b77b036768e7a3e037e77bd943a34ce3fad",
+  "source_definition_parent_SHA": "a79f5febf734baa56c102556828933ad43568e595cc6d5158953b93e74d56b27",
+  "actual_full_score_table_SHA": "adb0d7c669d570ac62828b7837092fd45145314e4ec6d27b3d5404fb84538122",
+  "actual_full_score_table_B": 1613724,
+  "actual_current_source_score_table_SHA": "81fb6e373cb1da16cd974bce5d3fbd9fac4c8a5f43732f2a0c2cf83bcf7d8281",
+  "actual_source_support_diagnostic_SHA": "963f3207aa264be3bce392a076d3de15f8b66b5db5976f2119c5bab4b60f10e9",
+  "actual_current_recipes": 147,
+  "actual_current_consumers": 254,
+  "actual_catalog_recipes": 169,
+  "actual_total_candidate_consumer_rows": 305,
+  "actual_missing": 0,
+  "actual_current_scene_pack_SHA": "2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e",
+  "actual_current_scene_B": 9074724,
+  "actual_current_uniform_texel_weighted_source_score": 0.07846717856224453,
+  "actual_current_scoring_elapsed_s": 869.3695492999977,
+  "actual_verified_distinct_native_files": 507,
+  "actual_cache_verification_modes": {
+    "reuse previously verified SHA plus size/mtime": 507
+  },
+  "actual_native_A_alternatives": 17,
+  "actual_source_MASK_materials": 20,
+  "actual_source_BLEND_materials": 3,
+  "actual_MASK_zero_support_all_sampled": [
+    218
+  ],
+  "source_sample_support_warning": "Uniform sampling can miss visible sparse masks. Diagnostic does not alter objective; sample support is not full source/mesh visibility. Explicit per-row coverage in local exact table.",
+  "actual_source_scripts_SHA": {
+    "actual_all147_source_score.py": "e5a9d01a6cbbab845129a1fa10c4eeecbe77e30ab5b51da0c3ee6904c9e577bc",
+    "actual_frozen_source_mask_support.py": "f948879dee7216033dbaec8dadbd5738836fcba3862762a855cc0ebf3539b96e",
+    "actual_source_candidate_ranking.py": "a6394215595738687cbe6fb7446755766be50d7fc360885e511a970858e88d1f",
+    "assemble_source_score_table.py": "2c2d8b5030e147fb21d2d7a7e22fab488fe46d4d608891f0baf03bf6b3f99f40",
+    "decode_alternate_A_native.py": "e495d83f2dcada2864c8a6acbe1408766a46ba355c7ce97fce93ed76fc964581",
+    "score_existing_alternatives.py": "8fc6ccfca2dc545179fdc74aa2a27caf0941421732c6a21feb58bb1610a52a3a"
+  }
+}

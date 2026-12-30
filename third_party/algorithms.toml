@@ -1919,3 +1919,52 @@ license = "SciPy BSD, OpenCV Apache-2.0; research orchestration only, no upstrea
 differences = "Tests actual mesh physical creases vs chart UV cut and contiguous source-only holdout, not old fixed profile/noise or free source micropattern. Statistical negative evidence stops this geometry-direction condition, not visual veto or universal limit."
 parity_test = "scripts/research/k2_scene_geometry_micro_condition/actual_geometry_conditioned_micro_summary.json"
 evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+
+[[algorithm]]
+name = "K2-SC actual scene semantic alpha shared-slot candidates"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_alpha_semantic/actual_scene_alpha_source_safe_repro_v2.zip", "scripts/research/k2_scene_alpha_semantic/actual_scene_alpha_research_summary.json"]
+entrypoint = "Actual OEGHBS01 unique source-slot physical binding census and existing standard MASK4 palette/original numeric OpenJPEG alpha."
+runtime = "Actual 97 alpha physical flows; five complete source-free M0 closed-group candidates, actual private delta 298611B, exact other eight native attributes and MASK classification. No final visual or product claim."
+priority = "P0"
+status = "pending"
+upstream = "https://www.libpng.org/pub/png/libpng.html ; https://github.com/uclouvain/openjpeg"
+revision = "Existing exact paid decoder and original OpenJPEG 2.5.4; archive SHA 46aaac8e1be97742a16836967894800964f77b05c6916b5b14d2f91442c0a017"
+upstream_files = "Original paid basis/slot codec, PNG palette, original numeric J2K, binding semantics and actual receipts in archived exact sources."
+license = "Existing mature source codecs; authored isolation only."
+differences = "Actual scene semantic usage and unique fees; not blind per-slot tuning, no gloss deletion; conditional candidate savings not product."
+parity_test = "scripts/research/k2_scene_alpha_semantic/actual_scene_alpha_research_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC actual paid-mask sparse native normal atlas"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_mask_sparse_atlas/actual_sparse_atlas_source_safe.zip", "scripts/research/k2_scene_mask_sparse_atlas/actual_sparse_atlas_research_summary.json", "scripts/research/k2_scene_mask_sparse_atlas/actual_cold_sparse_replay.py"]
+entrypoint = "Original exact paid binary support, original OpenCV morphology/numeric OpenJPEG, deterministic block ordering; independent exact paid code and data cold OEGHSC parser."
+runtime = "Actual source aliases 15/40 exact canonical, private119595/239944B and all real paid components181306/301655B, two actual partial cold packages exact full native SHA and pages. Source preferences measured, visual pending."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/uclouvain/openjpeg ; https://opencv.org/"
+revision = "Original OpenJPEG 2.5.4 and original existing Group4 support, paid precise source SHAs in archive fc12a81ed892624574977b19f82cb65a454a4c0acc45926db7642b5b36e87976."
+upstream_files = "Original guarded raw, ironwork, rod, source correspondence, J2K plus new bounded block reordering/cold adapter; exact paid source bytes preserved."
+license = "OpenJPEG BSD-2-Clause and OpenCV Apache-2.0; existing prior sources, authored research."
+differences = "Uses actual paid masks for native support reordering, actual data and code fees; no arbitrary noise or free source, not visual proof."
+parity_test = "scripts/research/k2_scene_mask_sparse_atlas/actual_sparse_atlas_research_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC actual source-only joint quality and unique-byte scene portfolio"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_source_selector/actual_scene_quality_compiler.py", "scripts/research/k2_scene_source_selector/merge_actual_candidate_catalog.py", "scripts/research/k2_scene_source_selector/actual_joint_scene_source_safe.zip", "scripts/research/k2_scene_source_selector/actual_scene_ai_joint_quality_summary.json"]
+entrypoint = "Actual original PhysicalTraining uniform source preference and matched visible-support source axis; exact all-consumer closure and shared paid blobs via original SciPy HiGHS; original actual scene writer/independent parser."
+runtime = "Actual complete169 candidates/305 consumer scores, 13 source support materials/31 competing scores. Real 0.05-budget primary source preference selection and serialization6,519,620B; 321 blobs independently CRC/SHA; not independent near-lossless or product."
+priority = "P0"
+status = "pending"
+upstream = "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html ; https://pytorch.org/"
+revision = "SciPy1.18.1 original HiGHS, actual original OEGHSC writer SHA f576a32fce054e1a524b3de978da556f65fbec9ccf00d0dc2667e0a55e609985, frozen true source protocols."
+upstream_files = "Original repository PhysicalTraining, source-only score/pose definitions and exact actual receipts, SciPy MILP and real original writer/reader."
+license = "SciPy BSD, PyTorch BSD, authored isolation adapter."
+differences = "True scene-wide candidate comparison and cost closure; missing source score never fabricated, visible support correction fixed without independent evaluation; not automatic visual acceptance."
+parity_test = "scripts/research/k2_scene_source_selector/actual_scene_ai_joint_quality_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"

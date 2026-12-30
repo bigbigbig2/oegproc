@@ -1,0 +1,132 @@
+{
+  "status": "SEALED_VISUAL_DECISION_NOT_FOR_ENCODER_OR_SELECTOR",
+  "score_receipt_SHA": "5d52fff0bd1860a8f79b10f21519b4a11a38ec61b8d21b960d6165f4c547d09b",
+  "current_float_ref_receipt_SHA": "4a9154209d620ff85504bfb7bad1471e9256f095443c332f4a2415fc8fe3f942",
+  "historical_encoder_ref_equivalence_SHA": "d387cf1dfcc9b069e5ac82a825cfed6f48460cff64ba09cbc381efa8b68a941f",
+  "actual_8_candidate_renders_4_current_source_renders": true,
+  "visual_by_alias": {
+    "15": {
+      "detail": "Both sparse arms preserve silhouette and joint positions, but smooth reflective original rod becomes pervasive noisy jagged highlights. Low worse than high. High remains conspicuous. Prior 248061 smoother overall although local spurious roughness remains.",
+      "challenge": "Sparse low creates coarse fragmented highlights and dark/light mottling along originally smooth rods; high improves but retains obvious artificial corrugation, prior closer in many areas."
+    },
+    "40": {
+      "detail": "Current float original smooth bright shaped rods with sharply defined central ornamental flower and attachments; sparse low exaggerates noisy/torn edge highlights and flattens central shape, high less harsh but remains altered. Prior not fully exact but smoother.",
+      "challenge": "True directional narrow highlights smooth along curved rods and distinct ornamental petals; low/ high introduce stripe-like periodic roughness and noisy flower center, more visible than source, high still not near lossless."
+    }
+  },
+  "verdict": "Both fixed sparse atlas rates visually not near lossless under tested current float reference views. More bytes improve some local effects; cannot conclude whole scene or other mechanisms. Prior historical baseline likewise not a product certificate. No pixel threshold; visual judgement of actual optical identity.",
+  "rows": [
+    {
+      "mi": 15,
+      "view": "detail",
+      "source_SHA": "827428dbc6d353c42069803363cac001926f683f70624df076e41305d881e0a8",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_mask_sparse_atlas_independent_private_20261230\\mat15_detail_current_float_prior_low_high.png",
+      "comparison_SHA": "8aed7a50ec697f2f30718eabdf47898acf0380a734943e4fe9897c2ec62eee68",
+      "arms": [
+        {
+          "arm": "Prior",
+          "private_B": 248061,
+          "DISTS": 0.11395472288131714,
+          "image_SHA": "b0fbb4009fd054d67049a87c28d3efbdd18c5952db984bde741741cf5c29ae6d"
+        },
+        {
+          "arm": "Sparse low",
+          "private_B": 119595,
+          "DISTS": 0.26735126972198486,
+          "image_SHA": "a319aa5d63746f32402b64d75b9fad29d1e8d822385fcc6d44c5c367e210db3f"
+        },
+        {
+          "arm": "Sparse high",
+          "private_B": 239944,
+          "DISTS": 0.20464837551116943,
+          "image_SHA": "05dbf1aefece050108d46802176aca5c0096163f8562e8a9f786b1c7a6fbee10"
+        }
+      ]
+    },
+    {
+      "mi": 15,
+      "view": "challenge",
+      "source_SHA": "ed38b371b9afac2d4de30669560271b0df0c9d4b704d058ece3266ad17b3073d",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_mask_sparse_atlas_independent_private_20261230\\mat15_challenge_current_float_prior_low_high.png",
+      "comparison_SHA": "00441def90ea51d9a824d86f39f93be33170fc8621a1f3cfe2e7d1fbe9148af5",
+      "arms": [
+        {
+          "arm": "Prior",
+          "private_B": 248061,
+          "DISTS": 0.06296545267105103,
+          "image_SHA": "1e1e94f88e5529a651df5ff25214cede09a52ef4fa840a79221069dbc450eb21"
+        },
+        {
+          "arm": "Sparse low",
+          "private_B": 119595,
+          "DISTS": 0.25481605529785156,
+          "image_SHA": "6775eddb15bc91ab0961e63705a7f4b639569a51ad52baa83a48a7a616bf7e55"
+        },
+        {
+          "arm": "Sparse high",
+          "private_B": 239944,
+          "DISTS": 0.16997051239013672,
+          "image_SHA": "d47f599d16eb5887acf3e5030bbc76db84adf4989a05faa1c0d3c90d9d71ebcb"
+        }
+      ]
+    },
+    {
+      "mi": 40,
+      "view": "detail",
+      "source_SHA": "5ae1ab00a22a8e01107a00ab0b21fbd5dc724b90ff2668a0602c9c69615d152a",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_mask_sparse_atlas_independent_private_20261230\\mat40_detail_current_float_prior_low_high.png",
+      "comparison_SHA": "9cbba26154878cf53db621ec4f66fba1d3acb9b1479409ea0318c6711662a9a9",
+      "arms": [
+        {
+          "arm": "Prior",
+          "private_B": 248061,
+          "DISTS": 0.15541952848434448,
+          "image_SHA": "4682cb3a1ad767a075c2f12fc16c4d23128b3db430a5dafc1ed2e7bc871f2882"
+        },
+        {
+          "arm": "Sparse low",
+          "private_B": 119595,
+          "DISTS": 0.30912864208221436,
+          "image_SHA": "9da3c87c9e9cd47d54bd161c0cd09c2d58101d2e6b2796545ab3c198c05ef833"
+        },
+        {
+          "arm": "Sparse high",
+          "private_B": 239944,
+          "DISTS": 0.24827659130096436,
+          "image_SHA": "e47ca6c645bc3617b9d4813b798cf00412950ba211935d1dce437979d2955a5b"
+        }
+      ]
+    },
+    {
+      "mi": 40,
+      "view": "challenge",
+      "source_SHA": "c864fc878315658c1d16eb3295542a381d82f5bf6f9d616acc07fd4b82ede8b5",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_mask_sparse_atlas_independent_private_20261230\\mat40_challenge_current_float_prior_low_high.png",
+      "comparison_SHA": "d23f0c186b13f9dd33bb395c00a173b37047a905539a8edc42866242a8045826",
+      "arms": [
+        {
+          "arm": "Prior",
+          "private_B": 248061,
+          "DISTS": 0.08936184644699097,
+          "image_SHA": "f2b9adc2fac9eafff9fc2752db839480370efc1103a8eff8a1dc95f038fc78f7"
+        },
+        {
+          "arm": "Sparse low",
+          "private_B": 119595,
+          "DISTS": 0.2493874430656433,
+          "image_SHA": "561c075d47269a806cc433c9b85e2efb70520c691d1c65ad0af90fa164e95220"
+        },
+        {
+          "arm": "Sparse high",
+          "private_B": 239944,
+          "DISTS": 0.18343603610992432,
+          "image_SHA": "81a24aba7bc1f5c8e8aea6a3a2f8955faddabbbc385bd85c7e55889db16e978e"
+        }
+      ]
+    }
+  ],
+  "actual_quality_pack_frozen_before_reveal": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab",
+  "source_frozen_selection_receipt_SHA": "1f9bd66b956349561e73a09715c2faddcd8d8a5038b6927d8681b574cd759ff3",
+  "original_sealed_visual_decision_SHA": "c819e21ddc6d4630f6216f07d36bd278b929fe7aa487e72f484bf324b4dc796d",
+  "new_current_reference_fact": "Current full147 float canonical aliases exact equal; legal direct canonical U8 quantization equals actual old encoder U8 in all nine fields. Additional current float true source 4 real frames used, no historical quantization confusion."
+}

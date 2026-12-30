@@ -1,0 +1,68 @@
+{
+  "status": "ACTUAL_TWO_REAL_PAID_CLOSED_GROUP_COMPETITORS_SOURCE_SCORED_COLD_VALIDATED",
+  "source_group": 15,
+  "actual_aliases": [
+    15,
+    40
+  ],
+  "source_slots": [
+    79,
+    81
+  ],
+  "old_S2A_B": 755886,
+  "current_rod_private_B": 248061,
+  "actual_candidates": [
+    {
+      "recipe": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+      "exact_old_descriptor_SHA": "2eb61e4a0646e2a934ef898b548baf37bd5e042bcd6f5859f473153b11e49d74",
+      "exact_new_descriptor_SHA": "ce5192ee7a240e5a82ead06d7cf0cc84d8074dfce86ab9cb8e2ef70780cb3d6a",
+      "actual_cold_native_SHA": "7a4703e2e231ba407c9b675656fdc46220768f9ce17cdd8b1c44786a990e0390",
+      "actual_cold_receipt_SHA": "8daf77c06e415709e23a4e028990a5a1a32ccc190457ca517ef3210aba7c88f0",
+      "actual_partial_scene_B": 198899,
+      "actual_partial_scene_SHA": "2a2229d6cd9c31f99df5cdc4f4fe0ad75fdd54069f9507272d114223c39ceb17",
+      "private_B": 119595,
+      "all_component_B": 181306
+    },
+    {
+      "recipe": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000",
+      "exact_old_descriptor_SHA": "ef1964a52be11ff24b58d153ed686490e489f0de6b3dcc9a0c768cbc087e291d",
+      "exact_new_descriptor_SHA": "ef919237020971e02e0f80bfdb4d900f6ec90cd88f815ede33a89a98b4521ed2",
+      "actual_cold_native_SHA": "8f6b4b4b1d57a2d4ccee6bb8d6fca84a5d5817ff741e6f8910068f1962dd18b0",
+      "actual_cold_receipt_SHA": "da92302ce88aaed784c81773c2b95fa25a2f8cf291c78c93f8d55ee163cd2268",
+      "actual_partial_scene_B": 319249,
+      "actual_partial_scene_SHA": "08030657783d59e9c3bc25ecf1bfbb7b2c3263f304b47566cbcb9f4bad42437e",
+      "private_B": 239944,
+      "all_component_B": 301655
+    }
+  ],
+  "current_source_score": 0.2070808350108564,
+  "new_source_scores": [
+    0.22896225890144706,
+    0.21302616060711443
+  ],
+  "source_protocol_SHA": "08457feb44a6d6011bcecb8d37f39b77b036768e7a3e037e77bd943a34ce3fad",
+  "exact_source_alias_native_diff_max": 0.0,
+  "source_supported_binary_omitted": 0,
+  "source_alpha_positive_omitted": 13167,
+  "source_omitted_alpha_sum_u8": 13167,
+  "selected_native_blocks": 15880,
+  "selected_native_texels": 4065280,
+  "source_full_native_texels": 16777216,
+  "prior_paid_alpha_float_exact": true,
+  "actual_Mip4_source_alpha_mean_absolute": 0.0007897091563791037,
+  "actual_Mip4_source_alpha_weighted_mean_normal_xy_absolute": [
+    0.04458054527640343,
+    0.017095161601901054
+  ],
+  "actual_Mip4_source_alpha_weighted_cov_xy_absolute": [
+    0.014478885568678379,
+    0.005761145614087582
+  ],
+  "actual_source_safe_archive": {
+    "B": 35830,
+    "SHA": "fc12a81ed892624574977b19f82cb65a454a4c0acc45926db7642b5b36e87976"
+  },
+  "final_recipe_directory_SHA": "b239b8d216000fe6ab5beef08b4f21a06f884484aeaddba99125e5d1b5558b5d",
+  "actual_final_score_shard_SHA": "f70ce5784f979fd86dcf20df49fa06796933bb77a1996bbfd29478b12e797a96",
+  "scope": "Source-only actual heterogeneous competitor, not visually adjudicated. Full native M0 independent exact cold source-free true all-nine recon and SHA; target runtime Mips/BC/GPU not certified. New approach packs original selected native 16x16 blocks per512 tile into deterministic near-square atlas from paid mask+fixed guard with no extra per-block index, original OpenJPEG 2.5.4 numeric MCT0. Shared decoder source roles charged in recipe actual component sum; no geometry or source data decoder side. Unselected low-alpha source texels all alpha u8=1 and binary support fully retained."
+}
