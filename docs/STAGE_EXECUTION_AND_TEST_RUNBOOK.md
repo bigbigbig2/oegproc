@@ -157,6 +157,12 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 两线均先锁定全部候选再独立评估。每份 `.ic1` 包含完整基础流，汇总按每个候选单独计费。研究脚本依赖完整帧 JXL，五视角误差差分限定在固定平面上，UV 的一级 box 过滤与硬件 Mip、真实三维运动及产品门分别记录。
 
+### K2 场景共同表示能力研究
+
+当前源集合、原算子身份、资源边界和运行前假设仅由[场景能力协议](research/20261230-k2-scene-capacity.md)定义。仓根使用 `.venv/Scripts/python.exe -B`，入口位于 `scripts/research/k2_scene_capacity/`。`bootstrap.py` 准备及共同预训练后，`train.py train --freeze-shared-decoder` 在全58源F32边界暂停。随后 `packet.py`、`verify_packet.py`、`decode.py` 生成实际包、独立对拍及原生输出。`evaluation.py prepare/render/score` 只处理冻结候选与独立输入，显式 `--group` 的原生点测在收据标明局部覆盖，默认完整队列要求全60成员。
+
+直接九字段路径先运行 `g_dataset_qualification.py`，再由 `g_dataset.py` 分900秒可恢复片段准备付费coarse9及离线native cache。`noise_qualification.py` 保留原forward与原backward失败，显式corrected分支单列。`stable_noise_qualification.py` 分CPU/C++与 `--wgsl` 执行，后者依赖本轮实际安装的wgpu0.33.0、cffi2.1.1、pycparser3.12、rendercanvas3.1.2。全部GPU入口使用既有gpu_lock，不能与训练同时占用。原生输出、训练cache、权重与实际码流仅保存在本地允许artifact子目录。共同生成器后续源码及真实执行结果在唯一协议追加，不能将尚未运行的入口列为已验收。
+
 ### K2-DT1 / CST / AC1–2　九场核心研究复验
 
 反射地址RA1/RA2的历史入口与顺序见[原研究记录](research/20261230-k2-reflection-address.md)。encode、measure、upload、evidence对应RA1，author、trials对应RA2，净输出目录要求沿原实现。历史光学锥执行身份见[源码归档记录](research/20261230-k2-optical-cone-source-record.md)。本次提交只做静态检查及既有收据读取，未重启研究、训练、全量验收或大规模渲染。

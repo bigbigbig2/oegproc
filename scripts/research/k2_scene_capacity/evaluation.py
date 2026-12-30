@@ -231,6 +231,8 @@ def paid_header(path):
     path = Path(path)
     with path.open("rb") as stream:
         prefix = stream.read(12)
+        if prefix[:1] == b"{":
+            return paid_bundle_header(path)
         if len(prefix) != 12 or prefix[:8] != b"OEGCAP01":
             raise ValueError("Invalid paid capacity packet prefix")
         length, = struct.unpack("<I", prefix[8:])
@@ -241,6 +243,54 @@ def paid_header(path):
     if header.get("schema") != "OEG_SCENE_CAPACITY_PACKET_V1":
         raise ValueError("Unsupported actual paid packet schema")
     return header, 12 + length
+
+
+def paid_bundle_header(path):
+    """Inspect every charged bundle file and its paid coarse directory."""
+    if path.stat().st_size > 32 * 1024 * 1024:
+        raise ValueError("Bundle manifest exceeds directory bound")
+    bundle = read(path)
+    if bundle.get("schema") != "OEG_DIRECT_G_BUNDLE_V1":
+        raise ValueError("Unsupported paid directory bundle")
+    root = path.resolve().parent
+    listed = {path.resolve()}
+    total = path.stat().st_size
+    for relative, record in bundle["files"].items():
+        item = (root / relative).resolve()
+        if not item.is_relative_to(root) or item in listed or Path(relative).is_absolute():
+            raise ValueError("Bundle file escapes or aliases its paid directory")
+        if item.stat().st_size != record["bytes"] or sha(item) != record["sha256"]:
+            raise ValueError("Paid bundle file identity mismatch")
+        listed.add(item)
+        total += record["bytes"]
+    if {p.resolve() for p in root.rglob("*") if p.is_file()} != listed:
+        raise ValueError("Unaccounted files in paid bundle directory")
+    if bundle["manifest_bytes"] != path.stat().st_size or bundle["actual_paid_bytes"] != total:
+        raise ValueError("Bundle actual fee differs from real files")
+    coarse_name = bundle["coarse_packet"]
+    if coarse_name not in bundle["files"] or bundle["decoder"] not in bundle["files"]:
+        raise ValueError("Missing paid coarse packet or decoder")
+    with (root / coarse_name).open("rb") as stream:
+        prefix = stream.read(12)
+        if len(prefix) != 12 or prefix[:8] != b"OEGGDS01":
+            raise ValueError("Invalid paid coarse packet")
+        length, = struct.unpack("<I", prefix[8:])
+        if not 0 < length <= 32 * 1024 * 1024:
+            raise ValueError("Paid coarse directory exceeds bound")
+        encoded = stream.read(length)
+        if len(encoded) != length:
+            raise ValueError("Truncated paid coarse directory")
+    coarse = json.loads(encoded)
+    if coarse.get("format") != "generator-coarse9-v1":
+        raise ValueError("Unsupported coarse directory")
+    materials = [{"material": row["material"], "owner": row["owner"],
+                  "native_shape": row["native_shape"], "source_sha256": row["source_sha"],
+                  "source_semantics": row["source_semantics"]} for row in coarse["materials"]]
+    if materials != bundle["materials"]:
+        raise ValueError("Bundle material metadata differs from paid coarse data")
+    return {"materials": materials, "actual_paid_bytes": total,
+            "bundle_decoder": str((root / bundle["decoder"]).resolve()),
+            "variant": bundle["variant"]}, path.stat().st_size + 12 + length
 
 
 def compare_paid_semantics(header, expected):
@@ -282,8 +332,14 @@ def prepare(args):
     checked(candidate["decoder"])
     expected = {r["material"]: r for r in source["materials"]}
     header, directory_bytes = paid_header(packet)
+    if candidate["packet"].get("kind") == "directory_bundle":
+        if candidate["packet"]["paid_bundle_bytes"] != header["actual_paid_bytes"]:
+            raise ValueError("Native receipt differs from full paid bundle fee")
+        if Path(candidate["decoder"]["path"]).resolve() != Path(header["bundle_decoder"]):
+            raise ValueError("Native decoder is outside paid bundle")
     semantics, differences = compare_paid_semantics(header, expected)
     comparison = {"packet": candidate["packet"], "actual_paid_directory_bytes": directory_bytes,
+                  "actual_paid_bytes": header.get("actual_paid_bytes", packet.stat().st_size),
                   "materials": len(semantics), "fields": list(SEMANTIC_FIELDS),
                   "differences": differences, "expected_source_manifest": inputs["source_manifest"],
                   "status": "DIFFERENT" if differences else "EXACT_SEMANTIC_MATCH"}

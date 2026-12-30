@@ -148,3 +148,11 @@ style初始化采用作者uniform[-1,1]，全部随机参数由固定公开训�
 源侧环境细节在实现前锁定为seed20261230的四单位随机方向，RGB幅度.2375*U[0,1]、kappa为4/16/64/256，加.05常量项，方向环境上界≤1。8×4维scrambled Sobol同seed，前两维GGX、后两维cosine。joint字段为sRGB3、canonical signed XYZ3、AO/roughness/metallic/Aux，共10维。线性渲染以标准linear-to-sRGB输入VGG，不增加clipping或tone-map。源侧反射训练代理的transmission限制单独记录，完整付费物理语义由独立三维验证承担。
 
 原生导出先5/215点测，其余成员继续独立解码。评价prepare可显式指定这两个冻结组，严格验证实际已解码成员/付费完整包语义，收据标为PARTIAL_NATIVE_POINT_TEST并列全量未覆盖，不要求其余数百MB原生输出先完成才开始点测。默认完整评价仍要求全部60，分批不能冒充整景表达。
+
+### 已完成的直接生成条件准备
+
+同冻结a8b5e257源码的完整prepare已READY，60材质/58唯一源，57个GRID与仅10号实际CONST9。manifest SHA650d05fe2f74cd14aa9d4cb3aea076089164ccbfa05d11e61dbaf1839160d689。paid coarse9包180222873B，SHA fc8b9e33ff09ce5112e2bbdd6efe6138369ae6bed0b3b9201db962b09ff4b7e9，对411045888逻辑纹素为3.50759617bpp，含目录1205215B、GRID Zstd179008555B、CONST36B和paid reader9067B。这仍只是宽预算M0条件对照。
+
+离线native cache为23809块，实际容器1562863039B，全部raw块SHA/压缩长度/valid extent与绑定索引在本地all_cache_block_receipts.json，新增完整数据1927443197B。全60 paid-only独立进程六点查询/别名一致，禁止源/cache/Torch访问实际0尝试。最坏有限3×3 tile集合实际bbox于owner207(x224,y480)查询，9 entries、局部压缩500711B、解码663552B，含完整目录及reader冷读1714993B。此目录冷读与客户端效率仍需后续工程设计，不能借有界声明已满足目标性能。
+
+首次17个owner后progress.json原子替换发生Windows拒绝访问，原异常日志保留。同一冻结代码从已提交1280行恢复，未提交尾部重算，已发布owner保持原样，后续448.484秒片段完成全部58。OS PeakWorkingSet1284046848B，CPU2，未OOM或触及配额。未因这次IO失败改算法或重跑全套源验证。真实收据位于g_data_full_v1/full_prepare_accounting.json。
