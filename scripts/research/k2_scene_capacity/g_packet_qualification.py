@@ -267,7 +267,7 @@ d.close()
                 r["sha256"] != expected_hashes[r["material"]] for r in sourcefree["rows"]):
             raise ValueError("Actual full-cohort source-free decode differs")
         native_receipt = g_decode.export_native(direct_bundle,output/"native_constant",materials=[10],max_seconds=120)
-        report = {"status":"ACTUAL_FROZEN_G1265_FULL_COHORT_NUMERIC_CHAIN_QUALIFIED",
+        report = {"status":"ACTUAL_FROZEN_G_FULL_COHORT_NUMERIC_CHAIN_QUALIFIED",
                   "checkpoint":g_packet.reference(checkpoint),"step":state["step"],
                   "direct_manifest":g_packet.reference(Path(direct_bundle)/"manifest.json"),
                   "control_manifest":g_packet.reference(Path(control_bundle)/"manifest.json"),
@@ -277,7 +277,7 @@ d.close()
                   "seconds":time.monotonic()-started,
                   "g_packet":g_packet.reference(g_packet.__file__),"g_decode":g_packet.reference(g_decode.__file__),
                   "qualification_source":g_packet.reference(__file__),
-                  "scope":"Actual early1265-step model. Full60 binding/point parity; full288 pairs only5/215; only64 constant native exported. No quality decision, GPU, Mip/BC/Halo product claim or low-rate scan."}
+                  "scope":f"Actual frozen model at draw {state['step']}. Full60 binding/point parity; full288 pairs only5/215; only64 constant native exported. No quality decision, GPU, Mip/BC/Halo product claim or low-rate scan."}
         (output/"qualification.json").write_bytes(json.dumps(report,indent=2).encode())
     finally:
         decoder.close()

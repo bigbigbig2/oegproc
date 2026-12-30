@@ -2255,3 +2255,19 @@ license = "Henzler MIT; Khronos Apache-2.0 with original additional source attri
 differences = "Selected original 1x1 MLP, bool dilation to int1 compatibility, native9/head/base/style/periodic noise glue. Original Gram FF^T/HW and circular padding2, explicit VGG19-to-VGG16 adaptation. General-view PDF-cancelled GGX/Smith and exact zero-roughness branch, Sobol inputs, canonical AO/color and analytic environment adapters. Training renderer is surface reflection/alpha proxy, excludes emissive and refraction."
 parity_test = "scripts/research/k2_scene_capacity/g_model_qualification.py ; scripts/research/k2_scene_capacity/g_loss_qualification.py ; scripts/research/k2_scene_capacity/g_packet_qualification.py"
 evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2 original full-centroid joint child normal parameterization"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/centroid_tree.py", "scripts/research/k2_scene_capacity/centroid_tree_qualification.py"]
+entrypoint = "centroid_tree_qualification.py, forward/inverse scalar and unit-hemisphere normal geometry only"
+runtime = "CPU NumPy F64 independent source-cluster truth. No trained field, runtime packet, GPU or product qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://numpy.org"
+revision = "Original geometric mechanism preregistered at 816f87c; mature installed NumPy reductions and linear algebra."
+upstream_files = "Original formal research source and independent random/analytic leaf witnesses, no complex projection solver copied or substituted."
+license = "Internal original construction; NumPy BSD-3 primitive operations."
+differences = "Seven arbitrary feasible child-centroid splits plus eight free ordered unit-normal pairs. Radial feasibility parameterization, not an optimal projection. Full generic 29-dimensional inverse witness, explicit degenerate/quantization/native9 precision limits."
+parity_test = "scripts/research/k2_scene_capacity/centroid_tree_qualification.py"
+evidence = "docs/research/20261230-k2-scene-capacity.md"
