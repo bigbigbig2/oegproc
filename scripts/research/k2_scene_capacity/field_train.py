@@ -29,7 +29,7 @@ from joint_train import (checkpoint, constants, draw_owner, geometry_statistics,
 
 FORMAT = 'oegproc-shared-leaf-field-training-v1'
 PROTOCOL = '0008a89e95accc652e17f385f4cc22085a04a0c8'
-MODEL_COMMIT = '669c77440458e9e065ccfed1610844be027ff0b9'
+MODEL_COMMIT = 'f2ec35768de47872b5d062f1c3e0c5db4f207272'
 NATIVE_SHA = '650d05fe2f74cd14aa9d4cb3aea076089164ccbfa05d11e61dbaf1839160d689'
 TOTAL_UPDATES = 8192
 GIB = 2**30
@@ -381,7 +381,7 @@ def main():
     parser.add_argument('--native-manifest',default=str(base/'g_data_full_v1/manifest.json'))
     parser.add_argument('--constants',default=str(base/'joint_constants_v1/bundle/constants.bin'))
     parser.add_argument('--source-scale',default=str(base/'field_source_scale_v2/manifest.json'))
-    parser.add_argument('--resource-receipt',default=str(base/'field_training_resource_v1/resource_report.json'))
+    parser.add_argument('--resource-receipt',default=str(base/'field_training_resource_v2/resource_report.json'))
     parser.add_argument('--resource-only',action='store_true')
     parser.add_argument('--resource-owners',default='5,207')
     parser.add_argument('--output')
@@ -389,7 +389,7 @@ def main():
     args=parser.parse_args()
     if not 0 < args.segment_seconds <= 300:
         parser.error('Field segment must be at most300s')
-    args.output=args.output or str(base/('field_training_resource_v1' if args.resource_only else 'field_training_v1'))
+    args.output=args.output or str(base/('field_training_resource_v2' if args.resource_only else 'field_training_v2'))
     output=Path(args.output).resolve()
     if not output.is_relative_to(TMP_GPU_PROBES_DIR.resolve()):
         parser.error('Field output outside authorized tmp_probes')

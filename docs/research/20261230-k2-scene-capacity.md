@@ -436,3 +436,14 @@ field_train.py完整目标资源点5/207实际2.578秒，峰RSS1891012608B、GPU
 16c16fc的执行资格实际支持原GeomLoss batched tensorized分支，四独立分布完整向量各零pad640，不在batch间运输。CPU与GPU两真实5/207块及独立二原子参考已比较A各尺度原native维/各diameter、B各尺度pad640/统一diameter、C原batched pad640/统一diameter。GPU四尺度A→C真实.604654→.165370秒与.606098→.162513秒，热三次CUDA同步中位3.656×/3.730×，峰allocated98341376B/reserved117440512B。B/C值最大1.79e-7、输入物理字段梯度2.76e-10；A/C值最大8.65e-7、梯度绝对1.60e-7、相对L2最大.00057621。统一退火路径有实际非零差异，不签bit exact替换，完整目标、epsilon=.01、scaling=.99及原成熟solver不变。
 
 在实现采用前锁定新field_training_v2，完全相同模型、初始化、57owner/source/RNG规则、8192实际Adam更新及资源/保存纪律，loss的四尺寸完整分布以C执行，BCE仍原定义。field_loss.source_identity显式绑定本执行补充协议commit与common-diameter/zero-pad/batch规则，trainer代码身份随新版本冻结。先重跑完整两owner资源点，使用field_training_resource_v2，不复用原loss资源收据。从fresh相同seed初始化执行，不改写、不迁移、不清除旧272真实更新及原付费step0证据，不把数值小差异隐藏为精确相同轨迹。最终候选仍须真实付费包、全60独立对拍与v5实际动态光学，能力或压缩主张依实际证据。本执行提速本身不算表达或压缩突破。
+
+
+### 原GeomLoss四尺度batch执行资格结果
+
+16c16fc原版资格完成，summary SHA84d35cf08ae2b4932b535c0bcf80c2c7185ad4373fc0270b7891f5b3d25b6c1c，341480B。CPU两原子6组覆盖F64/F32和epsilon .01/.04/.49，B/C值与一阶梯度逐值0差，F64对独立closed值/gradient误差最多4.86e-17/8.46e-14，F32为1.77e-8/1.19e-8。CPU实际5/207全部三控制5.208秒完成，RSS608387072B，外30秒预算未超时。
+
+真实开发GPU独占资格15.797秒完成并释放锁，alloc98341376/reserved117440512B、RSS1733509120B。每控制冷1次加热3次同步计时。四尺度owner5的A/B/C中位.604654/.615443/.165370秒，A/C为3.656倍；207为.606098/.598178/.162513秒，A/C为3.730倍。计时覆盖patch组装、原OT及对标准化physical10输入场的VJP，模型/noise/IO准备及额外alphaBCE不在该倍数内。完整训练loop加速仍待新执行实际测量。
+
+GPU统一diameter控制B/C的owner5值max1.78814e-7、输入场gradient绝对2.11003e-10/相对L2 1.12041e-6；207为5.96046e-8、2.75122e-10/7.58314e-7。原路径A/C仍有finite annealing变化，owner5值8.64267e-7、gradient绝对1.59942e-7/相对L2 .000576209，207为4.17233e-7、1.46028e-7/.000346154。C不是旧A的逐位等同执行，不迁移旧已提交272步。
+
+实际所有起点均合法，每尺度16起点相位各16样本，完整原生patch无wrap。保存各component真实diameter、epsilon_schedule长度/终点及完整梯度数组，值与VJP全部有限。selected SamplesLoss返回损失，没有导出coupling或边际残差，因此未签耦合收敛证书。数学源目标与四独立分布不混合，继续采用方案由另锁执行协议决定。资格产物约8.70MiB，无optimizer、live checkpoint、私有图或评分输入，现行训练loss/source没有被本资格热改。
