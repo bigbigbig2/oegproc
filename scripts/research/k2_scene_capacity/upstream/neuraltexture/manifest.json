@@ -1,0 +1,80 @@
+{
+  "repository": "https://github.com/henzler/neuraltexture",
+  "revision": "95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c",
+  "license": "MIT",
+  "normalization": "UTF-8 original bytes with CRLF or CR changed to LF only; no algorithm changes",
+  "files": [
+    {
+      "file": "noise_cuda_kernel.cu",
+      "upstream_path": "code/custom_ops/noise/noise_cuda_kernel.cu",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/code/custom_ops/noise/noise_cuda_kernel.cu",
+      "original_sha256": "be710b7f850f3eae90ea796daf3c6362db0318ffdb73537783c8b1585de5eea6",
+      "original_B": 8165,
+      "lf_sha256": "be710b7f850f3eae90ea796daf3c6362db0318ffdb73537783c8b1585de5eea6",
+      "lf_B": 8165
+    },
+    {
+      "file": "noise_cuda.cpp",
+      "upstream_path": "code/custom_ops/noise/noise_cuda.cpp",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/code/custom_ops/noise/noise_cuda.cpp",
+      "original_sha256": "0dc51b90c1d71a787ba50e62794a48e1fb6d2212750e8b6352efe391467df275",
+      "original_B": 1167,
+      "lf_sha256": "0dc51b90c1d71a787ba50e62794a48e1fb6d2212750e8b6352efe391467df275",
+      "lf_B": 1167
+    },
+    {
+      "file": "noise.py",
+      "upstream_path": "code/custom_ops/noise/noise.py",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/code/custom_ops/noise/noise.py",
+      "original_sha256": "0fade8a787c85dda66b19c22f2519492aec47e124241a5ed1d368a2f90f55c8d",
+      "original_B": 2620,
+      "lf_sha256": "0fade8a787c85dda66b19c22f2519492aec47e124241a5ed1d368a2f90f55c8d",
+      "lf_B": 2620
+    },
+    {
+      "file": "mlp.py",
+      "upstream_path": "code/models/neural_texture/mlp.py",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/code/models/neural_texture/mlp.py",
+      "original_sha256": "fba7c67aae50f22b2f70f753100abfb5c69f74236d15df1b6d190e37a1e33c07",
+      "original_B": 1444,
+      "lf_sha256": "fba7c67aae50f22b2f70f753100abfb5c69f74236d15df1b6d190e37a1e33c07",
+      "lf_B": 1444
+    },
+    {
+      "file": "standard_block.py",
+      "upstream_path": "code/models/core_modules/standard_block.py",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/code/models/core_modules/standard_block.py",
+      "original_sha256": "dcb9fe1e927d8cc7c472f2707ca73ac4fe93d212c4c63988bef135f3dbe80e80",
+      "original_B": 4214,
+      "lf_sha256": "dcb9fe1e927d8cc7c472f2707ca73ac4fe93d212c4c63988bef135f3dbe80e80",
+      "lf_B": 4214
+    },
+    {
+      "file": "core_layers.py",
+      "upstream_path": "code/models/core_layers.py",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/code/models/core_layers.py",
+      "original_sha256": "813c0397f57abf0385ebecbedff214504ef1de7d6aefa9cb610b21bd8b1ffb99",
+      "original_B": 1109,
+      "lf_sha256": "813c0397f57abf0385ebecbedff214504ef1de7d6aefa9cb610b21bd8b1ffb99",
+      "lf_B": 1109
+    },
+    {
+      "file": "config_default.yaml",
+      "upstream_path": "code/configs/neural_texture/config_default.yaml",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/code/configs/neural_texture/config_default.yaml",
+      "original_sha256": "26208e1cf3fe6b2c12104fd7242bafef17643486644f152cf21edccb2bb80ba4",
+      "original_B": 1144,
+      "lf_sha256": "26208e1cf3fe6b2c12104fd7242bafef17643486644f152cf21edccb2bb80ba4",
+      "lf_B": 1144
+    },
+    {
+      "file": "LICENSE",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/henzler/neuraltexture/95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c/LICENSE",
+      "original_sha256": "299a37622ed7d0a7000b84581122f56545d488ba43d664cc44a48950317dc802",
+      "original_B": 1071,
+      "lf_sha256": "299a37622ed7d0a7000b84581122f56545d488ba43d664cc44a48950317dc802",
+      "lf_B": 1071
+    }
+  ]
+}

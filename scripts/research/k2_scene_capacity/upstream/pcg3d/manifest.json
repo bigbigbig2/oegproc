@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/markjarzynski/PCG3D",
+  "revision": "1fb719e274fcb81a4bcbb10ba01d4f0021d1aaef",
+  "license": "MIT",
+  "normalization": "UTF8 LF only; algorithm unchanged",
+  "files": [
+    {
+      "file": "pcg3d.hlsl",
+      "url": "https://raw.githubusercontent.com/markjarzynski/PCG3D/1fb719e274fcb81a4bcbb10ba01d4f0021d1aaef/pcg3d.hlsl",
+      "original_sha256": "2f6583827ded7084a875fc3d72e140b50f3ace09371ac72cf1fb487ca4e4e375",
+      "lf_sha256": "2f6583827ded7084a875fc3d72e140b50f3ace09371ac72cf1fb487ca4e4e375",
+      "bytes": 1293
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/markjarzynski/PCG3D/1fb719e274fcb81a4bcbb10ba01d4f0021d1aaef/LICENSE",
+      "original_sha256": "c685c1bd2e1394b6749ebf42bc8c1551453cdd4c8164691a864331b5a31b08a9",
+      "lf_sha256": "c685c1bd2e1394b6749ebf42bc8c1551453cdd4c8164691a864331b5a31b08a9",
+      "bytes": 1067
+    }
+  ]
+}

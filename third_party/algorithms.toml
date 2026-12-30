@@ -2207,3 +2207,35 @@ license = "AFNTC MIT; Zstandard BSD dual; libjxl BSD3 and dependency licenses re
 differences = "Strict single shared model, no per-material decoder fine-tuning or private subnet. Native rectangular nine-field glue, source-only joint optimization, disk-sharded bounded residency, explicit paid metadata/code and bounded restart packet. Independent NumPy decoder implements exactly the selected original MLP branch and periodic sampling. Original footprint/latent Mips are not claimed to be production physical Mips."
 parity_test = "scripts/research/k2_scene_capacity/qualification.py ; scripts/research/k2_scene_capacity/verify_packet.py"
 evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2 native9 neural random field author operator and explicit periodic PCG3D"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/upstream/neuraltexture", "scripts/research/k2_scene_capacity/upstream/pcg3d", "scripts/research/k2_scene_capacity/noise_reference.py", "scripts/research/k2_scene_capacity/stable_noise.py", "scripts/research/k2_scene_capacity/stable_noise_reference.cpp", "scripts/research/k2_scene_capacity/stable_noise.wgsl"]
+entrypoint = "noise_qualification.py and stable_noise_qualification.py, selected original device branches and independent integer CPU/C++/WGSL corpus"
+runtime = "Bounded graphics random-field operator only. No PBR expression, compression, target-GPU or product qualification from operator parity."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/henzler/neuraltexture ; https://github.com/markjarzynski/PCG3D"
+revision = "NeuralTexture 95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c; PCG3D 1fb719e274fcb81a4bcbb10ba01d4f0021d1aaef"
+upstream_files = "Vendored exact LF sources and licenses with per-file original/LF SHA manifests. Original failed gradient preserved with independent counterexample."
+license = "MIT for both original implementations, author notices retained."
+differences = "Jiterator host adapter for original noise. Explicit one-index corrected gradient with unchanged forward. New exact periodic lattice quotient, Q4 coordinates and Q12/U16 interpolation faithfully reuse original sequential PCG3D body. Torch derivative is a declared continuous proxy for fixed corners."
+parity_test = "scripts/research/k2_scene_capacity/noise_qualification.py ; scripts/research/k2_scene_capacity/stable_noise_qualification.py"
+evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2 paid coarse9 control and lossless native source tile preparation"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/g_dataset.py", "scripts/research/k2_scene_capacity/g_dataset_qualification.py"]
+entrypoint = "g_dataset_qualification.py then g_dataset.py prepare/resume, source-free CoarseReader and offline NativeCacheReader"
+runtime = "NumPy/Zstandard paid 64-grid restart reader, explicit source-only Torch conversion, native 128 lossless cache in per-owner indexed containers."
+priority = "P0"
+status = "pending"
+upstream = "https://numpy.org ; https://github.com/facebook/zstd"
+revision = "NumPy 2.5.5; zstandard 0.26.0, actual package versions recorded in qualification."
+upstream_files = "Uses installed mature NumPy reductions/lookup and Zstandard APIs. Original stream organization and source-semantic glue."
+license = "NumPy BSD-3 and Zstandard BSD/GPL dual."
+differences = "Explicit native canonical fields, stride4 area/Q16 controls, paid CONST9, independent bounded 3x3 context. Offline training cache never counted as compression benefit or runtime prior."
+parity_test = "scripts/research/k2_scene_capacity/g_dataset_qualification.py"
+evidence = "docs/research/20261230-k2-scene-capacity.md"

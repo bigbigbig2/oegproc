@@ -281,6 +281,23 @@ def area(scene, name, location, energy):
     return obj
 
 
+def actual_native_footprint(patch, camera, ortho_scale, resolution):
+    """Measure the real Blender camera projection of the frozen authored patch."""
+    rotation = camera.rotation_euler.to_matrix()
+    projection = np.array([list(rotation.col[0]), list(rotation.col[1])], np.float64)
+    points = np.array(patch["normalized_vertices"], np.float64)
+    edge = np.stack((points[1] - points[0], points[2] - points[0]), axis=1)
+    uv = np.array(patch["source_uv"], np.float64)
+    height, width, _ = patch["source_native_shape"]
+    uv = uv * [width, height]
+    native_edge = np.stack((uv[1] - uv[0], uv[2] - uv[0]), axis=1)
+    jacobian = native_edge @ np.linalg.inv(projection @ edge) * ortho_scale / resolution[1]
+    return {"selected_triangle": patch["triangle"],
+            "native_texel_jacobian_per_screen_pixel": jacobian.tolist(),
+            "native_texels_per_screen_pixel_singular_values": np.linalg.svd(jacobian, compute_uv=False).tolist(),
+            "scope": "Local authored triangle differential, not visibility or a quality threshold"}
+
+
 def run(jobpath):
     job = read(jobpath)
     if job["schema"] not in {"OEG_CAPACITY_OPTICS_JOB_V1", "OEG_CAPACITY_SOURCE_ONLY_JOB_V1"}:
@@ -401,6 +418,10 @@ def run(jobpath):
         camera.location = frame["camera"]
         camera_data.ortho_scale = frame["ortho_scale"]
         look(camera, frame["target"])
+        footprint = None
+        if observation.get("native_patch") is not None:
+            footprint = actual_native_footprint(observation["native_patch"], camera,
+                                                frame["ortho_scale"], settings["resolution"])
         key.location = frame["key"]
         look(key, frame["target"])
         key.data.energy, key.data.size, key.data.size_y = frame["key_power"], frame["key_size"], frame["key_size_y"]
@@ -428,6 +449,8 @@ def run(jobpath):
             start = time.monotonic()
             bpy.ops.render.render(write_still=True)
             record = {**ref(target), "frame": frame["frame"], "arm": arm, "seconds": time.monotonic() - start}
+            if footprint is not None:
+                record["native_footprint"] = footprint
             if arm == "source":
                 record.update(evaluation_inputs=job["evaluation_inputs"], optics=job["optics"],
                               source_native_sha256=observation["source_native"]["sha256"])

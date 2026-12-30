@@ -70,8 +70,75 @@ def write(path, data):
     temporary.replace(path)
 
 
+def native_patch(points, triangles, uv, normals, tangents, facing, source):
+    """Source-only nondegenerate authored triangle and native UV footprint.
+
+    The close camera is normal to this triangle, so screen-plane singular
+    values equal those of the intrinsic surface Jacobian regardless of roll.
+    """
+    extent = float(np.max(points.max(0) - points.min(0)))
+    center = .5 * (points.max(0) + points.min(0))
+    normalized = (points - center) / extent
+    vertices = normalized[triangles]
+    cross = np.cross(vertices[:, 1] - vertices[:, 0], vertices[:, 2] - vertices[:, 0])
+    areas = np.linalg.norm(cross, axis=1)
+    face_normals = cross / np.maximum(areas[:, None], 1e-30)
+    front = face_normals @ facing
+    texel_uv = uv * np.array([source["native_shape"][1], source["native_shape"][0]])
+    uv_edges = np.stack((texel_uv[triangles[:, 1]] - texel_uv[triangles[:, 0]],
+                         texel_uv[triangles[:, 2]] - texel_uv[triangles[:, 0]]), axis=2)
+    valid = (areas > 1e-16) & (np.abs(np.linalg.det(uv_edges)) > 1e-12) & (front > 0)
+    normal_length = np.linalg.norm(normals[triangles], axis=2)
+    tangent_length = np.linalg.norm(tangents[triangles, :3], axis=2)
+    valid &= (normal_length > 1e-12).all(1) & (tangent_length > 1e-12).all(1)
+    valid &= np.isfinite(normals[triangles]).all((1, 2)) & np.isfinite(tangents[triangles]).all((1, 2))
+    candidates = np.flatnonzero(valid)
+    order = candidates[np.argsort(-(areas[candidates] * front[candidates]))]
+    native = np.load(source["path"], mmap_mode="r", allow_pickle=False)
+    barycentrics = np.array([[1/3, 1/3, 1/3], [.6, .2, .2], [.2, .6, .2], [.2, .2, .6],
+                             [.8, .1, .1], [.1, .8, .1], [.1, .1, .8]])
+    for face in order:
+        coords = barycentrics @ uv[triangles[face]]
+        height, width, _ = source["native_shape"]
+        samples = np.floor(np.remainder(coords, 1.) * [width, height]).astype(int)
+        alpha = native[samples[:, 1] % height, samples[:, 0] % width, 8]
+        choice = 0
+        if source["alpha_mode"] == "MASK":
+            supported = np.flatnonzero(alpha >= source["alpha_cutoff"])
+            if not len(supported):
+                continue
+            choice = int(supported[np.argmax(alpha[supported])])
+        elif source["alpha_mode"] == "BLEND":
+            choice = int(np.argmax(alpha))
+            if alpha[choice] <= 0:
+                continue
+        edge = np.stack((vertices[face, 1] - vertices[face, 0],
+                         vertices[face, 2] - vertices[face, 0]), axis=1)
+        jacobian = uv_edges[face] @ np.linalg.pinv(edge)
+        singular = np.linalg.svd(jacobian, compute_uv=False)
+        scale = min(1.18, 768. / float(singular[0]))
+        return {"triangle": int(face), "vertex_indices": triangles[face].tolist(),
+                "barycentric": barycentrics[choice].tolist(),
+                "target": (barycentrics[choice] @ vertices[face]).tolist(),
+                "camera_direction": face_normals[face].tolist(), "ortho_scale": scale,
+                "source_native_shape": source["native_shape"], "source_native_sha256": source["sha256"],
+                "normalized_vertices": vertices[face].tolist(), "source_uv": uv[triangles[face]].tolist(),
+                "source_normals": normals[triangles[face]].tolist(), "source_tangents": tangents[triangles[face]].tolist(),
+                "uv_pixel_jacobian_per_normalized_world": jacobian.tolist(),
+                "native_texels_per_normalized_world_singular_values": singular.tolist(),
+                "planned_native_texels_per_screen_pixel": (singular * scale / 768.).tolist(),
+                "sample_uv": coords[choice].tolist(), "sample_source_aux": float(alpha[choice]),
+                "alpha_sample_convention": "Original authored UV, periodic nearest native source row=floor(v*H), column=floor(u*W)",
+                "selection": "Largest camera-facing valid projected-area triangle with source-only alpha support",
+                "visibility_status": "SOURCE_GEOMETRY_SELECTED_NOT_YET_VISUALLY_REVIEWED",
+                "normalization": {"center": center.tolist(), "uniform_scale": extent}}
+    raise ValueError(f"No valid authored native source patch for material {source['material']}")
+
+
 def initialize(args):
     """Freeze source-derived geometric observations before candidate inspection."""
+    if args.output.exists():
+        raise FileExistsError("Preserve frozen evaluator inputs, choose a new versioned JSON path")
     source = read(args.source)
     geometry = read(args.geometry)
     mips = {r["material"]: r for r in read(args.source_mips)["rows"]}
@@ -90,6 +157,8 @@ def initialize(args):
         with np.load(mesh["path"]) as native:
             points = native["position"].astype(np.float64)
             triangles = native["triangles"]
+            uv = native["uv"].astype(np.float64)
+            normals, tangents = native["normal"].copy(), native["tangent"].copy()
             cross = np.cross(points[triangles[:, 1]] - points[triangles[:, 0]],
                              points[triangles[:, 2]] - points[triangles[:, 0]])
             anchor = cross[np.argmax(np.linalg.norm(cross, axis=1))]
@@ -103,6 +172,7 @@ def initialize(args):
         right = np.cross(facing, up)
         right /= np.linalg.norm(right)
         up = np.cross(right, facing)
+        patch = native_patch(points, triangles, uv, normals, tangents, facing, materials[mi]) if args.native_view else None
         frames = []
         for index in range(8):
             fraction = index / 7
@@ -110,12 +180,19 @@ def initialize(args):
             light_angle = math.radians(-55 + 110 * fraction)
             camera = 3. * (math.cos(angle) * facing + math.sin(angle) * right) + .25 * up
             key = 2.4 * (math.cos(light_angle) * facing + math.sin(light_angle) * right) + .5 * up
-            frames.append({"frame": index, "camera": camera.tolist(), "target": [0., 0., 0.],
-                           "ortho_scale": 1.18, "key": key.tolist(), "key_power": 150.,
+            target, scale = np.zeros(3), 1.18
+            if patch is not None:
+                blend = fraction * fraction * (3. - 2. * fraction)
+                target = blend * np.array(patch["target"])
+                camera = target + (1. - blend) * camera + blend * 3. * np.array(patch["camera_direction"])
+                scale = math.exp((1. - blend) * math.log(1.18) + blend * math.log(patch["ortho_scale"]))
+            frames.append({"frame": index, "camera": camera.tolist(), "target": target.tolist(),
+                           "ortho_scale": scale, "key": key.tolist(), "key_power": 150.,
                            "key_size": .24, "key_size_y": 1.1, "fill_power": 15., "rim_power": 25.})
         selected.append({"group": group["group"], "material": mi, "mesh": mesh,
                          "semantics": semantics[mi], "source_native": materials[mi],
                          "source_texture": mips[mi], "frames": frames,
+                         "native_patch": patch,
                          "view_status": "SOURCE_GEOMETRY_PROPOSAL_NOT_YET_RENDERED_OR_VISUALLY_REVIEWED"})
     shader = ROOT / "scripts/research/k2_scene_optics_audit/native_multifield_texture.osl"
     data = {"schema": "OEG_CAPACITY_PRIVATE_EVALUATION_V1", "source_manifest": ref(args.source),
@@ -382,6 +459,7 @@ def main():
     init.add_argument("--emissive", type=Path, default=OLD / "common_emissive_tx/actual_common_emissive_directory.json")
     init.add_argument("--blender", type=Path, default=BLENDER)
     init.add_argument("--view-transform", choices=("AgX", "Standard"), default="AgX")
+    init.add_argument("--native-view", action="store_true", help="Source-only authored-UV Jacobian close-up trajectory")
     init.add_argument("--output", type=Path, default=WORK / "evaluation_inputs_agx_v2.json")
     init.set_defaults(function=initialize)
     prep = commands.add_parser("prepare")
