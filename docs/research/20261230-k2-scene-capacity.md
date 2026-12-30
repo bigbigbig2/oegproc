@@ -463,3 +463,28 @@ GPU统一diameter控制B/C的owner5值max1.78814e-7、输入场gradient绝对2.1
 在新候选私有观察前，仅按代码检查FieldG shared head的输入。body64在组内相同，leaf只通过noise96区别，没有显式相对xy。实数语义中shared head、scalar共同bias与normal中心/RMS/共同lambda校准均对leaf排列等变，不会自行创造位置标签。partial-mask BCE按固定native叶位对齐，而mu只给组面积，同mu可有不同边位置。因此输入可能把位置辨识放在anchor/leaf noise关系中，属于可学性假设，不能据此认定phase信息不存在或当前模型已失败。局部近似仿射的两独立噪声及其anchor差可反推二维位移，反驳“无显式phase就无phase信息”；实际量化/跨格点/body压缩下的学习效果未由此证明。相对xy作共享普通输入与16套leaf权重不同，空间卷积也不会凭平稳noise自动得到全局phase，任何组padding线索须符合独立Halo。
 
 同次检查补充历史feature名dNative的精确口径。stable_noise实际输出round(dgrid)ᵀB·2^-24，没有另乘octave频率。忽略离散round与格点跨越，连续centered bilinear的每native pixel导数约为此特征乘2^(octave−2)。B=16I时格距128/2^octave，octave7在格点，nearest/bilinear相同。该通道是已明确定义且多端对拍的定标局部坡度特征，并非所有octave都可直接当作物理每像素导数。当前FieldG将其作为普通网络输入，物理法线由独立的付费root/球面算子产生；没有变更在跑特征、源、码流或参考，也不把该只读检查当作当前失败证据。未来引用该feature的量纲须按上述公式，不以名称代替数值定义。
+### shared-leaf v2实际冻结及源、光学反证
+
+v2实际8192次Adam更新已全部完成，13片共3797.126秒，57owner中41个144次、16个143次，CONST10零更新。最终frozen_step_8192.pt为3653653B、SHAdd366dc94a194339910bfa2c82478f48d23812a66cd90e3759e178e3c04fbe69，峰GPUallocated131645440B/reserved155189248B、RSS约2.13GB，全部恢复片段按相同代码及输入身份，未跳owner。跨至少两个owner出现正激活的body各层256/254/248/233、head32，只作真实共享的保守下界，Leaky负支路不视为死亡。
+
+预定source57 initial/final对照73.172秒完成、状态指纹不变，summary SHA3979994a2dd67e2a6dfd4aa981964ae4ed73f37b4865fa13b50fbcd28292d17f。目标均值153.3225145→.157245897，但源组内XYZ std均值[.052751,.059884,.018708]与final[.004202,.084688,.016336]明显不同。source interior RGB RMS[.013574,.012920,.012171]，final[.0002189,.0001694,.0002271]，rough源.000518883、final9.211e-6。alpha BCE均值.0150015→.0149987，常量位精确、scalar DC≤1.3e-7、actual p RMS近乎不变。26个非恒定rough全源std<1e-4，初始rough多余变化在该单位下约百倍；六大初始loss的lambda全1，不能归因盘收缩。无该rough杠杆的5目标.123859→.131616、207 .536193→.536448，源目标下降不证明微结构成立，未记录完整coupling不能作百分比通道分解。
+
+固定root/noise时head始终经A32×64依赖body64，条件Jac rank≤32，ker A至少32维；normal共同平移及正统一scale被校准消掉，跨leaf异号unit才提供该分支内的调形方向。scalar raw还有softcap，不能错误声称共同raw偏移完全被消掉，它仅在cap导数跨leaf相同或近似相同时消失/很弱。上述为公开代码推导，不是整个模型容量不可能的证明，也不是任何CNN必胜的依据。
+
+最终实包440755293B/8.57822069734 cohort bpp，manifest SHA2aa492402677b405a4f7f93b898c62cd2d4f3cbf547fb3e4b5d9fadcc58faa15。资格原report SHA cb0f4bab0b64ba1cfcf9443084d144daf80e715dbc1277537009a8ec0998b5f1沿用了native3e-5默认，与0008a89所锁2e-6不一致。实际native9 max3.0398369e-6，5/86/87/203/204/215六材质超过2e-6，body max1.1921e-6、head max4.4704e-7、feature/noise0差，独立paid-only原证据与页面交集0差保留。原报告不重写，独立scope erratum SHA0cc58c12d27f3d9b1284c0a7965db896f20b9eaf6ff50b844f23a797f56cceea明确注册数值未满足，不能凭宽默认签工程通过。资格默认及恢复检查已在原进程结束后回归注册2e-6，未改权重/decoder/源或放宽标准。
+
+实际完成5/215两组原生source-free输出905969920B和各8帧768²真实三维A/B。root已完整观察5的1/5/7帧，近景细密凹凸与刮痕变平，规则噪点及纵向组织明显，砖缝大布局保留但细边缘/表面物理观感不同；5记ROOT_OBSERVED_NOT_NEAR_LOSSLESS，review SHA8336cbaec7f62d7291065b467e0d0668ab9f32aad19a8953ee6fa03c47e188a8。215的7帧也实际观察，卷曲饰纹缺失、金属高光变成明显规则亮点，review SHA549e552bcf81aaeec9ee073e801d6ae78f54f8d7038bcbc55960437f82033d13，同为未达近乎无损。光学描述指向实际付费NumPy重建，并附数值偏差限定，不冒称Torch严格复现。原编排仅本任务自有PID42852被停止，已启动的CPU215渲染自然完成、receipt COMPLETE，外部进程未动，207/15及19组扩展未启动，所有原证据/权重/包保留。
+
+该实例表达能力未成立，终止其低率扫描和机械续训。joint16固定叶头与shared-leaf条件点头两条独立假设的反证支持停止当前条件点函数+4组校准的主攻变体，转向有真正邻域latent/条件共同计算的表示；不宣称已证明所有点函数或场景共同学习不可能。source-oracle和稳定数值原语继续作为工具，数值修订不代替核心表达突破。
+
+### 空间共同表示的成熟原分支及可逆物理域前置资格
+
+本段在新空间生成器源码引入、算子运行或任何新拟合前锁定。先忠实核zalandoresearch/famos@e6872853f8f3e599fdca82420a8446b4e72ead68的PSGAN.py→network.NetG完整selected分支，MIT原源码/许可/必要依赖归档并登记；nDep4/ngf80/zGL20+zLoc10/nBlocks0/zPeriodic0，原nc3及构造器实际支持nc9均执行，保留原Conv/nearest-upsample/BN/ReLU/Tanh数学，eval使用共同冻结BN，不采用copy/template分支。只读源码若发现实际接口不同，先记证据，不以简化toy失败否定作者实现。原训练D/初始化/损失分支另作源码核查，尚未授权在未锁定完整训练配置前直接拟合。
+
+原算子资格使用seed20261230的新建随机权重，零optimizer、零私有视图，CPU2/RSS3GiB、GPU经gpu_lock≤2GiB、每片180秒、输出≤32MiB、磁盘保留40GiB。作者原初始化和实际入口需记录。明确此为离线原始算术资格，PyTorch原full buffer不代表client24MiB或目标性能通过。全局噪声复用已资格PCG3D，在每native16格的全局latent坐标形成10个独立16位中心化uniform通道，周期为W/16,H/16，W/H取已声明2K/4K；style20为普通广播输入，不生成网络权重。所有seed、style、权重、BN和必要程序是后续真实付费数据，不用原图或免费权重。负原点、矩形、周期、request顺序、global upsample相位与288交集均需测，BN不得用当前窗口统计。原版full-canvas与独立有界query对照先报告实际浮点偏差，不能默认为精确Halo成立。
+
+支撑按逐层lo=floor((lo−2)/2)、hi=floor((hi+2)/2)核所有16原生起点相位，不沿用phase0每轴22格为全域上限。允许显式有界extra latent/noise context但须计工作量、真实读取、重复和生命期；global noise不等于免费原图。保原算术的nearest-gather/stripe方案可提出，原full Upsample buffer与direct MAC差距照报，不以推导签24MiB/10ms、C++/WGSL或产品。原实现不足的分支先保留反证，禁止以浅层替代版失败否定完整版本。
+
+同时资格一个可逆物理单位接口，使用已核source_scale_v2的全58owner完整min/max，仅取linear RGB3、AO、rough、metal、Aux七标量，a/b共14F32/owner为物理域数据，全额入后续场景包，非神经层、adapter或逐材质权重。Delta=b−a>0时u=(v−a)/Delta，Delta=0显式常量旁路；normalized group mean必须先在源u上F64归约再F32编码，不能由已舍入的物理mean再相减/相除冒称同精度。解码校准u均值后v=a+Delta*u，再linear→sRGB及原native常量精确覆盖，normal仍沿既有p mean/RMS构造。该接口不丢信息、不按肉眼指标把近常量强制判常量，也不改变物理域[0,1]或源版本。
+
+作者Tanh输出y的normal2可按同正比例缩小的source逆取值，scalar7输入既有Bernoulli raw=2L*y，L=log(2^24−1)。对于原source inverse的概率clamp epsilon=2^-23，logit边界小于L*tanh2，故2L有推导且覆盖该逆所需raw范围，端点仍按mu显式旁路。先对独立数学/退化/constant与全58已冻结源块做range→normalized root/source逆→native9、DC、实际常量位与Torch/NumPy资格，不把显式source inverse作生成结果。来源以source_manifest、scale-v2、原58 hash选块及code SHA绑定，CPU2/RSS2GiB、GPU如需≤2GiB/180秒、输出≤32MiB，无拟合/私有数据。完整新root包、共同多尺度条件架构、原GAN目标或其他源目标、混合owner BN训练及其预算在原分支/物理接口证据后再锁，stageA不预定最终架构，不冒称能力或压缩通过。

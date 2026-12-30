@@ -110,7 +110,9 @@ finally:
 
 
 def qualify(bundle, checkpoint, output, expected_manifest_sha256=None, page_materials=(5, 215),
-            network_atol=3e-5, head_atol=2e-6, isolation_seconds=240):
+            network_atol=2e-6, head_atol=2e-6, isolation_seconds=240):
+    if not 0 < network_atol <= 2e-6 or not 0 < head_atol <= 2e-6:
+        raise ValueError("Qualification tolerances must satisfy the registered2e-6 arithmetic bound")
     import torch
     import field_model
     import g_model
@@ -290,7 +292,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-manifest-sha256")
     parser.add_argument("--page-material", type=int, nargs="+", default=[5, 215])
-    parser.add_argument("--network-atol", type=float, default=3e-5)
+    parser.add_argument("--network-atol", type=float, default=2e-6)
     parser.add_argument("--head-atol", type=float, default=2e-6)
     parser.add_argument("--isolation-seconds", type=float, default=240)
     args = parser.parse_args()

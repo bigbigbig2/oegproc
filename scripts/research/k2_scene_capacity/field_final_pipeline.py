@@ -188,12 +188,15 @@ def run(args):
                 report = qualification / "qualification.json"
             execute("qualify_paid", python(HERE / "field_packet_qualification.py", "--bundle", paid,
                     "--checkpoint", checkpoint, "--expected-manifest-sha256", manifest_sha,
-                    "--page-material", *PILOTS, "--isolation-seconds", 120, "--output", qualification), 240)
+                    "--page-material", *PILOTS, "--network-atol", 2e-6, "--head-atol", 2e-6,
+                    "--isolation-seconds", 120, "--output", qualification), 240)
         qualification_body = read(report)
         if (qualification_body["status"] != "ACTUAL_SHARED_LEAF_FIELD_COHORT_NUMERIC_AND_PAID_ONLY_QUALIFIED" or
                 qualification_body["step"] != 8192 or qualification_body["manifest"]["sha256"] != manifest_sha or
                 qualification_body["checkpoint"]["sha256"] != args.checkpoint_sha256 or
-                qualification_body["qualification_source"]["sha256"] != config["entry_sources"]["field_packet_qualification.py"]["sha256"]):
+                qualification_body["qualification_source"]["sha256"] != config["entry_sources"]["field_packet_qualification.py"]["sha256"] or
+                not 0 < qualification_body["tolerances"]["native9"] <= 2e-6 or
+                not 0 < qualification_body["tolerances"]["head"] <= 2e-6):
             raise ValueError("Qualification is not bound to this final package and entry source")
         if not qualified_ref.exists():
             write(qualified_ref, {"report": reference(report), "manifest_sha256": manifest_sha,
