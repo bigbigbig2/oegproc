@@ -2128,3 +2128,35 @@ license = "Original NAFNet MIT, actual original Zstandard BSD/GPLv2 via Python z
 differences = "Actual full original model unchanged beyond 11-channel interface and source-only research trainer, no homemade neural core; source anchors are intentionally free diagnostic only and huge weights separately measured. Negative fixed-mechanism result; no protected production changes."
 parity_test = "scripts/research/k2_scene_cross_field_conditional/actual_cross_field_qualification_safe_summary.json"
 evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-DT1 native area transport and physical derivative paid control"
+family = "research-offline"
+paths = ["scripts/research/k2_density_transport/experiment.py", "scripts/research/k2_density_transport/receiver.py", "scripts/research/k2_density_transport/verify_packets.py"]
+entrypoint = "experiment.py and independent receiver.py on two native hard normals with charged control tables"
+runtime = "CPU, 4096 squared physical maps. Page density field separately billed, whole-stream OpenJPEG scientific control."
+priority = "P0"
+status = "pending"
+upstream = "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.rv_histogram.html ; https://github.com/opencv/opencv ; https://github.com/uclouvain/openjpeg ; https://github.com/facebook/zstd"
+revision = "SciPy 1.18.1, NumPy 2.5.5, OpenCV 5.1.0, Pillow 13.0.0, OpenJPEG 2.5.4, zstandard 0.26.0"
+upstream_files = "Actual frozen DT1 final.json and controls.json, experiment.py records versions and executable hashes."
+license = "SciPy NumPy BSD3, OpenCV Apache2, OpenJPEG BSD-2, Pillow HPND, Zstd BSD/GPL dual. Internal adapters."
+differences = "Separable monotone maps with four-bit paid densities and exact quantized inverse sampling via original NumPy/OpenCV."
+parity_test = "scripts/research/k2_density_transport/verify_packets.py"
+evidence = "docs/research/20261230-k2-density-transport.md"
+
+[[algorithm]]
+name = "K2-CST and AC physical response compilation with CPU reference optics"
+family = "research-offline"
+paths = ["scripts/research/k2_slope_transport/anchor.py", "scripts/research/k2_slope_transport/compile_tables.py", "scripts/research/k2_slope_transport/receiver.py", "scripts/research/k2_slope_transport/assemble.py", "scripts/research/k2_slope_transport/cold.py", "scripts/research/k2_slope_transport/optics.py", "scripts/research/k2_slope_transport/evidence.py", "scripts/research/k2_angular_carrier/analysis.py", "scripts/research/k2_angular_carrier/carrier.py", "scripts/research/k2_angular_carrier/reader.py", "scripts/research/k2_angular_carrier/views.py", "scripts/research/k2_angular_carrier/score_tail.py", "scripts/research/k2_angular_carrier/projection.py", "scripts/research/k2_angular_carrier/elements.py", "scripts/research/k2_angular_carrier/recover.py", "scripts/research/k2_angular_carrier/native_views.py", "scripts/research/k2_angular_carrier/receipts.py"]
+entrypoint = "CST original sklearn CART, NumPy signed empirical quantiles, OpenCV integer boxFilter. AC1 weighted phase decomposition. AC2 direct scene finite-element projection using NumPy reductions, SciPy solve positive definite, OpenCV INTER_AREA and INTER_LINEAR, local packet.py plus historical entropy group reader."
+runtime = "CPU offline known scene, exact support of 28 material packets. Cycles full authored mesh and registered unmodified DISTS adapter. Research M0 only."
+priority = "P0"
+status = "pending"
+upstream = "https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html ; https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve.html ; https://github.com/opencv/opencv ; https://numpy.org ; https://github.com/facebook/zstd"
+revision = "NumPy 2.5.5, SciPy 1.18.1, sklearn 1.8.0, OpenCV 5.1.0, zstandard 0.26.0, Blender 4.5.3 LTS, DISTS-pytorch 0.1"
+upstream_files = "Physical source and prior SHA fixed by CST registry and AC survey, model/legacy entropy/packet SHAs and two independently billed tables in summary and compiled ledgers. Original Blender portable SHA and control renderer identities in optics.py."
+license = "NumPy, SciPy and scikit-learn BSD-3, OpenCV Apache2, zstd BSD or GPL, Blender GPL local executable, DISTS MIT, historical receiver per original listing. No model or asset redistribution."
+differences = "New paid empirical multichannel synthesis and exact block Schur reduction. AC2 uses native codepoint addresses and masks only with a new table, no historic model use at synthesis. Historical assert-based packet module requires normal mode."
+parity_test = "scripts/research/k2_angular_carrier/receipts.py"
+evidence = "docs/research/20261230-k2-angular-carrier.md"
