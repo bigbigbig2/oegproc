@@ -1,0 +1,191 @@
+{
+  "status": "ACTUAL_SOURCE_ONLY_GEOMETRY_CONDITION_INSUFFICIENT_STOP_THIS_MECHANISM",
+  "raw_local_receipt": "artifacts/tmp_probes/k2_geometry_conditioned_micro_20261230/actual_geometry_conditioned_micro_receipt.json",
+  "raw_local_receipt_SHA": "4f887ae06c03fbd7763ec12fad46420ce1a172ee203379830875b89e802570f2",
+  "exact_local_source_SHA": "cb36d41122daad4c21b7913b82482eddbf7e961d5037f1414a097e764a76db8a",
+  "tracked_LF_source_SHA": "02afbe47b30d4b44cd12b930543de78a31d392ca945ce4bf2557eab2b1120500",
+  "scope": "Original paid contour fields and native source-minus-paid base residual. Native highpass sigma4 and local structure tensor sigma2, fixed stride4 and hidden contiguous center, adjacent true 3D edges classified separately, no quality/entropy claim. No independent evaluator access.",
+  "source_parser_SHA": "9f2c4ccce6936073c84d3e11b8cf9e8b8c0313a427cff59278d511cf64c66f92",
+  "profile_unwrap_SHA": "3a015a9e7806515b6854c950d3ed20c51acb257a8e00fce95ab6118dc7ac6171",
+  "summary": [
+    {
+      "material": 51,
+      "actual_paid_geometry_packet_SHA": "cdc977548c2b63177639644f5eb024295875bc9e13ae6803508d1ce3a0943ad4",
+      "source_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+      "true_active_source_texels": 8164936,
+      "paid_chart_active_area_sum": 8162720,
+      "actual_chart_count": 202,
+      "eligible_samples": 468976,
+      "paid_chart_contour_proximity": {
+        "crease": 0.8302049043902799,
+        "smooth_uv_cut": 0.028484114361800497,
+        "open": 0.1260125013869882,
+        "ambiguous": 0.0
+      },
+      "contour_pixels": 216296,
+      "real_geometry": {
+        "counts": {
+          "open": 736,
+          "crease": 3069,
+          "smooth_geometry_same_uv": 4965,
+          "smooth_uv_cut": 256
+        },
+        "edge_proximity_pixels": {
+          "crease": 1070033,
+          "smooth_uv_cut": 35430,
+          "open": 136344,
+          "ambiguous": 0
+        },
+        "scope": "Actual same-mesh source adjacency at relative 1e-6 weld tolerance; crease >=30deg; open/ambiguous not positive physical evidence; no across-mesh weld, UV repeats folded."
+      },
+      "normal": {
+        "valid_charts": 113,
+        "hold_samples": 89160,
+        "direction_global_SSE": 15.253763766901102,
+        "direction_geometry_SSE": 22.879176550195552,
+        "relative_direction_gain": -0.49990368933342944,
+        "amplitude_global_SSE": 115567.02434563637,
+        "amplitude_geometry_SSE": 104353.03099270568,
+        "relative_amplitude_gain": 0.09703454265112876
+      },
+      "luminance": {
+        "valid_charts": 113,
+        "hold_samples": 89160,
+        "direction_global_SSE": 1.2098731968444554,
+        "direction_geometry_SSE": 1.276803670454683,
+        "relative_direction_gain": -0.05532023833968158,
+        "amplitude_global_SSE": 67611.42715120316,
+        "amplitude_geometry_SSE": 61312.44862609475,
+        "relative_amplitude_gain": 0.09316440712043617
+      },
+      "wall_s": 8.960245099966414
+    },
+    {
+      "material": 75,
+      "actual_paid_geometry_packet_SHA": "e99f55c76c3577b6e5e6643e60a74e8912844257c085f8e20c9045d3d3ab9b63",
+      "source_SHA": "1e132a0952e87dfeb4f52fce24a4432abf1132c59c9ad8493ea65e7c031f4033",
+      "true_active_source_texels": 2685265,
+      "paid_chart_active_area_sum": 2685243,
+      "actual_chart_count": 72,
+      "eligible_samples": 155060,
+      "paid_chart_contour_proximity": {
+        "crease": 0.7008798095754617,
+        "smooth_uv_cut": 0.0036005905571122963,
+        "open": 0.3042875651571304,
+        "ambiguous": 0.2413450239537196
+      },
+      "contour_pixels": 66378,
+      "real_geometry": {
+        "counts": {
+          "open": 3312,
+          "smooth_geometry_same_uv": 4619,
+          "crease": 4174,
+          "ambiguous": 3530,
+          "smooth_uv_cut": 63
+        },
+        "edge_proximity_pixels": {
+          "crease": 243882,
+          "smooth_uv_cut": 2310,
+          "open": 105025,
+          "ambiguous": 139013
+        },
+        "scope": "Actual same-mesh source adjacency at relative 1e-6 weld tolerance; crease >=30deg; open/ambiguous not positive physical evidence; no across-mesh weld, UV repeats folded."
+      },
+      "normal": {
+        "valid_charts": 31,
+        "hold_samples": 44290,
+        "direction_global_SSE": 19.72079838846936,
+        "direction_geometry_SSE": 21.037007232148767,
+        "relative_direction_gain": -0.0667421682303182,
+        "amplitude_global_SSE": 195332.6046334417,
+        "amplitude_geometry_SSE": 162162.02846925028,
+        "relative_amplitude_gain": 0.1698158698412835
+      },
+      "luminance": {
+        "valid_charts": 31,
+        "hold_samples": 44290,
+        "direction_global_SSE": 1.578247119106229,
+        "direction_geometry_SSE": 1.5961108413672846,
+        "relative_direction_gain": -0.01131871051421407,
+        "amplitude_global_SSE": 63687.902668689705,
+        "amplitude_geometry_SSE": 64509.94039386791,
+        "relative_amplitude_gain": -0.012907282085492966
+      },
+      "wall_s": 13.0084187000175
+    },
+    {
+      "material": 78,
+      "actual_paid_geometry_packet_SHA": "e99f55c76c3577b6e5e6643e60a74e8912844257c085f8e20c9045d3d3ab9b63",
+      "source_SHA": "9a4c86cac9a34362c43f81b15225e9943e6b67e178e02d970b3b7caf45a99404",
+      "true_active_source_texels": 5194735,
+      "paid_chart_active_area_sum": 5194276,
+      "actual_chart_count": 72,
+      "eligible_samples": 303764,
+      "paid_chart_contour_proximity": {
+        "crease": 0.6686512937740654,
+        "smooth_uv_cut": 0.03406315460100303,
+        "open": 0.2619707781766347,
+        "ambiguous": 0.007057739611128978
+      },
+      "contour_pixels": 115051,
+      "real_geometry": {
+        "counts": {
+          "open": 5892,
+          "smooth_geometry_same_uv": 7542,
+          "crease": 7993,
+          "smooth_uv_cut": 70,
+          "ambiguous": 80
+        },
+        "edge_proximity_pixels": {
+          "crease": 448542,
+          "smooth_uv_cut": 19499,
+          "open": 152072,
+          "ambiguous": 4210
+        },
+        "scope": "Actual same-mesh source adjacency at relative 1e-6 weld tolerance; crease >=30deg; open/ambiguous not positive physical evidence; no across-mesh weld, UV repeats folded."
+      },
+      "normal": {
+        "valid_charts": 63,
+        "hold_samples": 94918,
+        "direction_global_SSE": 79.57601451908364,
+        "direction_geometry_SSE": 85.22037721141112,
+        "relative_direction_gain": -0.07093045217756999,
+        "amplitude_global_SSE": 241749.57849513603,
+        "amplitude_geometry_SSE": 201569.14832295387,
+        "relative_amplitude_gain": 0.1662068261806321
+      },
+      "luminance": {
+        "valid_charts": 63,
+        "hold_samples": 94918,
+        "direction_global_SSE": 0.1638575051913103,
+        "direction_geometry_SSE": 0.16753303752298662,
+        "relative_direction_gain": -0.022431272387462453,
+        "amplitude_global_SSE": 49510.0921192514,
+        "amplitude_geometry_SSE": 48754.44575714267,
+        "relative_amplitude_gain": 0.015262471341977335
+      },
+      "wall_s": 10.544689400005154
+    }
+  ],
+  "source_shape_only_both_channels_positive_region_coverage": {
+    "51": {
+      "n": 9,
+      "valid_charts": 113,
+      "eligible_texels": 186900,
+      "eligible_area": 7084890
+    },
+    "75": {
+      "n": 3,
+      "valid_charts": 31,
+      "eligible_texels": 50621,
+      "eligible_area": 2684432
+    },
+    "78": {
+      "n": 4,
+      "valid_charts": 63,
+      "eligible_texels": 84609,
+      "eligible_area": 4991898
+    }
+  },
+  "interpretation": "A true chart-geometry correlation with actual 30-degree mesh creases does not predict authors' source residual normal/luminance direction. Distance-only modest amplitude benefit is not evidence of a reconstructable source carrier. No new code packet or visual decision, no savings. Stop this conditioned geometry-following microtexture hypothesis on 3 source materials. Full per-chart scalar evidence remains at local receipt path; no source pixels/masks/independent eval data shipped."
+}

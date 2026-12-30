@@ -85,3 +85,27 @@ NHT ECCV2026真2D自适应三角+Clough–Tocher+harmonic/MLP，原作者RGB实�
 |8|.050|101,288 B|.0482979|39|.136956/.188765/.125671|
 
 四实际完整码流与原生由独立审查者进行真实原mesh454/20三视况，12实际新Cycles渲染（CPU2/24spp/768²）+12 DISTS，四档均可见明显作者结构失败：197自然石缝、细矿粒和真实高光变成矩形棋盘、白亮带；8细刻槽、花蕊、真实金属微结构缺损，显著大块色带。高档稍好不能充当肉眼近乎无损；不以DISTS/对齐误差数值判定。真实 source float→历史16-bit原source PNG（RGB/normal/ARM三图）两源全部20,971,520纹素×9编码成分逐码最大差0，Aux严格1且真源OPAQUE。确认不是原源、通道转换或原生维度错配，实际收据 SHA0ddd2ce94e3ed32ad5fa3e8aae6d46996ac209b7485c896e5958d33aa5c02f0e。真实图路径 artifacts/tmp_probes/k2_scene_qtt_independent_optics_20261230/mat197_focus_source_low_high.png、mat8_detail_source_low_high.png（左原、中.025、右.05，同原native源与实际768²三维视况）。全四档真实源诊断SHA bf4fc46b496fb9ab6a716e029f0e8c8502068dd9f02c9ed3609255e81f0c06a0，高档197法线相邻x能量仅原0.2334%/0.2256%、8为7.1585%/4.1744%，固定TT-SVD的高频容量不足（不是视觉门或所有QTT理论下界）。原PuTT作者确用真实渐进MPO，不是当前SVD；论文未证明本场该预算量级细结构恢复、原HWC7浮点CLI不能直接使用、部分TTNF CC-BY-NC，无充分正证启动渐进训练；不否定全部QTT格式但停止当前机制。安全原源码/4档真实收据/独立光学/真值核验源包 scripts/research/k2_scene_qtt_capacity/actual_qtt_capacity_and_visual_SOURCE_SAFE.zip 34,741B SHA0733c0fd2544ba9cd34d374b9e0e32d27333f165d4ebc8cbf4fa15845928cffb；不含实际码流、图、原像素、权重或私有相机。无全场费用认证收益，不改生产。研究继续从真正不同的有证据机会出发，例如使用成熟原版Cartesian Genetic Programming开放空间DAG拓扑搜索，而不是旧标量PySR/固定模板；必须先核真实空间算子与合法有界语义，不能自制简化空间图元、不能把旧高费chart包小修当最终突破。现无该新机制实际结果。
+
+## 十、开放空间 DAG 真实付费微结构的局部正因果（非完整视觉通过）
+
+不同于历史 PySR 标量表达式、固定作者程序模板和合法但常量的 Qwen 图，本次在真实 4K 非平铺门 mat51（旧闭合槽 356,512 B）实际复用 [HAL-CGP 原版](https://github.com/Happy-Algorithms-League/hal-cgp/tree/9c3db009a0dbb0ceae44f3eb1b4e8b254c1d9462) 原基因组、活跃图、多输出和 MuPlusLambda 变异/进化，原 [DiffMat](https://github.com/mit-gfx/diffmat/tree/22f7976ce698cb3db2337f84fad7a37bdb9f1ef3) NCHW 真实空间算子与 [MatLoom](https://github.com/yflam1/matloom/tree/00d80e204497770dfbf545c5217c6971aa8db215) 绝对坐标 fBm；不重写遗传算法或噪声。固定原图表编码一次实际 37,771 B，202 charts/1,951 contour/903 refs；真实九场 AO/Rough 语义校正，源码/收据均保留。实际独立原生参考与历史16-bit color/normal/ARM 全部逐码 max0、Aux=1。固定最多46次、6真源窗口训练/2源侧留出与原 PhysicalTraining/方向能量软损失；不访问独立 DISTS 和评价参数。首次 numpy.int64 JSON 序列化实际失败，保留第一版/trace，仅将地址机械转换 Python int，原设定重启一次。原HAL实际41次、7代、CPU2搜索31.97s，源训练 .03969286→.02777207、源留出 .04825010→.03964753（−30.0%/−17.8%）。实际冠军仅2活跃节点（原 sharpen 常数与原 masked blend）和3个源独立绝对坐标生成场，5独立RGB/NxNy增益，不能冒称复杂拓扑反演。
+
+真实私包 37,771 B + 286 B 完整图/增益/头CRC = **38,057 B / 0.01814699 bpp（M0 私包）**，SHA `96ae5cade0dc5a8bd721f5efbc151732a4119650054597ee2292e9e06293e0f0`。另源自由进程 816 实活跃128 core、CPU2约36.79s实际完整4096²九场；native SHA `304e4176e6e2e979c844d6cfad390b2e51e18f9c8cda1543e6315d4716858a32`，3个实际128中心重算0差；AO/Rough/Metal/Aux全逐码0差。当前原chart参考全图一次解码后分块，不声称独立规范288请求。研究Python运行时 DiffMat、MatLoom、Torch等依赖未完成生产编译/计费（HAL是纯离线encoder），额外产品共享代码、目录、Mip、Halo、BC、目标GPU未认证；实际私包率绝不是完整场景率。
+
+独立真mesh157（实际原6,534顶点/5,772三角、原TBN）固定768²/24spp原Cycles4.5.3同源真实3视况，参考源同历史精确一致，两臂共6新增渲染与6官方DISTS全部真实完成。base→CGP ordinary .00335848→.00446701、challenge .00233364→.00263256（远、暗、大背景不能证明近景）；关键focus .08032954→.05815148（辅助改善27.61%）。两次真实目检确认原中列光滑材质右列恢复一些刷漆细纹，**仅多286 B 产生可见正向因果**；但右列规则格纹、缺少左原特有不规则刷漆、底部/边缘掉漆和局部磨损，仍不是肉眼近乎无损，不能以DISTS决定通过。实际三列图 `artifacts/tmp_probes/k2_scene_cgp_independent_optics_20261230/{ordinary,challenge,focus}_source_base_cgp.png`（左原，中37,771 B，右38,057 B）。独立decision SHA `aabbc4a6ca4f025d2dd08a33daf1c47ad482721d4e016b3fa2c8b8af33c050fa`；原源码/真实收据压档 `scripts/research/k2_scene_cgp_spatial/actual_cgp_source_safe_repro.zip`31,090 B SHA `dfb06fbc4e0b205da7d87cb1b58c5a8328cd2deb2b1e233ee82db8edec011b11` 和独立审阅源安全档 `actual_cgp_independent_source_safe.zip`8,712 B SHA `c1aff85f04b9cf2fa1b8251d6a6bea461365b933b0c9b3f2a1bc42312b4ffed9`；无原始/重建纹理、实际码流、权重或独立坐标入Git。源码LF机械规范，原执行字节在ZIP内保留。结果汇总 `scripts/research/k2_scene_cgp_spatial/actual_cgp_research_summary.json`。
+
+该表现仅支持**已付真实结构上极少字节可增加近景质感**，不支持通用生成或整景突破。即使无新共享代码且本例品质最终成立，相对当前100,302 B私包最多只省62,245 B（Bistro 约0.000474 bpp），目前实际可计收益0。固定全局生成器不再扫参数；新的竞争假设先验证已付几何局部位置/切向是否能解释真实源跨属性磨损，而非重新命名全局噪声或免费高频条件；必须独立高费类别、实付组合和真实三维证据，不能回避现有主要费用。
+
+## 十一、跨真实高费源的几何条件充分性反证
+
+与已失败的逐轴轮廓/固定方向生成不同，实际对 mat51、真实独立高费 mat75/78（旧共享闭组626,423 B，原已付 50,389 B profile及90,366 B候选近景失败）只解封付费chart几何，原 `chart_micro.region_metadata` 与原profile unpack、真实原mesh邻接区分>=30°折角、平滑UV切缝、开放/非流形不确定边，REPEAT按原坐标折叠；真实UV contour多为物理折角，但不可默认所有chart边是物理边。复用 SciPy EDT/Gaussian 和OpenCV实际栅格化，源减付费基座的方向/能量，固定4px样本、每区连续中央半幅源侧留出，比较各chart全局方向/振幅与几何切向/距离条件。未访问原冻结独立评判。旧75/78分离profile的真实6,634B轴profile虽原normal解释73.42%/低频90.08%、中心留出仅49.63%，近景并未恢复特有矿物/磨损，本试验不能以低频拟合冒充视觉通过。
+
+| 真实源 | 实际有效源面积 | 真折角近2px的chart轮廓比例 | 法线方向误差变化（越大越差） | normal振幅软诊断改善 | normal/luma方向+振幅双正面积 |
+|---|---:|---:|---:|---:|---:|
+|51|8,164,936|83.02%|+49.99%|9.70%|2.64%|
+|75|2,685,265|70.09%|+6.67%|16.98%|1.89%|
+|78|5,194,735|66.87%|+7.09%|16.62%|1.69%|
+
+真实留出89,160/44,290/94,918样本，实有效113/31/63 charts；跨三类luma方向+5.53/+1.13/+2.24%同样变差。真实光学细节不是几何边切向可免费生成，边距仅弱振幅；几何已付是真优势但不是作者磨损位置/形态/物理微纹的充分条件。没有新的付费候选/视觉验收，停止本条件假设而非继续扫参数或将统计指标当视觉否决。实原局部全收据仅本机 `artifacts/tmp_probes/k2_geometry_conditioned_micro_20261230/actual_geometry_conditioned_micro_receipt.json` SHA `4f887ae06c03fbd7763ec12fad46420ce1a172ee203379830875b89e802570f2`，源码精确保留和安全聚合 `scripts/research/k2_scene_geometry_micro_condition/actual_geometry_condition_source_safe.zip` 8567 B SHA `c3d8593c5c226fb56e8514562d1d9cad9d1d843c880d414fc4bd4ffffd098973`。
+
+新增两项隔离研究的最小针对性治理回归：2条pending登记、实际源码AST、3份安全ZIP读CRC/成员白名单、冻结Judge与BC原SHA、42生产路径扫描0违规及原资产/内核DLL所属工程路径全部实际通过。一次全量清单检查因长时间目录遍历主动结束，不冒充此次全量guard结果；刚才58a3115实际全量guard证据保持，新增工作无生产源码变更。

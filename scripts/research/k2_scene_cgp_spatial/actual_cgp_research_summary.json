@@ -1,0 +1,185 @@
+{
+  "status": "ACTUAL_PARTIAL_MICROSTRUCTURE_IMPROVEMENT_NOT_NEAR_VISUAL_LOSSLESS",
+  "source_material": 51,
+  "closed_group_old_unique_B": 356512,
+  "source_native_wh": [
+    4096,
+    4096
+  ],
+  "old_scene_selected_private_B": 100302,
+  "private_base_B": 37771,
+  "private_cgp_increment_B": 286,
+  "private_cgp_complete_M0_B": 38057,
+  "private_M0_bpp": 0.018146991729736328,
+  "actual_rate_scope": "Actual complete private M0 material packet (base chart layout, attributes and CGP constants/graph/parameters). Shared interpreter/code, Mip, BC and product directory/runtime are not fully qualified or charged; not a scene total, no deployment or performance claim.",
+  "maximum_counterfactual_incremental_scene_reduction_B_ignoring_new_shared_runtime": 62245,
+  "maximum_counterfactual_scene_bpp_reduction": 0.0004738015488777773,
+  "actual_accepted_scene_savings_B": 0,
+  "source_only_search": {
+    "calls": 41,
+    "real_generations": 7,
+    "base_train_loss": 0.03969286382198334,
+    "base_heldout_loss": 0.048250097781419754,
+    "champion_train_loss": 0.027772067114710808,
+    "champion_heldout_loss": 0.03964753448963165,
+    "program": {
+      "rows": [
+        [
+          19,
+          "sharpen",
+          [
+            9
+          ]
+        ],
+        [
+          24,
+          "masked",
+          [
+            13,
+            12,
+            19
+          ]
+        ]
+      ],
+      "outs": [
+        24,
+        14,
+        14,
+        13,
+        12
+      ],
+      "params": [
+        0.5,
+        0.9271106719970703
+      ],
+      "gains": [
+        0.3702780604362488,
+        0.512882649898529,
+        0.520881175994873,
+        0.1179070919752121,
+        0.1403331458568573
+      ],
+      "schema": "original-diffmat-matloom-fixed-macro-v1"
+    },
+    "seconds": 31.974621599947568
+  },
+  "actual_search_receipt_SHA": "4358f79a8327c7f664c8300cf2b7a0a556b213dad59162328633fdce9668f70b",
+  "actual_packet_SHA": "96ae5cade0dc5a8bd721f5efbc151732a4119650054597ee2292e9e06293e0f0",
+  "actual_decoder_native_SHA": "304e4176e6e2e979c844d6cfad390b2e51e18f9c8cda1543e6315d4716858a32",
+  "actual_decode_seconds_CPU2": 36.7931108000339,
+  "actual_independent_page_checks": [
+    {
+      "origin": [
+        0,
+        0
+      ],
+      "max": 0
+    },
+    {
+      "origin": [
+        2048,
+        2048
+      ],
+      "max": 0
+    },
+    {
+      "origin": [
+        3968,
+        3968
+      ],
+      "max": 0
+    }
+  ],
+  "locality_scope": "128 central core / 64 guard, true 816 active blocks with full chart reference rebuilt once; three repeat checks only, no complete independent production 288 page, GPU timing or cold Mip claim.",
+  "channels": {
+    "scope": "Source-independent base versus final candidate, no source pixels or independent optics; all nine encoded values.",
+    "base_SHA": "5aca68baf57b571b8c99403c7cd8143e658987e8a6db82552b61b7cb5d8a7a5b",
+    "candidate_SHA": "304e4176e6e2e979c844d6cfad390b2e51e18f9c8cda1543e6315d4716858a32",
+    "changed_codes_per_channel": [
+      7195689,
+      7434091,
+      7469879,
+      7765838,
+      8061533,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_code_delta_per_channel": [
+      7,
+      6,
+      6,
+      7,
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    "AO_Rough_Metal_Aux_unchanged": true,
+    "source_code_SHA": "9bc69b07f2b5728a330c42a0d3140ad87f5f0cc4bd79cf18cf6938f10be6a327",
+    "actual_source_only_geometry": false
+  },
+  "actual_visual_source_ref_equivalence": {
+    "source_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+    "source_ref_diff": {
+      "color": {
+        "max": 0,
+        "nonzero": 0
+      },
+      "normal": {
+        "max": 0,
+        "nonzero": 0
+      },
+      "arm": {
+        "max": 0,
+        "nonzero": 0
+      }
+    },
+    "aux_range": [
+      1.0,
+      1.0
+    ],
+    "geometry_SHA": "d27480b65b633ac778f95c346159ccb74646858eea65c09566598bc9f89436f7"
+  },
+  "actual_visual_rows": [
+    {
+      "view": "ordinary",
+      "base_DISTS": 0.00335848331451416,
+      "cgp_DISTS": 0.004467010498046875,
+      "actual_same_size_AB": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_cgp_independent_optics_20261230\\ordinary_source_base_cgp.png",
+      "SHA": "43d8155d4019e5135a9d506974ba8ee4c13a43f4070fe73c635826a4507af2ff"
+    },
+    {
+      "view": "challenge",
+      "base_DISTS": 0.0023336410522460938,
+      "cgp_DISTS": 0.0026325583457946777,
+      "actual_same_size_AB": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_cgp_independent_optics_20261230\\challenge_source_base_cgp.png",
+      "SHA": "6543dc5686271c07d776de3e0c49a8a1b8f1e3eafd973fb8e49ceafd3bbbfd70"
+    },
+    {
+      "view": "focus",
+      "base_DISTS": 0.0803295373916626,
+      "cgp_DISTS": 0.0581514835357666,
+      "actual_same_size_AB": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_cgp_independent_optics_20261230\\focus_source_base_cgp.png",
+      "SHA": "bbb948de2091c19b8da850fb70e660172c74428037ba84886e0814e61f1f2bd6"
+    }
+  ],
+  "actual_visual_decision_SHA": "aabbc4a6ca4f025d2dd08a33daf1c47ad482721d4e016b3fa2c8b8af33c050fa",
+  "actual_visual_decision": "Two actual reviewers agree source authored worn brush strokes/chips remain visibly different, monotonous grid-like pattern. Clear localized improvement relative to smoothed base, ordinary/challenge small/dark not decisive. No visual near-lossless or scene credit; DISTS auxiliary, no numerical veto.",
+  "source_safe_archive_receipts": [
+    {
+      "path": "scripts/research/k2_scene_cgp_spatial/actual_cgp_source_safe_repro.zip",
+      "B": 31090,
+      "SHA": "dfb06fbc4e0b205da7d87cb1b58c5a8328cd2deb2b1e233ee82db8edec011b11"
+    },
+    {
+      "path": "scripts/research/k2_scene_cgp_spatial/actual_cgp_independent_source_safe.zip",
+      "B": 8712,
+      "SHA": "c1aff85f04b9cf2fa1b8251d6a6bea461365b933b0c9b3f2a1bc42312b4ffed9"
+    }
+  ],
+  "exact_mechanically_LF_source_code_SHA": "ae182d8615ae57ad56437ec21c84b8204e9767b6682451736d84d4dfaacc8a3f",
+  "exact_executed_source_preserved_in_zip_SHA": "9bc69b07f2b5728a330c42a0d3140ad87f5f0cc4bd79cf18cf6938f10be6a327"
+}
