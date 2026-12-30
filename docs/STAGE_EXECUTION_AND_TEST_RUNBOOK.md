@@ -169,6 +169,8 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 `joint_conditions.py prepare`复用既有native cache制作真实root10条件，独立运行时`Reader.query/bbox`只读付费目录。`joint_conditions_qualification.py`核对全60绑定的paid-only与有界读取。`joint_train.py --resource-only`隔离5/43原生tile并确认五项原loss/梯度及常量，随后相同源码去该开关按300秒片段运行，自动从同目录事务checkpoint续至8192实际更新。训练参数以9b89547协议为准，每次进程记录完整代码与条件身份。`joint_packet.py --checkpoint ... --conditions-manifest ... --constants-packet ... --output ...`将冻结状态转为全费目录，不能使用训练cache完成运行时解码。新增依赖为零，实际独立decoder与光学入口资格由后续收据记录。
 
+`joint_packet_qualification.py --bundle ... --checkpoint ... --output ...`读取实际模型状态作独立对照，包含全60、288交集和-B/-I付费目录隔离。科学源权重只存在母进程，运行时子进程禁止Torch及未付费输入。运行时`joint_decode.py`提供≤288 bbox、≤1024原子组分批与256×128原生条带输出，收据仍为OEG_CAPACITY_NATIVE_M0_V1。`evaluation.py`新增的joint付费manifest分支只做实际文件费用、条件目录和全部物理语义核对，原光学consumer与旧G路径保持其对应版本行为。初始包数值资格不等于训练终点、视觉品质或生产认证。
+
 ### K2-DT1 / CST / AC1–2　九场核心研究复验
 
 反射地址RA1/RA2的历史入口与顺序见[原研究记录](research/20261230-k2-reflection-address.md)。encode、measure、upload、evidence对应RA1，author、trials对应RA2，净输出目录要求沿原实现。历史光学锥执行身份见[源码归档记录](research/20261230-k2-optical-cone-source-record.md)。本次提交只做静态检查及既有收据读取，未重启研究、训练、全量验收或大规模渲染。

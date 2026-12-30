@@ -2319,3 +2319,19 @@ license = "Zstandard BSD/GPL dual; Henzler MIT; Khronos Apache-2.0; NumPy/PyTorc
 differences = "Scene-paid F32 root10 per global four-pixel atomic group, independent 128-native restarted entries. Equal shuffled owner cycles and complete optimizer/RNG/committed-log recovery. All scene model/inputs/programs/material metadata actually paid by package writer."
 parity_test = "joint_conditions_qualification.py source/paid-only/aliases/negative-wrap/288 overlap; joint_train.py isolated two-owner loss/backward qualification, no optimizer steps"
 evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2 independent paid joint-sixteen native decoder"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/joint_decode.py", "scripts/research/k2_scene_capacity/joint_packet_qualification.py"]
+entrypoint = "joint_packet_qualification.py on frozen actual checkpoint and paid bundle, then paid joint_decode.py native CLI"
+runtime = "NumPy/Zstandard/standard library only, joint_numpy arithmetic and paid root/constant readers, qualified integer PCG3D."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/facebook/zstd ; https://numpy.org ; https://github.com/markjarzynski/PCG3D"
+revision = "Existing qualified stable_noise.py SHA f4b884e52e0f2ea14422ecba7ce62939eff77e0226dfb4884245bf60f29edaf7 and PCG3D author revision1fb719e274fcb81a4bcbb10ba01d4f0021d1aaef. New stream interface under9b89547 and0fbcee9."
+upstream_files = "Paid bundle includes exact qualified random operator and upstream PCG3D/Henzler source/license manifests; no external noise texture or pretrained model."
+license = "Original decoder/qualification glue, NumPy BSD-3, Zstandard BSD/GPL dual, PCG3D/Henzler MIT."
+differences = "Global four-pixel atomic groups generated once and gathered in row-major leaf order; <=1024 groups per chunk, explicit cold-read accounting and exact native constants. Independent Torch-state reference and strict paid-directory filesystem audit."
+parity_test = "joint_packet_qualification.py all60 points, aliases, negative/wrapped/reordered requests, actual checkpoint tensors/heads/native, paired288 overlaps and paid-only subprocess"
+evidence = "docs/research/20261230-k2-scene-capacity.md"

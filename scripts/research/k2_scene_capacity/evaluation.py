@@ -250,7 +250,7 @@ def paid_bundle_header(path):
     if path.stat().st_size > 32 * 1024 * 1024:
         raise ValueError("Bundle manifest exceeds directory bound")
     bundle = read(path)
-    if bundle.get("schema") != "OEG_DIRECT_G_BUNDLE_V1":
+    if bundle.get("schema") not in {"OEG_DIRECT_G_BUNDLE_V1", "OEG_JOINT16_BUNDLE_V1"}:
         raise ValueError("Unsupported paid directory bundle")
     root = path.resolve().parent
     listed = {path.resolve()}
@@ -267,6 +267,39 @@ def paid_bundle_header(path):
         raise ValueError("Unaccounted files in paid bundle directory")
     if bundle["manifest_bytes"] != path.stat().st_size or bundle["actual_paid_bytes"] != total:
         raise ValueError("Bundle actual fee differs from real files")
+    if bundle["schema"] == "OEG_JOINT16_BUNDLE_V1":
+        conditions_name = bundle["conditions_manifest"]
+        if conditions_name not in bundle["files"] or bundle["decoder"] not in bundle["files"]:
+            raise ValueError("Missing paid joint conditions or independent decoder")
+        conditions_path = (root / conditions_name).resolve()
+        conditions = read(conditions_path)
+        if conditions.get("format") != "OEG_JOINT_ROOT10_BUNDLE_V1" or not conditions.get("complete_cohort"):
+            raise ValueError("Incomplete joint research cohort")
+        condition_bytes = conditions_path.stat().st_size
+        for relative, record in conditions["files"].items():
+            item = (conditions_path.parent / relative).resolve()
+            if Path(relative).is_absolute() or not item.is_relative_to(conditions_path.parent):
+                raise ValueError("Inner joint conditions escape the paid directory")
+            outer_name = item.relative_to(root).as_posix()
+            if outer_name not in bundle["files"] or any(
+                    record[key] != bundle["files"][outer_name][key] for key in ("sha256", "bytes")):
+                raise ValueError("Joint inner fee differs from actual outer paid files")
+            condition_bytes += record["bytes"]
+        if (condition_bytes != conditions["actual_paid_bytes"] or
+                conditions["manifest_bytes"] != conditions_path.stat().st_size):
+            raise ValueError("Joint conditions byte ledger differs")
+        materials = []
+        for source in conditions["materials"]:
+            row = dict(source)
+            row["source_sha256"] = row.pop("source_sha")
+            materials.append(row)
+        logical = sum(row["native_shape"][0] * row["native_shape"][1] for row in materials)
+        if (materials != bundle["materials"] or len(materials) != 60 or logical != 411045888 or
+                bundle["cohort_logical_texels"] != logical or bundle["full_Bistro_encoded"] is not False):
+            raise ValueError("Joint paid material or cohort scope differs")
+        return {"materials": materials, "actual_paid_bytes": total,
+                "bundle_decoder": str((root / bundle["decoder"]).resolve()),
+                "variant": "JOINT16_NATIVE9_V1"}, path.stat().st_size + conditions_path.stat().st_size
     coarse_name = bundle["coarse_packet"]
     if coarse_name not in bundle["files"] or bundle["decoder"] not in bundle["files"]:
         raise ValueError("Missing paid coarse packet or decoder")
