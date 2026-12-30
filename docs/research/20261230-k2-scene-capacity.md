@@ -523,3 +523,13 @@ owner143真实metal范围[.9999998807907104,1]，旧物理mean先舍入再归一
 冻结终点后才建立全费包、paid-only独立原生60绑定及v6的5/215/207/15首四闭组动态光学。新评价仍同一consumer/源/几何与冻结轨迹，所有图由相同付费重建产生。明确可见失败即可停止该实例的19组扩展与低率扫描，保留证据并分析是空间表达、源目标、求解还是信息容量；局部正信号才扩大19闭组/完整场景覆盖。只有真实高品质成立才压缩root/权重并挑战整景同品质净收益。尚未完成C++/WGSL、目标GPU、BC/Mip/Halo和完整验收，不能称生产突破。
 
 stageB接口单位澄清，在实现/训练前补充。alpha BCE目标仍为native实际物理Aux，而range接口diag的scalar_logits是normalized-u单位。当Aux范围恰[0,1]时直接复用原稳定logit，否则从映射后physical Aux以epsilon=2^-23夹取计算log(p)−log1p(−p)，传入原BCE分支；其interior仍指可调normalized组。不能把unit logit误当physical alpha logit。此为同一原生物理BCE目标在新接口中的单位换算，不改变样本/品质门或按结果选择loss。新条件reader在继承原query后必须合并所有新增付费代码、range metadata和constant冷读账，不以原主文件cold_total作为完整新费用。
+
+### stageB实际条件完成与独立浮点参考修订
+
+完整normalized-root已实际构建，manifest SHA6d6c4b1a8bb582e41df8948f604cfa13ff77ffab6644ff6b265950e25f690bf9。23809entries/58owner/60绑定，全部旧normal3位差0，后续完整段103.641秒/RSS554033152B。实际447425946B/8.7080485963 cohort bpp，比旧条件增加8026758B，未获得压缩收益。独立全60/paid-only与58固定块u均值/normal3、alias、周期/乱序及两288交集已核，report SHAb4abaf68b73a1607243a05171d56a94a3845470e858b42bf5078383ac477ee1d。实际rootpayload438821520B、owner目录8420142B、range86177B、两reader共47128B、manifest50979B。16entry冷读保守上界1004484B、解压655360B，扫描费用分列。10/215 pilot原manifest/ledger独立封存，未以完整manifest覆盖其历史身份。
+
+原作者复制权重/新增条件置零的四层/full192/crop128对照为0差，新增共享参数及BN尺寸吻合。原F32独立SGEMM与Torch的215固定块却native最大6.25849e-6，超过注册2e-6。交叉诊断report SHA5743c794a9c8ed530ac0d5154e4b7280aabbfc19c4148feff7331eb0db0bf00a，相同Torch Tanh经两decoder最大4.76837e-7，相同NumPy Tanh最大5.06639e-7，单独换head仍6.37770e-6/6.25849e-6。RGB/normal/metal均受影响，不能只归因normal。说明原F32跨BLAS差异经2L scalar校准及normal算子放大，不是新单位接口错误。原v1/v2/v3执行源码/state/report保留，尚无拟合、GPU资格或品质成果。
+
+在任何新拟合前修订独立容量参考的算术。模型结构、F32存储权重/BN/style/条件、训练F32 IEEE及其固定目标完全沿24c4406，独立推理将这些实际F32输入/权重精确提升F64，用原完整Torch模型.double()为对照，NumPy/SciPy原dgemm作同一Conv交叉相关、F64 BN/ReLU/Tanh，最后Tanh统一舍入F32后调用既有物理接口。八行固定stripe、canonical128、全部读取与范围保持。原始F32参考代码/收据封存，不放宽native2e-6或交集位相同要求。必须并列报告F32训练eval到F64容量参考的真实差异，不能称训练F32 eval已满足该容差；交付图/独立视觉只依据同一付费F64参考重建。
+
+此为已授权宽容量科学参考的成熟高精度累加路径，F64临时、实际峰值和执行时间全额记录，存储仍真实F32权重，不能冒称F32客户端或GTX时延/24MiB通过。先原版复制权重零条件F64对照，再同一215输入与完整58源块、周期/随机访问及两288，source-only，不做kernel/位宽扫参或读取私有视图。CPU2/RSS3GiB、每片180秒、GPU如需经锁≤5GiB/180秒、资格增量64MiB，保留原F32失败。独立参考未成立则不启动正式8192拟合，继续定位实现；科学或产品结论仍只能由实际付费原生/动态光学与完整计费得出。
