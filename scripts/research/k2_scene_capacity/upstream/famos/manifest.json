@@ -1,0 +1,62 @@
+{
+  "repository": "https://github.com/zalandoresearch/famos",
+  "revision": "e6872853f8f3e599fdca82420a8446b4e72ead68",
+  "license": "MIT",
+  "protocol": "8c36b9b070f466d473b31b82762a59ce12fcc201",
+  "files": [
+    {
+      "file": "network.py",
+      "url": "https://raw.githubusercontent.com/zalandoresearch/famos/e6872853f8f3e599fdca82420a8446b4e72ead68/network.py",
+      "original_bytes": 17708,
+      "original_sha256": "663ec942e7edcd8a267181406f5164233492634b3de596b171a4a2b5bf56c811",
+      "original_CRLF_count": 0,
+      "lf_bytes": 17708,
+      "lf_sha256": "663ec942e7edcd8a267181406f5164233492634b3de596b171a4a2b5bf56c811",
+      "normalization_changed": false
+    },
+    {
+      "file": "config.py",
+      "url": "https://raw.githubusercontent.com/zalandoresearch/famos/e6872853f8f3e599fdca82420a8446b4e72ead68/config.py",
+      "original_bytes": 5947,
+      "original_sha256": "b134d0197a8290f65c9ab546baff106717cdbd9f4f18dec853b340a326dff333",
+      "original_CRLF_count": 0,
+      "lf_bytes": 5947,
+      "lf_sha256": "b134d0197a8290f65c9ab546baff106717cdbd9f4f18dec853b340a326dff333",
+      "normalization_changed": false
+    },
+    {
+      "file": "PSGAN.py",
+      "url": "https://raw.githubusercontent.com/zalandoresearch/famos/e6872853f8f3e599fdca82420a8446b4e72ead68/PSGAN.py",
+      "original_bytes": 4855,
+      "original_sha256": "713e2c94963bacb7deecd9049fbe59c5a1a9e7f25d4b7f53fc6ce070dea501e0",
+      "original_CRLF_count": 0,
+      "lf_bytes": 4855,
+      "lf_sha256": "713e2c94963bacb7deecd9049fbe59c5a1a9e7f25d4b7f53fc6ce070dea501e0",
+      "normalization_changed": false
+    },
+    {
+      "file": "README.md",
+      "url": "https://raw.githubusercontent.com/zalandoresearch/famos/e6872853f8f3e599fdca82420a8446b4e72ead68/README.md",
+      "original_bytes": 8528,
+      "original_sha256": "5e8b519f8726089716833ffceaed3013d4448ff6c290b56639b9d71e821041b2",
+      "original_CRLF_count": 0,
+      "lf_bytes": 8528,
+      "lf_sha256": "5e8b519f8726089716833ffceaed3013d4448ff6c290b56639b9d71e821041b2",
+      "normalization_changed": false
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/zalandoresearch/famos/e6872853f8f3e599fdca82420a8446b4e72ead68/LICENSE",
+      "original_bytes": 1067,
+      "original_sha256": "5d72b88b22b447a43c859dd3259ca4a5c50eaa86209af5ab1409cf157ac09a9e",
+      "original_CRLF_count": 0,
+      "lf_bytes": 1067,
+      "lf_sha256": "5d72b88b22b447a43c859dd3259ca4a5c50eaa86209af5ab1409cf157ac09a9e",
+      "normalization_changed": false
+    }
+  ],
+  "selected_branch": "network.NetG(ngf=80,nDep=4,nz=30,nc=3 or9),opt.nBlocks=0,norma=nn.BatchNorm2d; original weights_init; eval frozen BN",
+  "loading_adaptation": "Only exact original NetG and weights_init definitions are executed with isolated Torch/nn/norma/opt globals. Unused template, torchvision-models and command-line side effects are not executed. No selected layer mathematics is edited.",
+  "qualification_inputs": "New random initialization, global indexed paid-style20+PCG10 noise; original RGB loader and GAN training are not executed.",
+  "not_archived": "No template assets, source images, pretrained models or pretrained weights."
+}

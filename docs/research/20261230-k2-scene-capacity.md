@@ -491,3 +491,15 @@ v2实际8192次Adam更新已全部完成，13片共3797.126秒，57owner中41个
 ### 原NetG跨形状CUDA差异的单一后端控制
 
 原完整NetG的CPU最坏case与full canvas为0差，CUDA跨canvas形状却有约8.47e-4的nc9偏差，显式IEEE重放未消除，不能将其当作精确有界GPU字段。下一仅作一次预定控制，复用已存同一nc9随机权重、BN、style、PCG及最坏query[35,-21,144,288]，以原CPU完整canvas为独立参考，对原PyTorch cuDNN启用与禁用的同一NetG输入做CUDA前向比较，禁用路径使用PyTorch既有ATen/CUBLAS而非自造卷积。保持F32及显式IEEE、无optimizer/源像素/私有数据，不扫其它kernel/精度档，不改原源码或网络规模。GPU≤2GiB、CPU2/RSS3GiB、单片60秒、增量证据≤2MiB；若原大canvas的fallback workspace会越界，仅算相同有界query对既存CPU真值，不放宽预算。该控制用于分离后端路径与索引/支撑问题，未定位的差异照记，不签客户端数值或性能。结果后才决定后续统一算术实现。
+
+### 空间原语与物理范围接口的实际资格结果
+
+stageA已完成，未执行新空间模型拟合。原FAMOS归档manifest SHA92bd884965b1358a48ad54f8300fd84fbf0afbc5e9fa1a58147550fe89b72d3b，五个源码/许可文件与固定上游逐字节相同。NetG完整nc3/nc9分支在CPU有界query与完整canvas为0差。GPU各278请求均有限，周期、重放及一次同形288交集为0差，但跨canvas形状nc3最大9.49204e-4、nc9最大8.46945e-4。独立CPU重放同一最坏case为0差，显式IEEE未消除GPU差异。summary SHA471c187561597136d20859c07fdf9cd77e08c5ea9e6aefe35971036b704a27a0，原执行源码SHA4cfe68f706868cf3c23b0a206c531fa3b79efdc798170189c15869af84db1066。之后仅将support_table两处assert改为显式异常，保持原算术及原收据身份，未来优化模式不会跳过界限核验。
+
+全相位实际支撑每轴最大23latent格，不能沿用早期22格估计。23²生成368²画布，原nc9共同参数1859689、F32权重约7.44MB，最坏完整路径24.613G MAC，显式末层upsample80占43.34MB。ROI算术估计15.898–16.205G MAC。均未满足目标工作集/时延，尚无stripe或客户端实现。实际GPU峰allocated1324567040B/reserved1333788672B，CPU资格.985秒、GPU3.516秒、IEEE复放3.219秒，产物16249984B。这些是原算子执行证据，未证明九场学习或高品质表达。
+
+339076d单一后端控制实际完成，control SHAda6d43fcfa374068cb61315bba2a4e42c760aaa57c366e9dd9ed51d96b010c2d。固定nc9、同一23×14输入及既有CPU真值，cuDNN开启最大8.468665e-4，关闭后原ATen/CUBLAS最大1.773238e-6，仍有366774/373248元素位不同。尚未定位具体cuDNN算法原因，也未证明任意GPU窗口一致性。全程1.343秒、峰allocated744589312B/reserved1214251008B、增量1505116B。两臂单次冷前向约.172/.171秒不能用作吞吐或目标卡结论。
+
+物理范围接口完成全58owner/60绑定源侧CPU与5/215 GPU资格，范围payload3248B、常量1472B，含代码/许可/manifest的独立小包86177B，manifest SHA5cb9b5d4be2c91c3fadfc1708adbd5e083bd8b15ab12d79f5ee5174d1e7fda91。paid-only隔离无Torch/未付费读取，常量10逐位相等。CPU全58为6.844秒/RSS722481152B，GPU.593秒/allocated11955200B/reserved14680064B。Torch/NumPy最大1.788e-7，normalized DC7.451e-8、physical DC5.961e-8，梯度有限、实际lambda最小1。显式source inverse的physical metal/Aux最大误差2.146e-6/1.413e-6，未称精确；nativeXY最大2.384e-7，回转XYZ最坏4.276e-4，对照direct-native2.027e-4，保留法线边界条件数限定。
+
+owner143真实metal范围[.9999998807907104,1]，旧物理mean先舍入再归一使mu偏差.25，证明新root必须从source-u F64面积均值直接编码。该接口资格与source逆只证明单位和算术可行，完整normalized-root包尚未生成，新空间架构、训练、真正source-free空间decoder与v6动态光学尚待实施。原v6独立评价已按8c36b9b冻结，freeze SHA684b752afabde4d859d849b5ea32fb35278d3e58f38b844d604807d0337e2808，未读取其中视图来拟合。阶段费用远高于最终整景预算，尚无新增同品质压缩收益。
