@@ -306,3 +306,31 @@ initial.pt实际1341263B，step0完整paid bundle440792242B/8.578939819cohort bp
 joint_source_diagnostic.py忠实复用当前共同model、root/context/noise输入、原GSourceLoss及三个公共NoV，逐owner记录五项实际损失、normal q的RMS尺度、生成前sigma/实际lambda与实际p RMS、打包native9消费后的XYZ均值/离散度与相同直接源回转、七标量的4×4均值偏差、原生常量F32相等及跨4×4边界统计。完整源与同源reference不变，所有数值只供解释，不能用proxy签发或否决视觉。单位及付费状态与训练完全相同，未付source shape不得成为模型输入。
 
 CPU2、gpu_lock、GPU≤2GiB/RSS≤3GiB，单段180秒可按owner恢复、产物≤32MiB，不读私有镜头/图/DISTS/Judge。该诊断与独立原生导出/三维队列可分别在资源许可下推进，不能阻塞实际光学等待研究报告，也不以固定8192步冒充收敛极限。若source信号支持进一步求解，须记录有据的续训配置；普通负证继续本质不同方向，原失败如实保留。
+
+### 联合共同场8192完成与光学终判
+
+9b89547预算完整执行8192次optimizer update，57owner精确41×144+16×143，59个非恒定binding实际参与，60个源绑定含CONST10完整声明。冻结state3803325B，SHAca1ec14c046a3b643a15b1aec2449bc66b9fb701d4241089de1428b5267647bb；四段1056.298秒，单步中位.125秒，GPU峰allocated632230912/reserved801112064B，RSS2180722688B。133次checkpoint写入503378115B，另final副本3803325B，保留目录35960999B；没有失败或跳owner。14源码SHA、日志8192条与owner计数最终CPU核对一致。共同隐藏四层在至少两个owner激活的unit为[256,256,256,253]，没有全hidden坍缩。
+
+最终paid bundle440792254B/411045888cohort纹素为8.57894005255bpp，manifest SHAff27dc276f06ca0dcd0be5b14505fee6b640faa77d17633d767cd75453dc36ce。最终实际全60/58数值资格22.625秒，报告SHAdfdca4ddda126fb465f27f4ca12e21dec2aaef1a73725ec2d266f55b3c62c7c6；feature250逐值相同，head最大5.96046e-8/native9最大2.38419e-7、两组288重叠0差、隔离Torch未载及unpaid_attempts为空。原生5/215完整独立导出905969920B/226.234秒，非完整Bistro或全60原生导出。
+
+v4两组各8对完整768²动态光学已完成，5/215渲染428.750/211.640秒，DISTS评分42.344/38.125秒、均值.097077/.051380，只在本v4视况内记录。root已实际观察5的1/5/7与215的5/7完整原图，其中原生近景显示明确可见差异，两组均ROOT_OBSERVED_NOT_NEAR_LOSSLESS。详细私有图/观察由独立评价端保管，reviewed summary SHAd7ffcaa822e74809dd15e02cf955bb781ba6cbcd0ca5b61433da26611ebf6148。当前实例停止扩19、低率及机械续训，未推导理论容量或收敛极限。派生pilot1867721483B，加paid包共2308513737B、约2.15GiB，sourceTX新增0；本轮自有进程均已结束。
+
+### 已冻结的源侧归因结果
+
+73335ad源对照57/57完成29.687秒，selection SHA0c184130217cabf2d9a8dcf7316e929c1e7fefe9aee599810e183dc0ffffc50c，summary SHA9adfbd7b18199f90c96926eaaf059212b0c776bc53038072c84b8614a542ee92。GPUallocated445955072/reserved748683264B，RSS1591361536B，754420B输出；模型/owner指纹前后相同，无优化或私有图读取。24选中tile曾被joint8192抽样，只是合法源编译诊断。
+
+等owner原目标NoV1/.5/.125从4.424013/4.560797/11.576298降至.597215/.697092/.834928，RGBGram3.247049→.343042，但macro9从8.21999e-6升至9.28932e-6，jointGram9.41318e-6→1.32220e-5。54450正sigma组的实际/预算RMS比等owner均值.9974246，480组lambda<1、最小.201906；常量native F32 mismatch0，七标量4×4 DC在native前/后误差最多1.19209e-7/1.13435e-7。总体方差不足已获机制级改善，但方向和空间联合关系仍未得到充分约束。
+
+实际native XYZ组内std的source等owner均值[.052751,.059884,.018708]，final[.048179,.066822,.016833]。源跨4×4边界RMS[.078825,.086850,.036484]，final[.127142,.142891,.058603]，对应内域源[.074741,.082706,.034285]/final[.089097,.119961,.037209]。这些源证据表明仅守住总RMS与scalar DC不足以保证方向与空间组织，不能以原五项目标下降证明真实品质。此诊断在新私有观察之前冻结，不由最终图像反向挑样。
+
+### 完整联合patch分布的成熟原版资格预注册
+
+下一科学问题先限定为信息目标及原版算子资格，未授权从该资格直接启动新拟合或低率。原五项VGG/低阶Gram目标在两种表达中均未建立真实品质，本轮不继续改其权重或逐个追加协方差门。考察有序完整physical joint10 patch的经验分布能否保留被原目标弱约束的方向、跨通道对应与跨4×4空间关系。它不自动解决共同G容量或长程结构问题，后续生成器及实际训练必须根据真实源证据另行选择，最终架构未锁定。
+
+使用GeomLoss v0.2.6原tensorized balanced debiased Sinkhorn，维护者commit5804ca57f84bd95226efd1d44929022deb9cd23a、MIT。POT0.9.7.post1 commit9932112dbb0c985f3e57e38977ecc44c02f5ffc0、MIT，作为独立log-domain耦合参照。先在本仓venv安装精确版本、记录实际发行包与维护者源码/许可/差异，不安装PyKeOps或替换成熟分支。runtime不需要这些离线loss库；任何后续生成器/模型/条件照实际全费。新增原入口及资格在joint_patch_loss_qualification.py，依赖和来源登记后运行。
+
+先用两个等权原子的闭式耦合做独立F64真值。cost为原p2的半平方欧氏距离，epsilon=.04和.49，t=.5*sigmoid(-(C00+C11-C01-C10)/(2epsilon))。完整primal采用同一KL参考a⊗b并扣自项，不能把POT sinkhorn2的线性cost当GeomLoss去偏含熵目标。核对原POT log分支coupling/marginals、原GeomLoss值与一阶envelope梯度、F64有限差分、F32偏差、自比较、点集排列、重复点与相同原子退化。原版停止梯度/最终更新行为及有限迭代误差必须照报，不把近似梯度冒称任意输入精确。资格固定scaling=.99、reach=None、backend=tensorized；p2 blur=sqrt(epsilon)。
+
+信息资格使用独立合成physical9/10字段，normal单位正Z、线性RGB及AO/rough/metal/Aux合法。比较同分布独立随机相位与同field另一patch集的有限采样基线，再考察保留边缘分布/normal RMS协方差的空间重排、normal与rough/RGB的对应打乱、每4×4统计相同但跨组连接不同的period4构造。完整patch按固定空间顺序展平，不做Gram/低维投影。包含1/2/4/8/16原生patch尺寸和所有16起点相位，N=256、phase均衡16/phase；除每字段固定可逆单位缩放与除sqrt(patch面积×10)外不缩图。先分别报告各尺寸和相位的值/梯度及有限采样偏差，不以某合成分数为真实视觉门，不因高维原始patch OT失配而继续盲扫超参。资格blur=.1是标准化字段RMS单位的十分之一，固定不按结果改；scaling=.99与二原子一致。
+
+需要特别核验高维经验OT对合法随机相位的有限样本偏差，不能因为保留完整向量就默认等于适合本任务的感知目标。若合法同分布变换与已知空间错误不能形成可解释区别，先限定当前目标适用范围并改变信息或求解假设，不以代理实验冒称材质能力。只读公开源侧条件，不读新旧私有图、Judge或DISTS，未使用真实源拟合。CPU2、GPU经gpu_lock≤2GiB/RSS3GiB，单段180秒、总输出含精确依赖cache≤256MiB、磁盘≥40GiB；先静态/CPU独立真值，再GPU实际256×2560资源点测。无云CU，无大型下载或外部进程终止。
