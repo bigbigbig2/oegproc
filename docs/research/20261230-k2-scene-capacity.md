@@ -414,3 +414,15 @@ field_loss.py保留原GeomLoss的完整vector Sinkhorn，不改solver。field_lo
 共享FieldG资格实际完成，模型283529参数。field_model_qualification_v2冻结SHA d42d39c2bcaa3e2f66fda9973fd695fb6d4650985fad35e86ec9dc4cc68231f0，实际58owner/60绑定一tile前后向25.781秒、RSS636600320B，native输出/raw/body/logits最大Torch-NumPy差为1.3113e-6/2.0862e-7/1.1176e-7/1.9074e-6。所有付费root与独立source归约相同，常量bit exact，梯度有限，模型指纹未变。source收据SHA44d395e9b7fce85cb7bde3ba8fba3aeafcd21a7c7f7326a2401a430690c3eabb。native64²的全恒定10实际不支持noise，v1资格夹具先因此拒绝，v2只对该route用零noise fixture测试最终常量旁路，不更改noise域或冒称64²噪声成立，失败原件保留。
 
 无源NumPy chunk256/13和非连续抽行的values/raw/body逐位相同，独立normal构造0差。v1同SHA模型的真实GPU5/43两完整128tile前后向1.453秒，native最大差8.94e-7、梯度有限，peak allocated12665344B/reserved31457280B，GPU source收据SHAa40eb2b48e5e6aff24c5365f2186a6ee14b84af28f5bba37817c9bba7c36afd4。v2两288窗口在10/215的272×152×9交集逐位相同，2.860秒，单片noise≤4096点，未物化整288noise；windows收据SHA391bb0182d1c27f4bce1486d7e9fd2956fe3c936e4c0c9222b040f58b4bb52cc。以上无optimizer更新，不签表达/视觉/压缩/目标卡性能。正式loss资源点使用5与207，以同时覆盖OPAQUE及MASK的非恒定Aux BCE，sigma0分支沿用已实测43资格。
+
+### 原GeomLoss四尺度batch执行资格预注册
+
+本段在新性能候选实现与执行前冻结，仅考察相同完整有序patch目标的执行调度，不读取私有图、评分或在跑训练state，不执行optimizer，不修改现行field_loss.py与field_train.py。原GeomLoss0.2.6的tensorized分支已静态确认接受B×N×D并返回各batch独立距离，四尺度不会交叉运输。唯一新入口为field_loss_batch_qualification.py。
+
+候选将1/2/4/8四尺度已按sqrt(10×area)归一的完整patch向量右侧零padding至640维，形成B4×256×640。统一diameter=max(四个原bbox实际diameter,.1)，保持原SamplesLoss的p2、blur=.1、scaling=.99、reach=None、balanced与debias，终点epsilon=.01。零padding在实数中等距，统一退火起点和浮点batched内核可能改变有限迭代值/梯度，必须实报，不能直接称完全等价。
+
+三个固定控制分别为A现逐尺度native维度/各自diameter，B逐尺度padded640/同统一diameter，C原batched padded640/同统一diameter。B/C核对值与原始未padding输入梯度，A/C记录真实finite annealing变化和执行成本。先CPU2做两原子batch独立closed-form值/一阶梯度，F64/F32及self、reorder、repeated、translation，保留实际原源码/provider SHA。相同统一diameter逐component作为原版强控制，不另造OT。
+
+随后仅使用既有resource5的tile(26,28)和207的tile(1,13)，fresh固定seed共同模型、原付费条件/常量与source-scale-v2，source/candidate共享相同合法patch起点。先最小真实p8分布batch对拍，再全四尺度一次CPU forward/backward benchmark，记录组装、OT与完整时间、值/梯度、actual diameter及epsilon_schedule。原生noise和模型输入保持原语义，无optimizer或在跑权重读取。CPU源点统一子进程外timeout30秒累计，超时保留stdout/已完成证据，未测范围明确，不将CPU超时视为算法反证。
+
+CPU2/RSS≤3GiB、单进程≤180秒、总产物≤32MiB、磁盘≥40GiB。若源CPU负载影响正式训练feeding立即结束本候选CPU点测。GPU须等root显式分配时间窗口并使用gpu_lock，当前协议不授权抢占。未经真实一致性与显著加速证据，不替换在跑训练或付费decoder，不改变精度、目标或率档。
