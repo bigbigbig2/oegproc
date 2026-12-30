@@ -1,0 +1,482 @@
+{
+  "scope": "ACTUAL high-capacity scene-specific source conditional-information oracle, not product. Exact Q8 residual is an information diagnosis, not visual threshold. Original source anchors intentionally free only for oracle, not deployed; actual weights separate; no full source-free decode or product claim.",
+  "actual_cohort": {
+    "materials": 16,
+    "native256_tiles": 2304,
+    "heldout_tiles": 576,
+    "dual_direction_records": 1152,
+    "old_closed_group_B": 13446781,
+    "current_exclusive_B": 1675597
+  },
+  "actual_orig_source_revision": "2b4af71ebe098a92a75910c233a3965a3e93ede4",
+  "actual_training": {
+    "paired": {
+      "actual_final_source_validation": {
+        "step": 1800,
+        "normal_L1": 0.14353767299326137,
+        "linear_rgb_L1": 0.09611284965649247,
+        "arm": "paired",
+        "event": "FROZEN_SOURCE_VALIDATION"
+      },
+      "actual_final_train_progress": {
+        "arm": "paired",
+        "event": "TRAIN_PROGRESS",
+        "step": 1800,
+        "total_steps": 1800,
+        "actual_train_L1_last50": 0.11594294767826796,
+        "seconds_this_run": 557.7400015000021,
+        "gpu_max_allocated_B": 1926005248,
+        "gpu_free_B": 5218762752,
+        "microbatch": 2
+      },
+      "minimum_logged_cuda_free_B": 5218762752,
+      "actual_frozen_validation_checkpoints": [
+        {
+          "step": 300,
+          "normal_L1": 0.14663779106922448,
+          "linear_rgb_L1": 0.16859610262326896,
+          "arm": "paired",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 600,
+          "normal_L1": 0.14622670016251504,
+          "linear_rgb_L1": 0.12733807135373354,
+          "arm": "paired",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 900,
+          "normal_L1": 0.1443236640188843,
+          "linear_rgb_L1": 0.10866585082840174,
+          "arm": "paired",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 1200,
+          "normal_L1": 0.1442783650709316,
+          "linear_rgb_L1": 0.09882494597695768,
+          "arm": "paired",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 1500,
+          "normal_L1": 0.14384976273868233,
+          "linear_rgb_L1": 0.10223906906321645,
+          "arm": "paired",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 1800,
+          "normal_L1": 0.14353767299326137,
+          "linear_rgb_L1": 0.09611284965649247,
+          "arm": "paired",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        }
+      ],
+      "actual_weight_file_B": 116868117,
+      "actual_weight_SHA": "ca27ace037e5f23e4c34b63d7659d45288d3d1d4af34dcaf1a9f698bb7205103"
+    },
+    "deranged": {
+      "actual_final_source_validation": {
+        "step": 1800,
+        "normal_L1": 0.14418160292552784,
+        "linear_rgb_L1": 0.09550292370840907,
+        "arm": "deranged",
+        "event": "FROZEN_SOURCE_VALIDATION"
+      },
+      "actual_final_train_progress": {
+        "arm": "deranged",
+        "event": "TRAIN_PROGRESS",
+        "step": 1800,
+        "total_steps": 1800,
+        "actual_train_L1_last50": 0.11762620456516742,
+        "seconds_this_run": 677.7630666000186,
+        "gpu_max_allocated_B": 1926005248,
+        "gpu_free_B": 5218762752,
+        "microbatch": 2
+      },
+      "minimum_logged_cuda_free_B": 2354094080,
+      "actual_frozen_validation_checkpoints": [
+        {
+          "step": 300,
+          "normal_L1": 0.14585823635570705,
+          "linear_rgb_L1": 0.17073545255698264,
+          "arm": "deranged",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 600,
+          "normal_L1": 0.14586452906951308,
+          "linear_rgb_L1": 0.1260696251410991,
+          "arm": "deranged",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 900,
+          "normal_L1": 0.14648922556079924,
+          "linear_rgb_L1": 0.10611802421044558,
+          "arm": "deranged",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 1200,
+          "normal_L1": 0.14570732763968408,
+          "linear_rgb_L1": 0.09875520330388099,
+          "arm": "deranged",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 1500,
+          "normal_L1": 0.14463853382039815,
+          "linear_rgb_L1": 0.1008837940171361,
+          "arm": "deranged",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        },
+        {
+          "step": 1800,
+          "normal_L1": 0.14418160292552784,
+          "linear_rgb_L1": 0.09550292370840907,
+          "arm": "deranged",
+          "event": "FROZEN_SOURCE_VALIDATION"
+        }
+      ],
+      "actual_weight_file_B": 116869585,
+      "actual_weight_SHA": "4f7c5dc49a4279e2a0d9b73e3e8f1367ebe2b438b0668751508c40a5973055a0"
+    }
+  },
+  "actual_all_stream_bytes": {
+    "direct_Q8": 78239525,
+    "paired_prediction_residual": 120880789,
+    "deranged_trained_residual": 121323883,
+    "paired_model_deranged_residual": 124241366
+  },
+  "actual_paired_gain_vs_direct": -0.5450092392559898,
+  "actual_paired_gain_vs_deranged_trained": 0.0036521580833346334,
+  "actual_paired_gain_vs_same_model_swapped": 0.0270487769749731,
+  "actual_equal_reconstructed_target_Q8_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+  "actual_all32_source_rows_paired_better_direct": 0,
+  "actual_all32_rows_paired_better_deranged": 18,
+  "actual_directions": {
+    "predict_normal": {
+      "actual_record_bytes": {
+        "direct_Q8": 38174765,
+        "paired_prediction_residual": 48154757,
+        "deranged_trained_residual": 47844748,
+        "paired_model_deranged_residual": 49005542
+      },
+      "actual_paired_gain_vs_direct": -0.2614290356469777,
+      "actual_paired_gain_vs_deranged_trained": -0.006479478165503094,
+      "actual_paired_gain_vs_same_model_swapped": 0.01736099561963833,
+      "actual_source_Q8_weighted_MAE_diagnostic": {
+        "paired_prediction_residual": 19.10506758424971,
+        "deranged_trained_residual": 19.016705142127144,
+        "paired_model_deranged_residual": 19.202518158488804
+      },
+      "actual_positive_rows_vs_direct": 0
+    },
+    "predict_RGB": {
+      "actual_record_bytes": {
+        "direct_Q8": 40064716,
+        "paired_prediction_residual": 72725988,
+        "deranged_trained_residual": 73479091,
+        "paired_model_deranged_residual": 75235780
+      },
+      "actual_paired_gain_vs_direct": -0.8152128671023151,
+      "actual_paired_gain_vs_deranged_trained": 0.010249214977359977,
+      "actual_paired_gain_vs_same_model_swapped": 0.03335902146558456,
+      "actual_source_Q8_weighted_MAE_diagnostic": {
+        "paired_prediction_residual": 23.421797646416557,
+        "deranged_trained_residual": 20.74748396873474,
+        "paired_model_deranged_residual": 23.875092488748056
+      },
+      "actual_positive_rows_vs_direct": 0
+    }
+  },
+  "actual_streams": {
+    "direct_Q8": {
+      "B": 78239525,
+      "SHA": "a13b818288bd8ac1eb103d783d850862fbc4b251ad9515ad4715260f522eec11",
+      "count": 1152,
+      "actual_decoded_residual_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "actual_reconstructed_exact_Q8_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "independent_parser": {
+        "checked_records": 1152,
+        "actual_independent_decoded_residual_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+        "actual_stream_B": 78239525,
+        "protocol_SHA": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47"
+      }
+    },
+    "paired_prediction_residual": {
+      "B": 120880789,
+      "SHA": "44b4c3b7d812b6ae013857f43d932ca61e59355ed5126a879ee26d8f9df65f73",
+      "count": 1152,
+      "actual_decoded_residual_SHA": "553c83e77396d766dc24cbb5f652bca1d373951dfad3f5506d3f410711637c78",
+      "actual_reconstructed_exact_Q8_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "independent_parser": {
+        "checked_records": 1152,
+        "actual_independent_decoded_residual_SHA": "553c83e77396d766dc24cbb5f652bca1d373951dfad3f5506d3f410711637c78",
+        "actual_stream_B": 120880789,
+        "protocol_SHA": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47"
+      }
+    },
+    "deranged_trained_residual": {
+      "B": 121323883,
+      "SHA": "42149abcea3be28c328ef4ca28cd3760f69b617bc7daa629f4ff20fffa47c329",
+      "count": 1152,
+      "actual_decoded_residual_SHA": "b69f59b1f8d7ba1f9872af80b3374b6f6e3e3835314de39b21022efd521b1644",
+      "actual_reconstructed_exact_Q8_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "independent_parser": {
+        "checked_records": 1152,
+        "actual_independent_decoded_residual_SHA": "b69f59b1f8d7ba1f9872af80b3374b6f6e3e3835314de39b21022efd521b1644",
+        "actual_stream_B": 121323883,
+        "protocol_SHA": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47"
+      }
+    },
+    "paired_model_deranged_residual": {
+      "B": 124241366,
+      "SHA": "2f88e2957a91b71a7830e471bc0fb8c2fe9adf81342d8f9797029565d55ec84f",
+      "count": 1152,
+      "actual_decoded_residual_SHA": "443ea4bc2bc17ca54ec3e2db3f3db29a497fb1fe087d442d8dd733475e82b101",
+      "actual_reconstructed_exact_Q8_target_SHA": "a6178bcd106d55cdc7155bf145dce8abae842e4872038c16cd79c72cfb1b4131",
+      "independent_parser": {
+        "checked_records": 1152,
+        "actual_independent_decoded_residual_SHA": "443ea4bc2bc17ca54ec3e2db3f3db29a497fb1fe087d442d8dd733475e82b101",
+        "actual_stream_B": 124241366,
+        "protocol_SHA": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47"
+      }
+    }
+  },
+  "actual_original_source_oracle_native": {
+    "total_file_B": 3019899648,
+    "material_directions": [
+      {
+        "material": 5,
+        "kind": "normal_only",
+        "actual_file_SHA": "c2350e28076fc6952f8768b8488565e1aad5348f315e270482c5ade5fae9a548",
+        "actual_source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+        "actual_native_shape": [
+          4096,
+          4096,
+          9
+        ],
+        "actual_original_untouched_field_max": 0.0,
+        "actual_predicted_field_indices": [
+          3,
+          4
+        ],
+        "actual_native_unique_128_core_count": 1024,
+        "actual_full_source_target_MAE_diagnostic": 0.15862180553449434,
+        "actual_file_B": 603979904
+      },
+      {
+        "material": 5,
+        "kind": "RGB_only",
+        "actual_file_SHA": "02eb772ec908f3f0f86601ff307c8c734f69c036b94c5b5d4fcd50b8226ac8c7",
+        "actual_source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+        "actual_native_shape": [
+          4096,
+          4096,
+          9
+        ],
+        "actual_original_untouched_field_max": 0.0,
+        "actual_predicted_field_indices": [
+          0,
+          1,
+          2
+        ],
+        "actual_native_unique_128_core_count": 1024,
+        "actual_full_source_target_MAE_diagnostic": 0.043739165396497505,
+        "actual_file_B": 603979904
+      },
+      {
+        "material": 215,
+        "kind": "normal_only",
+        "actual_file_SHA": "497223f5726d9b295ed327af39d52b2d56a73ac5bdcea0476fed7aa3b1880e7b",
+        "actual_source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+        "actual_native_shape": [
+          2048,
+          4096,
+          9
+        ],
+        "actual_original_untouched_field_max": 0.0,
+        "actual_predicted_field_indices": [
+          3,
+          4
+        ],
+        "actual_native_unique_128_core_count": 512,
+        "actual_full_source_target_MAE_diagnostic": 0.2214754934539087,
+        "actual_file_B": 301990016
+      },
+      {
+        "material": 215,
+        "kind": "RGB_only",
+        "actual_file_SHA": "d58cef3969edc4bae51b79d1c8d38e1a37c979fdb45f864200b8869bebd48a30",
+        "actual_source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+        "actual_native_shape": [
+          2048,
+          4096,
+          9
+        ],
+        "actual_original_untouched_field_max": 0.0,
+        "actual_predicted_field_indices": [
+          0,
+          1,
+          2
+        ],
+        "actual_native_unique_128_core_count": 512,
+        "actual_full_source_target_MAE_diagnostic": 0.07805099622540486,
+        "actual_file_B": 301990016
+      },
+      {
+        "material": 207,
+        "kind": "normal_only",
+        "actual_file_SHA": "2db5bd1298a6833f256194f279958771eb86b231cb40d7f5677c2a26583c3647",
+        "actual_source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+        "actual_native_shape": [
+          4096,
+          4096,
+          9
+        ],
+        "actual_original_untouched_field_max": 0.0,
+        "actual_predicted_field_indices": [
+          3,
+          4
+        ],
+        "actual_native_unique_128_core_count": 1024,
+        "actual_full_source_target_MAE_diagnostic": 0.33540264597104397,
+        "actual_file_B": 603979904
+      },
+      {
+        "material": 207,
+        "kind": "RGB_only",
+        "actual_file_SHA": "8e24f7eedc6e8b54b9b2a6306166404351cd1993d3b13edf50e3e4df5af3b5d6",
+        "actual_source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+        "actual_native_shape": [
+          4096,
+          4096,
+          9
+        ],
+        "actual_original_untouched_field_max": 0.0,
+        "actual_predicted_field_indices": [
+          0,
+          1,
+          2
+        ],
+        "actual_native_unique_128_core_count": 1024,
+        "actual_full_source_target_MAE_diagnostic": 0.16399255421129055,
+        "actual_file_B": 603979904
+      }
+    ]
+  },
+  "actual_receipt_SHA": {
+    "actual_cross_field_preregister.json": "c18e909192e98fd9ffab74f0149b84c0efe25fce0632c883c7d64f30ce392b47",
+    "actual_cross_field_training_complete.json": "172f2987ec52f7c1def1984e6aaa93d6837477be1c7001ccf049601a98a37442",
+    "actual_cross_field_heldout_capacity.json": "00bea898b543c9ef14eae88ebdd11013d02392cce1987a2c4ae9f8f75f21351b",
+    "actual_cross_field_oracle_optics_preregister.json": "51b783c607efb315c97a59f0d0854e1beb2c05423e5a11d02a260a97867dd7af",
+    "actual_oracle_native_precision_note.json": "f649336ffcab7bb100fa787d92e64577ee11a2931c145f70e5975300b4aab689",
+    "actual_cross_field_oracle_frozen_native_manifest.json": "24e824e3db8337affd9a7629b5e94a9f19b451c038a5e4582a9d5222f07352d9"
+  },
+  "actual_GPU_safety": "Training code as actually executed checked CUDA free >=900MiB rather than preregistered 1GiB; actual logged CUDA minimum >1GiB. Native initial attempt canceled due real physical memory sustained 799–919MiB free; no receipt and partial retained. Prospective evaluation guard uses both physical nvidia-smi and CUDA 1GiB, adaptive microbatch, verified native/complete-row checkpoints. All training/evaluation GPU jobs exited. No user process stopped.",
+  "external_common_information_audit": {
+    "NDIC_MIT_revision": "cb7d4b4e496b71b214cb8c548e86be8bcfb00125",
+    "source": "https://github.com/ipc-lab/NDIC",
+    "actual_code_read": [
+      "models/distributed_model.py",
+      "models/balle2017/entropy_model.py",
+      "models/balle2018/conditional_entropy_model.py",
+      "main.py",
+      "LICENSE"
+    ],
+    "observation": "Common variable encodes y and concatenates its representation with private code. Original entropy functions return likelihood; main transmitted bpp computes log-likelihood rather than writing bitstream; inference directory only .gitkeep. Not an available independently serialized OEG codec. No source code installed/executed or redistributed."
+  },
+  "actual_visual_review": {
+    "actual_independent_original_safe_receipt_SHA": "f1cd00213b576c99b83bbcd8e7da28ad80a1d43308fa4ac99781da6432bf9fca",
+    "actual_full_native_material_count": 3,
+    "actual_new_render_count": 14,
+    "actual_reused_source_render_count": 4,
+    "actual_render_seconds_CPU2": {
+      "5": 83.1454223000328,
+      "215": 68.85826090001501,
+      "207": 267.22252110001864
+    },
+    "actual_resolution": [
+      768,
+      768
+    ],
+    "actual_samples": 24,
+    "DISTS_auxiliary_by_material_view": [
+      {
+        "material": 5,
+        "view": "detail",
+        "DISTS_normal_RGB": [
+          0.21006536483764648,
+          0.10986417531967163
+        ]
+      },
+      {
+        "material": 5,
+        "view": "challenge",
+        "DISTS_normal_RGB": [
+          0.20549732446670532,
+          0.07124114036560059
+        ]
+      },
+      {
+        "material": 215,
+        "view": "detail",
+        "DISTS_normal_RGB": [
+          0.26019102334976196,
+          0.13146817684173584
+        ]
+      },
+      {
+        "material": 215,
+        "view": "challenge",
+        "DISTS_normal_RGB": [
+          0.28036993741989136,
+          0.12296724319458008
+        ]
+      },
+      {
+        "material": 207,
+        "view": "detail",
+        "DISTS_normal_RGB": [
+          0.11499875783920288,
+          0.1485317349433899
+        ]
+      },
+      {
+        "material": 207,
+        "view": "challenge",
+        "DISTS_normal_RGB": [
+          0.10008454322814941,
+          0.09957659244537354
+        ]
+      }
+    ],
+    "actual_first_visual_observer_decision": "All six material-direction combinations visibly not near-equivalent, no numeric threshold.",
+    "actual_second_anonymous_observer_decision": {
+      "actual_pairs_reviewed": 12,
+      "obvious_not_equivalent": 11,
+      "disputed": 1,
+      "unreserved_equivalent": 0,
+      "after_reveal_disputed_material": 5,
+      "after_reveal_disputed_view": "challenge",
+      "after_reveal_disputed_field": "RGB_only",
+      "other_view_of_same_field": "clearly not equivalent",
+      "scope": "Second reviewer viewed randomized sides with no identity mapping, score, previous findings, or scientific results. Actual original image pixels preserved, no rescale. The private side mapping and actual images are not redistributed."
+    },
+    "actual_visible_author_information": {
+      "5_normal_only": "Original RGB and anchors retain broad author color/weathering pattern, but original deep dark brick seams, chips and pits become pale thin shallow lines and flat shading; lost source spatial normal and glint response in both lights.",
+      "5_RGB_only": "True source normal retains deep seams, chips and characteristic highlight, but greyer author weathered surface patches largely disappear, making a much cleaner uniform pale brick; visible wrong material even in change light.",
+      "215_normal_only": "Original dark cast metal rough grain, inspection plate dished edge, circular button, lower embossed ornament and varying glints are flattened to expansive shiny planar bands; lost authored microgeometry and changing-light response.",
+      "215_RGB_only": "Original normal preserves ornaments and roughness glints; instead of dark gray metal and warmer reddish corrosion, conspicuous yellow-green hue and greenish specular response alter material identity in both lights.",
+      "207_normal_only": "Original green color, true alpha and broad foliage structure maintained. Clearly changes individual leaf light/dark responses, density of spatial shine and clumps of shadows; some leaf surfaces become flatter/more uniform. Not equivalent in observed lights.",
+      "207_RGB_only": "Original normal and alpha maintain broad leaf shape; original natural green vegetation visibly becomes olive yellow-brown in both lights. Material identity wrong."
+    },
+    "actual_local_comparison_directory": "artifacts/tmp_probes/k2_cross_field_oracle_independent_optics_20261230",
+    "actual_comparison_naming": "mat{5,215,207}/{detail,challenge}_actual_original_normal_RGB_oracle_ABC.png (left source, middle Normal-only, right RGB-only)"
+  },
+  "science_decision": "STOP_CURRENT_FIXED_CROSS_FIELD_PREDICTION_MECHANISM: direct Q8 lower bytes on all32 rows, matched-vs-mismatch gains negligible, visibly fails even free complete source anchors in six true material-direction comparisons. No product gain. Do not expand this NAFNet or claim a mathematical lower bound. A different hypothesis requires actual source-author generative information with meaningful scene coverage, not another fixed decoder sweep."
+}

@@ -1,0 +1,204 @@
+{
+  "status": "INDEPENDENT_HIGH_CAPACITY_SOURCE_CONDITIONAL_ORACLE_VISIBLE_FAILURE_ALL_SIX",
+  "frozen_native_manifest_SHA": "24e824e3db8337affd9a7629b5e94a9f19b451c038a5e4582a9d5222f07352d9",
+  "actual_model_SHA": "ca27ace037e5f23e4c34b63d7659d45288d3d1d4af34dcaf1a9f698bb7205103",
+  "actual_model_weights_B": 116868117,
+  "actual_source_anchors_unpaid": true,
+  "actual_native_oracle_arrays_B": 3019899648,
+  "actual_materials": [
+    5,
+    215,
+    207
+  ],
+  "actual_native9_shapes": [
+    [
+      4096,
+      4096,
+      9
+    ],
+    [
+      4096,
+      4096,
+      9
+    ],
+    [
+      2048,
+      4096,
+      9
+    ],
+    [
+      2048,
+      4096,
+      9
+    ],
+    [
+      4096,
+      4096,
+      9
+    ],
+    [
+      4096,
+      4096,
+      9
+    ]
+  ],
+  "actual_unchanged_field_max": 0,
+  "original_field_identity": {
+    "5": {
+      "source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+      "mesh_SHA": "55a4b8b9fecb3b972c7da43678b83a7f71547981fa66fb29316e2f14034911d0",
+      "oracle": {
+        "normal_only": {
+          "file_SHA": "c2350e28076fc6952f8768b8488565e1aad5348f315e270482c5ade5fae9a548",
+          "file_B": 603979904,
+          "other_fields_exact": true
+        },
+        "RGB_only": {
+          "file_SHA": "02eb772ec908f3f0f86601ff307c8c734f69c036b94c5b5d4fcd50b8226ac8c7",
+          "file_B": 603979904,
+          "other_fields_exact": true
+        }
+      }
+    },
+    "215": {
+      "source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+      "mesh_SHA": "861f04884d14acfc8b80f7d301f9c1687516bcb1964dbf7eb2cb7d00b804ea8d",
+      "oracle": {
+        "normal_only": {
+          "file_SHA": "497223f5726d9b295ed327af39d52b2d56a73ac5bdcea0476fed7aa3b1880e7b",
+          "file_B": 301990016,
+          "other_fields_exact": true
+        },
+        "RGB_only": {
+          "file_SHA": "d58cef3969edc4bae51b79d1c8d38e1a37c979fdb45f864200b8869bebd48a30",
+          "file_B": 301990016,
+          "other_fields_exact": true
+        }
+      }
+    },
+    "207": {
+      "source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+      "mesh_SHA": "edbc9e4f30c98020b230ea2051687dfbaf8b730ef19e7eb3dbd007415eb8afb9",
+      "oracle": {
+        "normal_only": {
+          "file_SHA": "2db5bd1298a6833f256194f279958771eb86b231cb40d7f5677c2a26583c3647",
+          "file_B": 603979904,
+          "other_fields_exact": true
+        },
+        "RGB_only": {
+          "file_SHA": "8e24f7eedc6e8b54b9b2a6306166404351cd1993d3b13edf50e3e4df5af3b5d6",
+          "file_B": 603979904,
+          "other_fields_exact": true
+        }
+      }
+    }
+  },
+  "actual_new_render_count": 14,
+  "actual_reused_source_render_count": 4,
+  "resolution": [
+    768,
+    768
+  ],
+  "samples": 24,
+  "actual_render_seconds": {
+    "5": 83.1454223000328,
+    "215": 68.85826090001501,
+    "207": 267.22252110001864
+  },
+  "measurement_SHA": "a63bfcf8932efba36970a84789f5112a95224c06a824342453a32b97a25c7237",
+  "rows": [
+    {
+      "material": 5,
+      "view": "detail",
+      "source_normal_RGB_oracle_SHA": [
+        "24d49b83dfb0d17c5fb5887dbb9f961366802043645660d8241612e5bae0ae7c",
+        "461851a6a111a0876bc8e6cfc01d197bb8085109c1c18465328447d2ef21c771",
+        "b00ee4daa96e25b4ec70faf7aa61dd7f307d26def4bb87150092af9aecc1cfcf"
+      ],
+      "comparison_SHA": "299aee45cef4ccc66090ffcdafdd3f153752653899f8deb70bcbeabe583b3bbe",
+      "DISTS_normal_RGB": [
+        0.21006536483764648,
+        0.10986417531967163
+      ]
+    },
+    {
+      "material": 5,
+      "view": "challenge",
+      "source_normal_RGB_oracle_SHA": [
+        "f03a331a696325633d9aab895b5a2588f49ddaa98a7a12ad6ae107d87c3b70c2",
+        "98b3b1f0cfd3c20103033034a2dcd4f87723793c5aa2a6fa1d8dba0d03bbffe8",
+        "154c48623d68b7bf5f719a95ceae50613c7491949f2b7068ea5761d8b54a284d"
+      ],
+      "comparison_SHA": "3c353eb2cdb73b4cd92d8046fbe146e429a7934ecb49632e1befbb58617f38ec",
+      "DISTS_normal_RGB": [
+        0.20549732446670532,
+        0.07124114036560059
+      ]
+    },
+    {
+      "material": 215,
+      "view": "detail",
+      "source_normal_RGB_oracle_SHA": [
+        "b294207182562380db0277098bb44a63dbe58fb36beac51394f5d75d46dca5ab",
+        "76d9ba61e9814fbcb4617a67c8ca190ca807e8e739d739ccb1b2f8f1105e633f",
+        "623763e65fc33bdc9c24df30899d017da828d1c93ada0720a3c3b3ff918a494b"
+      ],
+      "comparison_SHA": "de8e46bb805d096a14a1caa4dcd23641891da9c8516868f3c7ba5bed02c7653a",
+      "DISTS_normal_RGB": [
+        0.26019102334976196,
+        0.13146817684173584
+      ]
+    },
+    {
+      "material": 215,
+      "view": "challenge",
+      "source_normal_RGB_oracle_SHA": [
+        "d2d39fda55ae8acbd73284b721bbf8d0f951a3ddefc5ea6c53f9be70cd5be4f8",
+        "d8cf4ad311f78807b899d9dfb11d8e08ea2e711d425ba1ad11bafead98161e24",
+        "169d67d3e56d765dcfeff745b5a65e6de39205e07c2c007fc0e9740cf2b08916"
+      ],
+      "comparison_SHA": "bc1d0703dc3814640423c6bc907b82fe436db9ec12d174f24bd8e8908f1bdcac",
+      "DISTS_normal_RGB": [
+        0.28036993741989136,
+        0.12296724319458008
+      ]
+    },
+    {
+      "material": 207,
+      "view": "detail",
+      "source_normal_RGB_oracle_SHA": [
+        "ac88c522d8146168c2f9411d53491a3e5dede7f47cd8721288d1e0c066c3b75a",
+        "43cbf9a28ea00dbfd60d7b98f707a775f249d33e9b5f0c0b65ddba17e4ada4b5",
+        "bbb0acea3501359bd7011eee6b1fdd6efd0a6f9d84b12d19aa4bfbcec4d26bae"
+      ],
+      "comparison_SHA": "d9adb4505b98335e8264d928017aad7a00ff1db2a06043572246e87ff231f92f",
+      "DISTS_normal_RGB": [
+        0.11499875783920288,
+        0.1485317349433899
+      ]
+    },
+    {
+      "material": 207,
+      "view": "challenge",
+      "source_normal_RGB_oracle_SHA": [
+        "221a2c3fcee618ed8c70ea9a66a7218cb12c050dd2424d1a7822a952bdb511e6",
+        "a9e51fab6a5342a83a60227917231dbfbccb8ca371c4b35af56595acc833dcfc",
+        "ce201f3e132ae1817ea65a03b536403d54191d899480f496542f7d3287d709cf"
+      ],
+      "comparison_SHA": "d0961df2c71b52307c46f898089e16edfaf8709b9cbd91f1afa9a40eaf5016cc",
+      "DISTS_normal_RGB": [
+        0.10008454322814941,
+        0.09957659244537354
+      ]
+    }
+  ],
+  "visual_judgments": {
+    "5_normal_only": "Original RGB and anchors retain broad author color/weathering pattern, but original deep dark brick seams, chips and pits become pale thin shallow lines and flat shading; lost source spatial normal and glint response in both lights.",
+    "5_RGB_only": "True source normal retains deep seams, chips and characteristic highlight, but greyer author weathered surface patches largely disappear, making a much cleaner uniform pale brick; visible wrong material even in change light.",
+    "215_normal_only": "Original dark cast metal rough grain, inspection plate dished edge, circular button, lower embossed ornament and varying glints are flattened to expansive shiny planar bands; lost authored microgeometry and changing-light response.",
+    "215_RGB_only": "Original normal preserves ornaments and roughness glints; instead of dark gray metal and warmer reddish corrosion, conspicuous yellow-green hue and greenish specular response alter material identity in both lights.",
+    "207_normal_only": "Original green color, true alpha and broad foliage structure maintained. Clearly changes individual leaf light/dark responses, density of spatial shine and clumps of shadows; some leaf surfaces become flatter/more uniform. Not equivalent in observed lights.",
+    "207_RGB_only": "Original normal and alpha maintain broad leaf shape; original natural green vegetation visibly becomes olive yellow-brown in both lights. Material identity wrong."
+  },
+  "scope": "Original source canonical FP32 full native; previous frozen real mesh source 5/215 images reused only after exact source 16-bit data and SHA verified, 207 source rendered with corrected inclusive glTF MASK. Old renderer geometry/camera/lights unchanged. Actual original other seven or six fields are free, same heavy model; no real compressed packet, no Mip/BC/GPU/product certification. DISTS auxiliary not hard gate. Independent source-only observed image difference; not theoretical conditional entropy or all models impossible. No evaluation coordinates, source pixels or private geometry payload in this receipt."
+}
