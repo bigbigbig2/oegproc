@@ -7,48 +7,17 @@ open_source_refs/*
 !open_source_refs/*.md
 !open_source_refs/*.toml
 
-# Ignore heavy runtime caches/images under artifacts/, whitelist lightweight research scripts,
-# frozen certificates/ledgers, static micro-priors, and compact Route-2 reference packets
+# Local research artifacts are private working evidence, not an implicit Git source tree.
+# Already tracked historical certificates/ledgers remain tracked unchanged.
+# Reusable research source and reviewed source-safe receipt archives belong in scripts/research/;
+# any newly needed formal artifact outside it must be deliberately reviewed/promoted,
+# never obtained by bulk git add of local research directories.
 artifacts/*
 !artifacts/static_bundles/
 artifacts/static_bundles/*
 !artifacts/static_bundles/*.oegprior
-
-!artifacts/gate_reports/
-artifacts/gate_reports/*
-!artifacts/gate_reports/*.json
-!artifacts/gate_reports/*.md
-!artifacts/gate_reports/*/
-artifacts/gate_reports/*/*
-!artifacts/gate_reports/*/*.md
-!artifacts/gate_reports/*/final_decision.json
-!artifacts/gate_reports/*/summary.json
-!artifacts/gate_reports/*/perceptual_calibration.json
-!artifacts/gate_reports/*/campaign_reproducibility_manifest.json
-!artifacts/gate_reports/*/uv_atlas_post_audit_ablation.json
-!artifacts/gate_reports/*/representation/
-artifacts/gate_reports/*/representation/*
-!artifacts/gate_reports/*/representation/*.md
-!artifacts/gate_reports/*/source/
-artifacts/gate_reports/*/source/*
-!artifacts/gate_reports/*/source/manifest.json
-
-!artifacts/tmp_probes/
-artifacts/tmp_probes/*
-!artifacts/tmp_probes/*/
-artifacts/tmp_probes/*/*
-!artifacts/tmp_probes/*/*.py
-!artifacts/tmp_probes/*/*.oegbsg
-!artifacts/tmp_probes/*/*.oegprior
-!artifacts/tmp_probes/*/*.oegr2
-!artifacts/tmp_probes/*/*.oegms1
-!artifacts/tmp_probes/*/*.oegms2
-!artifacts/tmp_probes/*/bistro_slots/
-artifacts/tmp_probes/*/bistro_slots/*
-!artifacts/tmp_probes/*/bistro_slots/*.oegidx
-!artifacts/tmp_probes/*/bistro_slots_s2a/
-artifacts/tmp_probes/*/bistro_slots_s2a/*
-!artifacts/tmp_probes/*/bistro_slots_s2a/*.oegidx
+artifacts/gate_reports/
+artifacts/tmp_probes/
 
 # Python & C99 build artifacts
 __pycache__/
@@ -90,3 +59,6 @@ tmp/
 .idea/
 
 *.dylib
+
+# Exact historical reference bytes are tracked in original_shared_normal_receiver_source.zip.
+scripts/research/k2_scene_a_replay/original_shared_normal_receiver.py

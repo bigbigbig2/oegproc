@@ -131,6 +131,9 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 ## 本地历史证据与脚本管理
 
+本地 `artifacts/tmp_probes`、`gate_reports` 默认不进入 Git；已有历史追踪文件保留。必须保留原始路径、实际哈希与必要本地快照；任何将来承担研究/重放的活跃源码必须有可核的正式 `scripts/research/` 实现入口或源安全归档，而不是仅仰赖另一台机器的临时文件。安全归档不得外发原始源像素、未授权实际场景私有码流/权重或独立观察数据。只有重要可公开/获批证据逐项审核后正式纳入版本控制，不能批量提交未跟踪研究目录。归档存在与实际独立重放资格分开记录。
+
+
 - `scripts/run_gate2_p0.py` 和 `scripts/run_adaptive_aplus.py` 保留为历史诊断的复现入口；不是新主线自动步骤。失效的原路径由历史标签和 [归档清单](archive/v4-20261225/manifest.json) 恢复。
 - 原 v4/v4.1 清单继续保存在 `benchmarks/`；`datasets/` 只读。冻结参考、历史脚本、源码、模型、实包、BC 页和账本在原 `artifacts/` 路径保持不动。没有证据的产物不能冒充产品资格；已归档证据不能因整理分支而删除。
 - root `master` 保留可验证稳定底座；新的实验在受控提交与唯一结果目录记录，历史用标签恢复。未授权不得全量重跑、增加分支、改基准、调阈值或更新远程。

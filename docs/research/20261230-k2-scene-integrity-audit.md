@@ -1,0 +1,74 @@
+# K2-SC 工程纪律独立复审：实际码流、源依赖、物理语义和研究有效性
+
+2026-12-30；被审计版本 fa866f72d5f05bbcf19658f53338382590827061。本轮用户授权先审计原源码、真实付费物和原始收据，修明确缺陷，再开放挑战核心压缩机制。旧历史证据不删除、不重签；唯一目标仍为真实全场景九通道 0.025–0.050 bpp（优先0.025），原生、真实渲染肉眼近乎无损、有界随机访问及全部生产红线。DISTS只作为同尺度、同视况辅助，不恢复逐像素否决，不新增数值门。
+
+## 一、核心结论与真实场景差距
+
+实际752跟踪文件、103历史artifact；90研究ZIP、5,704文本成员逐项清点。对现役147闭合组实际场景包、源绑定/原DDS、独立真实光学、接收器、关键历史程序/训练/扩散/变换路径追到实际源码和付费物。目录清点不等于对每个历史文件每一行完成形式验证；以下明确已核验与未验收范围。
+
+实际修复场景包9,074,724 B（SHA256 2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e），147闭合、254材质、329输入槽、1,050,988,544逻辑texel、.0690757215 bpp。目标.05为6,568,678 B，尚缺2,506,046 B；.025为3,284,339 B，尚缺5,790,385 B，且真实普通/近景仍可辨差异。它是M0研究包，不含合格产品Mip/BC/Halo、GTX1650Ti冷时延/瞬态认证。现有168候选保守排除21个明确SHA视觉负证后有8个闭合组无候选（旧真实6,531,471 B），非所有算法不可能性证明。
+
+瓶颈不是封装、选路数学或提高平均Loss，而是给真实复杂高费源的作者可见结构、局部物理变化和动态反射寻找低真实字节表达。场景工作流可组合不同机制；现有A只是固定候选接收器，不能宣称AI已自主发明/优化品质。局部成功或规范治理都不产生产品节省信用。
+
+## 二、实际码流和隐式依赖整改
+
+原包实际头30B、322条目录16,744B、metadata131,524B、唯一blob8,926,426B；逐blob真CRC/SHA、闭合真实通过。25个参考源码blob合计433,932B，绑定15,241B，A共享F16549,720B。未发现免费九场源fallback；旧导出205直接/分块、28A、21先前真实原生缓存，部分原路径依赖本地catalog/外部转换脚本，不能冒称当时整个新环境自包含冷回放。RGB修复只实重解6，248 route保持一致。
+
+新增稳定研究入口 scripts/research/k2_scene_bundle_replay、k2_scene_a_replay、k2_scene_legacy_replay。明确实际原码/role pin、容器长度/目录闭合、CRC/SHA，拒绝未知codec或坏包；复用原函数而非重写算法，拒绝原图/历史缓存输入。Python读取审查不是OS沙箱，不证明原生不可信输入安全；必须由调用方提供独立信任的精确包SHA。
+
+|实际路径|完整原生材料|真实结果及范围|
+|---|---:|---|
+|直接/分块源槽|205|迁移实际包流式4,966,797,312B原生九通道，205/205与历史hash完全同；Python -O 14/14结构回归；代表288页重复0、实际读取62,035B|
+|共同A|28|4352原生宏页、私包699,196B+共享549,720B，CPU合计67.2267s，重复/周期0；旧GPU全图hash 0/28相同；mat196实际最大1量化码，余27仅hash，不声称全小于1码|
+|adaptive/chart/crack/ironwork|19|12 adaptive+5 chart/crack U8整体hash精确；2 ironwork全部7原数组（九字段）f32 hash精确；真CRC负控；历史chart整atlas取最高117,385,254B scratch，不是产品局部|
+|共享法线5/87|2|真实A+原C34 OpenJPEG，512页全部独立字段SHA精确，repeat/wrap/local 0；共享法线一次付费，私447,913B另全景共享549,720B；base页最大4772B，样本法线4tile 21,260B另目录|
+|合计|254|226/254与旧真实结果hash精确（各自U8或f32字段口径）；28A真实CPU冷运行但非跨硬件位精确|
+
+四实际材料集合无重叠覆盖0–253。通用研究依赖真实固定：LERC4.1.1三文件573,478B；历史chart原djxl executable4,199,936B；Pillow13.0.0 / OpenJPEG2.5.4、NumPy2.5.5、OpenCV5.1.0、Zstandard0.26.0、SciPy1.18.1，A Torch2.14.1+cu130及固定PULSE源码。不是场景私有数据因而不重复加到blob，但不能当产品免费≤4MiB先验或已移植GPU；冷全组件SHA读取单列。LERC Apache-2.0、OpenJPEG BSD-2、Pillow MIT-CMU、Zstandard BSD/GPL、SciPy BSD，按本机真实版本和原库许可审阅。OpenJPEG原生安全还需审查，[上游 issue 1652](https://github.com/uclouvain/openjpeg/issues/1652)；不允许未经信任的随意码流。冻结原包、ABI、Judge、BC原件未改。
+
+## 三、真实物理来源及独立视觉范围
+
+真Bistro glTF/bin/anim重新核SHA；551原mesh、2909实例、4,209,006三角、97灯、6006节点全部可达；静态场景，非8个animation（12 mesh-target通道）动态产品验收。254原绑定/槽/factor/workflow/alpha真实比对一致；234 SpecGloss（199 DDNA为normal alpha gloss）与20 MR、9 mixed resolution材质。329原DDS头都自带6–13级Mip：210 BC7_UNORM_SRGB、119 BC7_UNORM。冻结canonical SG2MR有metal低值/F0抑制、normal XY±.98、rough下限及U8 resize，不是作者原SpecGloss BRDF严格真值；两臂均从DDS M0重生成OIIO box Mips，非原DDS自带Mip与产品Mip。
+
+旧整图真实同源/几何/灯光/视况，对真实可见差及RGB因果修复有价值；Principled IOR1.5、AO乘baseColor、mean normal归一、rough box、alpha独立滤波、96点光有限range未执行、TBN退化均为实际近似。源实际2421退化tangent顶点，实例加权4795退化三角/4526 mixed sign。共同10原DDS emission 24,206,376B（9份九场清单外22,808,100B，1份重复原槽1,398,276B）及18材质transmission常量两臂一致，并非免费给实际九场解码，只说明整个光学场景不是脱离原几何与共同光照资产的全自包含游戏包。
+
+实际bug：旧MASK严格>而非glTF cutoff≥，旧Mip级数检查没有严格逐级双轴。新canonical v2真实修正 1-LESS_THAN(alpha,cutoff)，逐级实际subimage到1×1；三臂238/239/239唯一TX真实检查通过、真实non-square仅M0错误缓存拒绝；20 MASK材质每臂6,088,992 texel中，源8672、旧/修11550个临界.5值受旧错误影响。原版Blender真实节点构建及端点验证，无重渲整场/不重签旧图。新源码 scripts/research/k2_scene_optics_audit；需原作者绝对效果时独立校准成熟SpecGloss/DDNA/原DDS mips，不擅改冻结reference。
+
+RGB修复依据已发现颜色问题，复用原普通视图，因此是开发反馈/因果修复、不称新盲泛化；未直接把独立采样坐标/分数送到编码器。原真实DISTS .024533→.021790仅辅助，藤叶色恢复而摩托铺石仍可见差。真实原/旧/新图在 artifacts/tmp_probes/k2_scene_full_independent_optics_20261230/actual_full_scene_render_incremental_2473862b3a16/ordinary_original_vs_old_vs_rgb_repaired_ABC.png。原作者DISTS实现/权重/明确实际原生观测接口核实，不恢复逐像素硬门或引入新阈值。
+
+## 四、关键历史机制与科研有效性整改
+
+- A：原Microsoft GenCodec/PULSE MIT cdb5a735（decoder/blocks/activation真SHA）、VectorQuantize MIT 6684c222；九场96/32、2DCB、固定粗细残差及top64，是场景适配的固定接收器，不是作者完整图像codec。45材质6400源宏页、8遍51200访问、12800步；原1,208,497B私包→真实4×4重启1,015,199B，另共享549,720B、2218/21183B头绑定合计1,588,320B。source loss平面GGX/L1/local stats及实际分母改变，非独立真mesh；6/7真实可见失败；原Mip raw预估356,285B非实包。原授权guard错误绑定现行可追加文档；新guard从原历史提交4dbf7246实际Git blob 10,170B取SHA，正/篡改负控通过。
+- 程序：真实Qwen 52 train根/12独立新作者DAG12合法运行却12/12空间常量，0/12视觉接受，matched/mismatch source弱信号。已知族Bark反演强正，与未知拓扑C/E失败区分；945B真作者图存在不等于盲反演。DiffMat原作者40node固定 technical_fabric_scales，14暴露参数8 Adam、真实loss .005691→.0001863（约96.73%），非拓扑发现、非完整4K9场实包。官方88 demo仅1无需SAT可运行。Material Maker C42人为先指定#2087真实图17,505B，原生2×2K独立重放、细表面仍负。ShaderAgent ee84ce7b 原版两真实2K材质105/189首版+结构改写四实包（1192/1517B、871/1080B），铜掠射DISTS .4434→.1987仍失裂网，树皮变差。Material Apprentice原RAG/Generator真实T01 758B，盲方向/涂层失，重写非法socket/全黑ramp，无付费有效候选。已经运行过的公开DSL和RAG不是新机会。
+- DAG实际可重复写同参数的解析缺陷。新增 safe_dag_native_decode_hardened_v2 拒绝重复write、保持合法多次集合insert。实际蓝砖/薄荷/常量原包解析、有效CRC冲突/相同重复写负控，5/5通过。固定源安全archive SHA及成员SHA，取消隐藏escrow/环境override；CLI明确原native worker和author adapter SHA参数，未实跑新bpy整图，不冒称全部原运行时自带。常量视觉负证不改判。
+- MatFusion/DDCM/ILVR：真实V1 corrected+diffusers fork+原DDCM/ILVR步适配，非作者完整Euler。原293B轨迹与167B条件/392B组合实际码流；低频和付费rough/spec同时改变，不能单归因ILVR。原权重1,024,440,341B且真原mesh近景错误。新增历史回放锁283个依赖源码/配置/权重及历史实包，旧encoded cache比较改为可选后处理；未重跑GPU。Cherel原MIT、改[-1,1]归一化、batch4非原z-score/batch16，真实历史15k训练和推断；新增实际基础图+两臂12场输入严格SHA，完整诊断费用1,077,380B，不授权逐材质权重部署。WaveAtom原C99+FFTW原变换实际normal-only59,997/25,000B两个历史实包独立原作者逆变换复现原NPZ SHA；Q/索引是本地适配而非作者完整codec，真失败域normal-only。SWD原VGG代码及权重SHA核实、物理triplet改动非完整原optimizer，未发现明确源码许可，不重新分发。均保持历史记录和原失败边界。
+- 实际162候选的 source_score 全空。旧HiGHS即使给定预算缺真实source score也退到费用最小，不是视觉质量或AI优化。实际新 select_catalog.py 强制显式 cost-diagnostic，实核347不同付费blob SHA，重算6,838,562B（含已知失败）；source-quality明确拒绝。保持原SciPy MILP/HiGHS，绝不消费独立真值。
+
+## 五、工作树、源登记与真实证据纪律
+
+原Git297未跟踪条：295实际文本、2嵌套参考repo；文本5,806,512B，原跟踪/ZIP归一hash相同145，不同150。已本地原字节备份295文本1,624,976B SHA572f9719fb08518164c9c7432e0d047c6711967ae081a0dd53e51a455e0e479e，逐原文件hash/CRC；原路径全保留，私有文件和两个repo不删不移不推。备份 artifacts/tmp_probes/k2_integrity_audit_20261230/local_untracked_text_source_snapshot.zip。实际调整.gitignore默认忽略临时/报告，已有103跟踪历史不变；AGENTS、执行手册明确正式源和安全收据择实进入scripts/research，禁止批量加原数据或独立参考。生产guard只静态42生产路径、冻结边界与源登记；pending不是算法审核批准，不能把形式检查当视觉/物理认证。
+
+## 六、下一实际科学挑战，而非治理或重复实验
+
+NHT ECCV2026真2D自适应三角+Clough–Tocher+harmonic/MLP，原作者RGB实码率.2539 bpp是完整9场.05的5.08倍；官方2ae7ab0a72ae1fb8afc295e113c7bb8895c62b28发布只含3D/AOV（无AO/Aux），fork image_fitting.py为普通Gaussian/2DGS，不含论文2D实现；逐图MLP也冲突，不自行重写简化。参考[论文](https://arxiv.org/html/2604.01204v1)和[官方源码](https://github.com/nv-tlabs/neural-harmonic-textures/tree/2ae7ab0a72ae1fb8afc295e113c7bb8895c62b28)。MultiMat ICLR2026真实逐节点执行反馈/树搜索/DiffMat但无公开可运行完整源码/权重/Adobe数据，7B/8×A100原任务，5图场，不冒称可用或近无损。[原论文](https://arxiv.org/html/2509.22151v2)。ShaderAgent与Material Apprentice已有真实历史负证，不重新换模板。
+
+新可证伪研究为**已付费物理条件下的有界非局部残差变换**，区别随机高频交换、粗条件生成：真实支付编码原残差，不免费提供源、高频donor或图索引。256宏页内32²块、最多8块同组路径；仅已付A解码多物理字段决定整数近邻和确定性排序，原SciPy正交2D DCT+路径Laplacian 1D DCT，三臂同锚、量化和真实Zstd索引/页偏移：(1)identity单块 (2)固定空间路径 (3)物理条件近邻路径。以容量实费和条件图比同轴空间路径的净收益为科学必要条件（不是像素视觉门）。真实石材202/203双4096²，A私包44,568/44,527B，组.05目标209,715B、余120,620B；街灯215原4096×2048，A私21,115B、组目标52,428B、余31,313B；全场一次共享549,720B实际计，不能把私有cohort冒充全场通过。完整真实九场、独立解码；如条件图无法显著增加真实容量，不反复参数、不靠渲染耗时制造成果；出现可信强正才用实际原mesh近景/变光并扩大。以[原RTBWT](https://webee.technion.ac.il/Sites/People/IsraelCohen/Publications/SPL_Oct2014.pdf)近邻层级变换为启发，[SciPy原DCT](https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.dct.html)实际复用，并非冒称原RTBWT完整codec。此科学预注册后的实际结果见下。其它全新可执行物理表达也可独立竞争。
+
+各真实收据在具体本地路径；跟踪脚本 scripts/research/k2_scene_bundle_replay/actual_integrity_audit_summary.json仅保留真实聚合、hash、相对路径（无原像素、权重、实包或独立相机数据）。原场景见[证据记录](20261229-k2-scene-specialized-compiler.md)。本复审不是新的施工路线图或产品验收门。
+
+## 七、实际新机制结果（审计之后继续，不是治理成果）
+
+**非局部条件图。** 真实石202/203、金属215全原生共640宏页/每臂，原A锚三材质冷解且历史native SHA一致。实际三臂共1,920独立宏页，源读取负控拒绝、重复0、九场SSE与编码端实测逐值一致。私费identity259,496 B/.04949493、spatial path259,624 B/.04951935、condition path258,854 B/.04937248；全场共同549,720 B另计，条件cohort若承担完整模型为808,574 B/.15422325。实际条件比同轴空间路径仅省770 B、九场SSE多2.07%、法线SSE多3.14%；实际原生梯度相对A的误差，202/203/215空间.91102/.91169/.93730，条件.92071/.92087/.95298。相较已有A三材质真实多付148,644 B，不能称场景净省；闭合原费用1,830,145 B仅参照。此为实际同费表达容量因果负证，非DISTS/像素视觉门，未验证真实3D、Mip、Halo、BC、目标GPU；不认可任何候选视觉或产品。停止该固定条件图，不重复压残差；不声称所有非局部图理论无效。实际真收据SHA 90c137f2d4bddb561fdebca92fada8c5b089d93a31f83bed77c26abcfa53be84，源码 scripts/research/k2_scene_graph_conditioned_residual。
+
+**MatLoom。** [原作者MIT](https://github.com/yflam1/matloom/tree/00d80e204497770dfbf545c5217c6971aa8db215)真原版两层golden slate 2,531 B，CPU原13地图512²完整生成3.483s（含首JIT），独立288窗0.330s，对实际中心256²全部13图（含float EXR）逐值0差。原环境OpenCV5.1无EXR writer，独立官方4.14.0.94成功。真实公共作者fixture仅证明DSL和窗口，不是Bistro扫描压缩或生产10ms。代码脚本 scripts/research/k2_matloom_qualification/actual_author_fixture_view.py；原始实际收据 e14304d6c1162da0f1a3c4ef9ae72a99fa5af031ef22afa477eaa46d8ad44b9e。原实现normal/AO从单max-height及固定滤波派生，不支持原作者非可积法线/AO独立控制。高费mat8真实原生Quéau最优可积投影仅71.85%坡度能量（非视觉门）；15/40真实中轴截面已强正仍缺焊接/微花纹，51真实chart分区已表达简易结构仍缺刷纹/磨损，既有真实物理反证使MatLoom单height+noise无新增合理高覆盖假设。不硬造图、不重复旧模板，保留成熟局部程序后端资格。
+
+**跨作者真实程序库。** [Stitch作者MIT](https://github.com/mlb2251/stitch)350804b7b35807c78bd21c313785ae5152ae2985，官方0.1.29 Linux wheel；公开26真实作者根8 creators，固定20训练/6跨creator留出，原始封存盲评不参与。第一轮实际有12宏，官方默认rewrite cost panic，官方utility-by-rewrite修正cost后独立原typed图检查仍拒绝蓝砖两个共享TexCoord作用域偏移；train20/20、其余留出5/6原图精确。完整420B宏库计费训练11365→11142+420=11562B，留出混合3098+420 vs3036B，既有OEGIR6675/1700B；不能称语法正确/搜索成功。一次明确bug纠正：显式SSA端口引用而非lambda capture，同官方算法同20/6，真实26/26完整逐节点/边/参数精确，无panic，53份真包。实际全26原14496→14407+401B库=14808B（+312B），既有OEGIR8375B；真正TexCoord→空间节点宏在训练15次、独立留出0次，其余仅单Bump/AST样板，不减少留出空间组合搜索。此为库容量/跨作者结构共享负证、不是盲反演成功或真实扫描不可行定理；不因bug误判，也不扩训CrossBeam。官方CrossBeam Apache c43cb523仅文字/逻辑权重，[官方源码](https://github.com/google-research/crossbeam)，原ProgramSearch无明确许可/权重，均不可直接作为PBR反演现成模型。实际两轮安全源码/原panic/拒绝与SSA收据包 scripts/research/k2_program_questions/replay/q2_multifield/actual_stitch_two_rounds_source_safe.zip，22,173B SHA bc635c34608503cfc64906a559838793eac058573df755ea51b447f8b733ff62；无完整作者图、私有源、真实图像、权重或独立真值。停止此小语料语法归纳机制，不以token压缩冒充研究进展。
+
+## 八、下一独立表示资格（预注册）
+
+真实既往12/25仅有TensorLy TT候选文档链接，普通矩阵低秩负证不证明坐标二进制交错层级量化张量链（QTT）的表示能力。QTT采用4^d×C坐标高位/低位层级、物理字段数值因子有界收缩，显式核/量化/头部真实计费（非逐材质神经解码权重）。4K秩16–32二进制交错核有目标级字节数量级潜力，未证明实际品质。优先真实mat8原4K雕花旧1,007,389 B、真实独立闭合mat197原2K石旧587,281 B；九字段定物理域，严格常量与非恒定标量区分。原版[TensorLy tensor_train](https://tensorly.org/stable/modules/generated/tensorly.decomposition.tensor_train.html)真实递归SVD、与原作者[PuTT ICML2024](https://github.com/sebulo/PuTT)渐进MPO不同；先基于目标字节固定两预算、实际独立全原生及页读取验证，.025和.05不另设产品阶段。原PuTT仅在具有明确实费和空间容量正信号时考虑，不把TT-SVD单点负证冒成所有层级方法失败。真工业扫描原mesh视况和独立视觉控制必须真实执行再讨论品质；尚无该结果，不提前写成功。持续开放其它机制，保持工程红线。
+
+
+**实际最后整合检查。** 本轮新作者源码LF规范化18项，原执行前字节安全本地快照 SHA3953262814eeb1228b451f6d860664732be170d84db42617b4316c1632f11250；逐项AST/JSON等同，最终读取器SHA cd237cc4a50011b2f22ab6745e8b1c0aeb0c5df57292243c4713fc5473a0e412、八项A实际pin核验和原14/14 -O容器回归重新通过。原paid共享receiver精确字节以原文ZIP归档（原始源SHA3af864a0...不变），保留本地原文件；只机械读取ZIP中固定源并抽取同一原类函数，避免文本行尾规范破坏历史码身份。在实际真实费用验证后原生产verify_guardrails检查通过，source errors0、pending113（尚未认证）、42生产路径0违规/Python隔离通过；冻结Judge SHA2d759fd55ead6bdb50af867b1ce1b1906a044b202320ce0b84ffe7d78df40cb3、BC尾SHA557eaab53ed5fc0c1f5176a90bb02e74d907d3cfdef68a3c40e7a19484fd93ae不变。原实际收据SHA33f94e26af3b15ec28f15296261d646a74a064fa0304a5ca95b76bc4e83a97db。这些是治理与可重放硬事实，不是视觉或生产验收。
+
+原共享参考ZIP最终入口真实两材质512页再冷放，全部原独立物理字段SHA一致、重复/周期/局部0（只因真实入口包装改变进行这一次针对性回归），实际收据SHA3d20afdff5642ded63ed9ec3aa19083a9c906417a6f800b956048cd2214a0e85。

@@ -29,6 +29,6 @@
 
 ## 工作区
 
-- 使用仓内 `.venv` 与 `oegproc.paths`。datasets 只读。运行产物仅写 artifacts 的 gate_reports、prior_checkpoints、static_bundles、scene_paks、tmp_probes。检查磁盘余量、长任务设超时。有效原始证据、研究源码、模型/包及日志不得清除或移动破坏历史引用；可再生临时物另行分类，确认无依赖后清理。
+- 使用仓内 `.venv` 与 `oegproc.paths`。datasets 只读。运行产物仅写 artifacts 的 gate_reports、prior_checkpoints、static_bundles、scene_paks、tmp_probes。检查磁盘余量、长任务设超时。有效原始证据、研究源码、模型/包及日志不得清除或移动破坏历史引用；可再生临时物另行分类，确认无依赖后清理。 可复用的活跃研究实现须有正式 `scripts/research/` 源码入口或经内容哈希核验且含必要源码的安全归档；`artifacts/tmp_probes` 与 `gate_reports` 默认是本地证据，不再由于扩展名白名单自动进入 Git。原先已追踪历史文件不动；未归档的本地证据须保留并记录SHA，私有观察/源数据/码流/权重不得批量提交。仅按明确审核范围选择正式报告与源码。
 - CUDA 和 WebGPU 共用 `oegproc.bc_tail.gpu_lock`，禁止强杀外部进程。云端 CU 为零。Step 8 封板前禁止读写 EEngine 和历史冷归档。
 - 源码与文档 UTF-8 无 BOM、LF。Git 追踪体积 <3 MiB。新增模块、依赖和测试按 [执行与测试手册](docs/STAGE_EXECUTION_AND_TEST_RUNBOOK.md) 登记。主线文档只承担一个明确职责；历史报告精确归档，不篡改原记录。

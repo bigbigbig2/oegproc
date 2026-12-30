@@ -1,0 +1,1 @@
+shader OegNativeTexture(string filename="", int FirstChannel=0, point UV=point(u,v,0), output color Value=color(0.0)) { Value=texture(filename, UV[0],1.0-UV[1],"wrap","periodic","firstchannel",FirstChannel); }
