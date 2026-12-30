@@ -98,3 +98,21 @@ CVPR2020 Henzler/Mitra/Ritschel原Neural Texture Space，MIT作者仓henzler/neu
 先对作者2D device核心作忠实Jiterator host适配，保留hash数学、常量、类型和坐标修改/恢复顺序，显式修正无意义scalar restrict和pow重载以适应NVRTC。原编译失败和收据序列化失败均保留。F32/F64各1142坐标点实际运行；完整288及负原点/非二次幂wrapped-lattice重算窗口均0差，forward双线性恒等式最大误差F32约4.77e-8/F64为0。峰GPU allocated7,372,800B，驻盘约2.8MB。这仅资格选定的device forward分支。
 
 原backward存在决定性数学反证。F64坐标(0,.4999999)、seed .125，由同GPU四角hash得到正确梯度(.121757227,.023567062)，原body返回(.395932646,-.250608357)，偏差各.274175419，forward差约5e-17。反例保存在 noise_qualification/original_gradient_counterexample.json。保留原版失败，下一步仅允许添加显式corrected-gradient分支，严格用双线性解析导数/独立有限差分/边界单侧导数对拍，forward/hash必须保持原样。原版结果不得改签；更换hash、训练PBR场或空间编码收益另行预注册。该修正属于实际原算法bug校正，不是新压缩成果。
+
+corrected分支已实际通过F32/F64各1142点、有限差分、边界单侧及affine链式梯度对拍，forward与post-state逐位保持原样。修正报告SHA952af9434048081dc68c6172e8cfa5968476509f2e73a6d0e0c0aa7ff640cd09，单行diff SHA f43a47838d5b8620a13f05382e2658c9ec9b94b67b52b312f01b924143000826。GPU峰allocated74,488,320B、8.766秒、含缓存证据约8.1MB，仍未训练PBR或资格客户端。
+
+### 直接九字段路径和稳定周期算子预注册
+
+取消把共同NTC D的成功作为所有G研究的前置。该依赖仅属于G替换D fine8这一特定接口。已有native九字段Q16强控制可直接固定物理消费语义，允许共同G直接生成native9，NTC参考继续独立验证。这样可区分D的自由度/求解限制与G的新表达能力，落实用户不预设架构的授权。下一生成器的实际训练配置仍在执行前登记，宽预算与最终验收分开。
+
+原double tan/sqrt随机hash不具备WGSL直接同构实现，下一步资格一个明确的新组合，保持全局锚定、有限逐点访问并支持CPU/C++20/WGSL对拍。整数hash必须忠实用作者Mark Jarzynski/Marc Olano的MIT PCG3D，commit 1fb719e274fcb81a4bcbb10ba01d4f0021d1aaef。pcg3d.hlsl SHA2f6583827ded7084a875fc3d72e140b50f3ace09371ac72cf1fb487ca4e4e375，LICENSE SHA c685c1bd2e1394b6749ebf42bc8c1551453cdd4c8164691a864331b5a31b08a9。保留依次in-place的乘加顺序及模2^32语义。它作为图形随机场使用，不作安全或密码性质研究。
+
+冻结初始算子域为2K/4K各轴、native整数坐标先wrap、octave0..7。坐标矩阵A=B/16，B用i16存，量化后各行L1≤128、det B非0。像素中心p2=(2x+1-W,2y+1-H)，令N=(B p2)2^o，坐标为N/4096，周期整数矩阵P=B diag(W/2048,H/2048)2^o。每个integer corner k采用q=floor(P^-1k)、r=k-Pq，以PCG3D(r.x,r.y,seed)取值。quotient用整数adjugate/determinant和真正floor，不用浮点逆矩阵。负det先统一分母符号。此组合的周期性质由r(k+Pm)=r(k)给出。
+
+为把双线性输入也做到bit-exact，采用PCG高16位为U16格点值。nearest按floor(N/4096)；bilinear按floor((N-2048)/4096)及Q12余数，先横轴后纵轴分别正数round-nearest，再移12位。所有乘加上界在u32内，结果U16转F32乘2^-16精确。提供标准四角解析偏导的Q16有符号舍入值，供差分随机特征使用；与各B列相乘后乘2^-24得到归一化方向特征，整数分子绝对值<2^24。浮点MLP不据此自动获得bit-exact资格。
+
+坐标/整数边界已由独立CPU分析给出并须在正式实现重测。M=Bp2绝对≤524160，N绝对≤67092480，P行L1≤32768，det绝对≤2^30，adj(P)k两项差≤1073545216。域外坐标须先wrap，额外octave8不在此域。det P为±1时该octave只有一个余类，记录为容量退化，不能误签数值失败。64²仅当实际全九字段恒定才走显式付费constant route，其它小尺寸非恒定输入尚未资格。
+
+真实前向包含Q4、Q12与U16离散舍入。对shadow矩阵或坐标使用连续双线性STE只能标明为优化代理，不声称离散前向的精确导数。必须分别验证固定前向跨CPU/C++/WGSL逐位、原/修正解析式、连续relaxed分支有限差分和STE所选代理路径。构造后不原地改写调用者坐标，保留原算子独立结果。
+
+初始资源仅随机/边界坐标资格，不使用source fitting。CPU2、GPU经gpu_lock调度，单次显存<1GiB、缓存和证据<32MiB、显式180秒可恢复片段。实现及实际数值资格通过前不把新算子称为生产可用，也不据此宣布PBR表达或压缩收益。所有新源码、许可证和必要运行时参数进后续真实账本。
