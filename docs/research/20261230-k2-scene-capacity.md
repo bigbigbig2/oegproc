@@ -358,3 +358,23 @@ v4两组各8对完整768²动态光学已完成，5/215渲染428.750/211.640秒�
 成熟路径同时核SciPy1.18.1 BSD3 bisect.c revisione4e854eaa8f18d807cd3496028e257e36caa93cc、SHA0d2539874a05ac8c4ff7cdaf258969b1c418e854309aefd95fe53e40e6187c6d，及Google Research soft_topk/soft_ot.py commit5b09c22d73a9d35eb6c5d2a99b95677a45053466、Apache2、SHAe707f94d39425882f79154d4f574d9f00e0b97cfb8a287c7f4ae4fc43a078d64。先审并实际调用Google选定双列entropy OT primitive，绕开会改变cost/设备/dtype的wrapper，a_i=1/16、nu=[mu,1-mu]、C_i=[-z_i,0]、epsilon1。原F64/F32 forward、原implicit backward和非整数budget对POT及SciPy标量根核验，保留全部实际失败/必要兼容差异。存在适用的原实现即直接复用或忠实移植，具体不适用需真值证据后才选择有据的特殊化。无许可的同形gist只作数学线索，不复制源码。
 
 源逆与数值点测包含全相同logits、共同偏移、leaf排列、mu0/1及极小正mu、cap/饱和与非法域。候选softcap L=log(2^24-1)约16.6355由F32端点精度给出；source inverse可先以2^-23夹端点使logits严格位于L内，实际DC/原生误差照报，owner级已核实常量最终仍逐位覆盖。latent64方案在固定root/noise时最多64维shape流形，不能冒称任意134维组可逆；fine noise随leaf变化是另一信息输入，也不能用几何逆证明共同G已拟合。当前CPU2/RSS≤2GiB、180秒、原版点测与源码/许可≤8MiB、无GPU/源拟合/私有输入。后续完整算子/source-native及GPU资格依选定成熟分支另锁。
+
+### 原双列OT与独立标量参考实测
+
+Google原selected primitive实际10case×F64/F32已完成，200iter、CPU数学段2.745秒、180163B证据，summary SHAc6f0b9de42bae04879b9d669b6dc809306596deeadef00f40a9adf6dd7fbe0e0。原helper按global CUDA availability决定设备，CPU harness仅覆盖该谓词为False，原数学body与源码不改，host兼容条件明确保留。正常fractional F64 forward/VJP误差1.40e-13/3.25e-14，F32约6.14e-8/4.56e-8。
+
+决定性F32反例为8个+L/8个-L且mu=.5。原forward误差5.96e-8，但原Schur K得到0，稳定独立K为5.96046349e-8，原矩阵求逆报奇异；high_mu的原VJP误差.25而独立梯度约1.38e-8。源callback只返回Gamma，有限迭代row residual存在时sigmoid(z+b)=Gamma0/(Gamma0+Gamma1)，不等于原16Gamma0，cap_one F64/200iter已有6.63e-7差异。原generic inverse因此不适用于当前F32饱和域，停止在该分支加迭代修补。
+
+独立field_scalar_reference.py直接调用SciPy原bisect/POT log，28case+9组合成逆4.046秒、RSS616181760B。mean最大误差3.33e-16、普通VJP/正确质量BCE/softcap FD误差2.44e-10/5.72e-10/4.54e-10，source onehot逆最大误差4.61696e-7。原直接sum(expit)残差在high_mu且不匹配BCE下FD误差9.434e-4，虽绝对mass残差很小，b的条件数仍有数值限制；原记录保留而非签全域通过。summary SHA3a6bd39b2651a34dcaca84a6a25567e7615e5dc19fa59f3c4ff72b6e02e3afba，源码SHAa2e14135c9526c8569dc5b8c18b3e81a54d352ed4ec8a2255bd535192be9d9f4。
+
+### 稳定Bernoulli field算子实施与真实源资格
+
+依据以上已核原分支及独立真值，选择忠实移植SciPy bisect.c的括区/端点/符号/二分控制，并将原双列implicit公式精确代数化为sum(a*s)的稳定专用形式。不是重写通用OT solver，不复制无许可gist。原SciPy C及BSD3、Google选定源码/Apache2归档保留来源；成熟SciPy/POT仍直接调用作独立参考。formal源码field_scalar.py为NumPy运行时、field_scalar_torch.py为离线autograd、field_scalar_qualification.py为资格。
+
+每字段16leaf，raw经z=L*tanh(raw/L)，L=log(2^24-1)。forward同时返回p及有限校准logits t=z+b，端点mu0/1为显式constant branch，其logits占位不供BCE消费。固定32二分，每row独立冻结已完成状态，归约固定16叶顺序；常量logit下p=mu且连续implicit Jacobian保留，不能因前向flat而切掉可学习梯度。bracket仍为logit(mu)-max/min(z)，F32向外数值余量按8eps*(1+abs(logit(mu))+L)给出，异常括区/underflow明确报，不冒称任意FP32输入精确。
+
+为消除饱和概率的相减误差，令w=exp(-abs(t))/(1+exp(-abs(t)))，p在t≥0时为1-w，其余为w。根残差用(n_positive-16mu)+sum(negative-side w)-sum(positive-side w)，而非先把近1概率求和再相减；stable s=w*(1-w)。这是同一方程的精确代数，数值域与原直接残差分别记录。backward对p用diag(s)-ss^T/S，对logits用I-1*s^T/S，S=sum(s)；组合VJP及mu导数均独立核验，softcap链保留，BCE不把raw head梯度默认简写成p-y。
+
+资格先重放原28case与极小mu/饱和/flat/shift/permutation，调用SciPy独立根；原high_mu不匹配BCE另用已安装mpmath80位直接方程核验，避免只在两个F64实现间互相作证。核F64/F32值、logits、mass、Jac/一般VJP/BCEWithLogits与softcap完整链，端点/退化/失败状态全部记录。CPU已核参考原结果不覆盖。再做CUDA实际原算子同域/资源与不同batch重算，不读取私有评价。
+
+真实源部分复用既有58owner各一128tile、正式root10/常量与hash选择，source线性scalar7的显式inverse以2^-23夹端点并反softcap，再由付费mu校准；比较全部60绑定的native9、4×4DC与原native常量逐位精确，normal沿已资格原p构造。所有source logit真值只作operator能力，不成为共同G免费输入，不从它签共同模型/视觉/压缩。CPU2、GPU经gpu_lock≤2GiB/RSS3GiB、每片180秒、证据≤32MiB、盘保留40GiB，无源拟合/私有输入。该资格成立即进入共享leaf共同场与已选择完整patch目标的实际能力实现，普通研究依连续授权推进。
