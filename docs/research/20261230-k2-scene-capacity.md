@@ -90,3 +90,11 @@ F32边界的全局manifest和它引用的完整分片须持续受保护，QAT不
 - 新求解输出隔离在 scene_bootstrap 与 bootstrapped_training，身份绑定本段协议commit、初始化/训练源码、原上游、源清单及实际pool/shard。初始化全部源即有完整可解析的latent，未优化状态如实标注。保留旧失败轨迹。本轮总驻盘继续按实际清单控制64GiB，目标GPU、完整动态、BC/Mip/Halo与最终.025–.050合同仍待真正证据。
 
 宽预算表达尚未成立，当前没有同品质整景压缩突破结论。独立空间生成机制的候选仅做原版和可实现性调查，须在固定共同decoder的真实高品质证据后再预注册和执行。
+
+### 新空间机制的原算子资格
+
+CVPR2020 Henzler/Mitra/Ritschel原Neural Texture Space，MIT作者仓henzler/neuraltexture@95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c，实际具有多octave绝对坐标noise、共同逐点MLP和style输入拼接。64维style是输入数据，空间变换作用于坐标，不生成材质专属神经权重。它提供与固定texton/频谱不同的非线性多尺度随机场候选。当前没有九字段品质、场景成本或目标性能证据。
+
+先对作者2D device核心作忠实Jiterator host适配，保留hash数学、常量、类型和坐标修改/恢复顺序，显式修正无意义scalar restrict和pow重载以适应NVRTC。原编译失败和收据序列化失败均保留。F32/F64各1142坐标点实际运行；完整288及负原点/非二次幂wrapped-lattice重算窗口均0差，forward双线性恒等式最大误差F32约4.77e-8/F64为0。峰GPU allocated7,372,800B，驻盘约2.8MB。这仅资格选定的device forward分支。
+
+原backward存在决定性数学反证。F64坐标(0,.4999999)、seed .125，由同GPU四角hash得到正确梯度(.121757227,.023567062)，原body返回(.395932646,-.250608357)，偏差各.274175419，forward差约5e-17。反例保存在 noise_qualification/original_gradient_counterexample.json。保留原版失败，下一步仅允许添加显式corrected-gradient分支，严格用双线性解析导数/独立有限差分/边界单侧导数对拍，forward/hash必须保持原样。原版结果不得改签；更换hash、训练PBR场或空间编码收益另行预注册。该修正属于实际原算法bug校正，不是新压缩成果。
