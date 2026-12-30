@@ -165,6 +165,8 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 联合16子单元先以`stereographic_joint_qualification.py`核实几何、稳定离散度及FP32/native9限定，再用`joint_source.py --owners 10 215`点测与省略`--owners`的全58owner源逆资格。`--output`必须为新的允许artifact目录。源能力读取既有只读native cache、逐实际块SHA核验，不访问私有视图，source inverse shape不能当免费运行时输入。依赖沿用NumPy/Zstandard，无新增包。该数值与源能力收据不签视觉或生产通过。
 
+`joint_constants.py build`只读取已核实全源min/max审计及manifest，生成显式常量实包，`parse`分支仅需标准库。`joint_model_qualification.py`先CPU再`--gpu`，分别核对原MLP、独立联合几何/scalar、恒定字段、零sigma梯度及分块数值，GPU遵守gpu_lock。`joint_numpy.py`是后续source-free解码所用的纯NumPy算术，源loss/模型构造仍在离线端。实际VGG训练工作集需另做两owner点测，不能把小算子资格的显存数字称完整训练或生产峰值。
+
 ### K2-DT1 / CST / AC1–2　九场核心研究复验
 
 反射地址RA1/RA2的历史入口与顺序见[原研究记录](research/20261230-k2-reflection-address.md)。encode、measure、upload、evidence对应RA1，author、trials对应RA2，净输出目录要求沿原实现。历史光学锥执行身份见[源码归档记录](research/20261230-k2-optical-cone-source-record.md)。本次提交只做静态检查及既有收据读取，未重启研究、训练、全量验收或大规模渲染。
