@@ -144,3 +144,7 @@ style初始化采用作者uniform[-1,1]，全部随机参数由固定公开训�
 优化沿用原Adam lr1e-4、weight_decay1e-4。初始8192步分900秒可恢复片段，同一共同权重和输入style联合优化，固定RNG记录已抽样owner/tile/条件，步数不是收敛或极限证据。先合成物理/梯度和小真实全宽资源点测，再实际源拟合，失败保存并定位。GPU5GiB、CPU3GiB、两线程、磁盘底线40GiB，新增G恢复/包/日志2GiB，native导出另按完整既有预算核算。先静态检查，短资格预计180秒/32MiB，第一训练片段最多900秒/256MiB日志及恢复点。
 
 独立NumPy解码只读真实paid包，原生全九字段、负坐标/周期/288相邻交集和共同MLP对拍。对照为同coarse包bilinear9与原生Q16强控制，比较实际完整费用。候选冻结后交独立v3三维连续轨迹，先5/215然后扩至19组，完整同尺寸DISTS仅排序，实际观察再给结论。广泛表达成立后才研究减少coarse条件的必要信息，不能把约8.54裸bpp条件或局部生成成功冒充最终目标。所有BC/Mip/Halo/目标GTX和产品验收仍需真实完成。
+
+源侧环境细节在实现前锁定为seed20261230的四单位随机方向，RGB幅度.2375*U[0,1]、kappa为4/16/64/256，加.05常量项，方向环境上界≤1。8×4维scrambled Sobol同seed，前两维GGX、后两维cosine。joint字段为sRGB3、canonical signed XYZ3、AO/roughness/metallic/Aux，共10维。线性渲染以标准linear-to-sRGB输入VGG，不增加clipping或tone-map。源侧反射训练代理的transmission限制单独记录，完整付费物理语义由独立三维验证承担。
+
+原生导出先5/215点测，其余成员继续独立解码。评价prepare可显式指定这两个冻结组，严格验证实际已解码成员/付费完整包语义，收据标为PARTIAL_NATIVE_POINT_TEST并列全量未覆盖，不要求其余数百MB原生输出先完成才开始点测。默认完整评价仍要求全部60，分批不能冒充整景表达。

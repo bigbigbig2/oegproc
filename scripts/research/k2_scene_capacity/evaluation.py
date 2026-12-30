@@ -295,7 +295,13 @@ def prepare(args):
         raise ValueError(f"Paid optical semantics differ from legal evaluation input, see {out / 'paid_semantics_comparison.json'}")
     rows = candidate["materials"]
     natives = {r["material"]: r for r in rows}
-    if len(natives) != len(rows) or set(natives) != set(expected):
+    selected_groups = set(args.group) if args.group else None
+    observations = [r for r in inputs["observations"]
+                    if selected_groups is None or r["group"] in selected_groups]
+    if selected_groups is not None and {r["group"] for r in observations} != selected_groups:
+        raise ValueError("Requested group is outside frozen evaluation inputs")
+    required = set(expected) if selected_groups is None else {r["material"] for r in observations}
+    if len(natives) != len(rows) or not set(natives).issubset(expected) or not required.issubset(natives):
         raise ValueError("Candidate must contain every distinct closed-group consumer")
     for mi, row in natives.items():
         validate_native(row, expected[mi])
@@ -304,7 +310,7 @@ def prepare(args):
     jobs = []
     evaluator = ref(Path(__file__))
     optics = ref(Path(__file__).with_name("optics.py"))
-    for observation in inputs["observations"]:
+    for observation in observations:
         mi = observation["material"]
         job = {"schema": "OEG_CAPACITY_OPTICS_JOB_V1", "evaluation_inputs": ref(args.inputs),
                "candidate_receipt": ref(args.candidate), "source_manifest": inputs["source_manifest"],
@@ -326,6 +332,8 @@ def prepare(args):
                "candidate_receipt": ref(args.candidate), "blender": inputs["blender"],
                "optics": optics, "evaluator": evaluator, "jobs": jobs,
                "groups": len(jobs), "closed_group_materials": len(rows),
+               "decoded_materials": sorted(natives), "required_materials": sorted(required),
+               "coverage": "FULL_COHORT" if set(natives) == set(expected) else "PARTIAL_NATIVE_POINT_TEST",
                "logical_texels": source["logical_texels"], "visual_review": "NOT_REVIEWED",
                "status": "PREPARED_NOT_RENDERED"}
     write(out / "prepared.json", receipt)
@@ -466,6 +474,7 @@ def main():
     prep.add_argument("--inputs", type=Path, required=True)
     prep.add_argument("--candidate", type=Path, required=True)
     prep.add_argument("--output", type=Path, required=True)
+    prep.add_argument("--group", type=int, nargs="+", help="Explicit partial point-test groups, with coverage recorded")
     prep.set_defaults(function=prepare)
     source = commands.add_parser("prepare-source")
     source.add_argument("--inputs", type=Path, required=True)
