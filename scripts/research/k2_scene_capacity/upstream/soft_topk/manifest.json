@@ -1,0 +1,34 @@
+{
+  "format": "OEG_UPSTREAM_SELECTED_SOURCE_V1",
+  "repository": "https://github.com/google-research/google-research",
+  "commit": "5b09c22d73a9d35eb6c5d2a99b95677a45053466",
+  "license": "Apache-2.0",
+  "purpose": "Unmodified selected-source provenance for faithful Bernoulli projection port; no source pixels, data or weights.",
+  "normalization": "UTF-8 without BOM, LF only; raw and archived hashes recorded independently.",
+  "files": [
+    {
+      "file": "soft_ot.py",
+      "upstream_path": "soft_topk/soft_ot.py",
+      "upstream_url": "https://raw.githubusercontent.com/google-research/google-research/5b09c22d73a9d35eb6c5d2a99b95677a45053466/soft_topk/soft_ot.py",
+      "original_bytes": 7635,
+      "original_sha256": "e707f94d39425882f79154d4f574d9f00e0b97cfb8a287c7f4ae4fc43a078d64",
+      "original_CRLF_count": 0,
+      "archived_bytes": 7635,
+      "archived_sha256": "e707f94d39425882f79154d4f574d9f00e0b97cfb8a287c7f4ae4fc43a078d64",
+      "normalization_changed": false,
+      "reused_evidence_path": "artifacts\\tmp_probes\\k2_scene_capacity_20261230\\google_entropy_qualification_v1\\upstream\\soft_ot.py"
+    },
+    {
+      "file": "LICENSE",
+      "upstream_path": "LICENSE",
+      "upstream_url": "https://raw.githubusercontent.com/google-research/google-research/5b09c22d73a9d35eb6c5d2a99b95677a45053466/LICENSE",
+      "original_bytes": 11358,
+      "original_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "original_CRLF_count": 0,
+      "archived_bytes": 11358,
+      "archived_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "normalization_changed": false,
+      "reused_evidence_path": "artifacts\\tmp_probes\\k2_scene_capacity_20261230\\google_entropy_qualification_v1\\upstream\\LICENSE"
+    }
+  ]
+}

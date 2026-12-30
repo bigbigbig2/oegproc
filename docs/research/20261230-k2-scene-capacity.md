@@ -378,3 +378,23 @@ Google原selected primitive实际10case×F64/F32已完成，200iter、CPU数学�
 资格先重放原28case与极小mu/饱和/flat/shift/permutation，调用SciPy独立根；原high_mu不匹配BCE另用已安装mpmath80位直接方程核验，避免只在两个F64实现间互相作证。核F64/F32值、logits、mass、Jac/一般VJP/BCEWithLogits与softcap完整链，端点/退化/失败状态全部记录。CPU已核参考原结果不覆盖。再做CUDA实际原算子同域/资源与不同batch重算，不读取私有评价。
 
 真实源部分复用既有58owner各一128tile、正式root10/常量与hash选择，source线性scalar7的显式inverse以2^-23夹端点并反softcap，再由付费mu校准；比较全部60绑定的native9、4×4DC与原native常量逐位精确，normal沿已资格原p构造。所有source logit真值只作operator能力，不成为共同G免费输入，不从它签共同模型/视觉/压缩。CPU2、GPU经gpu_lock≤2GiB/RSS3GiB、每片180秒、证据≤32MiB、盘保留40GiB，无源拟合/私有输入。该资格成立即进入共享leaf共同场与已选择完整patch目标的实际能力实现，普通研究依连续授权推进。
+
+### 共享原生纹素场与完整有序patch目标的能力协议
+
+本段在新模型实现、完整源尺度统计和任何源拟合前冻结。前一joint16已保住法线离散度而源侧相邻关系错误，公开源诊断及独立有序patch资格支持同时移除固定叶槽头与Gram信息损失。新候选是一个跨全部57非恒定owner共用的原Henzler MLP body 250→256×4→64，再对每个真实原生纹素使用同一个160→32→9 head。160输入为body64与该纹素的既资格noise96，noise顺序同group features的nearest/bilinear48及dNativeXY48。body和head均用作者lrelu原分支，negative_slope=.2，283529共同参数，裸F32共1134116B。body输出是64维激活，绝非权重或adapter。style64及矩阵/seed维持既有付费输入语义，全部57owner共享相同body/head，无逐材质神经权重。
+
+raw9前两维为normal q，后七维为linear RGB/AO/rough/metal/Aux。16真实纹素组成全局4×4完整组，normal沿已资格立体投影mean/RMS/统一lambda构造，scalar按8c12183稳定Bernoulli softcap与付费root均值校准。flat的隐式shape梯度保持有效，mu端点精确旁路。原native常量在最终sRGB/native映射后精确覆盖。分组校准和body条件仍可能造成边界，不能预称全局连续或任意134维可逆。纯NumPy运行时分256完整组，密集层einsum optimize=False，禁止运行时物化整288²×noise96。父组补齐最多3px加root邻域4px为7px支撑，生产其余约束仍待实际验证。
+
+新源目标使用physical10为linear RGB3、canonical signed XYZ3、AO、rough、metal、Aux。原g_physics.joint10是sRGB，不可混用。复用原srgb_to_linear和canonical_normal，均按F32转换，与loss精确同定义。先流式遍历冻结无损cache所有58唯一owner的完整原生有效范围，F64 count/mean/M2及min/max，排除padding、不重复aliases。每owner固定中心和尺度，source与candidate共用(value−mean)/max(std,1e-4)，严格常量轴scale=1。1e-4来自既有ENERGY_EPSILON=1e-8平方根，仅数值单位下限，不是质量门。中心化避免常量附近normalZ的大量级距离相减。尺度为源侧训练辅助，解码不需要，不算免费场景运行时先验。完整统计CPU2/RSS≤2GiB、每片300秒、输出≤16MiB、磁盘保留40GiB，可按owner恢复，逐源块SHA核验。
+
+主目标为真实完整有序physical10 patches的原GeomLoss0.2.6 balanced debiased tensorized Sinkhorn，p2、blur=.1、scaling=.99、reach=None。尺寸1/2/4/8各256样本，每个4×4起点相位16样本，各尺寸除sqrt(10×area)后等权均值。每次draw从真实128tile合法起点0≤x,y≤128−size均匀抽取，source/candidate共用起点，不以%128制造两侧假邻接。有限样本偏差和独立seed基线继续作为既知限制，full16和每相位N16不进训练。调用维护者max_diameter取得实际bbox直径，传公共diameter=max(actual,.1)，保留实际终点epsilon=.01并处理全常量重合域，调用前先对该分支作已知答案/有限梯度资格。成熟OT原数学不修改，不用投影/Gram替代完整patch向量。
+
+仅在语义MASK/BLEND且Aux非全源常量时，额外加权1的BCEWithLogits均值保持实际形状。使用scalar_logits的Aux叶槽，target为原cache Aux，排除mu=0/1端点组。合法空集取相连零值。隐式校准backward包含目标质量差修正，不能一律替成p−target。记录OT四项、alpha项、scalar mass/residual、normal lambda、源/候选跨4×4边界、body/rawhead/style梯度及共同unit跨owner使用，不用单项代理签品质。
+
+模型API为values,diag=model(group_features[N,250],root10[N,10],leaf_noise[N,16,96],constant_mask9,constant_native9)，values[N,16,9]为UNORM。diag包含body64、rawleaf9、scalar_logits[N,16,7]、scalar_interior[N,7]、scalar mass/residual及normal现有诊断。loss API为FieldSourceLoss(scale_manifest)，调用(candidate,target,semantics,owner,rng,diagnostics,constant_mask9)返回loss/terms。source_scale记录owners按owner索引的mean10/scale10及完整输入身份。
+
+正式入口field_model.py、field_numpy.py、field_loss.py、field_source_scale.py、field_train.py及相应资格源码。先静态检查、无源数学/两owner真实tile及全部60实际分支CPU对拍，再真实GPU两owner完整forward/backward资源点，无optimizer update且指纹不变。Torch/NumPy共同算术容差2e-6，chunk和相邻窗口同组要求逐位相同。原几何与稳定标量独立资格继续引用，不重复扫描变体。
+
+首训练固定8192实际Adam更新、lr=1e-4、weight_decay=1e-4、seed20261230、均衡57owner随机排列周期，CONST10零更新，原生128tile遍历完整合法索引。模型原作者初始化，style/noise输入初始化沿joint原函数。每draw的patch抽样消耗同一已恢复NumPy RNG，记录完整抽样/损失身份。每64步及300秒片段保存完整model/style/Adam/RNG/owner计数/activation支持与已提交日志，保留initial/latest/previous/frozen。所有恢复以源码与完整输入SHA一致为前提。CPU2、CUDA gpu_lock独占、开发卡峰≤5GiB/RSS3GiB、累计checkpoint写≤2GiB、训练证据≤2GiB、磁盘保留40GiB。先点测估时，再自动连续恢复执行，不因普通片段结束请求授权。
+
+结束后新schema OEG_SHARED_LEAF_FIELD_BUNDLE_V1完整付费共同权重/57输入/root10/constants/全部60绑定/全部必要代码与许可。独立source-free NumPy全60数值、288重叠及真实原生解码后交独立v5首四组动态光学。已有v5在拟合前冻结。8192是首个固定计算预算，不能冒称理论容量极限或充分收敛。此实验的高费root10仍为能力诊断，19闭组/60绑定不冒称完整Bistro，最终0.025–0.050bpp与BC/Mip/Halo/目标卡验收不变。

@@ -1,0 +1,34 @@
+{
+  "format": "OEG_UPSTREAM_SELECTED_SOURCE_V1",
+  "repository": "https://github.com/scipy/scipy",
+  "commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+  "license": "BSD-3-Clause",
+  "purpose": "Unmodified selected-source provenance for faithful Bernoulli projection port; no source pixels, data or weights.",
+  "normalization": "UTF-8 without BOM, LF only; raw and archived hashes recorded independently.",
+  "files": [
+    {
+      "file": "bisect.c",
+      "upstream_path": "scipy/optimize/Zeros/bisect.c",
+      "upstream_url": "https://raw.githubusercontent.com/scipy/scipy/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/optimize/Zeros/bisect.c",
+      "original_bytes": 1222,
+      "original_sha256": "0d2539874a05ac8c4ff7cdaf258969b1c418e854309aefd95fe53e40e6187c6d",
+      "original_CRLF_count": 0,
+      "archived_bytes": 1222,
+      "archived_sha256": "0d2539874a05ac8c4ff7cdaf258969b1c418e854309aefd95fe53e40e6187c6d",
+      "normalization_changed": false,
+      "reused_evidence_path": null
+    },
+    {
+      "file": "LICENSE.txt",
+      "upstream_path": "LICENSE.txt",
+      "upstream_url": "https://raw.githubusercontent.com/scipy/scipy/e4e854eaa8f18d807cd3496028e257e36caa93cc/LICENSE.txt",
+      "original_bytes": 1531,
+      "original_sha256": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+      "original_CRLF_count": 0,
+      "archived_bytes": 1531,
+      "archived_sha256": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+      "normalization_changed": false,
+      "reused_evidence_path": null
+    }
+  ]
+}
