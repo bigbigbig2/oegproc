@@ -5,6 +5,7 @@ Source units are frozen per unique owner. No private renderer input is read.
 """
 from __future__ import annotations
 
+import importlib
 import importlib.metadata
 import json
 import math
@@ -68,9 +69,11 @@ class FieldSourceLoss(nn.Module):
             raise ValueError("Requires qualified GeomLoss0.2.6")
         self.scale_path = Path(scale_manifest).resolve()
         manifest = json.loads(self.scale_path.read_bytes())
-        if manifest.get("format") != "OEG_FIELD_SOURCE_SCALE_V1":
+        if manifest.get("format") != "OEG_FIELD_SOURCE_SCALE_V1" or not manifest.get("complete_cohort"):
             raise ValueError("Unexpected source units format")
         self.owners = manifest["owners"]
+        if len(self.owners) != 58 or sum(row["count"] for row in self.owners.values()) != 390074368:
+            raise ValueError("Source units do not cover the complete unique-owner cohort")
         self.scale_reference = reference(self.scale_path)
         for row in self.owners.values():
             mean, scale = np.asarray(row["mean10"]), np.asarray(row["scale10"])
@@ -78,14 +81,12 @@ class FieldSourceLoss(nn.Module):
                 raise ValueError("Invalid frozen source units")
 
     def source_identity(self):
-        import geomloss.samples_loss
-        import geomloss.sinkhorn_divergence
-        import geomloss.sinkhorn_samples
         import g_physics
+        modules = [importlib.import_module(name) for name in
+                   ("geomloss.samples_loss", "geomloss.sinkhorn_divergence", "geomloss.sinkhorn_samples", "geomloss.utils")]
         return {"scale_manifest": self.scale_reference, "code": reference(__file__),
                 "physical_conversion": reference(g_physics.__file__),
-                "providers": {module.__name__: reference(module.__file__) for module in
-                    (geomloss.samples_loss, geomloss.sinkhorn_divergence, geomloss.sinkhorn_samples)},
+                "providers": {module.__name__: reference(module.__file__) for module in modules},
                 "config": {"sizes": list(SIZES), "count": 256, "per_phase": 16,
                     "blur": BLUR, "scaling": .99, "p": 2, "debias": True,
                     "diameter": "max(original_bbox_diameter, blur)", "alpha_weight": 1.}}
