@@ -119,7 +119,7 @@ corrected分支已实际通过F32/F64各1142点、有限差分、边界单侧及
 
 ### 直接生成路径的固定条件与数据准备
 
-在新G训练前锁定同一60材质/58源、同一canonical九字段源侧目标。首先建立真实付费coarse9控制和可再生离线native训练tile cache。初始条件固定stride4、每字段Q16，source物理目标先在源端按4×4 area平均，再floor(v*65535+.5)。不做RGB有损混合，不使用像素DCT。按实际唯一源推导裸条件438,833,664B/.8,54082总bpp，实际独立Zstd码流、目录、metadata、代码与所有边界另计。此为宽预算能力控制，远超最终目标，不因费用结果改格距。
+在新G训练前锁定同一60材质/58源、同一canonical九字段源侧目标。首先建立真实付费coarse9控制和可再生离线native训练tile cache。初始条件固定stride4、每字段Q16，source物理目标先在源端按4×4 area平均，再floor(v*65535+.5)。不做RGB有损混合，不使用像素DCT。按实际唯一源推导裸条件438,833,664B / 8.54082 bpp，实际独立Zstd码流、目录、metadata、代码与所有边界另计。此为宽预算能力控制，远超最终目标，不因费用结果改格距。
 
 coarse条件采用固定64×64采样格熵重启、显式有界目录；decoder读取付费Q16和自身schema，不能读取raw源、训练cache或预训练checkpoint。每pixel可取得3×3 coarse格点及格内phase，原生格点距离不超过8px，实际读取/cold index逐项计。直接bilinear coarse9重建作为同条件强控制。实际全九字段严格恒定者可写CONST9完整付费F32常量与语义，不能凭64尺寸或material身份特判。所有非恒定源都按同一规则编码。
 
