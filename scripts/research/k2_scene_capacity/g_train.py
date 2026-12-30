@@ -99,10 +99,11 @@ def owner_inputs(reader, generator):
     return result
 
 
-def checkpoint(path, model, inputs, optimizer, identity, protocol, codes, loss_identity, rng, step, sampled):
+def checkpoint(path, model, inputs, optimizer, identity, protocol, codes, loss_identity, migrations, rng, step, sampled):
     state = {'format':FORMAT, 'model_state':{k:v.detach().cpu() for k,v in model.state_dict().items()},
         'owner_inputs':{owner:{k:v.detach().cpu() for k,v in value.items()} for owner,value in inputs.items()},
-        'dataset_identity':identity, 'protocol':protocol, 'code_identity':codes, 'loss_identity':loss_identity, 'step':step,
+        'dataset_identity':identity, 'protocol':protocol, 'code_identity':codes, 'loss_identity':loss_identity,
+        'code_migrations':migrations, 'step':step,
         'rng':{'sampling':rng.bit_generator.state, 'torch_cpu':torch.get_rng_state(), 'torch_cuda':torch.cuda.get_rng_state_all()},
         'optimizer':optimizer.state_dict(), 'last_sample':sampled,
         'config':{'seed':20261230,'lr':1e-4,'weight_decay':1e-4,'tile':128,'steps':8192}}
@@ -155,12 +156,29 @@ def run(args):
     step=0
     last_sample=None
     resume_path=out/'latest.pt'
+    load_path=resume_path if resume_path.exists() else out/'previous.pt'
     restored=None
-    if resume_path.exists():
-        restored=torch.load(resume_path,map_location='cpu',weights_only=False)
-        for key,wanted in [('format',FORMAT),('dataset_identity',identity),('protocol',protocol),('code_identity',codes)]:
+    migrations=[]
+    if load_path.exists():
+        restored=torch.load(load_path,map_location='cpu',weights_only=False)
+        for key,wanted in [('format',FORMAT),('dataset_identity',identity),('protocol',protocol)]:
             if restored[key] != wanted:
                 raise ValueError('Resume identity mismatch '+key)
+        migrations=list(restored.get('code_migrations',[]))
+        old_codes=restored['code_identity']
+        if old_codes != codes:
+            same_dependencies=({k:v for k,v in old_codes.items() if k!='g_train.py'} ==
+                               {k:v for k,v in codes.items() if k!='g_train.py'})
+            if not same_dependencies or old_codes['g_train.py']['sha256'] != 'b86aba14d8f43c5d2c31ff3e3d77b53c0dcac92668bea4c88f98bd4a9e274a3f':
+                raise ValueError('Resume code identity mismatch outside explicit recovery/diagnostic migration')
+            migration={'from_checkpoint':reference(load_path),'from_code':old_codes['g_train.py'],
+                'to_code':codes['g_train.py'],'step':int(restored['step']),
+                'changes':['fallback to previous when latest missing at interrupted atomic publication',
+                           'restore Torch RNG after loss construction',
+                           'record existing shared/style gradient norms without extra forward'],
+                'state_policy':'Model, optimizer, owner data, sampling RNG and Torch RNG restored without resetting'}
+            migrations.append(migration)
+            json_write(out/('code_migration_step_'+str(restored['step'])+'.json'),migration)
         model.load_state_dict(restored['model_state'],strict=True)
         inputs=restored['owner_inputs']
         step=int(restored['step'])
@@ -176,13 +194,14 @@ def run(args):
     optimizer=torch.optim.Adam(list(model.parameters())+[inputs[k]['style'] for k in sorted(inputs)],lr=1e-4,weight_decay=1e-4)
     if restored is not None:
         optimizer.load_state_dict(restored['optimizer'])
-        torch.set_rng_state(restored['rng']['torch_cpu'])
-        torch.cuda.set_rng_state_all(restored['rng']['torch_cuda'])
     from g_losses import GSourceLoss
     loss_fn=GSourceLoss(args.weights).cuda()
     loss_identity=loss_fn.source_identity()
     if restored is not None and restored['loss_identity'] != loss_identity:
         raise ValueError('Resume loss/weights/physical-proxy identity mismatch')
+    if restored is not None:
+        torch.set_rng_state(restored['rng']['torch_cpu'])
+        torch.cuda.set_rng_state_all(restored['rng']['torch_cuda'])
     groups={}
     for row in manifest['materials']:
         group=int(row['source_semantics']['group'])
@@ -234,6 +253,15 @@ def run(args):
                     parameters=list(model.parameters())+[item['style']]
                     if any(p.grad is not None and not bool(torch.isfinite(p.grad).all()) for p in parameters):
                         raise FloatingPointError('Nonfinite shared/style gradient')
+                    named_parameters=list(model.named_parameters())
+                    norms=torch.stack([p.grad.detach().norm() if p.grad is not None else p.new_zeros(())
+                        for _,p in named_parameters]+[item['style'].detach().norm(),item['style'].grad.detach().norm()]).cpu().tolist()
+                    shared_norms={name:norms[i] for i,(name,_) in enumerate(named_parameters)}
+                    sample['shared_gradient_norms']=shared_norms
+                    sample['style_norm']=norms[-2]
+                    sample['style_gradient_norm']=norms[-1]
+                    sample['all_hidden_weight_gradients_zero']=all(value==0 for name,value in shared_norms.items()
+                        if name.endswith('.weight') and 'last_conv' not in name)
                     torch.cuda.synchronize()
                     sample.update({'route':'SHARED_G','seconds':time.monotonic()-tick,'loss':float(loss.detach()),
                         'terms':{k:float(v.detach()) for k,v in terms.items()},'updated':not args.resource_only})
@@ -250,9 +278,9 @@ def run(args):
                 step+=1
                 last_sample=sample
                 if step%args.checkpoint_every==0:
-                    checkpoint(resume_path,model,inputs,optimizer,identity,protocol,codes,loss_identity,rng,step,last_sample)
+                    checkpoint(resume_path,model,inputs,optimizer,identity,protocol,codes,loss_identity,migrations,rng,step,last_sample)
             if not args.resource_only:
-                checkpoint(resume_path,model,inputs,optimizer,identity,protocol,codes,loss_identity,rng,step,last_sample)
+                checkpoint(resume_path,model,inputs,optimizer,identity,protocol,codes,loss_identity,migrations,rng,step,last_sample)
     except BaseException as error:
         json_write(out/'failure.json',{'step':step,'error':repr(error),'seconds':time.monotonic()-started,
             'dataset_identity':identity,'protocol':protocol,'last_sample':last_sample,
