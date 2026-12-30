@@ -250,7 +250,8 @@ def paid_bundle_header(path):
     if path.stat().st_size > 32 * 1024 * 1024:
         raise ValueError("Bundle manifest exceeds directory bound")
     bundle = read(path)
-    if bundle.get("schema") not in {"OEG_DIRECT_G_BUNDLE_V1", "OEG_JOINT16_BUNDLE_V1"}:
+    if bundle.get("schema") not in {"OEG_DIRECT_G_BUNDLE_V1", "OEG_JOINT16_BUNDLE_V1",
+                                     "OEG_SHARED_LEAF_FIELD_BUNDLE_V1"}:
         raise ValueError("Unsupported paid directory bundle")
     root = path.resolve().parent
     listed = {path.resolve()}
@@ -267,7 +268,7 @@ def paid_bundle_header(path):
         raise ValueError("Unaccounted files in paid bundle directory")
     if bundle["manifest_bytes"] != path.stat().st_size or bundle["actual_paid_bytes"] != total:
         raise ValueError("Bundle actual fee differs from real files")
-    if bundle["schema"] == "OEG_JOINT16_BUNDLE_V1":
+    if bundle["schema"] in {"OEG_JOINT16_BUNDLE_V1", "OEG_SHARED_LEAF_FIELD_BUNDLE_V1"}:
         conditions_name = bundle["conditions_manifest"]
         if conditions_name not in bundle["files"] or bundle["decoder"] not in bundle["files"]:
             raise ValueError("Missing paid joint conditions or independent decoder")
@@ -299,7 +300,8 @@ def paid_bundle_header(path):
             raise ValueError("Joint paid material or cohort scope differs")
         return {"materials": materials, "actual_paid_bytes": total,
                 "bundle_decoder": str((root / bundle["decoder"]).resolve()),
-                "variant": "JOINT16_NATIVE9_V1"}, path.stat().st_size + conditions_path.stat().st_size
+                "variant": ("JOINT16_NATIVE9_V1" if bundle["schema"] == "OEG_JOINT16_BUNDLE_V1"
+                            else "SHARED_LEAF_FIELD_NATIVE9_V1")}, path.stat().st_size + conditions_path.stat().st_size
     coarse_name = bundle["coarse_packet"]
     if coarse_name not in bundle["files"] or bundle["decoder"] not in bundle["files"]:
         raise ValueError("Missing paid coarse packet or decoder")
