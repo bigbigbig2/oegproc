@@ -164,3 +164,15 @@ style初始化采用作者uniform[-1,1]，全部随机参数由固定公开训�
 新整数随机场真实CPU/C++/WGSL共207040点/70配置的八word全逐位相同，含F32位模式，RTX5060/Vulkan/wgpu0.33.0，逻辑GPU buffers9940176B、1.25秒。14项shader域/资源非法控制全部拒绝。qualified shader SHA c7d56f68e918aea2d800c8cad5f16edf06411f798c7dd774083a62b9e3feb764。CPU原报告未改，失败cast、第一次mismatch及最小动态signed remainder反例全部保留。实际后端对动态(-4097)%4096给4095而division为-1，故shader显式以n-(n/d)*d获得截断余数再floor，数学定义及CPU/C++真值不变。这是后端实现修复，未增加PBR表达或压缩证据。
 
 G原MLP CPU/GPU六层真实调用及九头梯度资格通过，98441共享参数，GPU point/tile误差9.6043e-8、峰allocated3179008B。源侧physics/loss实际F64核心对拍最大6.39e-15，rough0与NoV1e-8镜向端点有效，原生128九头梯度全部finite/nonzero，VGG冻结且source无梯度。CPU最终报告SHA0cd77f0bb11f4fa260b29d89b9bcf041975516fb1d5b8a55b595730823a12f2e。必须保留低采样积分限制，rough .8/NoV .125实际8ray估计.6231434，而独立直接积分.8082661，差约.18512；65536ray估计差约4e-6。该训练代理不构成高精度物理参考，固定少射线误差不能隐藏，也不能签发视觉合格。实际三维全语义评价仍独立执行。
+
+### 真实码流闭环与首次视觉反证
+
+F32实包全部60成员对原训练算子独立对拍已PASS，681.782秒，最大绝对差7.152557373e-7，4976640个288交集浮点值全部相同。全部60原生HWC9实际独立解码完成，输出14797659648B，完整可续展收据位于bootstrapped_f32_native_pilot/native_receipt.json，记录source_access=false、torch_imported=false。最初5/215的冻结pilot副本保持原字节，完整扩展没有修改独立队列引用的副本。
+
+首轮两组光学入口因内存余量拒绝和Blender脚本异常仍返回0而未实际完成，旧GROUP_COMPLETE不采信、没有score或品质结论，failure_receipt及旧源码/日志保留。入口现要求真实Python异常非0及完整唯一帧集合/jobSHA收据。纹理改为64行ImageBuf写入以取消全图中间复制，64²及65×97共138130个全Mip/10字段值逐值0差；实际4K转换峰RSS1723736064B，35.61秒，level0原生逐值验证通过。私有v3轨迹、原生输入、光学物理与Mip规则未改，新队列为bootstrapped_f32_optics_pilot_strip。
+
+root已实际观察该队列group5 frame1原始768² source/candidate，砖缝布局保持，但斑驳磨损与局部明暗结构明显弱化，候选更均匀。记为OBSERVED_VISIBLE_DIFFERENCE，当前F32参照不能认定近乎无损，完整变光/近景继续保留作归因，不进行该候选Q8或低率扫描。该结果不构成表示理论极限，尚未充分收敛的共同求解与属性目标限制须如实区分。新G没有使用这些私有视图/结果拟合。
+
+G按源侧预注册8192个draw运行，CONST9旁路的draw不冒称optimizer update。前2595draw实际2474次update、121次CONST，57非恒定owner和19组均已覆盖；全部逐层诊断无全hidden梯度零，恢复点/优化器/RNG及源码身份冻结。局部alpha探针在owner15的已抽样tile证明clamp后梯度可为零，但该例16个非零source alpha都只有1/255且无点达到MASK cutoff .5，不能从归一化alpha MSE=1判可见失败，当前forward/backward及损失保持原机制。训练事务恢复修复保留各已运行源码/状态，数值轨迹没有重置。
+
+早期1265冻结状态仅打通真实G码流，不签品质。完整G bundle180780564B/3.518450261bpp，manifest SHA b414ad8da8ba6479c545022dd17dea985c6c2ab2e0f0928ab6a04e53a927a0c6；完整同coarse控制180269812B/3.508509726bpp，manifest SHA f658e405e882f03552c02abc864dbbc32834f91ac02f97281fbcc2e1046a0176。二者全60付费元数据一致，G额外模型/输入/代码/头全费510752B。全60每8点与实际checkpoint原MLP对拍，head最大6.519258e-9、最终UNORM9最大5.960464e-8，控制代数0差；负周期/别名与5/215完整288交集均0差。两者各自-B/-I付费目录独立解码、Torch未加载、外部读取尝试为空。仅常量10导出native receipt点测，明确complete_bundle_native=false，其余G原生/品质仍待既定训练完成后验证。

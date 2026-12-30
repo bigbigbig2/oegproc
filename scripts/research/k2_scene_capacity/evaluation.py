@@ -477,11 +477,20 @@ def render(args):
         log = output_path(Path(job["output_directory"]) / f"run_{time.time_ns()}.log")
         log.parent.mkdir(parents=True, exist_ok=True)
         with cpu_lock(), log.open("xb") as stream:
-            subprocess.run([str(blender), "-b", "-t", "2", "--python", str(optics), "--",
+            subprocess.run([str(blender), "-b", "-t", "2", "--python-exit-code", "1", "--python", str(optics), "--",
                             "--job", str(jobpath)], env=environment, stdin=subprocess.DEVNULL,
                            stdout=stream, stderr=subprocess.STDOUT, timeout=args.timeout,
                            creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS,
                            check=True)
+        receipt = read(Path(job["output_directory"]) / "optics_receipt.json")
+        arms = ("source",) if job["schema"] == "OEG_CAPACITY_SOURCE_ONLY_JOB_V1" else ("source", "candidate")
+        expected = {(frame["frame"], arm) for frame in job["observation"]["frames"] for arm in arms}
+        actual = [(frame["frame"], frame["arm"]) for frame in receipt["frames"]]
+        if (receipt.get("status") != "COMPLETE" or receipt.get("job_sha256") != item["sha256"]
+                or len(actual) != len(expected) or set(actual) != expected):
+            raise ValueError(f"Missing, incomplete or unrelated actual render receipt for group {group}")
+        for frame in receipt["frames"]:
+            checked(frame)
         print(f"GROUP_COMPLETE {group}", flush=True)
 
 

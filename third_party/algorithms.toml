@@ -2243,8 +2243,8 @@ evidence = "docs/research/20261230-k2-scene-capacity.md"
 [[algorithm]]
 name = "K2 shared Henzler direct native9 field and Khronos source reflection loss"
 family = "research-offline"
-paths = ["scripts/research/k2_scene_capacity/g_model.py", "scripts/research/k2_scene_capacity/g_train.py", "scripts/research/k2_scene_capacity/g_losses.py", "scripts/research/k2_scene_capacity/g_physics.py", "scripts/research/k2_scene_capacity/upstream/gltf_ibl_sampler"]
-entrypoint = "g_model_qualification.py; g_loss_qualification.py; g_train.py resource-only then recoverable source fitting"
+paths = ["scripts/research/k2_scene_capacity/g_model.py", "scripts/research/k2_scene_capacity/g_train.py", "scripts/research/k2_scene_capacity/g_continue.py", "scripts/research/k2_scene_capacity/g_packet.py", "scripts/research/k2_scene_capacity/g_decode.py", "scripts/research/k2_scene_capacity/g_losses.py", "scripts/research/k2_scene_capacity/g_physics.py", "scripts/research/k2_scene_capacity/upstream/gltf_ibl_sampler"]
+entrypoint = "g_model_qualification.py; g_loss_qualification.py; g_train.py resource-only then recoverable source fitting; g_continue.py bounded segments; g_packet.py paid directory bundle; standalone NumPy g_decode.py; g_packet_qualification.py"
 runtime = "One genuinely shared 243-to-128x5-to-9 model, paid style input and coarse9 data. VGG16 and differentiable reflection are offline loss networks, excluded from runtime."
 priority = "P0"
 status = "pending"
@@ -2253,5 +2253,5 @@ revision = "NeuralTexture 95f2573f20d46b0bb5f67ae17c5c1cc3dc13343c; glTF-IBL-Sam
 upstream_files = "Archived Henzler MLP/blocks and Khronos filter.frag/LICENSE/UPSTREAM.json, exact per-file identities. VGG source/weight identity and selected block ends in loss source_identity."
 license = "Henzler MIT; Khronos Apache-2.0 with original additional source attribution retained; VGG uses installed PyTorch layers and official existing weights for local offline losses."
 differences = "Selected original 1x1 MLP, bool dilation to int1 compatibility, native9/head/base/style/periodic noise glue. Original Gram FF^T/HW and circular padding2, explicit VGG19-to-VGG16 adaptation. General-view PDF-cancelled GGX/Smith and exact zero-roughness branch, Sobol inputs, canonical AO/color and analytic environment adapters. Training renderer is surface reflection/alpha proxy, excludes emissive and refraction."
-parity_test = "scripts/research/k2_scene_capacity/g_model_qualification.py ; scripts/research/k2_scene_capacity/g_loss_qualification.py"
+parity_test = "scripts/research/k2_scene_capacity/g_model_qualification.py ; scripts/research/k2_scene_capacity/g_loss_qualification.py ; scripts/research/k2_scene_capacity/g_packet_qualification.py"
 evidence = "docs/research/20261230-k2-scene-capacity.md"

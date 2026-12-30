@@ -33,14 +33,42 @@ class MemoryStatus(ctypes.Structure):
         ("total", "available", "page", "page_available", "virtual", "virtual_available", "extended")]
 
 
-def memory_guard(texels):
+def process_memory():
+    class Counters(ctypes.Structure):
+        _fields_ = [("cb", ctypes.c_ulong), ("faults", ctypes.c_ulong)] + [
+            (name, ctypes.c_size_t) for name in
+            ("peak_rss", "rss", "peak_pool_paged", "pool_paged", "peak_pool_nonpaged",
+             "pool_nonpaged", "pagefile", "peak_pagefile")]
+    counters = Counters()
+    counters.cb = ctypes.sizeof(counters)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentProcess.restype = ctypes.c_void_p
+    query = ctypes.WinDLL("psapi", use_last_error=True).GetProcessMemoryInfo
+    query.argtypes = (ctypes.c_void_p, ctypes.POINTER(Counters), ctypes.c_ulong)
+    query.restype = ctypes.c_int
+    if not query(kernel.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return {"rss_bytes": counters.rss, "peak_rss_bytes": counters.peak_rss}
+
+
+def memory_guard(height, width):
     status = MemoryStatus()
     status.length = ctypes.sizeof(status)
     if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
         raise OSError("Cannot query physical memory")
-    required = max(4 * 2**30, int(texels * 10 * 4 * 3.25 + 2 * 2**30))
+    base = height * width * 10 * 4
+    # Conservative simultaneous OIIO input/work buffers plus complete stored
+    # pyramid. Native memmap residency and conversion temporaries are explicit.
+    budget = {"two_imagebuf_bytes": 2 * base,
+              "complete_mip_bytes": sum(h * w * 10 * 4 for h, w in mip_extents(height, width)),
+              "native_memmap_residency_bytes": height * width * 9 * 4,
+              "strip_scratch_bytes": min(64, height) * width * (9 + 10 + 32) * 4,
+              "reserve_bytes": 2**30}
+    required = sum(budget.values())
     if status.available < required:
         raise RuntimeError(f"Insufficient physical memory {status.available} < {required}")
+    return {**budget, "required_bytes": required, "available_bytes": status.available,
+            "process_before": process_memory()}
 
 
 def mip_extents(height, width):
@@ -118,21 +146,22 @@ def make_texture(native, directory, old=None):
     if value.dtype != np.float32 or list(value.shape) != shape or shape[-1] != 9:
         raise ValueError(f"Expected native float32 HWC9 {path}")
     height, width, _ = shape
-    memory_guard(height * width)
+    memory = memory_guard(height, width)
+    conversion_start = time.monotonic()
     if shutil.disk_usage(directory).free < 8 * 2**30 + height * width * 10 * 8:
         raise RuntimeError("Insufficient disk reserve for native texture and Mips")
-    physical = np.empty((height, width, 10), np.float32)
-    for start in range(0, height, 64):
-        strip = value[start:start + 64]
-        if not np.isfinite(strip).all():
-            raise ValueError("Nonfinite native physical field")
-        physical[start:start + 64] = physical_strip(strip)
     spec = oiio.ImageSpec(width, height, 10, oiio.FLOAT)
     spec.channelnames = ("R", "G", "B", "Nx", "Ny", "Nz", "AO", "Rough", "Metal", "Aux")
     spec.alpha_channel = -1
     image = oiio.ImageBuf(spec)
-    if not image.set_pixels(oiio.ROI.All, physical):
-        raise RuntimeError(image.geterror())
+    for start in range(0, height, 64):
+        end = min(height, start + 64)
+        strip = value[start:end]
+        if not np.isfinite(strip).all():
+            raise ValueError("Nonfinite native physical field")
+        region = oiio.ROI(0, width, start, end, 0, 1, 0, 10)
+        if not image.set_pixels(region, physical_strip(strip)):
+            raise RuntimeError(image.geterror())
     config = oiio.ImageSpec()
     config.tile_width = config.tile_height = 64
     config.attribute("compression", "lzw")
@@ -144,6 +173,9 @@ def make_texture(native, directory, old=None):
         raise FileExistsError("Unreceipted texture already exists, preserve for inspection")
     if not oiio.ImageBufAlgo.make_texture(oiio.MakeTextureMode.MakeTxTexture, image, str(partial), config):
         raise RuntimeError(oiio.geterror())
+    memory["after_make_texture"] = process_memory()
+    del image
+    gc.collect()
     levels = validate_texture(partial, shape)
     stored = oiio.ImageBuf(str(partial))
     if not stored.read(0, 0, True, oiio.FLOAT):
@@ -151,15 +183,18 @@ def make_texture(native, directory, old=None):
     for start in range(0, height, 64):
         end = min(height, start + 64)
         region = oiio.ROI(0, width, start, end, 0, 1, 0, 10)
-        if not np.array_equal(stored.get_pixels(oiio.FLOAT, region), physical[start:end]):
+        if not np.array_equal(stored.get_pixels(oiio.FLOAT, region), physical_strip(value[start:end])):
             raise ValueError("Actual texture native level0 differs from decoded M0 conversion")
     partial.replace(target)
     receipt = {**ref(target), "native_sha256": native["sha256"], "levels": levels,
                "native_shape": shape, "exact_physical_native_level0": True,
                "filter": "Original OIIO box, normalize mean normal in shader",
+               "construction": "Exact physical_strip into ImageBuf by 64-row ROI, no full NumPy physical copy",
+               "memory": {**memory, "after_level0_validation": process_memory()},
+               "conversion_seconds": time.monotonic() - conversion_start,
                "scope": "Independent evaluator scratch Mips, no production Mip acceptance"}
     write(receipt_path, receipt)
-    del stored, physical, image, value
+    del stored, value
     gc.collect()
     return receipt
 

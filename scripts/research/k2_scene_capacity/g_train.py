@@ -41,6 +41,40 @@ def code_identity():
     return result
 
 
+def reconcile_draw_log(out, committed_step):
+    """Keep precisely the checkpoint's committed prefix, archiving any tail."""
+    path=out/'samples.jsonl'
+    if not path.exists():
+        if committed_step:
+            raise ValueError('Committed draw log is missing')
+        return
+    data=path.read_bytes()
+    lines=data.splitlines(keepends=True)
+    if len(lines)<committed_step:
+        raise ValueError('Draw log is shorter than the committed checkpoint')
+    for index,line in enumerate(lines[:committed_step]):
+        if json.loads(line)['step'] != index:
+            raise ValueError('Committed draw prefix has duplicate or missing steps')
+    tail=b''.join(lines[committed_step:])
+    if not tail:
+        return
+    stamp=str(time.time_ns())
+    archive=out/('uncommitted_draw_tail_'+str(committed_step)+'_'+stamp+'.jsonl')
+    with archive.open('wb') as stream:
+        stream.write(tail)
+        stream.flush()
+        os.fsync(stream.fileno())
+    receipt={'committed_step':committed_step,'original_log':reference(path),'archived_tail':reference(archive),
+        'policy':'Only the frozen checkpoint prefix is counted. Uncommitted source evidence is preserved verbatim.'}
+    json_write(archive.with_suffix('.json'),receipt)
+    temporary=path.with_suffix('.partial')
+    with temporary.open('wb') as stream:
+        stream.write(b''.join(lines[:committed_step]))
+        stream.flush()
+        os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
 def resources(out):
     free = shutil.disk_usage(out).free
     resident = rss_bytes()
@@ -169,13 +203,16 @@ def run(args):
         if old_codes != codes:
             same_dependencies=({k:v for k,v in old_codes.items() if k!='g_train.py'} ==
                                {k:v for k,v in codes.items() if k!='g_train.py'})
-            if not same_dependencies or old_codes['g_train.py']['sha256'] != 'b86aba14d8f43c5d2c31ff3e3d77b53c0dcac92668bea4c88f98bd4a9e274a3f':
+            allowed_previous={'b86aba14d8f43c5d2c31ff3e3d77b53c0dcac92668bea4c88f98bd4a9e274a3f',
+                'c02a63013491f8d90737bb028333c070eccbbcf5e4b003de5726962c1cfd722b'}
+            if not same_dependencies or old_codes['g_train.py']['sha256'] not in allowed_previous:
                 raise ValueError('Resume code identity mismatch outside explicit recovery/diagnostic migration')
             migration={'from_checkpoint':reference(load_path),'from_code':old_codes['g_train.py'],
                 'to_code':codes['g_train.py'],'step':int(restored['step']),
                 'changes':['fallback to previous when latest missing at interrupted atomic publication',
                            'restore Torch RNG after loss construction',
-                           'record existing shared/style gradient norms without extra forward'],
+                           'record existing shared/style gradient norms without extra forward',
+                           'fsync committed draw log before checkpoint; archive uncommitted tail before replay'],
                 'state_policy':'Model, optimizer, owner data, sampling RNG and Torch RNG restored without resetting'}
             migrations.append(migration)
             json_write(out/('code_migration_step_'+str(restored['step'])+'.json'),migration)
@@ -202,6 +239,7 @@ def run(args):
     if restored is not None:
         torch.set_rng_state(restored['rng']['torch_cpu'])
         torch.cuda.set_rng_state_all(restored['rng']['torch_cuda'])
+    reconcile_draw_log(out,step)
     groups={}
     for row in manifest['materials']:
         group=int(row['source_semantics']['group'])
@@ -278,8 +316,12 @@ def run(args):
                 step+=1
                 last_sample=sample
                 if step%args.checkpoint_every==0:
+                    log.flush()
+                    os.fsync(log.fileno())
                     checkpoint(resume_path,model,inputs,optimizer,identity,protocol,codes,loss_identity,migrations,rng,step,last_sample)
             if not args.resource_only:
+                log.flush()
+                os.fsync(log.fileno())
                 checkpoint(resume_path,model,inputs,optimizer,identity,protocol,codes,loss_identity,migrations,rng,step,last_sample)
     except BaseException as error:
         json_write(out/'failure.json',{'step':step,'error':repr(error),'seconds':time.monotonic()-started,
