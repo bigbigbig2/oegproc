@@ -163,6 +163,8 @@ Step 5 由 scripts/verify_guardrails.py 与 tests/test_step5_abi_and_env_isolati
 
 直接九字段路径先运行 `g_dataset_qualification.py`，再由 `g_dataset.py` 分900秒可恢复片段准备付费coarse9及离线native cache。`noise_qualification.py` 保留原forward与原backward失败，显式corrected分支单列。`stable_noise_qualification.py` 分CPU/C++与 `--wgsl` 执行，后者依赖本轮实际安装的wgpu0.33.0、cffi2.1.1、pycparser3.12、rendercanvas3.1.2。全部GPU入口使用既有gpu_lock，不能与训练同时占用。原生输出、训练cache、权重与实际码流仅保存在本地允许artifact子目录。共同生成器后续源码及真实执行结果在唯一协议追加，不能将尚未运行的入口列为已验收。
 
+联合16子单元先以`stereographic_joint_qualification.py`核实几何、稳定离散度及FP32/native9限定，再用`joint_source.py --owners 10 215`点测与省略`--owners`的全58owner源逆资格。`--output`必须为新的允许artifact目录。源能力读取既有只读native cache、逐实际块SHA核验，不访问私有视图，source inverse shape不能当免费运行时输入。依赖沿用NumPy/Zstandard，无新增包。该数值与源能力收据不签视觉或生产通过。
+
 ### K2-DT1 / CST / AC1–2　九场核心研究复验
 
 反射地址RA1/RA2的历史入口与顺序见[原研究记录](research/20261230-k2-reflection-address.md)。encode、measure、upload、evidence对应RA1，author、trials对应RA2，净输出目录要求沿原实现。历史光学锥执行身份见[源码归档记录](research/20261230-k2-optical-cone-source-record.md)。本次提交只做静态检查及既有收据读取，未重启研究、训练、全量验收或大规模渲染。
