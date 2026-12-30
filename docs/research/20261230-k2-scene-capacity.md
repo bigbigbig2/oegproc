@@ -135,6 +135,8 @@ coarse条件采用固定64×64采样格熵重启、显式有界目录；decoder�
 
 每唯一owner仅64维F32 style、八个2×2有符号Q4坐标矩阵与24个u32 seed，共416B，连同别名目录和全部语义真实计费。初始B=16I，矩阵和seed在本能力阶段固定，不以STE反向声称精确离散搜索。style为输入向量，模型不由style产生权重。所有60成员均进入同一共同网络，常量仅按数据包已验证的CONST9旁路。全模型、style、噪声算子、代码、coarse包及必要头均付费，离线训练cache和VGG损失网络不进入客户端。
 
+style初始化采用作者uniform[-1,1]，全部随机参数由固定公开训练seed20261230生成并进恢复点。输入243维的确切顺序为style64、octave-major再seed-major的nearest/bilinear48、同序dNativeXY48、coarse context81原UNORM值、cell phase2原值，不隐式中心化条件。
+
 复用Henzler原Gram FF^T/(HW)和circular padding2 VGG卷积语义，透明改用已有官方VGG16 ImageNet1K_V1的五block末ReLU3/8/15/22/29。复用KhronosGroup/glTF-IBL-Sampler@bd32f8a9ae502df5797ad18c705312eda247dbfd一般视角GGX LUT分支的PDF消去贡献、相关Smith和Schlick。AO先乘linearRGB再形成metalF0，显式适配本工程canonical语义。8条GGX加8条cosine样本，使用成熟torch Sobol固定样本和源侧解析RGB环境，不访问私有评估视图或DISTS拟合。roughness=0按有限mirror分支，任意正NoV保留，不人为设置roughness或NoV下限。稳定采样代数变换和独立F64真值须资格。
 
 初始128²原生tile，microbatch1，按闭组再owner均衡采样。公共源侧条件视角NoV为1、.5、.125轮换，环境为固定seed产生的四RGB球瓣加.05常量项。五项损失等权相加，每项按source能量归一化且分母max(energy,1e-8)，该epsilon仅防零除。五项分别为4×4平均九字段MSE、RGB VGG Gram、渲染VGG Gram、同位九字段物理XYZ展开后的Gram、alpha定位MSE。MASK/BLEND渲染遵循付费语义，MASK硬前向，alpha定位项提供梯度，OPAQUE仍保留九字段输出。Gram按层分别归一化再平均，不把其匹配视为完整分布或品质证明。
