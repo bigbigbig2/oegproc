@@ -1,0 +1,37 @@
+{
+  "actual_source_audit_SHA": "380d67764d40e5d238247a9f12543be412a156effaae54a4271ebe208aa55de2",
+  "actual_original_shape_encode_receipt_SHA": "e256ea9448e12ce529a6851a7c1dc7eed742b4f14f8a41dbdf5593616ca3a320",
+  "actual_original_shape_compare_receipt_SHA": "9c4561f4ce57273053682609d2aac5445900f9810c9780dee23e9546a22c9618",
+  "actual_original_joint_appearance_receipt_SHA": "34d9907e0e79b55a484e5e6df2190eed6779ffce26c2ff2669b4cf1bb4c4c4d1",
+  "actual_original_independent_appearance_receipt_SHA": "44eb2caca1ef81ffcab83dbfd4ce15139ae33e112996d66f1f04c9d2c70178ca",
+  "actual_original_shape_decode_IoU": 0.8150423772852168,
+  "actual_original_alpha_false_visible": 943253,
+  "actual_original_missing_visible": 898651,
+  "actual_source_scope": {
+    "qualified": 1461,
+    "actual_overlap_safe_source_visible_fraction": 0.46875144893117965,
+    "aggregate_source_heldout_broad_blade_R2": 0.1500133910102699,
+    "aggregate_source_heldout_midrib_plus_blade_R2": 0.1647734342828514,
+    "actual_additional_midrib_SSE_gain": 0.017365030362213374,
+    "actual_total_ridge_skeleton_pixels": 221902,
+    "actual_total_ridge_branchpoints": 23754
+  },
+  "scope": "Actual source-only qualification of a fixed native low-dimensional midrib hypothesis conditioned on previous paid pose/shape. Alternating-column holdout is diagnostic, not independent leaves and neighboring pixels are correlated. Ridge skeleton counts are curvature-ridge structures, not verified botanical veins. Source raw signed XY regression applies to actual physical normal map; Sato input is norm of spatial derivative of slope vector with Nz floor. No new candidate/visual acceptance, no broad biological impossibility. Shape label coverage 99.999% not reconstructed mask fidelity. Full original production and user source unchanged.",
+  "original_references": [
+    {
+      "title": "Modeling and visualization of leaf venation patterns, Runions et al. 2005",
+      "URL": "https://www.algorithmicbotany.org/papers/venation.sig2005.html",
+      "actual_availability": "Official paper/PDF link; no original implementation linked on page"
+    },
+    {
+      "title": "A common developmental program can produce diverse leaf shapes, Runions et al. 2017",
+      "URL": "https://algorithmicbotany.org/papers/leaves2017.html",
+      "actual_availability": "Author page describes available source models and VLAB environment; not executed"
+    },
+    {
+      "title": "Actual mature Sato ridge function implementation",
+      "URL": "https://scikit-image.org/docs/stable/api/skimage.filters.html#skimage.filters.sato",
+      "actual_availability": "Used installed original skimage function, not handwritten ridge model"
+    }
+  ]
+}

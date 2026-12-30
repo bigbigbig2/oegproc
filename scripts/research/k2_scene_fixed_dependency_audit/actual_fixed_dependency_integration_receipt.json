@@ -1,0 +1,42 @@
+{
+  "status": "ACTUAL_COMPILER_READER_FIXED_DEPENDENCY_GUARD_INTEGRATED",
+  "scope": "Actual original incompatible CLI failed before optimization/no output; corrected Portfolio construction only (no solver), original cold reader rejects explicit missing SHA, new partial anchor initializes and previous cold 2 native proof retained. No whole-scene reoptimization or visual replay.",
+  "actual_files": [
+    {
+      "path": "scripts\\research\\k2_scene_source_selector\\actual_scene_quality_compiler.py",
+      "B": 18844,
+      "SHA": "57c747dccce2f0928074c44ed658c4a534cdc34169182695f3a08c8bb64e7e1d"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_bundle_replay\\basis_replay.py",
+      "B": 14662,
+      "SHA": "d7cdf4a88211268a1e45e6272301ee17994ad5c09751e99b19f9a48f334ee858"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\fixed_basis_dependency_guard.py",
+      "B": 2443,
+      "SHA": "0e3219b77c3e0966c1e7e22d729977cff8a57a905597083b3e476f0e84f879cf"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\original_pre_guard_reader_and_compiler.zip",
+      "B": 12433,
+      "SHA": "69427793eb89f362549e795c283bcc4327a0010011e7084d6b48c7911ec3f912"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\actual_fixed_basis_dependency_guard_receipt.json",
+      "B": 1582,
+      "SHA": "af903b5691a971fd3a780fc9356aad2db05516b938d3e83a85860eef98825ec5"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\actual_fixed_basis_dependency_lineage_receipt.json",
+      "B": 5959,
+      "SHA": "df3072e9832e0ec7e48a5002d1acecc9c4111e63ca29c8d2f58dcb5b250b65a6"
+    }
+  ],
+  "original_cli_exit": 1,
+  "original_cli_output_exists": false,
+  "actual_corrected_constructor_catalog_recipes": 169,
+  "actual_old_cold_missing_explicit_SHA": "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+  "actual_new_anchor_cold_init_success": true,
+  "historical_source_preservation": "Original pre-guard compiler and basis reader bytes archived; historic frozen catalog, score, support, bundle and visual results unchanged. Current Portfolio now fail-closed default; historical unqualified cost diagnostic requires explicit require_fixed_basis_globals=False or archived original execution source."
+}

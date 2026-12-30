@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_FIXED_BASIS_DEPENDENCY_GUARD_REGRESSION",
+  "actual_valid_current_catalog_SHA": "7e0e45496919af22a24b17a80cb4f789fa98edfc9ed7fdd53518359213271ef5",
+  "actual_valid_anchor_partial_SHA": "821fb53a066e092bae74ba03593cdcb5c46940d0744bde0c53d955b64cf3e755",
+  "actual_valid_glyph_partial_SHA": "bf0132a71182ed1b36b86c514e99a20c094cc1fc72e49ff81a5057c44f871471",
+  "actual_rejected_cases": [
+    {
+      "case": "actual Old catalog lost global resources",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor native_slot_mixed_000: a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    },
+    {
+      "case": "new anchor alternative would silently drop fixed dependency",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor added_future_unpaid_anchor: a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    },
+    {
+      "case": "actual original selected paid pack",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    }
+  ],
+  "required_basis_global_resource_SHA": {
+    "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d": 75212,
+    "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252": 6218
+  },
+  "scope": "Actual catalog and paid package checks, current complete mandatory anchor proof, one future altered-catalog rejection. No full scene optimizer or visual data."
+}

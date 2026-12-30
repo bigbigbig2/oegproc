@@ -1,0 +1,132 @@
+{
+  "status": "ACTUAL_171_SOURCE_COMPILED_FULL_PAID_COLD_SMOKE_AND_LOCAL_OPTICS",
+  "actual_scene_texels": 1050988544,
+  "actual_catalog_candidates": 171,
+  "actual_source_score_rows": 321,
+  "actual_visible_support_rows": 32,
+  "fixed169_min_B": 6540638,
+  "fixed171_min_B": 6440828,
+  "fixed171_min_bpp": 0.04902681793646649,
+  "min_same_other_routes_net_saving_B": 99810,
+  "min_new_routes": [
+    "native_slot_mixed_012_source_glyph_opacity",
+    "native_slot_tiled_002_joint_author_color_rank3"
+  ],
+  "primary_171_act_B": 6561178,
+  "primary_171_act_bpp": 0.04994290784581568,
+  "primary_171_SHA": "783f16d124036c0bacc262a37a129681bb9400dd0e323a580e824c0299354378",
+  "actual_blob_count": 326,
+  "actual_group_count": 147,
+  "actual_material_count": 254,
+  "actual_source_slots": 329,
+  "source_proxy_fixed169_primary": 0.08598404271003296,
+  "source_proxy_fixed171_primary": 0.08395689572274814,
+  "new_primary_changes": [
+    "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000",
+    "native_slot_mixed_012_source_glyph_opacity",
+    "native_slot_tiled_002_joint_author_color_rank3"
+  ],
+  "remaining_0050_B": 7500,
+  "over_0025_B": 3276839,
+  "actual_cold_smoke": {
+    "status": "ACTUAL_CORRECTED_FULL_BUNDLE_SOURCE_FREE_NEW_CUSTOM_NATIVE_SMOKE",
+    "pack_B": 6561178,
+    "pack_SHA": "783f16d124036c0bacc262a37a129681bb9400dd0e323a580e824c0299354378",
+    "actual_native_smoke": [
+      {
+        "material": 0,
+        "decoder": "oeg_hbs_source_slot_v1",
+        "actual_native_shape": [
+          1024,
+          1024,
+          9
+        ],
+        "actual_native_code_SHA": "e2582980177692fbaa6fe304750c82f67ccf34194d98eb5feb0efb66f6bc0f6a",
+        "actual_native_bytes": 9437184,
+        "actual_seconds": 0.7809999999590218,
+        "source_score_recipe": "native_slot_mixed_000",
+        "source_score_decoded_array_SHA": "e2582980177692fbaa6fe304750c82f67ccf34194d98eb5feb0efb66f6bc0f6a",
+        "exact": true
+      },
+      {
+        "material": 2,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          4096,
+          4096,
+          9
+        ],
+        "actual_native_code_SHA": "2c834bf3949b56f82f203dff134b04e12d734d68883b06cd47d4c46b23fe4199",
+        "actual_native_bytes": 150994944,
+        "actual_seconds": 11.39000000001397,
+        "source_score_recipe": "native_slot_tiled_002_joint_author_color_rank3",
+        "source_score_decoded_array_SHA": "2c834bf3949b56f82f203dff134b04e12d734d68883b06cd47d4c46b23fe4199",
+        "exact": true
+      },
+      {
+        "material": 18,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          4096,
+          4096,
+          9
+        ],
+        "actual_native_code_SHA": "803de573cfb6ba99b0681c23b033d351c68ce31ae753419883cdd6a5a5c234e5",
+        "actual_native_bytes": 150994944,
+        "actual_seconds": 11.296999999962281,
+        "source_score_recipe": "native_slot_tiled_002_joint_author_color_rank3",
+        "source_score_decoded_array_SHA": "803de573cfb6ba99b0681c23b033d351c68ce31ae753419883cdd6a5a5c234e5",
+        "exact": true
+      },
+      {
+        "material": 71,
+        "decoder": "oeg_hbs_tiled_source_slot_v1",
+        "actual_native_shape": [
+          4096,
+          4096,
+          9
+        ],
+        "actual_native_code_SHA": "cb7ece735187268a7d740e4a8219fd249eedc84ff402aa6a754d6bb3ab46331f",
+        "actual_native_bytes": 150994944,
+        "actual_seconds": 11.39100000000326,
+        "source_score_recipe": "native_slot_tiled_002_joint_author_color_rank3",
+        "source_score_decoded_array_SHA": "cb7ece735187268a7d740e4a8219fd249eedc84ff402aa6a754d6bb3ab46331f",
+        "exact": true
+      },
+      {
+        "material": 60,
+        "decoder": "oeg_hbs_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "bf2221d336cca01ba72fe22fcd2ff1c257c9d541dd52a6e7dd8ec3b1e5377a9b",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 2.3589999999967404,
+        "source_score_recipe": "native_slot_mixed_012_source_glyph_opacity",
+        "source_score_decoded_array_SHA": "bf2221d336cca01ba72fe22fcd2ff1c257c9d541dd52a6e7dd8ec3b1e5377a9b",
+        "exact": true
+      },
+      {
+        "material": 12,
+        "decoder": "oeg_hbs_source_slot_v1",
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_code_SHA": "8dccdbd020b9c24daf18ab3aa6e74dd468671205ff5608317a4eb2775d9d8957",
+        "actual_native_bytes": 37748736,
+        "actual_seconds": 1.8440000000409782,
+        "source_score_recipe": "native_slot_mixed_012_source_glyph_opacity",
+        "source_score_decoded_array_SHA": "8dccdbd020b9c24daf18ab3aa6e74dd468671205ff5608317a4eb2775d9d8957",
+        "exact": true
+      }
+    ],
+    "scope": "Selected full bundle actual paid resources, source-free native CPU replay, 6 representative aliases. No full all-254 cold, Mip, BC, target GPU, or visual product validation. Exact source-score hash cross-check recorded separately."
+  },
+  "actual_independent_optics_source_safe_SHA": "b1e2ddb9fedc7ec29935865b9fe2a9b3b50770ceef56b7b61c0fbc7bbb8a86e3",
+  "visual_limit": "18 actual 768x768 24spp frames on original meshes from two color aliases and one glyph alias. No complete group/all scene new native and optical pass. Mat18 fine dirt softer; Mat71 narrow fold limits coverage; true letters preserved similar to old. DISTS auxiliary only. No claim product visual credit. Glyph old isolated replacement charged missing common dependencies again; use corrected same-scene joint exact fee for comparison. Original visual receipt remains immutable and its cost scope is historical pre-fix.",
+  "scope": "Actual paid M0 serialized budget and native cold representative custom decoders. No new full-scene render or Mip/Halo/BC/GTX product qualification."
+}

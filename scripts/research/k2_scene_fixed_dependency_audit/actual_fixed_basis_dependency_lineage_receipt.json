@@ -1,0 +1,121 @@
+{
+  "status": "ACTUAL_FIXED_BASIS_DEPENDENCY_ANCHOR_AND_SOURCE_LINEAGE_COLD_SMOKE",
+  "scope": "Exact actual group0 mandatory anchor for current complete Bistro catalog. Old source/visible scores unchanged and full native smoke equal. No whole scene selection or serialization. Generic conversion code physical dependencies paid once by SHA.",
+  "original_catalog_SHA": "473ad0359c6623a2da39bc362e5809460b19e1c0a149fb39413e5b60eecc326c",
+  "original_source_score_SHA": "adb0d7c669d570ac62828b7837092fd45145314e4ec6d27b3d5404fb84538122",
+  "original_visible_support_SHA": "0cc6de46f539dfcd73930c4c70c78c60ea2f94ac913e5af13a53b6c4f08337fa",
+  "anchor_recipe": "native_slot_mixed_000",
+  "anchor_group": 0,
+  "old_descriptor_SHA": "a68aa75d0df619d08a6c3465041e661a2b2f8dec032c139c4b70c63072ff1ebc",
+  "new_descriptor_SHA": "837d79e7e4f20ef050c0147af1bcc7a1d5f1b206092a5f6cfd968b8e055473dc",
+  "actual_fixed_dependencies": [
+    {
+      "role": "fixed_global_basis_gltf.py",
+      "path": "D:\\oegproc\\src\\oegproc\\gltf_io.py",
+      "B": 75212,
+      "sha256": "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    },
+    {
+      "role": "fixed_global_basis_ddna.py",
+      "path": "D:\\oegproc\\src\\oegproc\\legacy_ddna.py",
+      "B": 6218,
+      "sha256": "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252"
+    }
+  ],
+  "actual_dependency_B": 81430,
+  "actual_partial_cold_smoke": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_fixed_dependency_audit_20261230\\actual_group0_fixed_dependency_cold_smoke.oegsc",
+    "actual_B": 271376,
+    "sha256": "821fb53a066e092bae74ba03593cdcb5c46940d0744bde0c53d955b64cf3e755",
+    "actual_blob_count": 10,
+    "actual_recipe_count": 1,
+    "actual_directory_B": 520,
+    "actual_meta_B": 1476,
+    "actual_header_B": 30,
+    "actual_unique_blob_B": 269350,
+    "actual_groups": [
+      0
+    ],
+    "actual_materials": 2,
+    "actual_source_slots": 3,
+    "actual_group_logical_texels": 2097152,
+    "actual_group_old_fee_B": 87793,
+    "actual_full_scene_complete": false,
+    "scope": "Actual serialized research dispatch of heterogeneous known candidate modes with true shared payload cost once. Some constituent codecs may have known quality failure. This container is not product/runtime/Mip/GPU acceptance."
+  },
+  "actual_native_smoke": [
+    {
+      "material_id": 0,
+      "cold_actual_native_array_SHA": "e2582980177692fbaa6fe304750c82f67ccf34194d98eb5feb0efb66f6bc0f6a",
+      "old_source_native_array_SHA": "e2582980177692fbaa6fe304750c82f67ccf34194d98eb5feb0efb66f6bc0f6a",
+      "old_source_file_SHA": "fd7acb6dc126e590935a56b2cf8912bc3d8cb00be73dfeb080d585099af2ee41",
+      "old_native_file_SHA": "aca113a3144a52e88ba665530c84079b8b737a3f08a1966c7c6ed6400b409636",
+      "unchanged_native_shape": [
+        1024,
+        1024,
+        9
+      ]
+    },
+    {
+      "material_id": 229,
+      "cold_actual_native_array_SHA": "8182ec40f361a410b31933b894b0f4c32a2464686771df8dd2a6b1f02eb84940",
+      "old_source_native_array_SHA": "8182ec40f361a410b31933b894b0f4c32a2464686771df8dd2a6b1f02eb84940",
+      "old_source_file_SHA": "2eb7bebd3be76f9af4d6007e1c314ae0a2f341b52d09adfb37f0ca16d88ce5a4",
+      "old_native_file_SHA": "6bf14b2fe66009ced712369313f0a3bb33a606dad37b7a3d167c9bb705f4d533",
+      "unchanged_native_shape": [
+        1024,
+        1024,
+        9
+      ]
+    }
+  ],
+  "actual_rebound_source_rows": [
+    0,
+    229
+  ],
+  "actual_requalified_recipes": 169,
+  "actual_visible_support_scope": {
+    "support_protocol_SHA": "dd46a816047e239c85e99b364ab98393b214a774615ca02718789d5d1d4fc711",
+    "actual_support_table_SHA": "9c4eb366a0c6d47163fd3d61bd26a1d25617d113940c1dacd0ce067c0cbeb999",
+    "support_competition_materials": [
+      15,
+      40,
+      43,
+      60,
+      109,
+      110,
+      170,
+      199,
+      207,
+      208,
+      209,
+      210,
+      220
+    ],
+    "incomplete_support_rows_kept_uniform": {},
+    "scope": "Only fully comparable source-supported competing material rows replace uniform as a source preference; no independent evaluation or visual gate."
+  },
+  "new_catalog": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_fixed_dependency_audit_20261230\\actual_catalog_fixed_global_basis_dependencies.json",
+  "new_catalog_SHA": "7e0e45496919af22a24b17a80cb4f789fa98edfc9ed7fdd53518359213271ef5",
+  "new_source_table": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_fixed_dependency_audit_20261230\\actual_source_score_fixed_dependency_rebind.json",
+  "new_source_table_SHA": "50a00ae7d4cb0a58b3ff2acc9f645c193f9afdaabd74e33220e316aee1abc3a4",
+  "new_visible_support": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_fixed_dependency_audit_20261230\\actual_visible_support_fixed_dependency_rebind.json",
+  "new_visible_support_SHA": "9c4eb366a0c6d47163fd3d61bd26a1d25617d113940c1dacd0ce067c0cbeb999",
+  "existing_selected_fixed_fee_counterfactual": [
+    {
+      "old_pack": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_ai_joint_compile_20261230\\catalog_stage4_cold\\actual_cost_only_full147_at_0050_cold_accounted.oegsc",
+      "old_B": 6458857,
+      "corrected_exact_B": 6540638,
+      "actual_global_dependency_increment_B": 81781,
+      "remaining_0050_B": 28040
+    },
+    {
+      "old_pack": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_quality_scene_20261230\\actual_primary_source_quality_0050.oegsc",
+      "old_B": 6519620,
+      "corrected_exact_B": 6601401,
+      "actual_global_dependency_increment_B": 81781,
+      "remaining_0050_B": -32723
+    }
+  ],
+  "future_catalog_policy": "Validation must fail if group0 has alternative recipes dropping dependencies. For generalized future compiler, explicitly constrain common decoder dependencies or choose another mandatory anchor and repeat actual rebind proof; no fake free host source."
+}

@@ -1,0 +1,2480 @@
+{
+  "scope": "Actual source-only paid stream supply audit and deliberately optimistic budget bounds, no independent score/visual input, no changed production contract or candidate selection. Do not equate source proxies with visual acceptance.",
+  "catalog": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_ai_joint_compile_20261230\\catalog_stage4_cold\\actual_merged_candidate_catalog.json",
+    "B": 728700,
+    "SHA": "473ad0359c6623a2da39bc362e5809460b19e1c0a149fb39413e5b60eecc326c"
+  },
+  "source_table": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_source_selector_full147_20261230\\actual_scene_candidate_source_score_table.json",
+    "B": 1613724,
+    "SHA": "adb0d7c669d570ac62828b7837092fd45145314e4ec6d27b3d5404fb84538122"
+  },
+  "minimum_pack": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_ai_joint_compile_20261230\\catalog_stage4_cold\\actual_cost_only_full147_at_0050_cold_accounted.oegsc",
+    "B": 6458857,
+    "SHA": "4b69583af0664b345c30ca3a3037e53a2d81544c6c9f26fd0a1598892c5f409a"
+  },
+  "source_quality_pack": {
+    "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_quality_scene_20261230\\actual_primary_source_quality_0050.oegsc",
+    "B": 6519620,
+    "SHA": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab"
+  },
+  "scene_logical_texels": 1050988544,
+  "actual_groups": 147,
+  "actual_materials": 254,
+  "actual_slots": 329,
+  "budget_B": 6568678,
+  "minimum_B": 6458857,
+  "absolute_extra_budget_B": 109821,
+  "source_quality_extra_budget_B": 49058,
+  "targeted_group_details": [
+    {
+      "group": 5,
+      "members": [
+        5,
+        87
+      ],
+      "slots": [
+        29,
+        31,
+        33
+      ],
+      "historical_unique_source_B": 2505495,
+      "logical_texels": 33554432,
+      "minimum_route": "A-group-5",
+      "source_quality_route": "A-group-5",
+      "options": [
+        {
+          "id": "A-group-5",
+          "decoder": "original_group4_pulse9",
+          "descriptor_SHA": "9a43cae6d4453fee7f854f5ac5c474935e107e7609bfe46aa90cf7705d373b61",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "material:5:oeghtg",
+              "B": 43930,
+              "sha256": "58e1be653178f148bbd96384703690e875c4346eb6a8fe7086ad910085a8ac18"
+            },
+            {
+              "role": "material:87:oeghtg",
+              "B": 44005,
+              "sha256": "0b9d8acc1644de6601eaf0b810223dacfeefa7958ceb93044ef8bb7ec1fb7720"
+            }
+          ],
+          "source_diagnostic": {
+            "5": {
+              "source_score": 0.12379431794397533,
+              "source_terms": {
+                "structure": 0.023689086199738085,
+                "lean": 0.39448670111596584,
+                "render": 0.03178758447756991,
+                "texture": 0.025836926681222394,
+                "existing_PhysicalTraining_total": 0.12379431794397533,
+                "ordinary_coarse_render_L1": 0.027744923936552368,
+                "ordinary_local_render_std_L1": 0.02520637660927605,
+                "grazing_coarse_render_L1": 0.035830245426041074,
+                "grazing_local_render_std_L1": 0.026467477051483,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "87": {
+              "source_score": 0.14260542998090386,
+              "source_terms": {
+                "structure": 0.024322306271642447,
+                "lean": 0.38816304691135883,
+                "render": 0.052754404954612255,
+                "texture": 0.029758564778603613,
+                "existing_PhysicalTraining_total": 0.14260542998090386,
+                "ordinary_coarse_render_L1": 0.029842976306099445,
+                "ordinary_local_render_std_L1": 0.022783761101891287,
+                "grazing_coarse_render_L1": 0.07566583514562808,
+                "grazing_local_render_std_L1": 0.03673336809151806,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "E-brick-alias-direct",
+          "decoder": "shared_native_normal_group_direct",
+          "descriptor_SHA": "ef7428f23d9d33d2dc71edf2031b0559d607e6a71327a0409ea529a2050e255a",
+          "components": [
+            {
+              "role": "group_index.oegngp",
+              "B": 1937,
+              "sha256": "9bd9dc65b80cfb9e775a82d19a4b69c74ef2ed608bbba8e159a585b8144dbdd9"
+            },
+            {
+              "role": "base_5.oeght",
+              "B": 49479,
+              "sha256": "3467af8e90feda24a50a5b629c0029b833362ef7e61d2e70f9aadaf9e04132e3"
+            },
+            {
+              "role": "base_87.oeght",
+              "B": 49479,
+              "sha256": "f7f45e2420ef77c3f7adbddc9e95740f667571bf096d993d370c19a328746f92"
+            },
+            {
+              "role": "normal.oegnat",
+              "B": 340686,
+              "sha256": "c068c20a59319346413fc7dcdc4e61ce393f3d891c15f8a5b96fa4b94ed060fa"
+            },
+            {
+              "role": "shared_prior.oeghtprior",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "reference_receiver.py",
+              "B": 6332,
+              "sha256": "3af864a0adb79d6f1deba80b16611610085fa08a80afaa234bed2887746abf13"
+            }
+          ],
+          "source_diagnostic": {
+            "5": {
+              "source_score": 0.11720079462975264,
+              "source_terms": {
+                "structure": 0.018126499780919403,
+                "lean": 0.3601435609161854,
+                "render": 0.027897641761228442,
+                "texture": 0.037891071813646704,
+                "existing_PhysicalTraining_total": 0.11720079462975264,
+                "ordinary_coarse_render_L1": 0.02183190935465973,
+                "ordinary_local_render_std_L1": 0.028094973444240168,
+                "grazing_coarse_render_L1": 0.03396337397862226,
+                "grazing_local_render_std_L1": 0.047687171056168154,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "87": {
+              "source_score": 0.1499718560371548,
+              "source_terms": {
+                "structure": 0.01902597991283983,
+                "lean": 0.3474764134734869,
+                "render": 0.05978992173913866,
+                "texture": 0.05165411625057459,
+                "existing_PhysicalTraining_total": 0.1499718560371548,
+                "ordinary_coarse_render_L1": 0.02402851593797095,
+                "ordinary_local_render_std_L1": 0.02984723304689396,
+                "grazing_coarse_render_L1": 0.09555132576497272,
+                "grazing_local_render_std_L1": 0.0734610004874412,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6819352,
+            "actual_bpp": 0.05190809767760894,
+            "remaining_B": -250674
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "E-brick-alias-residual",
+          "decoder": "shared_native_normal_group_residual",
+          "descriptor_SHA": "4cb505045032d7ee41ca3919d9e9367a961720e07c536f92195124af6a4c7aa9",
+          "components": [
+            {
+              "role": "group_index.oegngp",
+              "B": 1939,
+              "sha256": "951ba4245eebedec0dbfa2cdf002d34fe0ddcae837aef8989a3947b38f97ab39"
+            },
+            {
+              "role": "base_5.oeght",
+              "B": 49479,
+              "sha256": "3467af8e90feda24a50a5b629c0029b833362ef7e61d2e70f9aadaf9e04132e3"
+            },
+            {
+              "role": "base_87.oeght",
+              "B": 49479,
+              "sha256": "f7f45e2420ef77c3f7adbddc9e95740f667571bf096d993d370c19a328746f92"
+            },
+            {
+              "role": "normal.oegnat",
+              "B": 340799,
+              "sha256": "f3b4ec99e81290135d90fa4337eae75466d9aba25864ab0994a4fab87273da7c"
+            },
+            {
+              "role": "shared_prior.oeghtprior",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "reference_receiver.py",
+              "B": 6332,
+              "sha256": "3af864a0adb79d6f1deba80b16611610085fa08a80afaa234bed2887746abf13"
+            }
+          ],
+          "source_diagnostic": {
+            "5": {
+              "source_score": 0.11741514783352613,
+              "source_terms": {
+                "structure": 0.01820700609823689,
+                "lean": 0.3575498377904296,
+                "render": 0.028564378153532743,
+                "texture": 0.03787360119167715,
+                "existing_PhysicalTraining_total": 0.11741514783352613,
+                "ordinary_coarse_render_L1": 0.02222993556642905,
+                "ordinary_local_render_std_L1": 0.02888651545799803,
+                "grazing_coarse_render_L1": 0.0348988207988441,
+                "grazing_local_render_std_L1": 0.04686068731825799,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "87": {
+              "source_score": 0.14934046985581517,
+              "source_terms": {
+                "structure": 0.01910648529883474,
+                "lean": 0.34483686462044716,
+                "render": 0.05981477536261082,
+                "texture": 0.05109438579529524,
+                "existing_PhysicalTraining_total": 0.14934046985581517,
+                "ordinary_coarse_render_L1": 0.02458788946387358,
+                "ordinary_local_render_std_L1": 0.03028025120147504,
+                "grazing_coarse_render_L1": 0.09504166123224422,
+                "grazing_local_render_std_L1": 0.07190852018538862,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6819471,
+            "actual_bpp": 0.05190900349147859,
+            "remaining_B": -250793
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 8,
+      "members": [
+        8
+      ],
+      "slots": [
+        47,
+        49,
+        51
+      ],
+      "historical_unique_source_B": 1007389,
+      "logical_texels": 16777216,
+      "minimum_route": "A-group-8",
+      "source_quality_route": "A-group-8",
+      "options": [
+        {
+          "id": "A-group-8",
+          "decoder": "original_group4_pulse9",
+          "descriptor_SHA": "5731e8ab948abd411858b2bb2cff1be7a76c0602f54ac2e8fcdf12dc406762ce",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "material:8:oeghtg",
+              "B": 42711,
+              "sha256": "150788573d633d105e9e805bcf92e389630b43448d8291d5fa0145ffd9d74d29"
+            }
+          ],
+          "source_diagnostic": {
+            "8": {
+              "source_score": 0.17637820122763515,
+              "source_terms": {
+                "structure": 0.03494444489479065,
+                "lean": 0.41325090965256095,
+                "render": 0.06721606058999896,
+                "texture": 0.042788778140675277,
+                "existing_PhysicalTraining_total": 0.17637820122763515,
+                "ordinary_coarse_render_L1": 0.04126521083526313,
+                "ordinary_local_render_std_L1": 0.030790428005275317,
+                "grazing_coarse_render_L1": 0.0931669088313356,
+                "grazing_local_render_std_L1": 0.05478712703916244,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "B-shared-formation-six",
+          "decoder": "original_symbolic_outer",
+          "descriptor_SHA": "971d2c0c2ee03d9a2a263e9bc163c368d3f80461dec73f35a89ac5f86dd8845e",
+          "components": [
+            {
+              "role": "program_and_context",
+              "B": 128920,
+              "sha256": "84b67ef1512edb96c62e223f12d5babc9b1e85e272fcd4883ea01acc8cbf9ad2"
+            }
+          ],
+          "source_diagnostic": {
+            "8": {
+              "source_score": 0.27451715525239706,
+              "source_terms": {
+                "structure": 0.03849147941218689,
+                "lean": 0.5050524631515145,
+                "render": 0.14194743824191391,
+                "texture": 0.0778497412102297,
+                "existing_PhysicalTraining_total": 0.27451715525239706,
+                "ordinary_coarse_render_L1": 0.0638339591678232,
+                "ordinary_local_render_std_L1": 0.0436654680815991,
+                "grazing_coarse_render_L1": 0.22006091568619013,
+                "grazing_local_render_std_L1": 0.1120340102352202,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6477495,
+            "actual_bpp": 0.049305922786538,
+            "remaining_B": 91183
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "adaptive_ornament_raw_group8",
+          "decoder": "actual_adaptive_ornament_raw.py:Packet(path).page(mi,x,y)",
+          "descriptor_SHA": "f0214026cd85195cad3d83a3f81c98cf357f064748ca1175cbd4261d59abf8c4",
+          "components": [
+            {
+              "role": "private_full_raw_physical_group_packet",
+              "B": 319199,
+              "sha256": "c09faa2fb07cbf5b12ae61eea413e0edb1c38648b966dcfef4a9ba5aefe58139"
+            },
+            {
+              "role": "reference_ornament.py",
+              "B": 15483,
+              "sha256": "e5ac420ea097b22c94fb4af4fef3d7b3131a135ab129e1d981066aedb968569b"
+            },
+            {
+              "role": "reference_buxus.py",
+              "B": 12987,
+              "sha256": "0cbb4dfcc254ecb7a933a42ca30a7b649c973ec6d33fd6a555f8e54ef5ce0292"
+            },
+            {
+              "role": "reference_original_binding.py",
+              "B": 67099,
+              "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+            },
+            {
+              "role": "reference_original_maps.py",
+              "B": 65983,
+              "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+            }
+          ],
+          "source_diagnostic": {
+            "8": {
+              "source_score": 0.09442353679332882,
+              "source_terms": {
+                "structure": 0.008231486965087242,
+                "lean": 0.14860532828606665,
+                "render": 0.04365346860140562,
+                "texture": 0.04829745594179258,
+                "existing_PhysicalTraining_total": 0.09442353679332882,
+                "ordinary_coarse_render_L1": 0.013921722144004889,
+                "ordinary_local_render_std_L1": 0.020904078330204356,
+                "grazing_coarse_render_L1": 0.07338521502970252,
+                "grazing_local_render_std_L1": 0.07569083370617591,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6764363,
+            "actual_bpp": 0.05148952793913613,
+            "remaining_B": -195685
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 15,
+      "members": [
+        15,
+        40
+      ],
+      "slots": [
+        79,
+        81
+      ],
+      "historical_unique_source_B": 755886,
+      "logical_texels": 33554432,
+      "minimum_route": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+      "source_quality_route": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+      "options": [
+        {
+          "id": "SC_AF_IRONWORK_15_40_EXACT_MASK_NATIVE_RESIDUAL",
+          "decoder": "original_ironwork_rod_native_residual_v1",
+          "descriptor_SHA": "3f52d17af250a6e875143d10e0bfa30fcc9c35215b036c7a0f319feae9950c50",
+          "components": [
+            {
+              "role": "group_index_complete_binding_physical_profiles",
+              "B": 3655,
+              "sha256": "8ec5e6605e6461a28cc52974b1d27784ea6b2d93fb3275daf8aa134761b37500"
+            },
+            {
+              "role": "native_exact_source_binary_MASK_G4",
+              "B": 34294,
+              "sha256": "669d9de5cfe06ed69ee1c7f71d26448aa1e88d88fae737152b0dba48db874052"
+            },
+            {
+              "role": "exact_paid_source_mask_medial_skeleton_G4",
+              "B": 58684,
+              "sha256": "934d1009731b264e5e249e42cdc0b03af438ee176c5e36fcaabb2b5a3a9c64f5"
+            },
+            {
+              "role": "actual_original_rod_coarse_numeric_normal_residual",
+              "B": 22841,
+              "sha256": "c41e341ca8752bf4d0f82d4d24f95dcffb5623ae4122a8da695b7a48f1866c59"
+            },
+            {
+              "role": "selective_actual_native_source_normal_residual_64_patches",
+              "B": 128587,
+              "sha256": "6f36dcd1c480657c68795f1c90236ae505031f77022126f2ce9f1ca5d35be774"
+            },
+            {
+              "role": "reference_ironwork.py",
+              "B": 7431,
+              "sha256": "a18383cff316a5a0d81369d25f42ce03709b7e9864ec9b7b2fc254d462c1055d"
+            },
+            {
+              "role": "reference_original_rod.py",
+              "B": 11147,
+              "sha256": "c62e101f99c522495a443180a44ee31ef48cdec50d478fde8204d6e317c68cfc"
+            },
+            {
+              "role": "reference_source_correspondence.py",
+              "B": 12627,
+              "sha256": "57c952d8c504e12bb1abe0fbf86f320095481f5465545b6671817bfbe077df77"
+            },
+            {
+              "role": "reference_original_j2k.py",
+              "B": 9571,
+              "sha256": "aa8df1fcf1b603e5b6f9ecc18f5a7be5073a86b2d01f81d280194e2003cc847a"
+            }
+          ],
+          "source_diagnostic": {
+            "15": {
+              "source_score": 0.2070808350108564,
+              "source_terms": {
+                "structure": 0.06760642433073372,
+                "lean": 0.9090005829930305,
+                "render": 0.00248155694862362,
+                "texture": 0.001898447604617104,
+                "existing_PhysicalTraining_total": 0.2070808350108564,
+                "ordinary_coarse_render_L1": 0.0025274877407355234,
+                "ordinary_local_render_std_L1": 0.0019571892626117915,
+                "grazing_coarse_render_L1": 0.0024356261237699073,
+                "grazing_local_render_std_L1": 0.0018397059138806071,
+                "raw_aux_L1_diag": 0.0023665186670314142,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "40": {
+              "source_score": 0.2070808350108564,
+              "source_terms": {
+                "structure": 0.06760642433073372,
+                "lean": 0.9090005829930305,
+                "render": 0.00248155694862362,
+                "texture": 0.001898447604617104,
+                "existing_PhysicalTraining_total": 0.2070808350108564,
+                "ordinary_coarse_render_L1": 0.0025274877407355234,
+                "ordinary_local_render_std_L1": 0.0019571892626117915,
+                "grazing_coarse_render_L1": 0.0024356261237699073,
+                "grazing_local_render_std_L1": 0.0018397059138806071,
+                "raw_aux_L1_diag": 0.0023665186670314142,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6566149,
+            "actual_bpp": 0.04998074650754709,
+            "remaining_B": 2529
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000",
+          "decoder": "actual_sparse_mask_atlas.py:SparseReceiver(folder).page(mi,x,y)",
+          "descriptor_SHA": "ce5192ee7a240e5a82ead06d7cf0cc84d8074dfce86ab9cb8e2ef70780cb3d6a",
+          "components": [
+            {
+              "role": "exact_mask.oegirbt",
+              "B": 34294,
+              "sha256": "669d9de5cfe06ed69ee1c7f71d26448aa1e88d88fae737152b0dba48db874052"
+            },
+            {
+              "role": "group.oegirg",
+              "B": 2456,
+              "sha256": "a33b8e41de9e9ccf407b9d7c5dae51ae47976a1f2f78692eb0c44e1dd52dca46"
+            },
+            {
+              "role": "rough.oegirs",
+              "B": 13138,
+              "sha256": "0cbe8e1b4239e1c017cdd6c136aa47cf5aaabf179760c1e523cde4c1d897ebca"
+            },
+            {
+              "role": "normal.oegirsa",
+              "B": 69707,
+              "sha256": "5996ae4fe86ba8937c9cc9bd6b1c05a520bb7ff50e38344b0f025d25b0b0c964"
+            },
+            {
+              "role": "reference_guarded_raw.py",
+              "B": 3731,
+              "sha256": "5e3e412cf1ff0672ecfc1f7c9d5a661fa617810ec7128f4535d7a120007ca031"
+            },
+            {
+              "role": "reference_ironwork.py",
+              "B": 7431,
+              "sha256": "a18383cff316a5a0d81369d25f42ce03709b7e9864ec9b7b2fc254d462c1055d"
+            },
+            {
+              "role": "reference_original_rod.py",
+              "B": 11147,
+              "sha256": "c62e101f99c522495a443180a44ee31ef48cdec50d478fde8204d6e317c68cfc"
+            },
+            {
+              "role": "reference_source_correspondence.py",
+              "B": 12627,
+              "sha256": "57c952d8c504e12bb1abe0fbf86f320095481f5465545b6671817bfbe077df77"
+            },
+            {
+              "role": "reference_original_j2k.py",
+              "B": 9571,
+              "sha256": "aa8df1fcf1b603e5b6f9ecc18f5a7be5073a86b2d01f81d280194e2003cc847a"
+            },
+            {
+              "role": "reference_sparse_mask_atlas.py",
+              "B": 10605,
+              "sha256": "3a4db6468b5b063e43e57fa19f8f5f3858ed2c1a01e0f3b45818acba29603a90"
+            },
+            {
+              "role": "reference_sparse_cold_adapter.py",
+              "B": 6599,
+              "sha256": "4f5ed5167ccb31f8c22bb93f6197686cd630b3c6cc10f1308e55ec923b3f6200"
+            }
+          ],
+          "source_diagnostic": {
+            "15": {
+              "source_score": 0.22896225890144706,
+              "source_terms": {
+                "structure": 0.0812583640217781,
+                "lean": 0.883328765630722,
+                "render": 0.012846821686252952,
+                "texture": 0.008211869222577661,
+                "existing_PhysicalTraining_total": 0.22896225890144706,
+                "ordinary_coarse_render_L1": 0.0096136316715274,
+                "ordinary_local_render_std_L1": 0.006248829886317253,
+                "grazing_coarse_render_L1": 0.01608001161366701,
+                "grazing_local_render_std_L1": 0.010174908820772544,
+                "raw_aux_L1_diag": 0.0023665186670314142,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "40": {
+              "source_score": 0.22896225890144706,
+              "source_terms": {
+                "structure": 0.0812583640217781,
+                "lean": 0.883328765630722,
+                "render": 0.012846821686252952,
+                "texture": 0.008211869222577661,
+                "existing_PhysicalTraining_total": 0.22896225890144706,
+                "ordinary_coarse_render_L1": 0.0096136316715274,
+                "ordinary_local_render_std_L1": 0.006248829886317253,
+                "grazing_coarse_render_L1": 0.01608001161366701,
+                "grazing_local_render_std_L1": 0.010174908820772544,
+                "raw_aux_L1_diag": 0.0023665186670314142,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000",
+          "decoder": "actual_sparse_mask_atlas.py:SparseReceiver(folder).page(mi,x,y)",
+          "descriptor_SHA": "ef919237020971e02e0f80bfdb4d900f6ec90cd88f815ede33a89a98b4521ed2",
+          "components": [
+            {
+              "role": "exact_mask.oegirbt",
+              "B": 34294,
+              "sha256": "669d9de5cfe06ed69ee1c7f71d26448aa1e88d88fae737152b0dba48db874052"
+            },
+            {
+              "role": "group.oegirg",
+              "B": 2456,
+              "sha256": "a33b8e41de9e9ccf407b9d7c5dae51ae47976a1f2f78692eb0c44e1dd52dca46"
+            },
+            {
+              "role": "rough.oegirs",
+              "B": 13138,
+              "sha256": "0cbe8e1b4239e1c017cdd6c136aa47cf5aaabf179760c1e523cde4c1d897ebca"
+            },
+            {
+              "role": "normal.oegirsa",
+              "B": 190056,
+              "sha256": "11f18d38abaef624c9f261ccabfe9003ebbd67783d2b4de43b2a6b8d300d6935"
+            },
+            {
+              "role": "reference_guarded_raw.py",
+              "B": 3731,
+              "sha256": "5e3e412cf1ff0672ecfc1f7c9d5a661fa617810ec7128f4535d7a120007ca031"
+            },
+            {
+              "role": "reference_ironwork.py",
+              "B": 7431,
+              "sha256": "a18383cff316a5a0d81369d25f42ce03709b7e9864ec9b7b2fc254d462c1055d"
+            },
+            {
+              "role": "reference_original_rod.py",
+              "B": 11147,
+              "sha256": "c62e101f99c522495a443180a44ee31ef48cdec50d478fde8204d6e317c68cfc"
+            },
+            {
+              "role": "reference_source_correspondence.py",
+              "B": 12627,
+              "sha256": "57c952d8c504e12bb1abe0fbf86f320095481f5465545b6671817bfbe077df77"
+            },
+            {
+              "role": "reference_original_j2k.py",
+              "B": 9571,
+              "sha256": "aa8df1fcf1b603e5b6f9ecc18f5a7be5073a86b2d01f81d280194e2003cc847a"
+            },
+            {
+              "role": "reference_sparse_mask_atlas.py",
+              "B": 10605,
+              "sha256": "3a4db6468b5b063e43e57fa19f8f5f3858ed2c1a01e0f3b45818acba29603a90"
+            },
+            {
+              "role": "reference_sparse_cold_adapter.py",
+              "B": 6599,
+              "sha256": "4f5ed5167ccb31f8c22bb93f6197686cd630b3c6cc10f1308e55ec923b3f6200"
+            }
+          ],
+          "source_diagnostic": {
+            "15": {
+              "source_score": 0.21302616060711443,
+              "source_terms": {
+                "structure": 0.07908323535230011,
+                "lean": 0.8469452261924744,
+                "render": 0.005713625228963792,
+                "texture": 0.003883730707457289,
+                "existing_PhysicalTraining_total": 0.21302616060711443,
+                "ordinary_coarse_render_L1": 0.004884978647169191,
+                "ordinary_local_render_std_L1": 0.00343270787561778,
+                "grazing_coarse_render_L1": 0.006542271381476894,
+                "grazing_local_render_std_L1": 0.0043347536120563745,
+                "raw_aux_L1_diag": 0.0023665186670314142,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "40": {
+              "source_score": 0.21302616060711443,
+              "source_terms": {
+                "structure": 0.07908323535230011,
+                "lean": 0.8469452261924744,
+                "render": 0.005713625228963792,
+                "texture": 0.003883730707457289,
+                "existing_PhysicalTraining_total": 0.21302616060711443,
+                "ordinary_coarse_render_L1": 0.004884978647169191,
+                "ordinary_local_render_std_L1": 0.00343270787561778,
+                "grazing_coarse_render_L1": 0.006542271381476894,
+                "grazing_local_render_std_L1": 0.0043347536120563745,
+                "raw_aux_L1_diag": 0.0023665186670314142,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6579207,
+            "actual_bpp": 0.05008014245300851,
+            "remaining_B": -10529
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 25,
+      "members": [
+        25,
+        84
+      ],
+      "slots": [
+        105,
+        107,
+        109
+      ],
+      "historical_unique_source_B": 4947,
+      "logical_texels": 8388608,
+      "minimum_route": "native_slot_mixed_025",
+      "source_quality_route": "native_slot_mixed_025",
+      "options": [
+        {
+          "id": "native_slot_mixed_025",
+          "decoder": "oeg_hbs_source_slot_v1",
+          "descriptor_SHA": "754305441bb080f227d205a4ad2adfcf689a9b566c6940c16f5f12ef3911fa3a",
+          "components": [
+            {
+              "role": "shared_sg2mr_binding",
+              "B": 15241,
+              "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+            },
+            {
+              "role": "slot:105",
+              "B": 419,
+              "sha256": "198300cc26c34dccdcb4918a32455a9c399cad1719a3363257d00f47834c3a70"
+            },
+            {
+              "role": "slot:107",
+              "B": 1944,
+              "sha256": "b10a244e9b796a6e2e56ccbdb39d5b1fa071aaaf77a603be6c0e043c9850bf91"
+            },
+            {
+              "role": "slot:109",
+              "B": 213,
+              "sha256": "705f1e708ba3775f47e9041f9025962cfb7db59f20e6f02f089b3e6a90d67d80"
+            },
+            {
+              "role": "reference_basis_decoder.py",
+              "B": 3448,
+              "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+            },
+            {
+              "role": "reference_slot_decoder.py",
+              "B": 9328,
+              "sha256": "ea970b45e90c79c6f98875decb9977ef07767f09b1aec01c86d8f87cafe29aaa"
+            },
+            {
+              "role": "reference_original_binding.py",
+              "B": 67099,
+              "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+            },
+            {
+              "role": "reference_original_maps.py",
+              "B": 65983,
+              "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+            }
+          ],
+          "source_diagnostic": {
+            "25": {
+              "source_score": 0.10679343878291547,
+              "source_terms": {
+                "structure": 0.010229482490103692,
+                "lean": 0.041890881257131696,
+                "render": 0.058518909267149866,
+                "texture": 0.07244199083652347,
+                "existing_PhysicalTraining_total": 0.10679343878291547,
+                "ordinary_coarse_render_L1": 0.009004747233120725,
+                "ordinary_local_render_std_L1": 0.021245526178972796,
+                "grazing_coarse_render_L1": 0.10803306964226067,
+                "grazing_local_render_std_L1": 0.1236384577350691,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "84": {
+              "source_score": 0.05704001395497471,
+              "source_terms": {
+                "structure": 0.008918779232772067,
+                "lean": 0.03875194780994207,
+                "render": 0.024207978247432038,
+                "texture": 0.03823676478350535,
+                "existing_PhysicalTraining_total": 0.05704001395497471,
+                "ordinary_coarse_render_L1": 0.01025975435914006,
+                "ordinary_local_render_std_L1": 0.025819749062065966,
+                "grazing_coarse_render_L1": 0.03815620220848359,
+                "grazing_local_render_std_L1": 0.0506537797045894,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 51,
+      "members": [
+        51
+      ],
+      "slots": [
+        171,
+        173,
+        175
+      ],
+      "historical_unique_source_B": 356512,
+      "logical_texels": 16777216,
+      "minimum_route": "historical_corrected_chart_51",
+      "source_quality_route": "historical_corrected_chart_51",
+      "options": [
+        {
+          "id": "historical_corrected_chart_51",
+          "decoder": "original_chart2_corrected_rgb_xy_rough_ao_swap",
+          "descriptor_SHA": "7c75c59f45477faee4112278ea2d5e6ce7ad13f31f470a2f7c19fafb57a80094",
+          "components": [
+            {
+              "role": "mat:51:chart2",
+              "B": 100302,
+              "sha256": "5663e6c27552d62d22c698c83f7c15cef8662c66e85ff0574ea8e9fa15615efc"
+            },
+            {
+              "role": "reference_original_chart.py",
+              "B": 15253,
+              "sha256": "8f12cc07399d027ca350ed65d3d880f57a2c3991b4254d3382df83e4efa6557b"
+            },
+            {
+              "role": "reference_original_corrected_physical.py",
+              "B": 10769,
+              "sha256": "6f4d9a0b8681eab1330ab9269e7aff1318d307c09eff73e60d36b69e76ff2d6f"
+            },
+            {
+              "role": "reference_historical_dispatch.py",
+              "B": 6207,
+              "sha256": "efcd8f3b1a0be9f767af7f384fa9e82aed64c783c3103559a1a549e2d6e52b2f"
+            }
+          ],
+          "source_diagnostic": {
+            "51": {
+              "source_score": 0.14458100707270205,
+              "source_terms": {
+                "structure": 0.013450892074615695,
+                "lean": 0.1753620186354965,
+                "render": 0.1021991263696691,
+                "texture": 0.038444177131168544,
+                "existing_PhysicalTraining_total": 0.14458100707270205,
+                "ordinary_coarse_render_L1": 0.026146939326281426,
+                "ordinary_local_render_std_L1": 0.020516154952929355,
+                "grazing_coarse_render_L1": 0.17825131468998734,
+                "grazing_local_render_std_L1": 0.05637219855270814,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 115,
+      "members": [
+        115,
+        116,
+        117,
+        118
+      ],
+      "slots": [
+        361,
+        363,
+        365
+      ],
+      "historical_unique_source_B": 698523,
+      "logical_texels": 67108864,
+      "minimum_route": "A-group-115",
+      "source_quality_route": "A-group-115",
+      "options": [
+        {
+          "id": "A-group-115",
+          "decoder": "original_group4_pulse9",
+          "descriptor_SHA": "3172d4b62f9af03ec5ec2744353aadf3807da5bfe78a3885d63eb5bd9ae54389",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "material:115:oeghtg",
+              "B": 41399,
+              "sha256": "da85a602738f7e59b3156d5a524bd6d395689678f43b4450a94ab7708ea00247"
+            },
+            {
+              "role": "material:116:oeghtg",
+              "B": 41011,
+              "sha256": "d584be54382a8ed903b8b0526484ad5ccffa0fb88d704cd26e327f2453bd69e6"
+            },
+            {
+              "role": "material:117:oeghtg",
+              "B": 40526,
+              "sha256": "f0d4099954c51a623ce35c986baaf447d53d44bedcfb1ce51192334021218caf"
+            },
+            {
+              "role": "material:118:oeghtg",
+              "B": 41921,
+              "sha256": "fd18254e1b075ba978f9f7c33799852bc734099ab864c927216fad1ef7f6f559"
+            }
+          ],
+          "source_diagnostic": {
+            "115": {
+              "source_score": 0.1332187601365149,
+              "source_terms": {
+                "structure": 0.047909599263221025,
+                "lean": 0.24449723586440086,
+                "render": 0.04546876618405804,
+                "texture": 0.020432600053027272,
+                "existing_PhysicalTraining_total": 0.1332187601365149,
+                "ordinary_coarse_render_L1": 0.04703272762708366,
+                "ordinary_local_render_std_L1": 0.012414291881214012,
+                "grazing_coarse_render_L1": 0.043904804573685396,
+                "grazing_local_render_std_L1": 0.028450907855585683,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "116": {
+              "source_score": 0.17090135626494884,
+              "source_terms": {
+                "structure": 0.04834644484799355,
+                "lean": 0.2525485400110483,
+                "render": 0.07082137407269329,
+                "texture": 0.04669254703912884,
+                "existing_PhysicalTraining_total": 0.17090135626494884,
+                "ordinary_coarse_render_L1": 0.05515495815780014,
+                "ordinary_local_render_std_L1": 0.026264839923896943,
+                "grazing_coarse_render_L1": 0.08648778667338775,
+                "grazing_local_render_std_L1": 0.06712025344677386,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "117": {
+              "source_score": 0.148629886447452,
+              "source_terms": {
+                "structure": 0.04505984438583255,
+                "lean": 0.21998135861940682,
+                "render": 0.06671147263841704,
+                "texture": 0.02867276139659225,
+                "existing_PhysicalTraining_total": 0.148629886447452,
+                "ordinary_coarse_render_L1": 0.047552344025461935,
+                "ordinary_local_render_std_L1": 0.01661018806589709,
+                "grazing_coarse_render_L1": 0.08587059814090026,
+                "grazing_local_render_std_L1": 0.04073533449991373,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "118": {
+              "source_score": 0.07493392552714795,
+              "source_terms": {
+                "structure": 0.010913985068327747,
+                "lean": 0.19346049916930497,
+                "render": 0.029296472115674987,
+                "texture": 0.019272808054665802,
+                "existing_PhysicalTraining_total": 0.07493392552714795,
+                "ordinary_coarse_render_L1": 0.012895975695755624,
+                "ordinary_local_render_std_L1": 0.009056802651741691,
+                "grazing_coarse_render_L1": 0.045696969667915255,
+                "grazing_local_render_std_L1": 0.029488813128409674,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 196,
+      "members": [
+        196
+      ],
+      "slots": [
+        549,
+        551
+      ],
+      "historical_unique_source_B": 567833,
+      "logical_texels": 4194304,
+      "minimum_route": "A-group-196",
+      "source_quality_route": "A-group-196",
+      "options": [
+        {
+          "id": "A-group-196",
+          "decoder": "original_group4_pulse9",
+          "descriptor_SHA": "940025bd9c435b1d2b5d9d14cfb5935a5dc23abba47d7d7ed09c134c22816b20",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "material:196:oeghtg",
+              "B": 11148,
+              "sha256": "6b8e40ab12556038c762dd7a99ec4e8c71c2ebdb0e907ab7f078958a8b8f2cb4"
+            }
+          ],
+          "source_diagnostic": {
+            "196": {
+              "source_score": 0.1665741791948676,
+              "source_terms": {
+                "structure": 0.02951377397403121,
+                "lean": 0.5518808029592037,
+                "render": 0.05376960965804756,
+                "texture": 0.01877098629483953,
+                "existing_PhysicalTraining_total": 0.1665741791948676,
+                "ordinary_coarse_render_L1": 0.02605277526890859,
+                "ordinary_local_render_std_L1": 0.011439049514592625,
+                "grazing_coarse_render_L1": 0.08148644294124097,
+                "grazing_local_render_std_L1": 0.02610292333702091,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "B-shared-formation-six",
+          "decoder": "original_symbolic_outer",
+          "descriptor_SHA": "971d2c0c2ee03d9a2a263e9bc163c368d3f80461dec73f35a89ac5f86dd8845e",
+          "components": [
+            {
+              "role": "program_and_context",
+              "B": 128920,
+              "sha256": "84b67ef1512edb96c62e223f12d5babc9b1e85e272fcd4883ea01acc8cbf9ad2"
+            }
+          ],
+          "source_diagnostic": {
+            "196": {
+              "source_score": 0.35906873177737,
+              "source_terms": {
+                "structure": 0.031251502223312855,
+                "lean": 0.7343037202954292,
+                "render": 0.16630723187699914,
+                "texture": 0.1410431251861155,
+                "existing_PhysicalTraining_total": 0.35906873177737,
+                "ordinary_coarse_render_L1": 0.04531715391203761,
+                "ordinary_local_render_std_L1": 0.06591760402079672,
+                "grazing_coarse_render_L1": 0.28729731496423483,
+                "grazing_local_render_std_L1": 0.21616864413954318,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6477495,
+            "actual_bpp": 0.049305922786538,
+            "remaining_B": 91183
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 202,
+      "members": [
+        202,
+        203
+      ],
+      "slots": [
+        571,
+        573
+      ],
+      "historical_unique_source_B": 1046719,
+      "logical_texels": 33554432,
+      "minimum_route": "A-group-202",
+      "source_quality_route": "A-group-202",
+      "options": [
+        {
+          "id": "A-group-202",
+          "decoder": "original_group4_pulse9",
+          "descriptor_SHA": "5ed2bcbeaa3c27335ff58892301a45e56eff6e7f22ab2d958cebbb7861bd4e20",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "material:202:oeghtg",
+              "B": 44568,
+              "sha256": "aa5a322fe7d1120b072ae7a0a26d95bf8e9250c0a79482eed05a83d49050cc19"
+            },
+            {
+              "role": "material:203:oeghtg",
+              "B": 44527,
+              "sha256": "c0850546bddf4a607236a23e33b5994884df9c8e0ceba672ead863511b509ad4"
+            }
+          ],
+          "source_diagnostic": {
+            "202": {
+              "source_score": 0.11767259100452065,
+              "source_terms": {
+                "structure": 0.027120175422169268,
+                "lean": 0.2543492531403899,
+                "render": 0.048193393915425986,
+                "texture": 0.023075512086506933,
+                "existing_PhysicalTraining_total": 0.11767259100452065,
+                "ordinary_coarse_render_L1": 0.03165598204941489,
+                "ordinary_local_render_std_L1": 0.014931563830032246,
+                "grazing_coarse_render_L1": 0.0647308055049507,
+                "grazing_local_render_std_L1": 0.03121946004102938,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            },
+            "203": {
+              "source_score": 0.11812732019461691,
+              "source_terms": {
+                "structure": 0.027067990216892213,
+                "lean": 0.25346172507852316,
+                "render": 0.048940975044388324,
+                "texture": 0.023145480401581153,
+                "existing_PhysicalTraining_total": 0.11812732019461691,
+                "ordinary_coarse_render_L1": 0.03159344806044828,
+                "ordinary_local_render_std_L1": 0.014630494271841599,
+                "grazing_coarse_render_L1": 0.06628850118431728,
+                "grazing_local_render_std_L1": 0.031660466571338475,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 207,
+      "members": [
+        207
+      ],
+      "slots": [
+        579,
+        581
+      ],
+      "historical_unique_source_B": 4603772,
+      "logical_texels": 16777216,
+      "minimum_route": "A-group-207",
+      "source_quality_route": "A-group-207",
+      "options": [
+        {
+          "id": "A-group-207",
+          "decoder": "original_group4_pulse9",
+          "descriptor_SHA": "6316be71be31ed6b43b708ca15d314847da42d2a7eed7c71594353309c7f38d8",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "material:207:oeghtg",
+              "B": 43735,
+              "sha256": "e7696d61552189f1a157fd90caac4ce7a8b6dd70b8675c1c65274769aaa9f472"
+            }
+          ],
+          "source_diagnostic": {
+            "207": {
+              "source_score": 0.28083991212770343,
+              "source_terms": {
+                "structure": 0.12028494384139776,
+                "lean": 0.6985552851110697,
+                "render": 0.05092988305113977,
+                "texture": 0.02504627191228792,
+                "existing_PhysicalTraining_total": 0.28083991212770343,
+                "ordinary_coarse_render_L1": 0.03273501223156927,
+                "ordinary_local_render_std_L1": 0.01526241664760164,
+                "grazing_coarse_render_L1": 0.0691247529211978,
+                "grazing_local_render_std_L1": 0.03483012718788814,
+                "raw_aux_L1_diag": 0.12466701406947323,
+                "cutoff_support_difference_diag": 0.118804931640625
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "C-buxus-explicit-shape",
+          "decoder": "original_group4_plus_shape",
+          "descriptor_SHA": "622f2f7fec041ebfeb08aeb786271c63bb21a7e2d7df78a6bcae60560100b1d2",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "appearance",
+              "B": 43735,
+              "sha256": "e7696d61552189f1a157fd90caac4ce7a8b6dd70b8675c1c65274769aaa9f472"
+            },
+            {
+              "role": "shape",
+              "B": 34846,
+              "sha256": "72073bbbc1464c5b97334b9de78a23d186fad02e0ee4a5c2065d46ba03a9a4b5"
+            },
+            {
+              "role": "route",
+              "B": 142,
+              "sha256": "ac0a3a74e4149780388c39f39a9bb37f06c677cbdf69e22296ac47bb7ab71dae"
+            }
+          ],
+          "source_diagnostic": {
+            "207": {
+              "source_score": 0.2862253887578845,
+              "source_terms": {
+                "structure": 0.12572668585926294,
+                "lean": 0.6985614039003849,
+                "render": 0.05130270775407553,
+                "texture": 0.024453860009089112,
+                "existing_PhysicalTraining_total": 0.2862253887578845,
+                "ordinary_coarse_render_L1": 0.0321428982551879,
+                "ordinary_local_render_std_L1": 0.014657835381512996,
+                "grazing_coarse_render_L1": 0.07046251810970716,
+                "grazing_local_render_std_L1": 0.03424988494225545,
+                "raw_aux_L1_diag": 0.13534634221059605,
+                "cutoff_support_difference_diag": 0.13531875610351562
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6494159,
+            "actual_bpp": 0.04943276717581424,
+            "remaining_B": 74519
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "D-buxus-native-selective-high-budget",
+          "decoder": "native_full_field_tile_mask",
+          "descriptor_SHA": "8075f950b048f032a304f35fdc159fca6e3705e5de05d570922d691eddfc005a",
+          "components": [
+            {
+              "role": "buxus.oegadp",
+              "B": 790867,
+              "sha256": "5b82e23adc124f81be69ba5ce6a663680f7e8aa1c3ea10da976e0024fb28dae1"
+            },
+            {
+              "role": "reference_source.py",
+              "B": 12987,
+              "sha256": "0cbb4dfcc254ecb7a933a42ca30a7b649c973ec6d33fd6a555f8e54ef5ce0292"
+            }
+          ],
+          "source_diagnostic": {
+            "207": {
+              "source_score": 0.0727673633955419,
+              "source_terms": {
+                "structure": 0.014864580385619774,
+                "lean": 0.29605709691531956,
+                "render": 0.011940468068132759,
+                "texture": 0.0065697372519935016,
+                "existing_PhysicalTraining_total": 0.0727673633955419,
+                "ordinary_coarse_render_L1": 0.008483392087327957,
+                "ordinary_local_render_std_L1": 0.005360959642530361,
+                "grazing_coarse_render_L1": 0.015397544187180756,
+                "grazing_local_render_std_L1": 0.007778515049722046,
+                "raw_aux_L1_diag": 6.887376844133541e-05,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 7219051,
+            "actual_bpp": 0.05495055900438055,
+            "remaining_B": -650373
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "adaptive_buxus_guarded_background",
+          "decoder": "native_full_field_tile_mask_guarded_source",
+          "descriptor_SHA": "2389deb03dc8d23f836fb1b2a7b70d42a83b9017b10012c6cc47d308adc32421",
+          "components": [
+            {
+              "role": "private_full_group_guarded_background_packet",
+              "B": 606076,
+              "sha256": "1914fe9b919641aa54f18e6f773242e2d34c2312afd4b3b5cfd2a46b29d061dd"
+            },
+            {
+              "role": "reference_source.py",
+              "B": 12987,
+              "sha256": "0cbb4dfcc254ecb7a933a42ca30a7b649c973ec6d33fd6a555f8e54ef5ce0292"
+            }
+          ],
+          "source_diagnostic": {
+            "207": {
+              "source_score": 0.08585251064505428,
+              "source_terms": {
+                "structure": 0.017885765118990093,
+                "lean": 0.3445455334149301,
+                "render": 0.014470505582721671,
+                "texture": 0.007847514782042708,
+                "existing_PhysicalTraining_total": 0.08585251064505428,
+                "ordinary_coarse_render_L1": 0.010305123051693954,
+                "ordinary_local_render_std_L1": 0.006359991685712885,
+                "grazing_coarse_render_L1": 0.018635887198797718,
+                "grazing_local_render_std_L1": 0.009335037698292581,
+                "raw_aux_L1_diag": 6.887376844133541e-05,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 7034304,
+            "actual_bpp": 0.05354428677768727,
+            "remaining_B": -465626
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 215,
+      "members": [
+        215
+      ],
+      "slots": [
+        599,
+        601,
+        603
+      ],
+      "historical_unique_source_B": 783426,
+      "logical_texels": 8388608,
+      "minimum_route": "A-group-215",
+      "source_quality_route": "A-group-215",
+      "options": [
+        {
+          "id": "A-group-215",
+          "decoder": "original_group4_pulse9",
+          "descriptor_SHA": "80db41a980d2af0a0b31c4d96712ce8f308633291d5de2bec01b6a48c3a5d658",
+          "components": [
+            {
+              "role": "shared_receiver_F16",
+              "B": 549720,
+              "sha256": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8"
+            },
+            {
+              "role": "material:215:oeghtg",
+              "B": 21115,
+              "sha256": "85f160f3909157e1695bfe05a469d58b5cba1f4e9baeea7d43263cfafedfacc1"
+            }
+          ],
+          "source_diagnostic": {
+            "215": {
+              "source_score": 0.2846406460739672,
+              "source_terms": {
+                "structure": 0.09077646117657423,
+                "lean": 0.5113203432410955,
+                "render": 0.09816390613559633,
+                "texture": 0.06439167156349868,
+                "existing_PhysicalTraining_total": 0.2846406460739672,
+                "ordinary_coarse_render_L1": 0.06705516748479567,
+                "ordinary_local_render_std_L1": 0.055895608267746866,
+                "grazing_coarse_render_L1": 0.12927264533936977,
+                "grazing_local_render_std_L1": 0.07288773395703174,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        },
+        {
+          "id": "B-shared-formation-six",
+          "decoder": "original_symbolic_outer",
+          "descriptor_SHA": "971d2c0c2ee03d9a2a263e9bc163c368d3f80461dec73f35a89ac5f86dd8845e",
+          "components": [
+            {
+              "role": "program_and_context",
+              "B": 128920,
+              "sha256": "84b67ef1512edb96c62e223f12d5babc9b1e85e272fcd4883ea01acc8cbf9ad2"
+            }
+          ],
+          "source_diagnostic": {
+            "215": {
+              "source_score": 0.3825359004549682,
+              "source_terms": {
+                "structure": 0.06547892396338284,
+                "lean": 0.570415454916656,
+                "render": 0.20877008233219385,
+                "texture": 0.10746430931612849,
+                "existing_PhysicalTraining_total": 0.3825359004549682,
+                "ordinary_coarse_render_L1": 0.10538608350907452,
+                "ordinary_local_render_std_L1": 0.06726279490976594,
+                "grazing_coarse_render_L1": 0.3121540932916105,
+                "grazing_local_render_std_L1": 0.14766582526499406,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6477495,
+            "actual_bpp": 0.049305922786538,
+            "remaining_B": 91183
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    },
+    {
+      "group": 231,
+      "members": [
+        231
+      ],
+      "slots": [
+        629,
+        631,
+        633
+      ],
+      "historical_unique_source_B": 71097,
+      "logical_texels": 1048576,
+      "minimum_route": "native_slot_mixed_231",
+      "source_quality_route": "native_slot_mixed_231",
+      "options": [
+        {
+          "id": "native_slot_mixed_231",
+          "decoder": "oeg_hbs_source_slot_v1",
+          "descriptor_SHA": "1085974407a8afa489c78beb4f4838401bd7aba2d25863ead91a409dbc10f60f",
+          "components": [
+            {
+              "role": "shared_sg2mr_binding",
+              "B": 15241,
+              "sha256": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4"
+            },
+            {
+              "role": "slot:629",
+              "B": 15159,
+              "sha256": "a81bb9ca1d13926daddd97ae31ce8a1e28393d8586a7e763958fe9e7257782d1"
+            },
+            {
+              "role": "slot:631",
+              "B": 6488,
+              "sha256": "9d41ea52d9c5c4436291eb15fa379824bdc4f1734ed13aa8b3d464b218a84e70"
+            },
+            {
+              "role": "slot:633",
+              "B": 15600,
+              "sha256": "dc50132a7b35025bf10d2cf50c8ca6661e8afdc13517bda00c901b0f9c014b90"
+            },
+            {
+              "role": "reference_basis_decoder.py",
+              "B": 3448,
+              "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+            },
+            {
+              "role": "reference_slot_decoder.py",
+              "B": 9328,
+              "sha256": "ea970b45e90c79c6f98875decb9977ef07767f09b1aec01c86d8f87cafe29aaa"
+            },
+            {
+              "role": "reference_original_binding.py",
+              "B": 67099,
+              "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+            },
+            {
+              "role": "reference_original_maps.py",
+              "B": 65983,
+              "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+            }
+          ],
+          "source_diagnostic": {
+            "231": {
+              "source_score": 0.031455008254852146,
+              "source_terms": {
+                "structure": 0.005269101558951661,
+                "lean": 0.04342438781168312,
+                "render": 0.016303804935887456,
+                "texture": 0.011048672648030333,
+                "existing_PhysicalTraining_total": 0.031455008254852146,
+                "ordinary_coarse_render_L1": 0.01606740262650419,
+                "ordinary_local_render_std_L1": 0.010418957794172456,
+                "grazing_coarse_render_L1": 0.016540206313948147,
+                "grazing_local_render_std_L1": 0.011678387567371828,
+                "raw_aux_L1_diag": 0.0,
+                "cutoff_support_difference_diag": 0.0
+              }
+            }
+          },
+          "whole_scene_forced_minimum": {
+            "actual_B": 6458857,
+            "actual_bpp": 0.04916405254365931,
+            "remaining_B": 109821
+          },
+          "source_diagnostic_status": "QUALIFIED_EXACT_DESCRIPTOR_AND_ROLES"
+        }
+      ]
+    }
+  ],
+  "targeted_groups_old_unique_B": 12401599,
+  "selected_group_cost_basis": "Actual current whole scene unique common SHA ledger; forced-route HiGHS objective includes component directory and serialized recipe metadata. No additions to catalog.",
+  "ornament_actual_full_stream_field_ledger": {
+    "file": {
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_specialized_compiler_20261229\\actual_adaptive_ornament_raw\\group8.oegorw",
+      "B": 319199,
+      "SHA": "c09faa2fb07cbf5b12ae61eea413e0edb1c38648b966dcfef4a9ba5aefe58139"
+    },
+    "actual_field_payload_B": {
+      "normal": 214938,
+      "gloss": 26985,
+      "diffuse": 54981,
+      "specular": 18210
+    },
+    "actual_header_index_binding_crc_B": 4085,
+    "identity": "payload independently CRC checked; no extracted fragment or new decoder claimed"
+  },
+  "buxus_actual_full_stream_field_ledger": {
+    "file": {
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_specialized_compiler_20261229\\actual_adaptive_buxus_guarded_background\\actual_buxus_guarded_background.oegadp",
+      "B": 606076,
+      "SHA": "1914fe9b919641aa54f18e6f773242e2d34c2312afd4b3b5cfd2a46b29d061dd"
+    },
+    "actual_field_payload_B": {
+      "mask": 151528,
+      "color": 172256,
+      "normal": 228694,
+      "rough_metal": 50496
+    },
+    "actual_header_index_binding_crc_B": 3102,
+    "identity": "payload independently CRC checked; no extracted fragment or new decoder claimed"
+  },
+  "vespa_actual_field_group_streams": [
+    {
+      "role": "group.oegvsg",
+      "B": 2851,
+      "sha256": "099638291da640e718eb4e871db1d2373a05276bd1346efbaafe54fabcf1f99d",
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_adaptive_scooter_guarded_20261230\\paid_group\\group.oegvsg"
+    },
+    {
+      "role": "slot361.oegves",
+      "B": 207194,
+      "sha256": "f6ccaf9fff35d2942e9d486a9c4250d110b65301e773b8f1e1fc90e91fee0cb7",
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_adaptive_scooter_guarded_20261230\\paid_group\\slot361.oegves"
+    },
+    {
+      "role": "slot363.oegves",
+      "B": 43348,
+      "sha256": "38d1c12fe67195091e1e7a9a28b9d0eaca40612b75c9b0a392aa8acd7b7d74a6",
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_adaptive_scooter_guarded_20261230\\paid_group\\slot363.oegves"
+    },
+    {
+      "role": "slot365.oegves",
+      "B": 43446,
+      "sha256": "7e45609c05ae35ff05f886fbc196c919130c87af1b0f1edb8559e2fec2e6a34e",
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_adaptive_scooter_guarded_20261230\\paid_group\\slot365.oegves"
+    }
+  ],
+  "vespa_actual_total_private_B": 296839,
+  "vespa_full_direct_optimistic_replacement": {
+    "A_private_B": 164857,
+    "old_group_entire_metadata_directory_and_private_credit_B": 165789,
+    "new_actual_private_B": 296839,
+    "optimistic_min_scene_B": 6589907,
+    "remaining_B": -21229,
+    "scope": "Excludes all necessary new runtime code/adapter metadata, so this is a lower bound, not actual candidate."
+  },
+  "symbolic_actual_shared_program_B": 3596,
+  "symbolic_actual_context_index_header_B": 100,
+  "symbolic_actual_material_contexts": [
+    {
+      "material": 197,
+      "actual_context_B": 13726,
+      "A_actual_joint_latent_B": 11271,
+      "actual_context_minus_A_B": 2455,
+      "A_source_score": 0.17544965399429202,
+      "B_source_score": 0.3712984751909971,
+      "source_comparison_qualified": true,
+      "B_worse_source_proxy": true
+    },
+    {
+      "material": 195,
+      "actual_context_B": 13670,
+      "A_actual_joint_latent_B": 11270,
+      "actual_context_minus_A_B": 2400,
+      "A_source_score": 0.07338532363064587,
+      "B_source_score": 0.10988106299191713,
+      "source_comparison_qualified": true,
+      "B_worse_source_proxy": true
+    },
+    {
+      "material": 196,
+      "actual_context_B": 13632,
+      "A_actual_joint_latent_B": 11148,
+      "actual_context_minus_A_B": 2484,
+      "A_source_score": 0.1665741791948676,
+      "B_source_score": 0.35906873177737,
+      "source_comparison_qualified": true,
+      "B_worse_source_proxy": true
+    },
+    {
+      "material": 8,
+      "actual_context_B": 44775,
+      "A_actual_joint_latent_B": 42711,
+      "actual_context_minus_A_B": 2064,
+      "A_source_score": 0.17637820122763515,
+      "B_source_score": 0.27451715525239706,
+      "source_comparison_qualified": true,
+      "B_worse_source_proxy": true
+    },
+    {
+      "material": 215,
+      "actual_context_B": 26348,
+      "A_actual_joint_latent_B": 21115,
+      "actual_context_minus_A_B": 5233,
+      "A_source_score": 0.2846406460739672,
+      "B_source_score": 0.3825359004549682,
+      "source_comparison_qualified": true,
+      "B_worse_source_proxy": true
+    },
+    {
+      "material": 175,
+      "actual_context_B": 13073,
+      "A_actual_joint_latent_B": 10701,
+      "actual_context_minus_A_B": 2372,
+      "A_source_score": 0.13926222291775048,
+      "B_source_score": 0.23289643786847591,
+      "source_comparison_qualified": true,
+      "B_worse_source_proxy": true
+    }
+  ],
+  "optimistic_partial_field_bounds": [
+    {
+      "hypothesis": "g8_coupled_diffuse_spec",
+      "actual_existing_payload_only_B": 73191,
+      "optimistic_min_scene_B": 6532048,
+      "remaining_B": 36630,
+      "optimistic_current_quality_scene_B": 6592811,
+      "current_remaining_B": -24133,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g8_normal",
+      "actual_existing_payload_only_B": 214938,
+      "optimistic_min_scene_B": 6673795,
+      "remaining_B": -105117,
+      "optimistic_current_quality_scene_B": 6734558,
+      "current_remaining_B": -165880,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g8_normal_gloss",
+      "actual_existing_payload_only_B": 241923,
+      "optimistic_min_scene_B": 6700780,
+      "remaining_B": -132102,
+      "optimistic_current_quality_scene_B": 6761543,
+      "current_remaining_B": -192865,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g115_complete_actual_source_DDNA_slot",
+      "actual_existing_payload_only_B": 43348,
+      "optimistic_min_scene_B": 6502205,
+      "remaining_B": 66473,
+      "optimistic_current_quality_scene_B": 6562968,
+      "current_remaining_B": 5710,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g115_coupled_diffuse_spec",
+      "actual_existing_payload_only_B": 250640,
+      "optimistic_min_scene_B": 6709497,
+      "remaining_B": -140819,
+      "optimistic_current_quality_scene_B": 6770260,
+      "current_remaining_B": -201582,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g8_coupled_color_and_g115_DDNA",
+      "actual_existing_payload_only_B": 116539,
+      "optimistic_min_scene_B": 6575396,
+      "remaining_B": -6718,
+      "optimistic_current_quality_scene_B": 6636159,
+      "current_remaining_B": -67481,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g207_exact_mask",
+      "actual_existing_payload_only_B": 151528,
+      "optimistic_min_scene_B": 6610385,
+      "remaining_B": -41707,
+      "optimistic_current_quality_scene_B": 6671148,
+      "current_remaining_B": -102470,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g207_color",
+      "actual_existing_payload_only_B": 172256,
+      "optimistic_min_scene_B": 6631113,
+      "remaining_B": -62435,
+      "optimistic_current_quality_scene_B": 6691876,
+      "current_remaining_B": -123198,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g207_normal",
+      "actual_existing_payload_only_B": 228694,
+      "optimistic_min_scene_B": 6687551,
+      "remaining_B": -118873,
+      "optimistic_current_quality_scene_B": 6748314,
+      "current_remaining_B": -179636,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g207_rough_metal",
+      "actual_existing_payload_only_B": 50496,
+      "optimistic_min_scene_B": 6509353,
+      "remaining_B": 59325,
+      "optimistic_current_quality_scene_B": 6570116,
+      "current_remaining_B": -1438,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g8_coupled_color_and_g207_rough_metal",
+      "actual_existing_payload_only_B": 123687,
+      "optimistic_min_scene_B": 6582544,
+      "remaining_B": -13866,
+      "optimistic_current_quality_scene_B": 6643307,
+      "current_remaining_B": -74629,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    },
+    {
+      "hypothesis": "g115_DDNA_and_g207_rough_metal",
+      "actual_existing_payload_only_B": 93844,
+      "optimistic_min_scene_B": 6552701,
+      "remaining_B": 15977,
+      "optimistic_current_quality_scene_B": 6613464,
+      "current_remaining_B": -44786,
+      "scope": "No extra code, directory, index, or newly modified packet credited. Not a complete serialized candidate."
+    }
+  ],
+  "decision": "Current exact existing representations cannot jointly repair multiple major source-identity groups under 0.050. A token is all fields, not decomposable. Physical SG2MR closure couples Diffuse/Spec and preserves separate DDNA/gloss semantics. Low-cost scalar-only options have no independent proof of repairing the structural/identity deficiencies, and past scalar-only tests already failed. High-cost exact source optical structures exceed all slack. No new one-field quality claim or parameter sweep. A genuinely new decomposable field representation or substantially reduced scene-wide byte floor is required.",
+  "source_lineage_requalification": {
+    "scope": "Source-only exact whole candidate coverage and component role identity applied to immutable V1. No new byte search: old cost/CRC/pack receipts retained. No visual or product conclusion.",
+    "original_source_code_SHA": "dadbe8057c2cf739293d72d53fa06c402a14bb8702fe49eb8a061aebcf47bcca",
+    "original_summary_SHA": "0016cb12a1e27fc5b2eb142e5d6b846b6a1fdadd241b8cd6544b0e0166b9d71e",
+    "source_protocol_SHA": "08457feb44a6d6011bcecb8d37f39b77b036768e7a3e037e77bd943a34ce3fad",
+    "source_definition_parent_SHA": "a79f5febf734baa56c102556828933ad43568e595cc6d5158953b93e74d56b27",
+    "actual_catalog_recipes": 169,
+    "actual_fully_role_qualified_recipes": 169,
+    "unqualified_or_missing_recipes": {},
+    "matched_original_targeted_material_score_rows": 33,
+    "corrected_or_withheld_source_rows": [],
+    "targeted_and_symbolic_recipe_identity": {
+      "A-group-115": {
+        "descriptor_SHA": "3172d4b62f9af03ec5ec2744353aadf3807da5bfe78a3885d63eb5bd9ae54389",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:115:oeghtg": "da85a602738f7e59b3156d5a524bd6d395689678f43b4450a94ab7708ea00247",
+          "material:116:oeghtg": "d584be54382a8ed903b8b0526484ad5ccffa0fb88d704cd26e327f2453bd69e6",
+          "material:117:oeghtg": "f0d4099954c51a623ce35c986baaf447d53d44bedcfb1ce51192334021218caf",
+          "material:118:oeghtg": "fd18254e1b075ba978f9f7c33799852bc734099ab864c927216fad1ef7f6f559"
+        },
+        "material_identity": [
+          {
+            "material_id": 115,
+            "source_SHA": "3753e4938d60bfb9ee96323a3ca8d190ec375a5887da7114e30a42ade41d4cff",
+            "native_SHA": "0cc0bf9391f62783c6587013e73c1d11a416ffd8c5f69fe716a323ebde8b6408",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 116,
+            "source_SHA": "94830d12424b5adec60ed8a906311c37542d0111968bd4b59dde07040aa71723",
+            "native_SHA": "5500142ba05dba54f528c76c22e3f29e3e54c811bb06b6fdaaad445791c1cb2c",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 117,
+            "source_SHA": "3efcb8cde38f74f8afe03a44232e8c8120ec3fbb4c843eda5cefb5977db0e403",
+            "native_SHA": "9866b41d14a0295700bb237174b775e98e1abbde02d20289c57d586df8e380ca",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 118,
+            "source_SHA": "90ef36e06a0d3cf3e0a3a6613b8b5b794363aad9ca3df73127d772db53a95ecc",
+            "native_SHA": "f1c38712f52ed1ddae030d7529e98703478f263a210f668c5effa5757ff08eda",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-175": {
+        "descriptor_SHA": "e441793b2e0e6ac8a58b2a21790ade8ef1e5abc72b69e80d36d146d0c9b72620",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:175:oeghtg": "cd07b8649f148a111ed2d25790eb6724889b517942de95b438fc0ab9dd860426"
+        },
+        "material_identity": [
+          {
+            "material_id": 175,
+            "source_SHA": "a69b31b7dd1d4c165531dfe5553352e18f8878731421362d2d5db9455ba1523b",
+            "native_SHA": "8213a8e12bdeb24b2c111f1faaf11631d0662ec2a824250b47e4fc61edd98348",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-195": {
+        "descriptor_SHA": "b6e0e1da2a40f937a1f6204132c4a7a5784c86d16efe6cdef890b71a803c3203",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:195:oeghtg": "9ff3c551ba040ff35c1739c4f17eef0f299b9426614fe6c128495b9305936903"
+        },
+        "material_identity": [
+          {
+            "material_id": 195,
+            "source_SHA": "ef6b7ade626fd1867cc63de1fcde0c6b4c1c259c8ce3887292c9b57aca2b7c8f",
+            "native_SHA": "51475d9d275f4053de80f2af9071e727b057a1cefdad26559bfe73a4e648e84f",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-196": {
+        "descriptor_SHA": "940025bd9c435b1d2b5d9d14cfb5935a5dc23abba47d7d7ed09c134c22816b20",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:196:oeghtg": "6b8e40ab12556038c762dd7a99ec4e8c71c2ebdb0e907ab7f078958a8b8f2cb4"
+        },
+        "material_identity": [
+          {
+            "material_id": 196,
+            "source_SHA": "da00d5cbf7700f4847411dc0697ccef14e1903aabbf2639825d77cbe618a68ce",
+            "native_SHA": "9893c615be086e99f09f19871aaa3b2f699268962497a875ac383eec832cf0e9",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-197": {
+        "descriptor_SHA": "9a8405d6ebe7f9ea84e52a9053c2eb561e7f6bab839011b11b17d127d30755f3",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:197:oeghtg": "2454e9cd745ae9fb6c794d8a70a5854b7876b81983fb3101d37310ecaa67d88d"
+        },
+        "material_identity": [
+          {
+            "material_id": 197,
+            "source_SHA": "76f7eeea0b89f0553de5cd0986ba77a4ba3a78295bc0ab22bc4a15c6fff990b2",
+            "native_SHA": "b5b9a398ab926855d29e9124a5e8cefc70a1277609d4dac336a004a6a1cf32be",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-202": {
+        "descriptor_SHA": "5ed2bcbeaa3c27335ff58892301a45e56eff6e7f22ab2d958cebbb7861bd4e20",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:202:oeghtg": "aa5a322fe7d1120b072ae7a0a26d95bf8e9250c0a79482eed05a83d49050cc19",
+          "material:203:oeghtg": "c0850546bddf4a607236a23e33b5994884df9c8e0ceba672ead863511b509ad4"
+        },
+        "material_identity": [
+          {
+            "material_id": 202,
+            "source_SHA": "c9285613649024b326e1286f0cfc970f347327976aa7409190c2c17d83255b7f",
+            "native_SHA": "56a390f917741a79954d2e090dfcd2d3ff2bbd3047b740f8a862464593642391",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 203,
+            "source_SHA": "07fc8a3bd925fcbb5d5c7df5eff695910c52108d45fd2a56e398205ee0f3da94",
+            "native_SHA": "9e13a3a3f3004143a2c98e1a5653a73eb9674a58ef3abf230bac86f063546105",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-207": {
+        "descriptor_SHA": "6316be71be31ed6b43b708ca15d314847da42d2a7eed7c71594353309c7f38d8",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:207:oeghtg": "e7696d61552189f1a157fd90caac4ce7a8b6dd70b8675c1c65274769aaa9f472"
+        },
+        "material_identity": [
+          {
+            "material_id": 207,
+            "source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+            "native_SHA": "97511c608903fa1b345f30bfef4d0902e8a66df5271240dedbf6415520976e23",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-215": {
+        "descriptor_SHA": "80db41a980d2af0a0b31c4d96712ce8f308633291d5de2bec01b6a48c3a5d658",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:215:oeghtg": "85f160f3909157e1695bfe05a469d58b5cba1f4e9baeea7d43263cfafedfacc1"
+        },
+        "material_identity": [
+          {
+            "material_id": 215,
+            "source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+            "native_SHA": "3f84358e022fb4646572c24411fc0fc3620375a824643e436f63ad8a2b1e26c5",
+            "native_shape": [
+              2048,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-5": {
+        "descriptor_SHA": "9a43cae6d4453fee7f854f5ac5c474935e107e7609bfe46aa90cf7705d373b61",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:5:oeghtg": "58e1be653178f148bbd96384703690e875c4346eb6a8fe7086ad910085a8ac18",
+          "material:87:oeghtg": "0b9d8acc1644de6601eaf0b810223dacfeefa7958ceb93044ef8bb7ec1fb7720"
+        },
+        "material_identity": [
+          {
+            "material_id": 5,
+            "source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+            "native_SHA": "7bda1655d852d5c4cc7344eba16f104a0b3cf067e8192b3619264302f0016a38",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 87,
+            "source_SHA": "d6da1eb0b7cbd6c8467feca99a869f61b06db7390d7cc9bd2decad9036e5fb3f",
+            "native_SHA": "a244ed5dcefdc38cf35364997d2643c807059aed8feb91cc95bf5a7a4d49cac5",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "A-group-8": {
+        "descriptor_SHA": "5731e8ab948abd411858b2bb2cff1be7a76c0602f54ac2e8fcdf12dc406762ce",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "material:8:oeghtg": "150788573d633d105e9e805bcf92e389630b43448d8291d5fa0145ffd9d74d29"
+        },
+        "material_identity": [
+          {
+            "material_id": 8,
+            "source_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+            "native_SHA": "b669b84dff152ef936ed6c59653a9492c0dfa721fb35d2f9d9cb05ef7d42c97e",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "B-shared-formation-six": {
+        "descriptor_SHA": "971d2c0c2ee03d9a2a263e9bc163c368d3f80461dec73f35a89ac5f86dd8845e",
+        "component_role_SHA": {
+          "program_and_context": "84b67ef1512edb96c62e223f12d5babc9b1e85e272fcd4883ea01acc8cbf9ad2"
+        },
+        "material_identity": [
+          {
+            "material_id": 8,
+            "source_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+            "native_SHA": "163467dfa89b0fc8d99d369384f57ec298f419d699db91a38ba32998faaee79d",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 175,
+            "source_SHA": "a69b31b7dd1d4c165531dfe5553352e18f8878731421362d2d5db9455ba1523b",
+            "native_SHA": "77179ef7b328ccf52ff3e1f2968bb181ca3799ffbab586c1689413c68f58c46f",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          },
+          {
+            "material_id": 195,
+            "source_SHA": "ef6b7ade626fd1867cc63de1fcde0c6b4c1c259c8ce3887292c9b57aca2b7c8f",
+            "native_SHA": "f8d91826cb806bbe6b90e088e8aa40849bc07a6a9bc5106352bf8f74b2b88650",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          },
+          {
+            "material_id": 196,
+            "source_SHA": "da00d5cbf7700f4847411dc0697ccef14e1903aabbf2639825d77cbe618a68ce",
+            "native_SHA": "6e949ed750777cc48a1197d5973ce22daf6e63e7450456bd2ce95d6de19f1498",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          },
+          {
+            "material_id": 197,
+            "source_SHA": "76f7eeea0b89f0553de5cd0986ba77a4ba3a78295bc0ab22bc4a15c6fff990b2",
+            "native_SHA": "9d68b8edb35c9da2112798aeefe1cd588bc5fc4180d000571756816edf60bd47",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          },
+          {
+            "material_id": 215,
+            "source_SHA": "0b802451baca0bb9c67854b615949a3f279cef7416c3996eefaf442ae15ca834",
+            "native_SHA": "ff4267e7ad30b5efbdfe458b824195990b5623a2ea7bf310c3bab47090a02a17",
+            "native_shape": [
+              2048,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "C-buxus-explicit-shape": {
+        "descriptor_SHA": "622f2f7fec041ebfeb08aeb786271c63bb21a7e2d7df78a6bcae60560100b1d2",
+        "component_role_SHA": {
+          "shared_receiver_F16": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "appearance": "e7696d61552189f1a157fd90caac4ce7a8b6dd70b8675c1c65274769aaa9f472",
+          "shape": "72073bbbc1464c5b97334b9de78a23d186fad02e0ee4a5c2065d46ba03a9a4b5",
+          "route": "ac0a3a74e4149780388c39f39a9bb37f06c677cbdf69e22296ac47bb7ab71dae"
+        },
+        "material_identity": [
+          {
+            "material_id": 207,
+            "source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+            "native_SHA": "5c8b881e237765a7b7a19b26825b18e4838ae8703916240a82217587862862db",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "D-buxus-native-selective-high-budget": {
+        "descriptor_SHA": "8075f950b048f032a304f35fdc159fca6e3705e5de05d570922d691eddfc005a",
+        "component_role_SHA": {
+          "buxus.oegadp": "5b82e23adc124f81be69ba5ce6a663680f7e8aa1c3ea10da976e0024fb28dae1",
+          "reference_source.py": "0cbb4dfcc254ecb7a933a42ca30a7b649c973ec6d33fd6a555f8e54ef5ce0292"
+        },
+        "material_identity": [
+          {
+            "material_id": 207,
+            "source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+            "native_SHA": "b28603a02008d93cee33faa967155baa283edae2d91285a66beb5df1e0a24240",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "E-brick-alias-direct": {
+        "descriptor_SHA": "ef7428f23d9d33d2dc71edf2031b0559d607e6a71327a0409ea529a2050e255a",
+        "component_role_SHA": {
+          "group_index.oegngp": "9bd9dc65b80cfb9e775a82d19a4b69c74ef2ed608bbba8e159a585b8144dbdd9",
+          "base_5.oeght": "3467af8e90feda24a50a5b629c0029b833362ef7e61d2e70f9aadaf9e04132e3",
+          "base_87.oeght": "f7f45e2420ef77c3f7adbddc9e95740f667571bf096d993d370c19a328746f92",
+          "normal.oegnat": "c068c20a59319346413fc7dcdc4e61ce393f3d891c15f8a5b96fa4b94ed060fa",
+          "shared_prior.oeghtprior": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "reference_receiver.py": "3af864a0adb79d6f1deba80b16611610085fa08a80afaa234bed2887746abf13"
+        },
+        "material_identity": [
+          {
+            "material_id": 5,
+            "source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+            "native_SHA": "e4815916499a03e3e0cd56e41c85908f815380f21d31be742792f386e8c7fc68",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 87,
+            "source_SHA": "d6da1eb0b7cbd6c8467feca99a869f61b06db7390d7cc9bd2decad9036e5fb3f",
+            "native_SHA": "1363d5b41a6854ee96c3b602d59e17f8d240d8dc5f9486687faf57ff12f59e3c",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "E-brick-alias-residual": {
+        "descriptor_SHA": "4cb505045032d7ee41ca3919d9e9367a961720e07c536f92195124af6a4c7aa9",
+        "component_role_SHA": {
+          "group_index.oegngp": "951ba4245eebedec0dbfa2cdf002d34fe0ddcae837aef8989a3947b38f97ab39",
+          "base_5.oeght": "3467af8e90feda24a50a5b629c0029b833362ef7e61d2e70f9aadaf9e04132e3",
+          "base_87.oeght": "f7f45e2420ef77c3f7adbddc9e95740f667571bf096d993d370c19a328746f92",
+          "normal.oegnat": "f3b4ec99e81290135d90fa4337eae75466d9aba25864ab0994a4fab87273da7c",
+          "shared_prior.oeghtprior": "895ccc640862a7d582a7133f4c99b51e6e7d020fc8dd32543e9cc36933b13eb8",
+          "reference_receiver.py": "3af864a0adb79d6f1deba80b16611610085fa08a80afaa234bed2887746abf13"
+        },
+        "material_identity": [
+          {
+            "material_id": 5,
+            "source_SHA": "353f0cd9fbf877f51d0360739a3cfec27ee453fd603ae2154989295567e22045",
+            "native_SHA": "3128433ff98f73aa240bce989f73d7f1ef7561bf999a62fd3daafc317930ff45",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 87,
+            "source_SHA": "d6da1eb0b7cbd6c8467feca99a869f61b06db7390d7cc9bd2decad9036e5fb3f",
+            "native_SHA": "33d8ce2f823ad458a58d4532a8ef7af1a4846d3d2b446bf0b52bc0cd2ac5f792",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "SC_AF_IRONWORK_15_40_EXACT_MASK_NATIVE_RESIDUAL": {
+        "descriptor_SHA": "3f52d17af250a6e875143d10e0bfa30fcc9c35215b036c7a0f319feae9950c50",
+        "component_role_SHA": {
+          "group_index_complete_binding_physical_profiles": "8ec5e6605e6461a28cc52974b1d27784ea6b2d93fb3275daf8aa134761b37500",
+          "native_exact_source_binary_MASK_G4": "669d9de5cfe06ed69ee1c7f71d26448aa1e88d88fae737152b0dba48db874052",
+          "exact_paid_source_mask_medial_skeleton_G4": "934d1009731b264e5e249e42cdc0b03af438ee176c5e36fcaabb2b5a3a9c64f5",
+          "actual_original_rod_coarse_numeric_normal_residual": "c41e341ca8752bf4d0f82d4d24f95dcffb5623ae4122a8da695b7a48f1866c59",
+          "selective_actual_native_source_normal_residual_64_patches": "6f36dcd1c480657c68795f1c90236ae505031f77022126f2ce9f1ca5d35be774",
+          "reference_ironwork.py": "a18383cff316a5a0d81369d25f42ce03709b7e9864ec9b7b2fc254d462c1055d",
+          "reference_original_rod.py": "c62e101f99c522495a443180a44ee31ef48cdec50d478fde8204d6e317c68cfc",
+          "reference_source_correspondence.py": "57c952d8c504e12bb1abe0fbf86f320095481f5465545b6671817bfbe077df77",
+          "reference_original_j2k.py": "aa8df1fcf1b603e5b6f9ecc18f5a7be5073a86b2d01f81d280194e2003cc847a"
+        },
+        "material_identity": [
+          {
+            "material_id": 15,
+            "source_SHA": "7cbf3c998faabc30f7d4ffbda18a2f16bd9bb5460f8f6ba9d094541210713118",
+            "native_SHA": "6b404f2c978a5409217aab775dd964760bb112345325fb1f6dd4c3ca226e11dc",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 40,
+            "source_SHA": "7cbf3c998faabc30f7d4ffbda18a2f16bd9bb5460f8f6ba9d094541210713118",
+            "native_SHA": "6b404f2c978a5409217aab775dd964760bb112345325fb1f6dd4c3ca226e11dc",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_120000": {
+        "descriptor_SHA": "ce5192ee7a240e5a82ead06d7cf0cc84d8074dfce86ab9cb8e2ef70780cb3d6a",
+        "component_role_SHA": {
+          "exact_mask.oegirbt": "669d9de5cfe06ed69ee1c7f71d26448aa1e88d88fae737152b0dba48db874052",
+          "group.oegirg": "a33b8e41de9e9ccf407b9d7c5dae51ae47976a1f2f78692eb0c44e1dd52dca46",
+          "rough.oegirs": "0cbe8e1b4239e1c017cdd6c136aa47cf5aaabf179760c1e523cde4c1d897ebca",
+          "normal.oegirsa": "5996ae4fe86ba8937c9cc9bd6b1c05a520bb7ff50e38344b0f025d25b0b0c964",
+          "reference_guarded_raw.py": "5e3e412cf1ff0672ecfc1f7c9d5a661fa617810ec7128f4535d7a120007ca031",
+          "reference_ironwork.py": "a18383cff316a5a0d81369d25f42ce03709b7e9864ec9b7b2fc254d462c1055d",
+          "reference_original_rod.py": "c62e101f99c522495a443180a44ee31ef48cdec50d478fde8204d6e317c68cfc",
+          "reference_source_correspondence.py": "57c952d8c504e12bb1abe0fbf86f320095481f5465545b6671817bfbe077df77",
+          "reference_original_j2k.py": "aa8df1fcf1b603e5b6f9ecc18f5a7be5073a86b2d01f81d280194e2003cc847a",
+          "reference_sparse_mask_atlas.py": "3a4db6468b5b063e43e57fa19f8f5f3858ed2c1a01e0f3b45818acba29603a90",
+          "reference_sparse_cold_adapter.py": "4f5ed5167ccb31f8c22bb93f6197686cd630b3c6cc10f1308e55ec923b3f6200"
+        },
+        "material_identity": [
+          {
+            "material_id": 15,
+            "source_SHA": "7cbf3c998faabc30f7d4ffbda18a2f16bd9bb5460f8f6ba9d094541210713118",
+            "native_SHA": "7a4703e2e231ba407c9b675656fdc46220768f9ce17cdd8b1c44786a990e0390",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 40,
+            "source_SHA": "7cbf3c998faabc30f7d4ffbda18a2f16bd9bb5460f8f6ba9d094541210713118",
+            "native_SHA": "7a4703e2e231ba407c9b675656fdc46220768f9ce17cdd8b1c44786a990e0390",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "SC_AF_IRONWORK_15_40_MASK_SPARSE_NATIVE_ATLAS_240000": {
+        "descriptor_SHA": "ef919237020971e02e0f80bfdb4d900f6ec90cd88f815ede33a89a98b4521ed2",
+        "component_role_SHA": {
+          "exact_mask.oegirbt": "669d9de5cfe06ed69ee1c7f71d26448aa1e88d88fae737152b0dba48db874052",
+          "group.oegirg": "a33b8e41de9e9ccf407b9d7c5dae51ae47976a1f2f78692eb0c44e1dd52dca46",
+          "rough.oegirs": "0cbe8e1b4239e1c017cdd6c136aa47cf5aaabf179760c1e523cde4c1d897ebca",
+          "normal.oegirsa": "11f18d38abaef624c9f261ccabfe9003ebbd67783d2b4de43b2a6b8d300d6935",
+          "reference_guarded_raw.py": "5e3e412cf1ff0672ecfc1f7c9d5a661fa617810ec7128f4535d7a120007ca031",
+          "reference_ironwork.py": "a18383cff316a5a0d81369d25f42ce03709b7e9864ec9b7b2fc254d462c1055d",
+          "reference_original_rod.py": "c62e101f99c522495a443180a44ee31ef48cdec50d478fde8204d6e317c68cfc",
+          "reference_source_correspondence.py": "57c952d8c504e12bb1abe0fbf86f320095481f5465545b6671817bfbe077df77",
+          "reference_original_j2k.py": "aa8df1fcf1b603e5b6f9ecc18f5a7be5073a86b2d01f81d280194e2003cc847a",
+          "reference_sparse_mask_atlas.py": "3a4db6468b5b063e43e57fa19f8f5f3858ed2c1a01e0f3b45818acba29603a90",
+          "reference_sparse_cold_adapter.py": "4f5ed5167ccb31f8c22bb93f6197686cd630b3c6cc10f1308e55ec923b3f6200"
+        },
+        "material_identity": [
+          {
+            "material_id": 15,
+            "source_SHA": "7cbf3c998faabc30f7d4ffbda18a2f16bd9bb5460f8f6ba9d094541210713118",
+            "native_SHA": "8f6b4b4b1d57a2d4ccee6bb8d6fca84a5d5817ff741e6f8910068f1962dd18b0",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          },
+          {
+            "material_id": 40,
+            "source_SHA": "7cbf3c998faabc30f7d4ffbda18a2f16bd9bb5460f8f6ba9d094541210713118",
+            "native_SHA": "8f6b4b4b1d57a2d4ccee6bb8d6fca84a5d5817ff741e6f8910068f1962dd18b0",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "adaptive_buxus_guarded_background": {
+        "descriptor_SHA": "2389deb03dc8d23f836fb1b2a7b70d42a83b9017b10012c6cc47d308adc32421",
+        "component_role_SHA": {
+          "private_full_group_guarded_background_packet": "1914fe9b919641aa54f18e6f773242e2d34c2312afd4b3b5cfd2a46b29d061dd",
+          "reference_source.py": "0cbb4dfcc254ecb7a933a42ca30a7b649c973ec6d33fd6a555f8e54ef5ce0292"
+        },
+        "material_identity": [
+          {
+            "material_id": 207,
+            "source_SHA": "d2e3e79519f28145d3b6d568e99cd9a347f27665645aef99d34c92ea5426d98e",
+            "native_SHA": "68edefca951d9cb4ed84f6d8045f2748543fe4b63a87756f138fc63bc94c2567",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "adaptive_ornament_raw_group8": {
+        "descriptor_SHA": "f0214026cd85195cad3d83a3f81c98cf357f064748ca1175cbd4261d59abf8c4",
+        "component_role_SHA": {
+          "private_full_raw_physical_group_packet": "c09faa2fb07cbf5b12ae61eea413e0edb1c38648b966dcfef4a9ba5aefe58139",
+          "reference_ornament.py": "e5ac420ea097b22c94fb4af4fef3d7b3131a135ab129e1d981066aedb968569b",
+          "reference_buxus.py": "0cbb4dfcc254ecb7a933a42ca30a7b649c973ec6d33fd6a555f8e54ef5ce0292",
+          "reference_original_binding.py": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434",
+          "reference_original_maps.py": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        },
+        "material_identity": [
+          {
+            "material_id": 8,
+            "source_SHA": "4d9782d0efb60cbd04d03b920aa4dd4e4a7532647a810ddc10c13dda5b1fbcb9",
+            "native_SHA": "ebd83f1b6260f3afbb35fdb2ebe7db60006449cff06f42cff8f70bfeccb82a94",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "historical_corrected_chart_51": {
+        "descriptor_SHA": "7c75c59f45477faee4112278ea2d5e6ce7ad13f31f470a2f7c19fafb57a80094",
+        "component_role_SHA": {
+          "mat:51:chart2": "5663e6c27552d62d22c698c83f7c15cef8662c66e85ff0574ea8e9fa15615efc",
+          "reference_original_chart.py": "8f12cc07399d027ca350ed65d3d880f57a2c3991b4254d3382df83e4efa6557b",
+          "reference_original_corrected_physical.py": "6f4d9a0b8681eab1330ab9269e7aff1318d307c09eff73e60d36b69e76ff2d6f",
+          "reference_historical_dispatch.py": "efcd8f3b1a0be9f767af7f384fa9e82aed64c783c3103559a1a549e2d6e52b2f"
+        },
+        "material_identity": [
+          {
+            "material_id": 51,
+            "source_SHA": "be8d6ca51b058d9c1e661185d5cda8eecaf5768c0a608fdb0f136c0f4136fabf",
+            "native_SHA": "c8656d5171e4929c7e8ef9008a3f4153bd39990f51b864e73d3833fa26e4a682",
+            "native_shape": [
+              4096,
+              4096,
+              9
+            ]
+          }
+        ]
+      },
+      "native_slot_mixed_025": {
+        "descriptor_SHA": "754305441bb080f227d205a4ad2adfcf689a9b566c6940c16f5f12ef3911fa3a",
+        "component_role_SHA": {
+          "shared_sg2mr_binding": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4",
+          "slot:105": "198300cc26c34dccdcb4918a32455a9c399cad1719a3363257d00f47834c3a70",
+          "slot:107": "b10a244e9b796a6e2e56ccbdb39d5b1fa071aaaf77a603be6c0e043c9850bf91",
+          "slot:109": "705f1e708ba3775f47e9041f9025962cfb7db59f20e6f02f089b3e6a90d67d80",
+          "reference_basis_decoder.py": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee",
+          "reference_slot_decoder.py": "ea970b45e90c79c6f98875decb9977ef07767f09b1aec01c86d8f87cafe29aaa",
+          "reference_original_binding.py": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434",
+          "reference_original_maps.py": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        },
+        "material_identity": [
+          {
+            "material_id": 25,
+            "source_SHA": "574357403a00959075523e95f33fd37a4f23de74a3f88da607a521c64a33af4a",
+            "native_SHA": "7942da72c943384933ec26a955e9db0404c40ecc651cf2e200e1a30fd8dd0d76",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          },
+          {
+            "material_id": 84,
+            "source_SHA": "cc8bfe753499bfddaeebb23714f7cce57187c31d31b1bca7a7cd0f7668080321",
+            "native_SHA": "dc7ca88c03a51aa03a4f34255c52fcc7350151b1608591f70f47281b62eae1a8",
+            "native_shape": [
+              2048,
+              2048,
+              9
+            ]
+          }
+        ]
+      },
+      "native_slot_mixed_231": {
+        "descriptor_SHA": "1085974407a8afa489c78beb4f4838401bd7aba2d25863ead91a409dbc10f60f",
+        "component_role_SHA": {
+          "shared_sg2mr_binding": "d0ad81509e1608971d97eb2d655a19f23a25867ba936a1ba547dcbf7562d17e4",
+          "slot:629": "a81bb9ca1d13926daddd97ae31ce8a1e28393d8586a7e763958fe9e7257782d1",
+          "slot:631": "9d41ea52d9c5c4436291eb15fa379824bdc4f1734ed13aa8b3d464b218a84e70",
+          "slot:633": "dc50132a7b35025bf10d2cf50c8ca6661e8afdc13517bda00c901b0f9c014b90",
+          "reference_basis_decoder.py": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee",
+          "reference_slot_decoder.py": "ea970b45e90c79c6f98875decb9977ef07767f09b1aec01c86d8f87cafe29aaa",
+          "reference_original_binding.py": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434",
+          "reference_original_maps.py": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+        },
+        "material_identity": [
+          {
+            "material_id": 231,
+            "source_SHA": "07fcf2e8a63a593e5d2be437eacbd2f7b3d22499077994bab06b06e1f5b6b1e2",
+            "native_SHA": "2a9b1fe0c88f991bbd7bb3e117ebe82c1e7ffba7219625cb2f546483bcf02e5b",
+            "native_shape": [
+              1024,
+              1024,
+              9
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

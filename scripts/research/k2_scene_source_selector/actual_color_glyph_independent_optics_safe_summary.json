@@ -1,0 +1,146 @@
+{
+  "status": "INDEPENDENT_REAL_FROZEN_OPTICAL_REVIEW_NOT_PRODUCT_CERTIFICATION",
+  "measurement_SHA": "936d595e80151b5e59bd0be7621c4d1db2bc31c8f9f04132b4c48153296b2eb0",
+  "actual_materials": [
+    18,
+    71,
+    60
+  ],
+  "native_shapes": [
+    [
+      4096,
+      4096,
+      9
+    ],
+    [
+      4096,
+      4096,
+      9
+    ],
+    [
+      2048,
+      2048,
+      9
+    ]
+  ],
+  "actual_render_count": 18,
+  "resolution": [
+    768,
+    768
+  ],
+  "samples": 24,
+  "render_threads": 2,
+  "render_seconds_by_material": {
+    "18": 153.8319684000453,
+    "71": 67.40954969992163,
+    "60": 58.41054170008283
+  },
+  "color_cost": {
+    "old_group_private_B": 257217,
+    "new_group_private_B": 189682,
+    "old_color_B": 174912,
+    "new_color_B": 107377,
+    "new_decoder_B": 2338,
+    "net_scene_saving_if_unique_B": 65197,
+    "shared_binding_B": 15241,
+    "logical_texels": 50331648
+  },
+  "glyph_cost": {
+    "cold_group_packet_B": 421647,
+    "old_full_scene_B": 6519620,
+    "new_full_scene_exact_replacement_B": 6562844,
+    "net_scene_saving_B": -43224
+  },
+  "rows": [
+    {
+      "material": 18,
+      "view": "detail",
+      "actual_source_old_new_SHA": [
+        "57628b6aaff8428ae4fc8aa758359be47d8291973e4f36071415408b37fe729c",
+        "1664936ea778728a8f11780aeb502519c89dc38b06fd7f0f67f8e98b69bffba0",
+        "3219a86d73a20b1cea2cebb2ff796d2774c37ef230e7fd935ee339f2be81ead8"
+      ],
+      "comparison_SHA": "d279656834f1e4e2ae8e7e87aae0929ec8e569ca260cf028d48c9796658b7832",
+      "DISTS_old_new": [
+        0.06634384393692017,
+        0.08661019802093506
+      ]
+    },
+    {
+      "material": 18,
+      "view": "challenge",
+      "actual_source_old_new_SHA": [
+        "ce82055060478d8146fe8a49100d0eb715db440b3a1a457277971d76e9fa0555",
+        "893e448764ac6ea5f84efdc0847e473feed13bada98fdc1c19830bdfa965c853",
+        "c795592d0b7dc7c8f815d3fb1b60fa191d9dca2a307bb711610eeb245a5b45a5"
+      ],
+      "comparison_SHA": "d8c33a6c2a58826a3577e5d155589968cb1f9c2ae258993e9307b37436eaa59a",
+      "DISTS_old_new": [
+        0.0477064847946167,
+        0.0706247091293335
+      ]
+    },
+    {
+      "material": 71,
+      "view": "detail",
+      "actual_source_old_new_SHA": [
+        "bed44a5a2ea1f022bd77aee8c2ce6987f50f6d113dcbf481a8edfce54edb08d3",
+        "5fae24028bd13db9c8ff35ca17b7f60bed28298b202c2dc33460a6462a6e845d",
+        "2559734c785dc5f9a7b24b5cb0c6e7d63d19f5ea0129b7d48247fd62d3354da6"
+      ],
+      "comparison_SHA": "e48bff10fae86088aaa432a7195610cb31378eeefbe3e0636923bfa74c161fa7",
+      "DISTS_old_new": [
+        0.00315248966217041,
+        0.005054295063018799
+      ]
+    },
+    {
+      "material": 71,
+      "view": "challenge",
+      "actual_source_old_new_SHA": [
+        "b67ce6ffabc622785da8648188982f6569d630aae51de4f6f044a78d858409bd",
+        "2784363d5cf792f077373d7b41db97213198e702538315b1da2e1750b0681f35",
+        "2502b6e4c08469e05bc0746430e1624ce282ed43ee4a6baee74d3b7fd23e1ef2"
+      ],
+      "comparison_SHA": "d49fd41003a8ffb3e10e4b891d7974ffc704baea2246f29eef4c453932794a4b",
+      "DISTS_old_new": [
+        0.002177894115447998,
+        0.002547144889831543
+      ]
+    },
+    {
+      "material": 60,
+      "view": "detail",
+      "actual_source_old_new_SHA": [
+        "1c1ae670fb904f3c384229b0b58975bb1eed2d0ecf1f1e73eab4afb280392f37",
+        "859addcc2f243c8e5c3798ce9b969bbc9153730df1a6aee21a0de58c34f3753a",
+        "957fe889fd6f2fbf60adbd64e05c943c08bc4f570d98af271c8277e4fc4743db"
+      ],
+      "comparison_SHA": "1db92c5ad6e0bbc2faa1f3dcb97bb32638b380ff2a4844e22f7353f5931212b6",
+      "DISTS_old_new": [
+        0.10025078058242798,
+        0.10042202472686768
+      ]
+    },
+    {
+      "material": 60,
+      "view": "challenge",
+      "actual_source_old_new_SHA": [
+        "e64d36ff89e3bd828db9017dc3228017a0d98b5119176bf1f2f1d67b392ff8e5",
+        "4aff10db107b996520491a8e200ef47dbabf375e7c67d7f420de7fc04eae6bf0",
+        "816a7b3f9c4ff5b180a4dd256808e81be86ba1ac4ec915d969e552eb2671c6cc"
+      ],
+      "comparison_SHA": "49b6ed545fe734c4f3c2a9e01b17425256a3c62427f59d110f799f750ce9dd10",
+      "DISTS_old_new": [
+        0.03449064493179321,
+        0.034748852252960205
+      ]
+    }
+  ],
+  "visual_judgments": {
+    "18": "Strong retained seam, folds, tint and two static lighting conditions, visually close; small source dirt marks softened, new no major extra deficit versus old. DISTS worse auxiliary, does not negate observed retained structures.",
+    "71": "Two views of real narrow saturated red trim; both preserve color/highlight, little source fine spotting softened. Limited projected coverage and not broad fabric field assessment; no general claim for mat71 or unreviewed mat2.",
+    "60": "True worn readable letter close-up, inclusive source MASK, both old alpha4 and new reproduce lettering, holes and distressed edges; slight AA differences only; no clear visual improvement to justify added bytes. Both physical color and normal detail softened relative original due unchanged physical fields."
+  },
+  "scope": "Actual canonical float source and separately verified paid candidate routes; same authored mesh TBN, identical static views and two lights; no product Mip/BC/GPU/runtime cert. No evaluation coordinates or source pixels, no threshold. Color candidate six non-RGB codes unchanged; glyph other eight unchanged. Source and candidate all native inputs SHA verified; no free source dependency."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "STOP_FIXED_MANUFACTURED_1D_PROFILE",
+  "scope": "Separate source-free CLI cold-decode agrees with encode audit byte hashes. Whole native normal only; no full nine-field candidate, renderer, visual failure or deployment claim. No shared microstructure evidence in independently selected group4.",
+  "source_geometry": "Group21 Ny row consistent large slope; its fine wear and Nx remain unrepresented. Group4 source lacks stable axis function. Direct codec already captures high inter-row correlation.",
+  "fixed_normal_actual_B": {
+    "direct": 104647,
+    "profile": 104796
+  },
+  "relative_mse_improvement": 0.007143180744322408,
+  "relative_sigma2_hp_mse_improvement": 0.004533068658281403,
+  "cold_decode_actual_SHA": {
+    "direct": "b947bd9696b77bf0860202ea5aa58e8dba3893e9632d5323891fbb7fe6d675be",
+    "profile": "c283ff85a453d39b61401cfc3c004821c448e40aa7c75b05c3aaf91ba4eb8153"
+  },
+  "conclusion": "No material storage reduction or high-frequency capacity gain at this fixed original-source budget. Stop, do not scan another profile parameter. Not a lower bound or negative visual veto. Group21/4 actual current total fee 126721/298076B cannot count any new benefit."
+}

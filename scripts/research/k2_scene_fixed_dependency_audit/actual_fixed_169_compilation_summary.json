@@ -1,0 +1,62 @@
+{
+  "status": "ACTUAL_FIXED_169_COMPLETE_PAID_BUNDLE_AND_COLD_BASIS_SMOKE",
+  "actual_four_fixed_global_SHA_and_B": {
+    "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d": 75212,
+    "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252": 6218,
+    "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434": 67099,
+    "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699": 65983
+  },
+  "old_primary_frozen_B": 6519620,
+  "old_primary_frozen_SHA": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab",
+  "old_primary_if_same_selection_with_paid_dependency_B": 6601401,
+  "actual_fixed_payload_plus_directory_increase_B": 81781,
+  "actual_new_complete_paid_B": 6540638,
+  "actual_new_bpp": 0.04978655980478509,
+  "actual_new_primary_SHA": "9159318f978e33cb134d0e43b47b3bf48cc2ed731f7d64af2efa62f210255aa4",
+  "actual_new_source_proxy": 0.08598404271003296,
+  "actual_new_selection_receipt_SHA": "26148616c8d9701133019fe66cbb361353b1f5f448286d201044ea6085366bb0",
+  "actual_new_blob_crc_SHA_verified": 321,
+  "actual_groups": 147,
+  "actual_materials": 254,
+  "actual_source_slots": 329,
+  "actual_cold_smoke": [
+    {
+      "material": 0,
+      "actual_cold_native_SHA": "e2582980177692fbaa6fe304750c82f67ccf34194d98eb5feb0efb66f6bc0f6a",
+      "actual_prior_frozen_score_native_SHA": "e2582980177692fbaa6fe304750c82f67ccf34194d98eb5feb0efb66f6bc0f6a",
+      "actual_native_shape": [
+        1024,
+        1024,
+        9
+      ],
+      "actual_cpu_seconds": 0.7660000000032596,
+      "exact": true
+    },
+    {
+      "material": 229,
+      "actual_cold_native_SHA": "8182ec40f361a410b31933b894b0f4c32a2464686771df8dd2a6b1f02eb84940",
+      "actual_prior_frozen_score_native_SHA": "8182ec40f361a410b31933b894b0f4c32a2464686771df8dd2a6b1f02eb84940",
+      "actual_native_shape": [
+        1024,
+        1024,
+        9
+      ],
+      "actual_cpu_seconds": 0.6869999999762513,
+      "exact": true
+    },
+    {
+      "material": 71,
+      "actual_cold_native_SHA": "ac79058c22e0500d2615594f70dc306fa6def10ce4ea4f4249384a80e4fa5385",
+      "actual_prior_frozen_score_native_SHA": "ac79058c22e0500d2615594f70dc306fa6def10ce4ea4f4249384a80e4fa5385",
+      "actual_native_shape": [
+        4096,
+        4096,
+        9
+      ],
+      "actual_cpu_seconds": 11.39100000000326,
+      "exact": true
+    }
+  ],
+  "actual_smoke_runtime": "Source-free BasisReplay CLI actual exit0, original versioned LERC/OpenJPEG and paid exact original source code. Whole-slot 0/229 and tiled4K71. Not full all-254 cold exercise.",
+  "scope": "Fixed old missing-required-shared conversion resources. Existing source scores are same actual source-only lineages; no independent optical evaluation used. New corrected full 169 catalogue selection is valid true storage only, not visual or GPU pass."
+}

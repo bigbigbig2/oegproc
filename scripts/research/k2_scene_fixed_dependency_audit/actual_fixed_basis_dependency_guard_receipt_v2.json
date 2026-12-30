@@ -1,0 +1,61 @@
+{
+  "status": "ACTUAL_FIXED_BASIS_DEPENDENCY_GUARD_REGRESSION",
+  "actual_valid_current_catalog_SHA": "7e0e45496919af22a24b17a80cb4f789fa98edfc9ed7fdd53518359213271ef5",
+  "actual_valid_anchor_partial_SHA": "821fb53a066e092bae74ba03593cdcb5c46940d0744bde0c53d955b64cf3e755",
+  "actual_valid_glyph_partial_SHA": "bf0132a71182ed1b36b86c514e99a20c094cc1fc72e49ff81a5057c44f871471",
+  "actual_rejected_cases": [
+    {
+      "case": "actual Old catalog lost global resources",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor native_slot_mixed_000: a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    },
+    {
+      "case": "new anchor alternative would silently drop fixed dependency",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor added_future_unpaid_anchor: a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    },
+    {
+      "case": "future actual anchor missing a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor future_anchor_missing_a45e17c0: a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    },
+    {
+      "case": "future actual anchor missing 426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor future_anchor_missing_426dd17b: 426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252"
+    },
+    {
+      "case": "future actual anchor missing 8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor future_anchor_missing_8b4daf13: 8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+    },
+    {
+      "case": "future actual anchor missing df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA in possible anchor future_anchor_missing_df3b353d: df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+    },
+    {
+      "case": "actual color-layer route without mandatory fixed resources",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    },
+    {
+      "case": "actual original selected paid pack",
+      "rejected": true,
+      "reason": "Missing required_basis_global_resource_SHA a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+    }
+  ],
+  "joint_color_route_guard": {
+    "actual_color_recipe_id": "native_slot_tiled_002_joint_author_color_rank3",
+    "actual_color_catalog_SHA": "e0dd5db280ec8cb2ef16cef16572d31a87d2a361f160abe28c9140ee3ba06199",
+    "color_only_missing_resources_rejected": true,
+    "color_with_fixed_anchor_passed": true
+  },
+  "required_basis_global_resource_SHA": {
+    "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d": 75212,
+    "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252": 6218,
+    "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434": 67099,
+    "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699": 65983
+  },
+  "scope": "Actual catalog and paid package checks, current complete mandatory anchor proof, future per-resource altered-catalog rejection. No full scene optimizer or visual data."
+}

@@ -1,0 +1,127 @@
+{
+  "status": "ACTUAL_171_COLD_COLOR_GLYPH_SOURCE_INCREMENT_ARCHIVED",
+  "scope": "Source code and actual scalar/checkpoint receipts only. No texture, decoded array, packet payload, model weights, independent scores, views or visual assessment. No whole-scene selection.",
+  "actual_catalog_SHA": "63084eaedb1baa67baf404e6653baa9c8df7b77531c2305ca850c6f133350083",
+  "actual_source_score_SHA": "bb64d3a1765e8b65f341012fd6f2f7da3a2f56eb85ef3d36d8f0bb14142d981c",
+  "actual_visible_support_SHA": "a3b38c0738ddf21e33de08ffbd215ec54bf1a06fba5bcdc39d7526572477c0b9",
+  "actual_qualified_recipes": 171,
+  "actual_source_rows": 321,
+  "actual_support_rows": 32,
+  "actual_cold_color_receipt_SHA": "c1459f4d43868bf4838a5aceb7459e2a131e770a3a8737dbdddeb93b0c696441",
+  "actual_cold_glyph_receipt_SHA": "d2c10e7f519a4aa36238535d900cc8bb85b1d3c9b0c3b4590b19c76ad7a658be",
+  "actual_source_increment_receipt_SHA": "fdb8a7e7b60a3ffef23459de6ec31993617a4bf2d891cb0e17bd4c21f99cb93e",
+  "actual_source_safe_archive_SHA": "d984c0872b4935a6039ae0eac699247f0674f3106ab068bb4f483e04a1cb999a",
+  "actual_source_safe_archive_B": 53951,
+  "actual_archive_entries": [
+    {
+      "path": "scripts\\research\\k2_scene_source_selector\\actual_joint_color_glyph_source_merge.py",
+      "B": 15054,
+      "SHA": "26128ecfca9c6cd08de73fa192aded3061488ce254be5e0b4352b22954a2b28e"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_author_color_layers\\reference_joint_color_cold.py",
+      "B": 3045,
+      "SHA": "b257d6258a67f5bfa7087d931e6ce3dc8fc72c734a86b4215675b020837301ea"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_author_color_layers\\build_joint_color_cold.py",
+      "B": 4448,
+      "SHA": "d3e0f20269719712b08b6fcf50e957f41dfdd47546847c5c9c69a330d23e1e7b"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_author_color_layers_20261230\\actual_group2_cold_v2_receipt.json",
+      "B": 20056,
+      "SHA": "c1459f4d43868bf4838a5aceb7459e2a131e770a3a8737dbdddeb93b0c696441"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\actual_source_increment_merge_receipt.json",
+      "B": 19782,
+      "SHA": "fdb8a7e7b60a3ffef23459de6ec31993617a4bf2d891cb0e17bd4c21f99cb93e"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_012_source_increment.json",
+      "B": 4548,
+      "SHA": "fdab6d133f629807d6d144e4afee3cee40fad24ab40ac6991871d729d7f52c09"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_036_source_increment.json",
+      "B": 4553,
+      "SHA": "3be229abd7e012f951516bf8708421a1b65a5aa655b7835a0ef3c0e3a5f22e3b"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_038_source_increment.json",
+      "B": 4555,
+      "SHA": "1d1a8a56a4f8e92461a062c60d8db63305c269a93b0821739dbebabd380b37cb"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_056_source_increment.json",
+      "B": 4556,
+      "SHA": "2bf294db36d072ef1bf36ab2cd82a875f9dae2fabc1549bf5ac1c2296ff1d2da"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_057_source_increment.json",
+      "B": 4552,
+      "SHA": "9b0d35e78e9d625dbc61e5a7cc6d5f6d9ecd6c98061600b1947480805564cc98"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_058_source_increment.json",
+      "B": 4556,
+      "SHA": "81ccc3ebd07cbc3eeac64289b5570c99f6116c4515e8414cea93439f5a48846c"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_060_source_increment.json",
+      "B": 4549,
+      "SHA": "3c71157a88055c41e5ae0195a5e344bbd11ae3705368a819f7cba898e77edcf6"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_067_source_increment.json",
+      "B": 4552,
+      "SHA": "809395aebfce554c31370bce7976c8170ae6f8880d0842657b3fd91acab221a5"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_074_source_increment.json",
+      "B": 4555,
+      "SHA": "38d77b6e7e1e3aa1a13e4e3f99820c95be34bc491cd8c0e17075a0cffcb5ee01"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_081_source_increment.json",
+      "B": 4557,
+      "SHA": "3c54fbb63d3639810fb0ff1493d2d8c968197078e18f6ac40cce5820be0728e8"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_082_source_increment.json",
+      "B": 4553,
+      "SHA": "97afe560c45c629de1356dc3014c924f1be0c219d83dc9736b30df9bd1cad5ee"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_181_source_increment.json",
+      "B": 4555,
+      "SHA": "45296bfd60be730a7ecdb15ff57f0f0c33eb1b0e8b4313c144135fe58c423f83"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_mixed_012_source_glyph_opacity_240_source_increment.json",
+      "B": 4557,
+      "SHA": "9610a83fc41a2639b043f3385120f18f4b79421dd570d74089b819871e6827b5"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_tiled_002_joint_author_color_rank3_002_source_increment.json",
+      "B": 4474,
+      "SHA": "210a053720f590704119c5bcc363a53572778369a0215ac2776f215b0d0d7f75"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_tiled_002_joint_author_color_rank3_018_source_increment.json",
+      "B": 4480,
+      "SHA": "994531e8b6364e7eaebb09f675a5258e09d8464c06f1a113cc091bff9ac20b63"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\native_slot_tiled_002_joint_author_color_rank3_071_source_increment.json",
+      "B": 4476,
+      "SHA": "8264f2b508c29ac48d7cab98f3c36891ff5e3d193435f19f1a38667d0b8b76d9"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_incremental_source_merge_20261230\\new_glyph_mat60_visible_support_source_increment.json",
+      "B": 1684,
+      "SHA": "07fb46466590b0a9753ea3b7474f419cc2696fbd8494bd72f9ff99a7b93ebb92"
+    }
+  ]
+}

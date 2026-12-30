@@ -1,0 +1,1852 @@
+{
+  "scope": "Source-only genuine source semantics and exact paid field audit. Local source thumbnails/arrays not exported. No independent visual approval.",
+  "actual_source_semantic_groups": [
+    {
+      "group": [
+        12
+      ],
+      "materials": [
+        12,
+        36,
+        38,
+        56,
+        57,
+        58,
+        60,
+        67,
+        74,
+        81,
+        82,
+        181,
+        240
+      ],
+      "recipe_id": "native_slot_mixed_012_mask187_alpha4",
+      "actual_slot_B": 214895,
+      "slots": [
+        {
+          "slot": 67,
+          "actual_current_paid_B": 50495,
+          "sha256": "bcbabec238aee5229dc8de91f586b9f60a2ed19ef83abd06a64e84c92c884140",
+          "source_file_SHA": "ad65ae2a583f0282a950dfc4584eef9c138114176bff0902dc37badca148286a",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\wood_painted_02\\wood_painted_02_ddna.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 19363
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 27873
+            },
+            {
+              "mask": 8,
+              "mode": 1,
+              "payload_B": 3221
+            }
+          ]
+        },
+        {
+          "slot": 69,
+          "actual_current_paid_B": 6324,
+          "sha256": "e1b611dfdf7b8dc6e006ba4dd80eb48e521c1bfec3da66119b2a9df9dc81b43f",
+          "source_file_SHA": "8dca12eb7c8b0fec219547a8eb9996e36795a4b33b1f4a8e8e1b3f0706affb25",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\wood_painted_flat_grey_01\\wood_painted_flat_grey_01_diff.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 6298
+            }
+          ]
+        },
+        {
+          "slot": 177,
+          "actual_current_paid_B": 7381,
+          "sha256": "9dc9c3349a922e916ef3fec2fe2fad0efbc7f9447c74d317ee7014dad398c334",
+          "source_file_SHA": "7989c8eafdca5ea43d9439728b6a6d19da5d6f8b0659f34c59429db8b9c4b1ca",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\wood_painted_02\\wood_painted_02_diff.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 7355
+            }
+          ]
+        },
+        {
+          "slot": 179,
+          "actual_current_paid_B": 4824,
+          "sha256": "b03e99c05add08e7841419714fa4463963f1dbda205eb66b8b27fd75530e83e3",
+          "source_file_SHA": "00615591c45231ba4aa998a4826ced8305f57d65e36e3c6fe0ed8d74e2802bb5",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\wood_painted_02\\wood_painted_02_spec.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 4798
+            }
+          ]
+        },
+        {
+          "slot": 187,
+          "actual_current_paid_B": 125078,
+          "sha256": "4857ed3210471740b00f1adaa83f916b217e4d5d87655b5a3abd05e2f3ee50e1",
+          "source_file_SHA": "ff4daac46c50bdf2038994723aab4876ec8b4ffb44fd07c70e9ca4d92f9ee0f6",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_bistrofrontbanner_01\\paris_bistrosidebanner_diff.dds",
+          "source_native_hw": [
+            512,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "raised gold hand-lettered Le Petit Coin Restaurant (MASK)",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 19903
+            },
+            {
+              "mask": 8,
+              "mode": 6,
+              "payload_B": 105143
+            }
+          ]
+        },
+        {
+          "slot": 189,
+          "actual_current_paid_B": 20793,
+          "sha256": "30366e7b562c9a07b1638338855c733c01a1b286b3badd57975e58ddc756c829",
+          "source_file_SHA": "066c090ed51ced3e021e86a5faf78789e5875001e50204ec525ed5c082b95b32",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_bistrofrontbanner_01\\paris_bistrosidebanner_spec.dds",
+          "source_native_hw": [
+            512,
+            2048
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 20767
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        70
+      ],
+      "materials": [
+        70
+      ],
+      "recipe_id": "native_slot_mixed_070",
+      "actual_slot_B": 60297,
+      "slots": [
+        {
+          "slot": 207,
+          "actual_current_paid_B": 60297,
+          "sha256": "7266872c249177c3ad6ea2f1b069b414428c3c2ded30e1965b687e6916795139",
+          "source_file_SHA": "8c9620b8d1b2e387742bcb165dec3c6b60b036739913591e3f4557b5fadf2464",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\textures\\shared\\tiling\\boulangerie\\boulangeria_diff.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "bread/pastry/food photographs, packaging labels and tie fabric atlas",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 60271
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        93
+      ],
+      "materials": [
+        93,
+        138,
+        144,
+        183
+      ],
+      "recipe_id": "native_slot_mixed_093",
+      "actual_slot_B": 45431,
+      "slots": [
+        {
+          "slot": 269,
+          "actual_current_paid_B": 9692,
+          "sha256": "8fa60df0c2d1c93e7103e51c9cc0c60f3a86bcfec5da12ed68d8a2f03fe583a1",
+          "source_file_SHA": "c878a8e6556b53dc0930a1155e1409dadb27dcd4c27d9c4281d28483048d5988",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_liquorbottle_01\\paris_liquorbottle_labels_01_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 4353
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 4357
+            },
+            {
+              "mask": 8,
+              "mode": 1,
+              "payload_B": 944
+            }
+          ]
+        },
+        {
+          "slot": 271,
+          "actual_current_paid_B": 17565,
+          "sha256": "d821e1da7b8d67d9f5b1c331ac1f4d146d2e7596c80669aab9d273c87d00135b",
+          "source_file_SHA": "af4f28750aca81c15fdda35e58eabf9797a3b90b9334752ae8acebe83086c602",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_liquorbottle_01\\paris_liquorbottle_labels_01_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "bottle-label atlas with many distinct fonts and pictograms",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 17539
+            }
+          ]
+        },
+        {
+          "slot": 273,
+          "actual_current_paid_B": 18174,
+          "sha256": "e702ae047a08d576e6fdb365f225be476d327a7f9c904d940bd2ffe504995773",
+          "source_file_SHA": "f282445987a994e92709f43908ddf7769fa2c6c70c9cfc163149783795678388",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_liquorbottle_01\\paris_liquorbottle_labels_01_spec.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 18148
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        96
+      ],
+      "materials": [
+        96
+      ],
+      "recipe_id": "native_slot_mixed_096",
+      "actual_slot_B": 32600,
+      "slots": [
+        {
+          "slot": 287,
+          "actual_current_paid_B": 9170,
+          "sha256": "6a3c13092cb6d8e36c17f43ab4e2248e41b30e9893e6f5b24f21e00ef4c38ccc",
+          "source_file_SHA": "76bdafb646837bdc2c1886691bc918c06e66f83a55a3765e4b97895554693cd4",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_menusign_01\\paris_menusign_01a_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 4339
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 4056
+            },
+            {
+              "mask": 8,
+              "mode": 1,
+              "payload_B": 737
+            }
+          ]
+        },
+        {
+          "slot": 289,
+          "actual_current_paid_B": 21913,
+          "sha256": "68673dc0174b24d8f6e2368e4bdb055d0c76979deb723ba6247a7d8dd18165c9",
+          "source_file_SHA": "97e64667564409e61d6550dbc1ba8a1f65c447c36831107e12b4e30365478bd8",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_menusign_01\\paris_menusign_01a_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "chalk handwriting menu on board mixed with wood/frame",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 21887
+            }
+          ]
+        },
+        {
+          "slot": 291,
+          "actual_current_paid_B": 1517,
+          "sha256": "97c838e62088fd1202698fbed9cbee81f0b420c926652964bef6aa0d180e4c26",
+          "source_file_SHA": "89aadc6f54ed53765edcbf7b75a4788348ca389ef5defae28e39efd599fb8828",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_menusign_01\\paris_menusign_01a_spec.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 1491
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        97
+      ],
+      "materials": [
+        97,
+        250
+      ],
+      "recipe_id": "native_slot_mixed_097",
+      "actual_slot_B": 24572,
+      "slots": [
+        {
+          "slot": 293,
+          "actual_current_paid_B": 8600,
+          "sha256": "e6e355c8176a5b6005c39dd7f0a99eee83033da983dbf63fef8a168e5c3bbf0d",
+          "source_file_SHA": "7c85912bf8eb97b3de6cba1c51a15c8312864e09dbaba54020cf1de4848d6c3c",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_menusign_01\\paris_menusign_01b_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 4206
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 3539
+            },
+            {
+              "mask": 8,
+              "mode": 1,
+              "payload_B": 817
+            }
+          ]
+        },
+        {
+          "slot": 295,
+          "actual_current_paid_B": 14687,
+          "sha256": "546df209c7a01a3fcf46b99196bcfb1cd53712d4f68d1a9fc9d568fe724cbc82",
+          "source_file_SHA": "f91d60199d2850f1391ec3e03139f19f794a7619c472bc59687203a498106ffc",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_menusign_01\\paris_menusign_01b_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "printed menu including small Le Petit Coin, metallic frame",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 14661
+            }
+          ]
+        },
+        {
+          "slot": 297,
+          "actual_current_paid_B": 1285,
+          "sha256": "f68451b7a783c3423049b1640095deee12343a03b2ece66f0a744d6a4d2b81aa",
+          "source_file_SHA": "96806ce12440996bc0a512b5ae6a0e650c2c81158832646aa8f774de1642fd69",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_menusign_01\\paris_menusign_01b_spec.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 1259
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        112
+      ],
+      "materials": [
+        112
+      ],
+      "recipe_id": "native_slot_mixed_112",
+      "actual_slot_B": 39636,
+      "slots": [
+        {
+          "slot": 347,
+          "actual_current_paid_B": 24712,
+          "sha256": "c5b5a9e4babaf740dc861cb4b36cef073f588b4e0e0f8066aab71842648e4d74",
+          "source_file_SHA": "ba709a990f0c4264a595bee85491ba7915c633a6d8ec4d0593a30d0e78f8f505",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_trafficsign_01\\paris_trafficsign_01_ddna.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 12089
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 12584
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 349,
+          "actual_current_paid_B": 9412,
+          "sha256": "898a9fce11185bd639ef1e7b544bf774294d33e092948df02fc8a37933e8c2a6",
+          "source_file_SHA": "b19be63d17907c5dc96f41b8f757c202912376f79b0c0cecc7485371d73e13c6",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_trafficsign_01\\paris_trafficsign_01_diff.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "road sign symbols and ZONE 30",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 9386
+            }
+          ]
+        },
+        {
+          "slot": 351,
+          "actual_current_paid_B": 5512,
+          "sha256": "6bd01bcc550717fab0efb2d486e5e0a99419921cd30e9419f72a6ea006bc1382",
+          "source_file_SHA": "67d97b61fd970b202d7ca3e7f6e6bf26d668d997defdab7930643f0123e207a7",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_trafficsign_01\\paris_trafficsign_01_spec.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 5486
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        133
+      ],
+      "materials": [
+        133
+      ],
+      "recipe_id": "native_slot_mixed_133",
+      "actual_slot_B": 46083,
+      "slots": [
+        {
+          "slot": 399,
+          "actual_current_paid_B": 23365,
+          "sha256": "bcb18ee44217b3e416a3fa27e7e020ebdcaac260b232fec453cc48d01bff582d",
+          "source_file_SHA": "8014d46f14f5bce8650926ce18fc97daa59f1d760dda95eb18fc6f5ee859f16e",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_streetsign_01\\paris_streetsign_01a_ddna.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 11315
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 12011
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 401,
+          "actual_current_paid_B": 18749,
+          "sha256": "86b04091937cbdfd2a37f91dea314f09dbdc98ae163cc6483fe1c93fa5c146c4",
+          "source_file_SHA": "909b0030909f68f8462ac7985e79525b98e7ab9086c25e35d71dfa27f7cffa01",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_streetsign_01\\paris_streetsign_01a_diff.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "blue road-name sign 17a Arrt RUE DE LE MARVI DUPLOT",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 18723
+            }
+          ]
+        },
+        {
+          "slot": 403,
+          "actual_current_paid_B": 3969,
+          "sha256": "137e0f334669c8f780868035050873744496c2c2064d61417252d05fa3ecbfa2",
+          "source_file_SHA": "e00e9b86fb16c43e645d2ae12408b80aae97b5d0ea7e3ae0ce141dd02eabea4e",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_streetsign_01\\paris_streetsign_01a_spec.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 3943
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        148
+      ],
+      "materials": [
+        148
+      ],
+      "recipe_id": "native_slot_mixed_148",
+      "actual_slot_B": 20955,
+      "slots": [
+        {
+          "slot": 415,
+          "actual_current_paid_B": 7873,
+          "sha256": "a44b9db767865b725a512cab1170312f7776535ea97de8eabd4f632721608d5f",
+          "source_file_SHA": "7e2b86afe104c4c949879e1629571df3386aafd97b1b7613574fc528be4fd1fb",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_painting_01\\paris_paintings_01_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 3967
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 3867
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 417,
+          "actual_current_paid_B": 10504,
+          "sha256": "59ea8b3a32c895943bfe83290e5908a3e15a5f5e4329cc868f21815bbc3a1f50",
+          "source_file_SHA": "b54b58865b78dc7851bc6f16463c61778630a656306cc33373154d7c7ed854cf",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_painting_01\\paris_paintings_01_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "original paintings/illustrations atlas, not font",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 10478
+            }
+          ]
+        },
+        {
+          "slot": 419,
+          "actual_current_paid_B": 2578,
+          "sha256": "8924cd0cdec3927ca9df86d16779a06af697e63623ac70b330ea1d6b3543f4d9",
+          "source_file_SHA": "87583d3983b3bff2bbe505a57ec1b6f49bd0d8bd52c49c08a156820439fe70b2",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_painting_01\\paris_paintings_01_spec.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 2552
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        149
+      ],
+      "materials": [
+        149
+      ],
+      "recipe_id": "native_slot_mixed_149",
+      "actual_slot_B": 61833,
+      "slots": [
+        {
+          "slot": 421,
+          "actual_current_paid_B": 42128,
+          "sha256": "800e4d002ad15a1bda27e2937714ccc8bf29983a56b8a1bc16e2a9e2b6b90335",
+          "source_file_SHA": "cd41b9f13670aaf0a7ee53ecb4fafe804ec4cc1ad6348086147cd428b33699fa",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_painting_01\\paris_painting_01_ddna.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 20340
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 21749
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 423,
+          "actual_current_paid_B": 8655,
+          "sha256": "d440ed1ed64d93a8c033056d41142d8a9dcf0dcb46dd5823762890693fd1b52b",
+          "source_file_SHA": "b824bff3f88a0626d8e3587920df420a264af2530c959bc2d031f60bcd21f899",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_painting_01\\paris_painting_01_diff.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "ornate dark frame, not font",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 8629
+            }
+          ]
+        },
+        {
+          "slot": 425,
+          "actual_current_paid_B": 11050,
+          "sha256": "7c7ec0ad18c9223232778d3b2a3819842bba57089ad0c8d2557591ffe130d0cc",
+          "source_file_SHA": "9355305fa080a971d5cb233f622c82c09c5a87ed0c939cd08c5a65877a9f1ece",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\bistro\\paris_painting_01\\paris_painting_01_spec.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 11024
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        220
+      ],
+      "materials": [
+        220
+      ],
+      "recipe_id": "native_slot_mixed_220_mask615_alpha4",
+      "actual_slot_B": 26728,
+      "slots": [
+        {
+          "slot": 615,
+          "actual_current_paid_B": 18511,
+          "sha256": "bd8618d926b602c5ebe9f4120e7f0e65f48c81d66cefe6152a7379179b5083a5",
+          "source_file_SHA": "9956067848798c8c05f0650b32f0de661daff23fafff039ccc0fbe9957a5392a",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_bakery_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "ART GALERIE typography + BOULANGERIE bread plate art, MASK",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 5875
+            },
+            {
+              "mask": 8,
+              "mode": 6,
+              "payload_B": 12604
+            }
+          ]
+        },
+        {
+          "slot": 617,
+          "actual_current_paid_B": 4201,
+          "sha256": "02332692c0515d2fa2d3ca8da1db7d1537d51e09dd89eb675ac95fb4bc0e8b4d",
+          "source_file_SHA": "4b6fb3e9b158e818885131c1185f32f3061231fc767996e78ad4f6ee6cf63522",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_bakery_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 1861
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 1917
+            },
+            {
+              "mask": 8,
+              "mode": 1,
+              "payload_B": 385
+            }
+          ]
+        },
+        {
+          "slot": 619,
+          "actual_current_paid_B": 4016,
+          "sha256": "0008cc379f529f7368cb5706ecfaac23ef55808d91f9cd7cba0565ab8305b55b",
+          "source_file_SHA": "2ee215e5ee8c00e3417b79526d2b284274439ea28fab0c26938cbfdabb0fa62a",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_bakery_spec.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 3990
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        230
+      ],
+      "materials": [
+        230
+      ],
+      "recipe_id": "native_slot_mixed_230",
+      "actual_slot_B": 24290,
+      "slots": [
+        {
+          "slot": 621,
+          "actual_current_paid_B": 8269,
+          "sha256": "37f24d257cca7bdd8c2847cf51bb432cddcd21f724bd6d62b50547b5580797b1",
+          "source_file_SHA": "80be4d7b74972aaf4e9e868aa2ed320b63dc43e5d225d08e191ebc017648f578",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_ties_shop_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 4524
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 3706
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 623,
+          "actual_current_paid_B": 4862,
+          "sha256": "9f86aba05b0962987189d042523618925748d4d7bdcd7fff9ec413c6ee68be78",
+          "source_file_SHA": "2fba66a7dd604ded84086b2f1c8f60f829b83c8442eec2036bfc57b8ff25f4e1",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_ties_shop_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "ties and Eiffel tower silhouette, not text",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 4836
+            }
+          ]
+        },
+        {
+          "slot": 625,
+          "actual_current_paid_B": 11159,
+          "sha256": "0b83c95053ea3ef1264c5999202d3df4237ed3362727d48bd9e89bc9016a5eb5",
+          "source_file_SHA": "76e894d6904b65cbd8fae3bd62b4d64b9b64e30baca5d4964f24384cdb3e8817",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_ties_shop_spec.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 11133
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        232
+      ],
+      "materials": [
+        232
+      ],
+      "recipe_id": "native_slot_mixed_232",
+      "actual_slot_B": 51852,
+      "slots": [
+        {
+          "slot": 637,
+          "actual_current_paid_B": 30296,
+          "sha256": "deecda205c64b184c0951aae2a580b12e9401b1b999715ac392b42960cc6ad85",
+          "source_file_SHA": "de9d981639a26755fb0b9e92e23cac911575f678954d0640a723541673051174",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_bistrofrontbanner_01\\paris_bistrofrontbanner_01_ddna.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 13418
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 16839
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 639,
+          "actual_current_paid_B": 12903,
+          "sha256": "f97c068a2a6355f260106655180af23e47e373eed4a2191437263bc8613bf3b0",
+          "source_file_SHA": "8c799ab3769e3aa1bc0b602e326bfd5691900f74b52f3fb5d4f34c1bd22003c5",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_bistrofrontbanner_01\\paris_bistrofrontbanner_01_diff.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "same-name green restaurant sign split across three UV panels",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 12877
+            }
+          ]
+        },
+        {
+          "slot": 641,
+          "actual_current_paid_B": 8653,
+          "sha256": "fbdbf4df25ac84570dd5f532e7710737c3b1f383ff9dbcb20307d5d93da415b9",
+          "source_file_SHA": "e5ceb1e56380498fe1cdba576235e2dc02c0244989a4c69466e6193f2592debd",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_bistrofrontbanner_01\\paris_bistrofrontbanner_01_spec.dds",
+          "source_native_hw": [
+            2048,
+            2048
+          ],
+          "source_role": "spec",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 8627
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        235
+      ],
+      "materials": [
+        235
+      ],
+      "recipe_id": "native_slot_mixed_235",
+      "actual_slot_B": 17899,
+      "slots": [
+        {
+          "slot": 647,
+          "actual_current_paid_B": 8522,
+          "sha256": "b3dafccc991f784c14bfb185d5c9bf253635582e7234051466a333590617c0d1",
+          "source_file_SHA": "31723c5ac0de029de5b6310d9d4798ab5936c80f55ced11ee9d5275d228313cf",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_bookshop_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 3902
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 4581
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 649,
+          "actual_current_paid_B": 9377,
+          "sha256": "bd118b0aae407cd9c79865515db917d42599c2f9f3e02a89085ed8df40cb9e6b",
+          "source_file_SHA": "1ca9a97894463da51df0156b743d2cba64dbf5ae7d4eb4d742b005b7c65e46a5",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_bookshop_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "red LIBRAIRIE and large stylized B logo, weathered",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 9351
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": [
+        253
+      ],
+      "materials": [
+        253
+      ],
+      "recipe_id": "native_slot_mixed_253",
+      "actual_slot_B": 26649,
+      "slots": [
+        {
+          "slot": 683,
+          "actual_current_paid_B": 397,
+          "sha256": "1e4b0a51d4073aae4d63ed1a6572f75b26811db740067876a93acc368b688052",
+          "source_file_SHA": "cb6ade1b86da976c267a740ab8dec046dd125aaf5c982253d71daceeb1e6541b",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_pharmacy_ddna.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "ddna",
+          "source_content_from_visual": null,
+          "paid_fields": [
+            {
+              "mask": 1,
+              "mode": 4,
+              "payload_B": 179
+            },
+            {
+              "mask": 2,
+              "mode": 4,
+              "payload_B": 179
+            },
+            {
+              "mask": 8,
+              "mode": 5,
+              "payload_B": 1
+            }
+          ]
+        },
+        {
+          "slot": 685,
+          "actual_current_paid_B": 26252,
+          "sha256": "6db69b55db632f4f506d097500a9c3f990d4b84095d03fbe1214121c373a9121",
+          "source_file_SHA": "3aaa1ca275061d44e2c8c7b626682495306bb85df6ad40feb69d7250a49a5a94",
+          "source_path": "D:\\oegproc\\datasets\\bistro\\objects\\props\\street\\paris_shopsign_01\\paris_shopsign_pharmacy_diff.dds",
+          "source_native_hw": [
+            1024,
+            1024
+          ],
+          "source_role": "diff",
+          "source_content_from_visual": "green perforation pattern, no text",
+          "paid_fields": [
+            {
+              "mask": 7,
+              "mode": 4,
+              "payload_B": 26226
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actual_unique_slot_B_touched_not_semantic_savings": 693720,
+  "source_graphic_color_slot_B_total_not_text_only": 358765,
+  "actual_same_title_relevant_slots_B_not_free": 167427,
+  "actual_cross_sign_glyph_shape_observations": [
+    {
+      "glyph": "L",
+      "actual_source_boxes_xywh": [
+        [
+          286,
+          19,
+          225,
+          203
+        ],
+        [
+          1181,
+          1334,
+          280,
+          287
+        ]
+      ],
+      "normalized_iou": 0.8211084689957929,
+      "actual_ecc": 0.9303183809202362,
+      "actual_affine": [
+        [
+          0.9519715905189514,
+          -0.03899124637246132,
+          6.649946212768555
+        ],
+        [
+          0.014601228758692741,
+          1.0254019498825073,
+          -3.0810153484344482
+        ]
+      ],
+      "aligned_iou": 0.8216395864106352
+    },
+    {
+      "glyph": "e",
+      "actual_source_boxes_xywh": [
+        [
+          495,
+          108,
+          107,
+          112
+        ],
+        [
+          1479,
+          1459,
+          133,
+          158
+        ]
+      ],
+      "normalized_iou": 0.9331965344277245,
+      "actual_ecc": 0.9883541625858282,
+      "actual_affine": [
+        [
+          0.9825015068054199,
+          -0.011331446468830109,
+          2.074305295944214
+        ],
+        [
+          0.027348319068551064,
+          1.0140788555145264,
+          -3.444106340408325
+        ]
+      ],
+      "aligned_iou": 0.9454399264874799
+    },
+    {
+      "glyph": "dot_i",
+      "actual_source_boxes_xywh": [
+        [
+          1703,
+          79,
+          34,
+          34
+        ],
+        [
+          447,
+          351,
+          44,
+          50
+        ]
+      ],
+      "normalized_iou": 0.9520277352253487,
+      "actual_ecc": 0.9778639375843567,
+      "actual_affine": [
+        [
+          0.9993165135383606,
+          0.012468603439629078,
+          -2.500810146331787
+        ],
+        [
+          -0.03779018297791481,
+          0.9822638034820557,
+          2.975689649581909
+        ]
+      ],
+      "aligned_iou": 0.9647267737509081
+    }
+  ],
+  "whole_word_sift_negative_or_weak": [
+    {
+      "name": "coin",
+      "matched_features": 77,
+      "actual_inliers": 25,
+      "actual_affine": [
+        [
+          0.0,
+          -0.0,
+          71.23622131347656
+        ],
+        [
+          0.0,
+          0.0,
+          83.8248062133789
+        ]
+      ],
+      "aligned_iou": 0.0
+    },
+    {
+      "name": "petit",
+      "matched_features": 58,
+      "actual_inliers": 11,
+      "actual_affine": [
+        [
+          -4.295389535195853e-20,
+          3.3380105010814734e-20,
+          314.046142578125
+        ],
+        [
+          -3.3380105010814734e-20,
+          -4.295389535195853e-20,
+          286.9158630371094
+        ]
+      ],
+      "aligned_iou": 0.0
+    },
+    {
+      "name": "le",
+      "matched_features": 53,
+      "actual_inliers": 8,
+      "actual_affine": [
+        [
+          1.6106297892114732,
+          0.03507769030695097,
+          -502.29470162804245
+        ],
+        [
+          -0.03507769030695097,
+          1.6106297892114732,
+          11.231028220740507
+        ]
+      ],
+      "aligned_iou": 0.3976331723454874
+    }
+  ],
+  "actual_opacity_capacity": {
+    "status": "ACTUAL_PAID_NATIVE_GLYPH_SOURCE_OPACITY_CAPACITY",
+    "source_slot": 187,
+    "source_file_SHA": "ff4daac46c50bdf2038994723aab4876ec8b4ffb44fd07c70e9ca4d92f9ee0f6",
+    "source_alpha_SHA": "ab78c19576345f8de36c344bb87742069e356bbdf086522cf4ffaa9c1f3030da",
+    "native_shape": [
+      512,
+      2048
+    ],
+    "codec_source_SHA": "1a0c3253ade9d0afa8bd981564db59947b8a24b8978b8feccc435547f31e1f13",
+    "new_paid_alpha_B": 60399,
+    "actual_alpha_payload_SHA": "0293660db3cb6459d04a7a6f4336f9316ae0c839ea270acc126914a0649b495f",
+    "old_actual_alpha_B": 105143,
+    "actual_private_saving_B": 44744,
+    "actual_field_payload_B": {
+      "exact_G4_support": 6808,
+      "exact_edge_alpha_zstd": 48075,
+      "conditional_opacity_means_zstd": 5372,
+      "repair_block_flags_zstd": 26,
+      "exact_repair_blocks_zstd": 58
+    },
+    "header_directory_crc_B": 60,
+    "exact_source_support": true,
+    "edge_alpha_exact": true,
+    "actual_edge_pixels": 87264,
+    "actual_repair_blocks": 1,
+    "actual_decoded_alpha_SHA": "56eec724e13ebf3bc1b4d4233905189414c05bfc0e9003e0cc12dfcacf55fda9",
+    "raw_native_mip_diagnostic": [
+      {
+        "scale": 1,
+        "mean_abs_opacity": 0.008068772858264399,
+        "max_abs_opacity": 0.4392156862745098,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206161798215,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 2,
+        "mean_abs_opacity": 0.005975050084731158,
+        "max_abs_opacity": 0.3029411764705882,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206161798215,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 4,
+        "mean_abs_opacity": 0.0034662732891007964,
+        "max_abs_opacity": 0.10563725490196078,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206161798215,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 8,
+        "mean_abs_opacity": 0.0002781886680453431,
+        "max_abs_opacity": 0.00196078431372549,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206161798215,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 16,
+        "mean_abs_opacity": 0.0001383239147709865,
+        "max_abs_opacity": 0.0015318627450980392,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206161798215,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 32,
+        "mean_abs_opacity": 7.303275314031863e-05,
+        "max_abs_opacity": 0.000704656862745098,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206161798215,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 64,
+        "mean_abs_opacity": 4.35174680223652e-05,
+        "max_abs_opacity": 0.0002967984068627451,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206161798215,
+        "cutoff_disagree": 0.0
+      }
+    ],
+    "raw_before_repair_mip_diagnostic": [
+      {
+        "scale": 1,
+        "mean_abs_opacity": 0.008069726532580805,
+        "max_abs_opacity": 0.4392156862745098,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206423591165,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 2,
+        "mean_abs_opacity": 0.0059755549711339616,
+        "max_abs_opacity": 0.3029411764705882,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206423591165,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 4,
+        "mean_abs_opacity": 0.0034667781755035997,
+        "max_abs_opacity": 0.10563725490196078,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206423591165,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 8,
+        "mean_abs_opacity": 0.0002782148473403033,
+        "max_abs_opacity": 0.00196078431372549,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206423591165,
+        "cutoff_disagree": 6.103515625e-05
+      },
+      {
+        "scale": 16,
+        "mean_abs_opacity": 0.00013835009406594668,
+        "max_abs_opacity": 0.0015318627450980392,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206423591165,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 32,
+        "mean_abs_opacity": 7.300657384535845e-05,
+        "max_abs_opacity": 0.000704656862745098,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206423591165,
+        "cutoff_disagree": 0.0
+      },
+      {
+        "scale": 64,
+        "mean_abs_opacity": 4.349128872740502e-05,
+        "max_abs_opacity": 0.0002967984068627451,
+        "source_mean": 0.2883238773719937,
+        "decoded_mean": 0.2883206423591165,
+        "cutoff_disagree": 0.0
+      }
+    ],
+    "old_palette_mip_diagnostic": [
+      {
+        "level": 0,
+        "mean_source": 0.28832387924194336,
+        "mean_candidate": 0.28782784938812256,
+        "mean_abs": 0.005997197702527046,
+        "max_abs": 0.0313725620508194,
+        "source_zero_fraction": 0.6571578979492188,
+        "source_zero_predicted_mean": 0.0,
+        "source_zero_predicted_over_1_code": 0.0
+      },
+      {
+        "level": 1,
+        "mean_source": 0.28832387924194336,
+        "mean_candidate": 0.28782784938812256,
+        "mean_abs": 0.00384620763361454,
+        "max_abs": 0.0313725620508194,
+        "source_zero_fraction": 0.6487388610839844,
+        "source_zero_predicted_mean": 0.0,
+        "source_zero_predicted_over_1_code": 0.0
+      },
+      {
+        "level": 2,
+        "mean_source": 0.28832387924194336,
+        "mean_candidate": 0.2878277897834778,
+        "mean_abs": 0.0028856447897851467,
+        "max_abs": 0.030392110347747803,
+        "source_zero_fraction": 0.6336517333984375,
+        "source_zero_predicted_mean": 0.0,
+        "source_zero_predicted_over_1_code": 0.0
+      },
+      {
+        "level": 3,
+        "mean_source": 0.28832387924194336,
+        "mean_candidate": 0.28782781958580017,
+        "mean_abs": 0.0015795158687978983,
+        "max_abs": 0.01715683937072754,
+        "source_zero_fraction": 0.6082763671875,
+        "source_zero_predicted_mean": 0.0,
+        "source_zero_predicted_over_1_code": 0.0
+      }
+    ],
+    "scope": "Actual source-independent alpha-only stream; other material fields, original binding, canonical resampling, complete group receiver, independent real 3D vision and production runtime NOT certified yet."
+  },
+  "actual_complete_group_receipt": {
+    "status": "ACTUAL_COMPLETE_CLOSED_GROUP12_SOURCE_FREE_GLYPH",
+    "actual_partial_group_pack": {
+      "path": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_semantic_graphics_20261230\\actual_closed_group12_glyph_opacity.oegsc",
+      "actual_B": 421647,
+      "sha256": "bf0132a71182ed1b36b86c514e99a20c094cc1fc72e49ff81a5057c44f871471",
+      "actual_blob_count": 16,
+      "actual_recipe_count": 1,
+      "actual_directory_B": 832,
+      "actual_meta_B": 2233,
+      "actual_header_B": 30,
+      "actual_unique_blob_B": 418552,
+      "actual_groups": [
+        12
+      ],
+      "actual_materials": 13,
+      "actual_source_slots": 6,
+      "actual_group_logical_texels": 54525952,
+      "actual_group_old_fee_B": 181348,
+      "actual_full_scene_complete": false,
+      "scope": "Actual serialized research dispatch of heterogeneous known candidate modes with true shared payload cost once. Some constituent codecs may have known quality failure. This container is not product/runtime/Mip/GPU acceptance."
+    },
+    "candidate_descriptor_SHA": "de1627d4bf7c8d9956f914e9318e6c0146f7836f9b9e009dbfa7ea836e51b27b",
+    "actual_full_scene_replacement_exact_B": 6562844,
+    "actual_full_scene_prior_B": 6519620,
+    "actual_replacement_net_saving_B": -43224,
+    "scope": "Exact full-scene byte calculation (not a second whole-scene serialized pack), full group actual package and cold source-free 13 consumers; M0/CPU only. Source canonical Mip diagnostics not independent visual evaluation.",
+    "actual_native_all_materials": [
+      {
+        "material": 12,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "8dccdbd020b9c24daf18ab3aa6e74dd468671205ff5608317a4eb2775d9d8957",
+        "prior_native_array_SHA": "8dccdbd020b9c24daf18ab3aa6e74dd468671205ff5608317a4eb2775d9d8957",
+        "unchanged": true
+      },
+      {
+        "material": 36,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "011900222081bed53f09193d6b1bd8a5684789da0fc5a89a0fca364d2d9d80ab",
+        "prior_native_array_SHA": "011900222081bed53f09193d6b1bd8a5684789da0fc5a89a0fca364d2d9d80ab",
+        "unchanged": true
+      },
+      {
+        "material": 38,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "7a641d46df168d1a1d21262e27c3555d61e6ca5a0ba410b676081ad373d138f4",
+        "prior_native_array_SHA": "7a641d46df168d1a1d21262e27c3555d61e6ca5a0ba410b676081ad373d138f4",
+        "unchanged": true
+      },
+      {
+        "material": 56,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "8c81d349064ef6f4090e5a7d5f23f80f9631df5b978d8d36f5deea6044289f15",
+        "prior_native_array_SHA": "8c81d349064ef6f4090e5a7d5f23f80f9631df5b978d8d36f5deea6044289f15",
+        "unchanged": true
+      },
+      {
+        "material": 57,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "956aa275b61df28ad0aeaa10735d840c2cdc7332ae84df863a50d0aa550f6759",
+        "prior_native_array_SHA": "956aa275b61df28ad0aeaa10735d840c2cdc7332ae84df863a50d0aa550f6759",
+        "unchanged": true
+      },
+      {
+        "material": 58,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "f31289edaafe9b758701a2c46648d04a2e2222064e76aba77da65003e44829f0",
+        "prior_native_array_SHA": "f31289edaafe9b758701a2c46648d04a2e2222064e76aba77da65003e44829f0",
+        "unchanged": true
+      },
+      {
+        "material": 60,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "bf2221d336cca01ba72fe22fcd2ff1c257c9d541dd52a6e7dd8ec3b1e5377a9b",
+        "prior_native_array_SHA": "36640c037d62becf25eca8c200e8f4f44340e44824a26adc6011846842374755",
+        "unchanged": false
+      },
+      {
+        "material": 67,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "a1cdec67b22ba6b5a9ac9dec739ffce3da9e55567760e2486f90d1231a6714be",
+        "prior_native_array_SHA": "a1cdec67b22ba6b5a9ac9dec739ffce3da9e55567760e2486f90d1231a6714be",
+        "unchanged": true
+      },
+      {
+        "material": 74,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "ee70ac9d4902e98e74db4136f592fd183a728f6d8611f68d0343ac36b3c23371",
+        "prior_native_array_SHA": "ee70ac9d4902e98e74db4136f592fd183a728f6d8611f68d0343ac36b3c23371",
+        "unchanged": true
+      },
+      {
+        "material": 81,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "ac3bceeebc0e2f0aa431c8f2cbb05f39e35e4e00d331c4f51d9c9106ce93ef53",
+        "prior_native_array_SHA": "ac3bceeebc0e2f0aa431c8f2cbb05f39e35e4e00d331c4f51d9c9106ce93ef53",
+        "unchanged": true
+      },
+      {
+        "material": 82,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "8aa630f22fc4d9d9430ce8f8062f5d2040a01603ec5dab107680b783aff73477",
+        "prior_native_array_SHA": "8aa630f22fc4d9d9430ce8f8062f5d2040a01603ec5dab107680b783aff73477",
+        "unchanged": true
+      },
+      {
+        "material": 181,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "a7ed0bbde234272d6f0966be8106ecc3bbf1d57252075ba2c631c8ef5358b305",
+        "prior_native_array_SHA": "a7ed0bbde234272d6f0966be8106ecc3bbf1d57252075ba2c631c8ef5358b305",
+        "unchanged": true
+      },
+      {
+        "material": 240,
+        "actual_native_shape": [
+          2048,
+          2048,
+          9
+        ],
+        "actual_native_array_SHA": "c2d3a4ee3fc3aa3d29bdc5c25eaf149f0224723f42fd71210971073356cfc5cb",
+        "prior_native_array_SHA": "c2d3a4ee3fc3aa3d29bdc5c25eaf149f0224723f42fd71210971073356cfc5cb",
+        "unchanged": true
+      }
+    ],
+    "actual_mat60_npy_SHA": "733ba7b9bc48fb6aac2a863d33d241113268315186fb5630fd2c60061a2bbacd",
+    "actual_mat60_other_eight_channels_exact_prior": true,
+    "source_mat60_native_SHA": "e4e18e304708b01de77232b67b59ccda0212c1695f048d47150d38b3466568ab",
+    "actual_canonical_alpha_mip_diagnostic": [
+      {
+        "scale": 1,
+        "old_mean_abs": 0.0059971994590957145,
+        "new_mean_abs": 0.008068778413938826,
+        "old_cutoff_disagree": 0.0,
+        "new_cutoff_disagree": 0.0,
+        "source_mean": 0.2883238990748329,
+        "old_mean": 0.2878278124094962,
+        "new_mean": 0.2883206189017855
+      },
+      {
+        "scale": 2,
+        "old_mean_abs": 0.004893787398907445,
+        "new_mean_abs": 0.007525669714022687,
+        "old_cutoff_disagree": 0.000339508056640625,
+        "new_cutoff_disagree": 0.0,
+        "source_mean": 0.2883238990748329,
+        "old_mean": 0.2878278124094962,
+        "new_mean": 0.2883206189017855
+      },
+      {
+        "scale": 4,
+        "old_mean_abs": 0.0040885123224190245,
+        "new_mean_abs": 0.006706167099746363,
+        "old_cutoff_disagree": 0.000339508056640625,
+        "new_cutoff_disagree": 1.1444091796875e-05,
+        "source_mean": 0.2883238990748329,
+        "old_mean": 0.2878278124094962,
+        "new_mean": 0.2883206189017855
+      },
+      {
+        "scale": 8,
+        "old_mean_abs": 0.0024724577753487686,
+        "new_mean_abs": 0.004278895571055319,
+        "old_cutoff_disagree": 0.0004425048828125,
+        "new_cutoff_disagree": 7.62939453125e-05,
+        "source_mean": 0.2883238990748329,
+        "old_mean": 0.2878278124094962,
+        "new_mean": 0.2883206189017855
+      },
+      {
+        "scale": 16,
+        "old_mean_abs": 0.001592909700922629,
+        "new_mean_abs": 0.002182979851497624,
+        "old_cutoff_disagree": 0.00042724609375,
+        "new_cutoff_disagree": 0.000244140625,
+        "source_mean": 0.2883238990748329,
+        "old_mean": 0.2878278124094962,
+        "new_mean": 0.2883206189017855
+      },
+      {
+        "scale": 32,
+        "old_mean_abs": 0.0009690152144057329,
+        "new_mean_abs": 0.00013809296184730258,
+        "old_cutoff_disagree": 0.000244140625,
+        "new_cutoff_disagree": 0.0,
+        "source_mean": 0.2883238990748329,
+        "old_mean": 0.2878278124094962,
+        "new_mean": 0.2883206189017855
+      },
+      {
+        "scale": 64,
+        "old_mean_abs": 0.0006872024398103527,
+        "new_mean_abs": 7.10729036215163e-05,
+        "old_cutoff_disagree": 0.0,
+        "new_cutoff_disagree": 0.0,
+        "source_mean": 0.2883238990748329,
+        "old_mean": 0.2878278124094962,
+        "new_mean": 0.2883206189017855
+      }
+    ],
+    "actual_private_opacity_receipt_SHA": "31e0af718e9ad0fc66187c62a06208c1f20c41763ce2a3b98c61c28d5f909213",
+    "actual_replay_code_SHA": "21567a2d7bdad5f8c444ed4c8bc67c697a4b2a3cef7e8b5ee211d4dc70c12d2e",
+    "actual_codec_SHA": "1a0c3253ade9d0afa8bd981564db59947b8a24b8978b8feccc435547f31e1f13"
+  },
+  "actual_cold_dependency_regression": {
+    "packages": [
+      {
+        "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_paid_source_color_repair\\actual_rgb_repaired_full147_scene.oegsc",
+        "B": 9074724,
+        "SHA": "2473862b3a1625edc7db308a69e3c2ed1f671de940c5dbcc289910af5c3dd86e",
+        "actual_code_presence": [
+          {
+            "sha256": "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+            "present": true,
+            "roles": [
+              [
+                "adaptive_group46_raw_alias",
+                "reference_dependency_7"
+              ]
+            ]
+          },
+          {
+            "sha256": "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252",
+            "present": true,
+            "roles": [
+              [
+                "adaptive_group46_raw_alias",
+                "reference_dependency_6"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_ai_joint_compile_20261230\\catalog_stage4_cold\\actual_cost_only_full147_at_0050_cold_accounted.oegsc",
+        "B": 6458857,
+        "SHA": "4b69583af0664b345c30ca3a3037e53a2d81544c6c9f26fd0a1598892c5f409a",
+        "actual_code_presence": [
+          {
+            "sha256": "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+            "present": false,
+            "roles": []
+          },
+          {
+            "sha256": "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252",
+            "present": false,
+            "roles": []
+          }
+        ]
+      },
+      {
+        "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_full_independent_optics_20261230\\actual_quality_scene_20261230\\actual_primary_source_quality_0050.oegsc",
+        "B": 6519620,
+        "SHA": "0ae37ba45f26f4d322076cdf799925a8e185143b768c8a4c2d3420e2c8553bab",
+        "actual_code_presence": [
+          {
+            "sha256": "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+            "present": false,
+            "roles": []
+          },
+          {
+            "sha256": "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252",
+            "present": false,
+            "roles": []
+          }
+        ]
+      },
+      {
+        "file": "D:\\oegproc\\artifacts\\tmp_probes\\k2_scene_semantic_graphics_20261230\\actual_closed_group12_glyph_opacity.oegsc",
+        "B": 421647,
+        "SHA": "bf0132a71182ed1b36b86c514e99a20c094cc1fc72e49ff81a5057c44f871471",
+        "actual_code_presence": [
+          {
+            "sha256": "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d",
+            "present": true,
+            "roles": [
+              [
+                "native_slot_mixed_012_source_glyph_opacity",
+                "reference_original_gltf.py"
+              ]
+            ]
+          },
+          {
+            "sha256": "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252",
+            "present": true,
+            "roles": [
+              [
+                "native_slot_mixed_012_source_glyph_opacity",
+                "reference_original_ddna.py"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "missing_fixed_source_code": [
+      {
+        "path": "D:\\oegproc\\src\\oegproc\\gltf_io.py",
+        "B": 75212,
+        "SHA": "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d"
+      },
+      {
+        "path": "D:\\oegproc\\src\\oegproc\\legacy_ddna.py",
+        "B": 6218,
+        "SHA": "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252"
+      }
+    ],
+    "actual_missing_full_source_B": 81430,
+    "actual_6519620_cold_init_rejected": "Unknown blob",
+    "actual_policy_scope": "GLTF/DDNA fixed project-wide math, no scene data. Existing self-contained BasisReplay explicitly requires both in container. Old 9MB package paid only via now unselected group46; current selected/minimum packs lack them. Need fixed global dependency edge or clearly segregated common runtime contract; do not claim current exact same cold accounting is closed."
+  },
+  "decision": "Actual slot187 conditioned opacity payload 44,744B smaller, preserving raw MASK cutoff and exact paid edge, improves coarse coverage but worsens fine opacity mean error; complete closed 13 consumers and unchanged other eight channels confirmed. Cross true shared glyphs are a small source scope; no evidence all signs admit semantic program or that 0.7MB touched fees are avoidable. No further slot sweep. A true independent visual judgement remains."
+}

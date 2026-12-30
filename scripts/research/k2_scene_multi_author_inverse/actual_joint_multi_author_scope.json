@@ -1,0 +1,212 @@
+{
+  "scope": "Actual native joint/single raw author observation inverse controls, no product or independent visual credit. All candidates true private and binding bytes, separate research code dependencies. Existing low-frequency source controls are paid; current native decoder pre-expands low controls full 2048; raw 128 core self-local parity only.",
+  "paid_group_original_old_B": 693588,
+  "current_selected_private_B": 225392,
+  "actual_logical_native_texels": 16777216,
+  "actual_arms": {
+    "single": {
+      "packet_B": 49107,
+      "packet_SHA": "74fac31f1b22abfa402c5a391639fc3b0cea53549803e785030aa34a016b790c",
+      "logical_bpp": 0.02341604232788086,
+      "active_variable_nodes": 0,
+      "actual_full_native_receipt_SHA": "b3e103f1b5e080bbf916e95673b7d0d31fcafd6d285542f31e1ef0e38386de1b",
+      "source_heldout": {
+        "(0, 'a')": {
+          "base": 0.25274258852005005,
+          "graph": 0.1851509064435959
+        },
+        "(0, 'b')": {
+          "base": 0.31977736949920654,
+          "graph": 0.30608975887298584
+        },
+        "(1, 'a')": {
+          "base": 0.23570148646831512,
+          "graph": 0.203130841255188
+        },
+        "(1, 'b')": {
+          "base": 0.23026499152183533,
+          "graph": 0.21808424592018127
+        }
+      },
+      "private_if_binding_already_paid_B": 33866
+    },
+    "paired": {
+      "packet_B": 49219,
+      "packet_SHA": "a1df5f497da72c7a3129aa2818a6c3deb6ecd55ff1cf89904cc30157deb27b4a",
+      "logical_bpp": 0.02346944808959961,
+      "active_variable_nodes": 0,
+      "actual_full_native_receipt_SHA": "34010e8c8110920203e2c16497bb4908ace917a03f6a92cff3cd33d06b6e5440",
+      "source_heldout": {
+        "(0, 'a')": {
+          "base": 0.25838202238082886,
+          "graph": 0.19169048964977264
+        },
+        "(0, 'b')": {
+          "base": 0.3189554512500763,
+          "graph": 0.22755467891693115
+        },
+        "(1, 'a')": {
+          "base": 0.2392486184835434,
+          "graph": 0.20637190341949463
+        },
+        "(1, 'b')": {
+          "base": 0.2300083041191101,
+          "graph": 0.18259353935718536
+        }
+      },
+      "private_if_binding_already_paid_B": 33978
+    },
+    "single_full": {
+      "packet_B": 49343,
+      "packet_SHA": "b808f9ac538548ca307ec43dd0e643888c47f661dca62f12bcd8503daaaae25d",
+      "logical_bpp": 0.023528575897216797,
+      "active_variable_nodes": 0,
+      "actual_full_native_receipt_SHA": "449c2b1826a0601542b4a6c7952bcb3c47609f8ecf737af4555ca2d7336a04e2",
+      "source_heldout": {
+        "61": {
+          "base": 0.2128886878490448,
+          "full": 0.15450698137283325
+        },
+        "86": {
+          "base": 0.20977231860160828,
+          "full": 0.15341487526893616
+        },
+        "62": {
+          "base": 0.17964866757392883,
+          "full": 0.1612367480993271
+        },
+        "204": {
+          "base": 0.12575171887874603,
+          "full": 0.11578109860420227
+        },
+        "(0, 'a')": {
+          "raw_base": 0.25274258852005005,
+          "raw_full": 0.1896105408668518
+        },
+        "(0, 'b')": {
+          "raw_base": 0.31977736949920654,
+          "raw_full": 0.2943965792655945
+        },
+        "(1, 'a')": {
+          "raw_base": 0.23570148646831512,
+          "raw_full": 0.21555200219154358
+        },
+        "(1, 'b')": {
+          "raw_base": 0.23026499152183533,
+          "raw_full": 0.20156657695770264
+        }
+      },
+      "private_if_binding_already_paid_B": 34102
+    },
+    "paired_full": {
+      "packet_B": 49475,
+      "packet_SHA": "b2eb3b28c1b46a0e97a2d9e80d92a3fd42848ca9db7c8d8e893416b0f7db636a",
+      "logical_bpp": 0.02359151840209961,
+      "active_variable_nodes": 0,
+      "actual_full_native_receipt_SHA": "88ad5f7d2f758663b5e18b22156303abf74c03967e7bb743f4e7a5b017bf9fbc",
+      "source_heldout": {
+        "61": {
+          "base": 0.21560202538967133,
+          "full": 0.15989527106285095
+        },
+        "86": {
+          "base": 0.21253645420074463,
+          "full": 0.15873034298419952
+        },
+        "62": {
+          "base": 0.18583983182907104,
+          "full": 0.16533665359020233
+        },
+        "204": {
+          "base": 0.12869134545326233,
+          "full": 0.11690730601549149
+        },
+        "(0, 'a')": {
+          "raw_base": 0.25838202238082886,
+          "raw_full": 0.19577565789222717
+        },
+        "(0, 'b')": {
+          "raw_base": 0.3189554512500763,
+          "raw_full": 0.16770368814468384
+        },
+        "(1, 'a')": {
+          "raw_base": 0.2392486184835434,
+          "raw_full": 0.2180766463279724
+        },
+        "(1, 'b')": {
+          "raw_base": 0.2300083041191101,
+          "raw_full": 0.1728106290102005
+        }
+      },
+      "private_if_binding_already_paid_B": 34234
+    }
+  },
+  "actual_new_research_source_files": [
+    {
+      "path": "scripts\\research\\k2_scene_multi_author_inverse\\actual_shared_structure.py",
+      "B": 6021,
+      "sha256": "299acaf0bdd486836b6356875ee14e8660f27a73e619ea7dac7455c071b61447"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_multi_author_inverse\\actual_joint_inverse.py",
+      "B": 16371,
+      "sha256": "74b43c52bd6f78ad9379c83168d4dc96591c10c435cf6845a800b912154e80fd"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_multi_author_inverse\\actual_full_response_inverse.py",
+      "B": 11282,
+      "sha256": "b8275a24d5c87ee0541afbe81506534fd4e618a7966271b9e9786a3226ac55ac"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_multi_author_inverse\\actual_full_response_decode.py",
+      "B": 541,
+      "sha256": "7f0281d3a9bb1b43908eab4e067954e990d32e6d6fe0e2d41c2bfda2697f3089"
+    }
+  ],
+  "actual_new_research_source_B": 34215,
+  "actual_existing_direct_dependency_source_refs": [
+    {
+      "path": "scripts\\research\\k2_scene_cgp_spatial\\actual_cgp_spatial.py",
+      "B": 15548,
+      "sha256": "ae182d8615ae57ad56437ec21c84b8204e9767b6682451736d84d4dfaacc8a3f"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_diffmat_qualification_20261229\\cpu_source\\diffmat\\core\\material\\functional.py",
+      "B": 199429,
+      "sha256": "6ba212eba550a413f9ecf2a5d14c352821cdf1a39f86274030d8e92aee905416"
+    },
+    {
+      "path": "open_source_refs\\MatLoom\\matloom\\engine\\noise.py",
+      "B": 22467,
+      "sha256": "94730737e81269b4d35de5847b3a5f8e460b53ef16bea22fd92900c151800b51"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\k2_scene_heterogeneous_basis_20261229\\cohort_min_150000_max_300000\\frozen_receiver\\basis_decoder.py",
+      "B": 3448,
+      "sha256": "f93b2ed6ce0396cf622b335f866f66183a7c034e1b01da839fb1ad94940786ee"
+    },
+    {
+      "path": "src\\oegproc\\legacy_ddna.py",
+      "B": 6218,
+      "sha256": "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\step2a_uv_cov2x2_bistro_20261227\\run_step2a_bistro.py",
+      "B": 65983,
+      "sha256": "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699"
+    },
+    {
+      "path": "artifacts\\tmp_probes\\bistro_slot_sg2mr_20261226\\run_bistro_sg2mr.py",
+      "B": 67099,
+      "sha256": "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434"
+    },
+    {
+      "path": "scripts\\research\\k2_hierarchical_tokens\\train.py",
+      "B": 26222,
+      "sha256": "983534fadf81250a0ae1b750864a7e01d3a99a2ebf0003a43f085eaf7197a8c5"
+    }
+  ],
+  "dependency_scope": "Exact direct referenced research source only, NOT exhaustive Python/torch/OpenCV/DiffMat/MatLoom runtime bytes; no \u22644MiB static or GPU deployment claim.",
+  "geometry_metric_correction": "Earlier receipt decoded_edge_energy_fraction is lowpassed signed RAW XY squared vector magnitude occupying reconstructed contour support; not physical slope XY/Nz or Z. Both original receipts retained. Measured source direction regression correlates to raw signed XY, not actual rendered response.",
+  "actual_scientific_scope": "Both highpass-only and full-response branches reached 0 newly evolved internal CGP nodes; full response nonetheless explicitly executes paid shape, normal/normal_blend/normal_combine and full color layer. In actual active a heldout regions, adding b observation did not improve any of four physical proxies. Does not falsify arbitrary multi-observation program capacity. Heldout regions excluded from program fitting but used in whole-source paid lowfrequency context/geometry generation; not an unseen source test. Original raw b has no complete authored canonical nine material; used as raw auxiliary only. No full native b or production BC/Mip/random access claim."
+}

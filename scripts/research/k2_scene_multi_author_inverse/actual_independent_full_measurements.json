@@ -1,0 +1,549 @@
+{
+  "rows": [
+    {
+      "material": 61,
+      "view": "detail",
+      "source": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\detail_source.png",
+      "single": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\detail_single.png",
+      "paired": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\detail_paired.png",
+      "single_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\detail_single_full.png",
+      "paired_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\detail_paired_full.png",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\detail_actual_original_single_paired_ABCDE.png",
+      "sha": [
+        "f8ba27b8796fa50eb5f66e43b15aa058358d102ca1c92436d093f4523b73f26e",
+        "e1f08de94107d9bc9b19380086b5f417f4a677e7fbf288bee547dfd50e6856c2",
+        "472cecb41e49103f941cbcbab95dad65d1ae13e4a427a037bea5afd9f4542e11",
+        "fc1a71925447c2e893a7436f6d7e7634f7ed0b2b5bf48108e74a37fe505ec1ed",
+        "ccf525d086b64fc3476a51d2fce9f06fa2ba2ac5c7ca77963476c4e8ae9f7d1c"
+      ],
+      "comparison_sha": "23a961019d396ac26ab44c8f299d3212680ef71397e465ee6caba3da7e43840c",
+      "DISTS": [
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.11428338289260864,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.997489800036419,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.13665711879730225,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.7874674999620765,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.12649917602539062,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.228274900000542,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.14945650100708008,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.133843799994793,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        }
+      ]
+    },
+    {
+      "material": 61,
+      "view": "challenge",
+      "source": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\challenge_source.png",
+      "single": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\challenge_single.png",
+      "paired": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\challenge_paired.png",
+      "single_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\challenge_single_full.png",
+      "paired_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\challenge_paired_full.png",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat61\\challenge_actual_original_single_paired_ABCDE.png",
+      "sha": [
+        "fbb223c7ef085522b23f8e22f1e9dc47fd3f68ce4b4560d5e5c81c7aa39c617e",
+        "f726b00a60e54a8b90cd9a6273128a36942755f6858eb16059ba3e2b604f0b08",
+        "48177da63846ee08bfcc404664a1d0f820b4316acd3b5459ad8af288068c7e99",
+        "b6cdea06dcf465fdc2ea9782902fa1940d588f68cc14dcae828a767452155859",
+        "1a481b5e1b20e5dff1ff40e3707348c2214ffcfab1a39886c8e5369c74d705b8"
+      ],
+      "comparison_sha": "0770c18d46cbe6e37cd400694335aebd96da2f034096ba28b6259b6496a7a5b7",
+      "DISTS": [
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.09882944822311401,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.4174414000008255,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.11705577373504639,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.077262999955565,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.09963184595108032,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.652980599959847,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "61_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.11754059791564941,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.572259799984749,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        }
+      ]
+    },
+    {
+      "material": 62,
+      "view": "detail",
+      "source": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\detail_source.png",
+      "single": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\detail_single.png",
+      "paired": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\detail_paired.png",
+      "single_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\detail_single_full.png",
+      "paired_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\detail_paired_full.png",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\detail_actual_original_single_paired_ABCDE.png",
+      "sha": [
+        "440f29463e8814a5cce9c0b826def4cb19794b916138e4340b339583dc55337e",
+        "af20a1de26941e7971a7b23dd15bdf686949bf7989aec338cef514f9a4db8158",
+        "3984b4134976882b74e936fb84d97460620744ba1b36451b1adef386c08b9a85",
+        "f1e646e095e1f0eeab696fec855481215897477633d91e8c969f6316a75231e1",
+        "a6e947355f2f80bc886d2ccc6807ec46de1ac1e8b57a64a656753a31ae6a68d7"
+      ],
+      "comparison_sha": "9793003d84694d078acb05cc79ab39e8f5d1a87b2c0a7a88fbdb45f6574dbfb8",
+      "DISTS": [
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.16705477237701416,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.828304700029548,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.1697710156440735,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.809908099996392,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.16142600774765015,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.471065899997484,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_detail",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.1646379828453064,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.774226200010162,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        }
+      ]
+    },
+    {
+      "material": 62,
+      "view": "challenge",
+      "source": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\challenge_source.png",
+      "single": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\challenge_single.png",
+      "paired": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\challenge_paired.png",
+      "single_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\challenge_single_full.png",
+      "paired_full": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\challenge_paired_full.png",
+      "comparison": "D:\\oegproc\\artifacts\\tmp_probes\\k2_multi_author_independent_optics_20261230\\mat62\\challenge_actual_original_single_paired_ABCDE.png",
+      "sha": [
+        "fcde9aa2f1ca8d34c82e8ab3ac2b8f76087edd7baed0c880b1f7ee22575258b5",
+        "dfa4a17f3eb98397ba0cfb77862e770d92daecf2b7879830aafa8ca4b9b1aed7",
+        "5b7d471c89d628efe28c93a8d93acdc40ee52391a4741b7c9e6f98d22f59c17f",
+        "a1995c77fc0f2851d14f10adb7dd26a090f03833e4f03b0d534cdbc9c0248e3c",
+        "d5daeae0441854f00f99aa70fbc4c5dc7019fd4c51a1f0bd62dfc4022761413e"
+      ],
+      "comparison_sha": "d2e3f3f45af2048919e2cb761ab5f415e56799ae83a30ae89c23171d6c0712df",
+      "DISTS": [
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.1741389036178589,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.632057200011332,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.17841202020645142,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 5.030752299993765,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.14860844612121582,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.784444299992174,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        },
+        {
+          "metric": "DISTS",
+          "status": "MEASURED",
+          "lower_is_better": true,
+          "view": "62_challenge",
+          "display_scale": "Native 768x768 original mesh, unchanged same light/camera, no resizing",
+          "size_wh": [
+            768,
+            768
+          ],
+          "mode": "WHOLE_IMAGE",
+          "tile_side": null,
+          "score": 0.15299922227859497,
+          "tile_scores": [],
+          "tile_max": null,
+          "seconds": 4.844093799998518,
+          "device": "cpu",
+          "provenance": {
+            "package": "DISTS-pytorch==0.1",
+            "upstream_revision": "1267d8cb626c98706db3697422701c56a85ebf2e",
+            "source_sha256": "da9162307ae51bc58ffe259e7e778973e8586286652d36c3e9885e94bc269da8",
+            "coefficients_sha256": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+            "vgg16_checkpoint": "vgg16-397923af.pth",
+            "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130"
+          },
+          "interpretation": "Relative perceptual score, uncalibrated; not a human visual verdict"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent frozen optical diagnostics; DISTS auxiliary no threshold, actual candidate packages full nine field native, canonical source, no product approval."
+}

@@ -1,0 +1,50 @@
+{
+  "status": "ACTUAL_FOUR_FIXED_BASIS_DEPENDENCIES_AND_COLOR_ROUTE_GUARD_COMPLETE",
+  "scope": "Only expansion of fixed dependency invariant and decoder ID recognition. Actual old package rejected, actual corrected anchor and glyph partial pass, each individual missing resource in a future anchor rejected, existing joint color route lacks its own two global dependencies but passes with fixed global anchor. No recompile, no new source scores, no experiments.",
+  "fixed_resources": {
+    "a45e17c07e5cf32aa48b56866609741fd62ec9df74125f06d2401dc036e6d19d": 75212,
+    "426dd17bc0a943a85440574153bd09b6a50d5d921d10ecb9389893b94debf252": 6218,
+    "8b4daf1380113982040c58df49f47031ce4329f76c4e81fbe491b3830bb89434": 67099,
+    "df3b353ded1d4081ac98f4827a95333b5144c7c9913cbff879bcb9be0a54f699": 65983
+  },
+  "total_four_fixed_source_B": 214512,
+  "new_increment_B_over_already_corrected_anchor": 0,
+  "actual_rejected_cases": 8,
+  "actual_files": [
+    {
+      "path": "scripts\\research\\k2_scene_source_selector\\actual_scene_quality_compiler.py",
+      "B": 18844,
+      "SHA": "57c747dccce2f0928074c44ed658c4a534cdc34169182695f3a08c8bb64e7e1d"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_bundle_replay\\basis_replay.py",
+      "B": 14697,
+      "SHA": "22007201149cfc64b09e6f077d57c942f4209bb9e115129b05c355dbf4cb0299"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\fixed_basis_dependency_guard.py",
+      "B": 2635,
+      "SHA": "d48f757dfaa591e3364d0a730272f29c8b7c0dd271ff228a1726ec9cc7829405"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\test_fixed_basis_dependency_guard.py",
+      "B": 3542,
+      "SHA": "245e82294f513bbce83321724bd216c59dfafd4e53b0d09c9e14911a3396d3c1"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\actual_fixed_basis_dependency_guard_receipt_v2.json",
+      "B": 3631,
+      "SHA": "4f1be8b78eb3c3a093efe287d242c14a99a05fc54d45d1e276ccc077b8bfd81e"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\actual_fixed_dependency_integration_receipt.json",
+      "B": 2361,
+      "SHA": "a5ebb72431d903b7e030112ee63df1c4f6e3bd59d729a2d228a0cf075446e68b"
+    },
+    {
+      "path": "scripts\\research\\k2_scene_fixed_dependency_audit\\actual_fixed_basis_dependency_lineage_receipt.json",
+      "B": 5959,
+      "SHA": "df3072e9832e0ec7e48a5002d1acecc9c4111e63ca29c8d2f58dcb5b250b65a6"
+    }
+  ]
+}

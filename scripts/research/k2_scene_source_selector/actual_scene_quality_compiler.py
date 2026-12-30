@@ -18,6 +18,9 @@ T=R/"artifacts/tmp_probes"
 sys.path.insert(0,str(R/"scripts/research/k2_scene_bundle_replay"))
 from bundle import Bundle, HEAD, ENTRY, require
 from select_catalog import jbytes, meta, meta_bytes, unique_blobs, actual_files
+sys.path.insert(0,str(R/"scripts/research/k2_scene_fixed_dependency_audit"))
+from fixed_basis_dependency_guard import (REQUIRED_BASIS_GLOBAL_RESOURCE_SHA, require_catalog_anchor,
+                                          require_paid_basis_global_resources, require_bundle_paid_basis_global_resources)
 
 WRITER=T/"k2_heterogeneous_scene_compiler_20261230/actual_heterogeneous_scene_compiler.py"
 WRITER_SHA="f576a32fce054e1a524b3de978da556f65fbec9ccf00d0dc2667e0a55e609985"
@@ -119,8 +122,10 @@ def support_quality(shard,quality,pool,g,N,score_table_SHA,catalog_SHA):
     return out,{"support_protocol_SHA":t["support_protocol_SHA"],"actual_support_table_SHA":sha(shard),"support_competition_materials":sorted(use),"incomplete_support_rows_kept_uniform":missing,"scope":"Only fully comparable source-supported competing material rows replace uniform as a source preference; no independent evaluation or visual gate."}
 
 class Portfolio:
-    def __init__(self,pool,g,bd,N,quality=None):
+    def __init__(self,pool,g,bd,N,quality=None,*,require_fixed_basis_globals=True):
         self.p=pool;self.g=g;self.bd=bd;self.N=N;self.quality=quality
+        self.require_fixed_basis_globals=require_fixed_basis_globals
+        if require_fixed_basis_globals:require_catalog_anchor(pool,g)
         self.blobs=unique_blobs(pool,bd);self.hs=sorted(self.blobs);self.nq=len(pool);self.n=self.nq+len(self.hs)
         self.hx={h:self.nq+i for i,h in enumerate(self.hs)}
         self.fixed=len(meta_bytes([],bd,True,N))+HEAD.size-1
@@ -157,6 +162,7 @@ class Portfolio:
     def exact(self,z,mode,cap=None):
         if not z.success:return {"status":"NO_PROVEN_OPTIMUM","mode":mode,"budget_B":cap,"solver_status":int(z.status),"message":str(z.message)}
         qs=[q for q,v in zip(self.p,z.x[:self.nq]) if v>.5]; hs=unique_blobs(qs,self.bd)
+        if self.require_fixed_basis_globals:require_paid_basis_global_resources(qs)
         exact=HEAD.size+ENTRY.size*len(hs)+len(meta_bytes(qs,self.bd,True,self.N))+sum(x["B"] for x in hs.values())
         require(int(round(self.cost@z.x+self.fixed))==exact,"Exact byte identity mismatch")
         require(sum(len(q["groups"]) for q in qs)==len(self.g) and {k for q in qs for k in q["groups"]}==set(self.g),"Exact closure mismatch")
@@ -194,8 +200,10 @@ def emit_real(path,sel,pool,bd,g,N):
     require(sha(WRITER)==WRITER_SHA,"Actual original scene writer SHA changed")
     ns=runpy.run_path(str(WRITER),run_name="oegproc_original_scene_writer")
     qmap={q["id"]:q for q in pool};rs=[qmap[k] for k in sel["selected"]]
+    require_paid_basis_global_resources(rs)
     rec=ns["emit"](path,rs,bd,g,N);require(rec["actual_B"]==sel["actual_B"] and rec["actual_group_logical_texels"]==N,"Serialized actual bytes differ from selection")
     b=Bundle(path);require(len(b.routes)==254 and len(b.groups)==147 and len(b.slots)==329,"Serialized closed-scene inventory differs")
+    require_bundle_paid_basis_global_resources(b)
     for h in b.blobs:b.verify_blob(h)
     require(len(b.verified)==len(b.blobs),"Paid actual blob CRC/SHA not closed")
     for q in rs:
@@ -208,18 +216,19 @@ def main():
     a=argparse.ArgumentParser();a.add_argument("--catalog",type=Path,required=True);a.add_argument("--score-table",type=Path,required=True)
     a.add_argument("--output",type=Path,required=True);a.add_argument("--support-table",type=Path);a.add_argument("--emit",action="store_true");a=a.parse_args()
     c,pool,bd,g,N=load_scene(a.catalog)
+    require_catalog_anchor(pool,g)
     actual=actual_files(pool,bd)
     q,missing=source_scores(a.score_table,pool,g,N)
     known=[p for p in pool if p["id"] in q]
     groups=set(k for p in known for k in p["groups"])
     out={"scope":"Source-only multi-recipe full paid portfolio; no independent final evaluator or perceptual pass. Missing source scores are not synthesized. Same-current-budget point is a diagnostic comparator, not a revised target.",
          "source_protocol_SHA":PROTOCOL_SHA,"source_table_SHA":sha(a.score_table),"catalog_SHA":sha(a.catalog),"actual_verified_unique_input_blob_count":actual,
-         "actual_candidates":len(pool),"comparable_fully_scored_candidates":len(known),"missing_candidate_material_rows":missing,"missing_scored_groups":sorted(set(g)-groups),"scene_native_texels":N}
-    out["all_actual_catalog_min_bytes"]=Portfolio(pool,g,bd,N).min_cost()
+         "actual_candidates":len(pool),"comparable_fully_scored_candidates":len(known),"missing_candidate_material_rows":missing,"missing_scored_groups":sorted(set(g)-groups),"scene_native_texels":N,"required_basis_global_resource_SHA":REQUIRED_BASIS_GLOBAL_RESOURCE_SHA}
+    out["all_actual_catalog_min_bytes"]=Portfolio(pool,g,bd,N,require_fixed_basis_globals=True).min_cost()
     if groups!=set(g):
         out["status"]="MISSING_COMPARABLE_FULL_SCENE_SOURCE_COVERAGE"
     else:
-        f=Portfolio(known,g,bd,N,q);out["actual_comparable_min_bytes"]=f.min_cost();out["solutions"]={}
+        f=Portfolio(known,g,bd,N,q,require_fixed_basis_globals=True);out["actual_comparable_min_bytes"]=f.min_cost();out["solutions"]={}
         lo=f.exact(f.raw(f.cost,[]),"MIN_ACTUAL_BYTES")
         for label,cap in (("goal_0025",int(N*.025//8)),("goal_0050",int(N*.05//8)),("equal_current_actual_bytes_diagnostic",CURRENT_B)):
             if lo["status"]=="ACTUAL_PROVEN_HIGHS_OPTIMUM" and lo["actual_B"]>cap:
@@ -233,7 +242,7 @@ def main():
             sq,sd=support_quality(a.support_table,q,known,g,N,sha(a.score_table),sha(a.catalog))
             out["visible_support_source_axis"]=sd
             if primary is not None:
-                h=Portfolio(known,g,bd,N,sq)
+                h=Portfolio(known,g,bd,N,sq,require_fixed_basis_globals=True)
                 out["visible_support_solutions_at_0050"]={"mean":h.source_best(cap),"minimax":h.source_best(cap,minimax=True)}
                 primary=out["visible_support_solutions_at_0050"]["minimax"]
         if primary is not None:out["primary_at_0050"]=primary

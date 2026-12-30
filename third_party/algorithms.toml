@@ -2000,3 +2000,51 @@ license = "Original data local research use, OpenCV Apache-2.0, SciPy BSD, Pillo
 differences = "Active versus unused originals and mandatory anchor charge distinguished; independent raw exact decode, original canonical physical bindings checked. No claimed whole-scene savings."
 parity_test = "scripts/research/k2_scene_author_family_audit/actual_author_family_research_summary.json"
 evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC mandatory fixed shared dependency closure and actual heterogeneous source-only compiler"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_fixed_dependency_audit/fixed_basis_dependency_guard.py", "scripts/research/k2_scene_fixed_dependency_audit/prepare_fixed_dependency_anchor.py", "scripts/research/k2_scene_fixed_dependency_audit/test_fixed_basis_dependency_guard.py", "scripts/research/k2_scene_fixed_dependency_audit/actual_fixed_169_source_safe_repro.zip", "scripts/research/k2_scene_source_selector/actual_fixed_171_source_safe_repro.zip", "scripts/research/k2_scene_source_selector/actual_joint_color_glyph_source_merge.py", "scripts/research/k2_scene_bundle_replay/basis_replay.py", "scripts/research/k2_scene_source_selector/actual_scene_quality_compiler.py"]
+entrypoint = "Strict real paid SHA closure, original scene receiver and SciPy HiGHS real byte accounting; no production modifications."
+runtime = "Actual 147-group 254-material 329-slot M0 paid serialization and representative cold native checks; source-only evaluation separated."
+priority = "P0"
+status = "pending"
+upstream = "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html ; https://github.com/Esri/lerc ; https://github.com/uclouvain/openjpeg"
+revision = "d524cafb8cef3d98202323a8649ae43d7447eaf8178b824ffed393ac2c17597f"
+upstream_files = "Actual source paths, dependency versions, and source-only reproducibility receipts in registered safe archives; reused original implementations retain their versioned source identities."
+license = "Internal research wrapper; original LERC Apache 2.0, OpenJPEG BSD-2, SciPy BSD-3."
+differences = "Research-only scene-specific source adapters; no frozen judge changes, no production decoder changes, no source data or private encoded package redistributed."
+parity_test = "scripts/research/k2_scene_source_selector/actual_fixed_171_compilation_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC actual paired author observation inverse and semantic material capacities"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_multi_author_inverse/actual_joint_multi_author_source_safe_repro.zip", "scripts/research/k2_scene_deformable_instances/paired_deformable_partition_source_safe.zip", "scripts/research/k2_scene_manufactured_profile/manufactured_profile_source_safe.zip", "scripts/research/k2_scene_botanical_physics/actual_botanical_source_safe_repro.zip", "scripts/research/k2_scene_field_composition/actual_field_composition_supply_lineage_audit.py", "scripts/research/k2_scene_author_seam_network/author_seam_network_source_safe.zip", "scripts/research/k2_scene_author_seam_network/actual_profile_manifold_source_safe.zip"]
+entrypoint = "Real author raw/physical signed slope, original DiffMat and mature Sato/skeleton/morphology/linear algebra source libraries, actual serialized controls."
+runtime = "True source comparison and disjoint path heldout; observed failure for current fixed joint programs/instance/profile mechanisms. No visual/product or theoretical impossibility claims."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/mit-gfx/diffmat ; https://github.com/scikit-image/scikit-image ; https://github.com/scipy/scipy ; https://github.com/numpy/numpy ; https://github.com/uclouvain/openjpeg"
+revision = "edff6fb38ded42f2603ffcd8873e6f49c7d76b64488fb87c45b56e8977ef599e"
+upstream_files = "Actual source paths, dependency versions, and source-only reproducibility receipts in registered safe archives; reused original implementations retain their versioned source identities."
+license = "Original libraries per previously registered source (DiffMat MIT, SciPy/scikit-image/NumPy BSD, OpenJPEG BSD-2); no original media redistributed."
+differences = "Research-only scene-specific source adapters; no frozen judge changes, no production decoder changes, no source data or private encoded package redistributed."
+parity_test = "scripts/research/k2_scene_multi_author_inverse/actual_independent_full_measurements.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"
+
+[[algorithm]]
+name = "K2-SC actual scene-specific shared color factor and physical glyph opacity paid replay"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_author_color_layers/actual_rank3_codec.py", "scripts/research/k2_scene_author_color_layers/actual_scene_color_family_census.py", "scripts/research/k2_scene_author_color_layers/reference_joint_color_cold.py", "scripts/research/k2_scene_semantic_graphics/glyph_bundle_replay.py", "scripts/research/k2_scene_source_selector/actual_color_glyph_source_increment_source_safe.zip"]
+entrypoint = "Actual source color rank3 factor private matrix/tiled numerical receiver and physical alpha glyph support/real edge code; original source-only cost closure."
+runtime = "Real 4K color aliases, representative original-geometry independent optical review, total private/global code and directory charge. Limited visual evidence; no full scene qualification."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/numpy/numpy ; https://github.com/python-pillow/Pillow ; https://github.com/uclouvain/openjpeg ; https://github.com/facebook/zstd"
+revision = "d984c0872b4935a6039ae0eac699247f0674f3106ab068bb4f483e04a1cb999a"
+upstream_files = "Actual source paths, dependency versions, and source-only reproducibility receipts in registered safe archives; reused original implementations retain their versioned source identities."
+license = "NumPy BSD-3, Pillow HPND, OpenJPEG BSD-2, Zstandard BSD/GPLv2; internal adapters."
+differences = "Research-only scene-specific source adapters; no frozen judge changes, no production decoder changes, no source data or private encoded package redistributed."
+parity_test = "scripts/research/k2_scene_source_selector/actual_fixed_171_compilation_summary.json"
+evidence = "docs/research/20261230-k2-scene-integrity-audit.md"

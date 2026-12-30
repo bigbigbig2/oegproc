@@ -118,6 +118,10 @@ class BasisReplay:
         self.bundle = bundle
         require(type(expected_package_sha) is str and len(expected_package_sha)==64 and
                 sha_file(bundle.path)==expected_package_sha,"Untrusted exact package SHA: native parser not called")
+        # Fixed shared conversion source is not optional collateral of another route.
+        for h,n in ((GLTF_CODE,75212),(DDNA_CODE,6218),(BIND_CODE,67099),(MAP_CODE,65983)):
+            require(h in bundle.blobs and bundle.blobs[h][1]==n,
+                    "Missing required_basis_global_resource_SHA "+h)
         self.lerc, self.runtime = fixed_lerc(lerc_folder)
         # The current actual scene binding is an immutable paid source-free input,
         # not a free prior or source manifest. Other binding revisions need explicit registration.

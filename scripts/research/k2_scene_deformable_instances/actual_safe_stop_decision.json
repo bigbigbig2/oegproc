@@ -1,0 +1,36 @@
+{
+  "status": "STOP_FIXED_PAIRED_LUMINANCE_PARTITION",
+  "scope": "Source-only geometry discovery and real paid contour roundtrip. Neither full nine-field codec, nor rendered visual evaluation, nor universal impossibility result.",
+  "old_unique_slots": [
+    567,
+    569,
+    571,
+    573
+  ],
+  "old_unique_B": 1358691,
+  "logical_texels": 41943040,
+  "budgets_B": {
+    "0.025": 131072,
+    "0.05": 262144
+  },
+  "initial": {
+    "200": "dark internal wear splits genuine stones",
+    "202": "bright foreground selected mostly mortar"
+  },
+  "correction": {
+    "200": "partial real segmentation, 17249B geometry alone of 26214B low group budget; dark edge wear still contaminates boundaries",
+    "202": "dark polarity merged 85.3162% of native area into one component; 9066B describes wrong geometry, not genuine instances"
+  },
+  "decision": "Do not fit PCA, invent instance basis, rescan thresholds, or claim visual failure. Discovery prerequisite failed for both cross-family comparison and geometry capacity. A different trusted bijective physical segmentation remains logically possible.",
+  "included_member_SHA256": {
+    "fixed_preregister.json": "77523095a98680810b8bd64dcc8686e6dcb41ddbabfca40b317deb1928bc2a82",
+    "mat200/actual_partition_receipt.json": "77091626323fde9c075c2c782713d4fa4d32ce4e4c28596fc979b3096ed43a67",
+    "mat202/actual_partition_receipt.json": "f201eede121b87692da1931db3804a53b51bfe4b12132f7a6eed48a49814722c",
+    "physical_polarity_outer_contour/frozen_semantic_correction.json": "bf6aa62e05294f63cc7aa5238566526373d9cb4e696e027893d07b8c5715909c",
+    "physical_polarity_outer_contour/mat200/actual_partition_receipt.json": "047007c21141a07ecda766a1b08023304748c091bed93394cc0b5a12c317dc6f",
+    "physical_polarity_outer_contour/mat202/actual_partition_receipt.json": "7dd943c04709bb16fc8f03d5806471d54f51bf17e28734016616ad6fba0e56c3",
+    "source/paired_source_partition.py": "7391dc43304ce9277774966d59e2fce2d8539d87d0050ddc3412c833769dc01c",
+    "source/physical_polarity_outer_contour.py": "be098fd6bf5fbef095a51d1eb34cce8c251ab879822008d897a52970c7f56dc6"
+  },
+  "excluded": "No source images, rendered images, masks, labels, actual geometry bitstreams, evaluator observations or coordinates."
+}
