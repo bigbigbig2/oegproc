@@ -482,10 +482,13 @@ def select_owner(state: dict, config: dict) -> tuple[dict | None, int]:
     for row in canonical.values():
         groups.setdefault(row["group"], []).append(row)
     keys = list(groups)
+    limit = config["steps_per_source"]
+    if config.get("freeze_shared_decoder") and state["global_step"] < state["qat_boundary"]:
+        limit = config["f32_steps_per_source"]
     for offset in range(len(keys)):
         cursor = state["group_cursor"] + offset
         candidates = [row for row in groups[keys[cursor % len(keys)]]
-                      if row["steps"] < config["steps_per_source"]]
+                      if row["steps"] < limit]
         if candidates:
             return min(candidates, key=lambda row: (row["steps"], row["material"])), cursor + 1
     return None, state["group_cursor"]
@@ -510,7 +513,8 @@ def train_visit(state: dict, row: dict, next_cursor: int, decoder, shared_optimi
     gc.collect()
     prepared_at = time.perf_counter()
     source = np.load(row["source_path"], mmap_mode="r", allow_pickle=False)
-    rollback = (cpu_tree(decoder.state_dict()), cpu_tree(shared_optimizer.state_dict()),
+    rollback = (cpu_tree(decoder.state_dict()),
+                cpu_tree(shared_optimizer.state_dict()) if shared_optimizer is not None else None,
                 generator.get_state())
     timings["source_open_and_rollback_seconds"] = time.perf_counter() - prepared_at
     starting_step = state["global_step"]
@@ -535,19 +539,24 @@ def train_visit(state: dict, row: dict, next_cursor: int, decoder, shared_optimi
             sample_seconds += time.perf_counter() - sample_started
             quantized = starting_step + local_step >= state["qat_boundary"]
             optimizer.zero_grad(set_to_none=True)
-            shared_optimizer.zero_grad(set_to_none=True)
+            if shared_optimizer is not None:
+                shared_optimizer.zero_grad(set_to_none=True)
             prediction = decode_points(decoder, logits, uv, quantized, native=False)
             loss = (prediction - target).square().mean()
             if not torch.isfinite(loss):
                 raise FloatingPointError("Nonfinite source training loss")
             loss.backward()
-            parameters = list(decoder.parameters()) + list(logits.values())
+            parameters = list(logits.values())
+            if shared_optimizer is not None:
+                parameters += list(decoder.parameters())
             if any(parameter.grad is None or not torch.isfinite(parameter.grad).all()
                    for parameter in parameters):
                 raise FloatingPointError("Nonfinite or missing training gradient")
-            torch.nn.utils.clip_grad_norm_(decoder.parameters(), 2.0)
+            if shared_optimizer is not None:
+                torch.nn.utils.clip_grad_norm_(decoder.parameters(), 2.0)
             optimizer.step()
-            shared_optimizer.step()
+            if shared_optimizer is not None:
+                shared_optimizer.step()
             losses.append(float(loss.detach()))
             del uv, target, prediction, loss, parameters
             allocated = torch.cuda.memory_allocated()
@@ -590,7 +599,8 @@ def train_visit(state: dict, row: dict, next_cursor: int, decoder, shared_optimi
         state["visits"] += 1
         state["group_cursor"] = next_cursor
         state["shared_state_dict"] = cpu_tree(decoder.state_dict())
-        state["shared_optimizer_state"] = cpu_tree(shared_optimizer.state_dict())
+        state["shared_optimizer_state"] = (cpu_tree(shared_optimizer.state_dict())
+                                           if shared_optimizer is not None else None)
         state["rng_state"] = generator.get_state()
         state["phase"] = "q8" if state["global_step"] > state["qat_boundary"] else "f32"
         state["quantized"] = state["phase"] == "q8"
@@ -618,7 +628,8 @@ def train_visit(state: dict, row: dict, next_cursor: int, decoder, shared_optimi
         # The previous atomic global generation remains the only resume truth.
         # Incomplete optimizer updates never become a new committed generation.
         decoder.load_state_dict(rollback[0])
-        shared_optimizer.load_state_dict(rollback[1])
+        if shared_optimizer is not None:
+            shared_optimizer.load_state_dict(rollback[1])
         generator.set_state(rollback[2])
         emit(out, "VISIT_FAILED_PREVIOUS_GENERATION_PRESERVED",
              owner=row["latent_owner"], attempted_steps=len(losses),
@@ -631,9 +642,102 @@ def train_visit(state: dict, row: dict, next_cursor: int, decoder, shared_optimi
         torch.cuda.empty_cache()
 
 
+def import_bootstrap(path: Path, manifest: Path, rows: list[dict], out: Path) -> dict:
+    import bootstrap
+    saved = torch.load(path, map_location="cpu", weights_only=True)
+    if not saved.get("pretrain_complete") or saved.get("pretrain_step") != saved["config"]["pretrain_steps"]:
+        raise ValueError("Frozen latent fitting requires completed common pretraining")
+    root = Path(saved["bootstrap_root"]).resolve()
+    prepared_path = Path(saved["prepared_path"]).resolve()
+    if prepared_path != root / "prepared.pt" or sha256(prepared_path) != saved["prepared_sha256"]:
+        raise ValueError("Bootstrap prepared manifest binding changed")
+    bootstrap.verify_prepared(saved, manifest, root)
+    originals = {row["material"]: row for row in saved["materials"]}
+    refs = {}
+    shard_root = out / "shards"
+    shard_root.mkdir(exist_ok=True)
+    for row in rows:
+        source_row = originals[row["material"]]
+        if row["latent_owner"] != source_row["latent_owner"]:
+            raise ValueError("Bootstrap source deduplication identity changed")
+        owner = row["latent_owner"]
+        if owner not in refs:
+            source_ref = source_row["latent_shard"]
+            shard = bootstrap.load_reference(source_ref, root / "shards")
+            expected = {"format": "oegproc-scene-capacity-latent-v1", "owner": owner,
+                        "native_shape": row["native_shape"], "source_sha256": row["source_sha256"],
+                        "steps": 0, "binding_identity_sha256": saved["binding_identity_sha256"]}
+            if any(shard.get(key) != value for key, value in expected.items()):
+                raise ValueError("Bootstrap initialized shard is not source-bound")
+            for name, (channels, stride) in LATENT_SPECS.items():
+                expected_shape = [1, channels, math.ceil(row["native_shape"][0] / stride),
+                                  math.ceil(row["native_shape"][1] / stride)]
+                tensor = shard["latent_logits"][name]
+                if list(tensor.shape) != expected_shape or tensor.dtype != torch.float32 or not torch.isfinite(tensor).all():
+                    raise ValueError("Invalid initialized bootstrap latent")
+            destination = shard_root / f"owner_{owner}_visit_0_bootstrap.pt"
+            if not destination.exists():
+                os.link(source_ref["path"], destination)
+            if sha256(destination) != source_ref["sha256"]:
+                raise ValueError("Existing imported bootstrap shard differs")
+            refs[owner] = {"path": str(destination.resolve()), "sha256": source_ref["sha256"],
+                           "bytes": destination.stat().st_size}
+            del shard
+            gc.collect()
+        row["latent_shard"] = refs[owner]
+        diagnostic = saved.get("simultaneous_source_diagnostic", {}).get(str(owner))
+        if diagnostic is not None:
+            row["last_source_validation"] = {
+                "global_step": 0, "channel_mse": diagnostic["channel_mse"],
+                "samples": diagnostic["samples"],
+                "scope": "Source-only pretrained-model diagnostic at the same fixed owner points; latent optimization has not started.",
+            }
+    return saved
+
+
+def legacy_joint_runtime(state: dict) -> Path:
+    """Materialize exact committed code for an old joint checkpoint identity."""
+    expected = state["identity"]["source_code_sha256"]
+    commit = "683ccc8"
+    frozen = {}
+    for name, digest in expected.items():
+        content = subprocess.check_output(
+            ["git", "show", f"{commit}:scripts/research/k2_scene_capacity/{name}"],
+            cwd=ROOT, timeout=15,
+        )
+        if hashlib.sha256(content).hexdigest() != digest:
+            raise ValueError("Old joint checkpoint does not match frozen Git source identity")
+        frozen[name] = content
+    key = hashlib.sha256(json.dumps(expected, sort_keys=True).encode()).hexdigest()
+    folder = paths.TMP_GPU_PROBES_DIR / "k2_scene_capacity_20261230/legacy_joint_runtime" / key
+    here = folder / "scripts/research/k2_scene_capacity"
+    for name, content in frozen.items():
+        destination = here / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if destination.exists() and destination.read_bytes() != content:
+            raise ValueError("Historical source snapshot changed")
+        if not destination.exists():
+            destination.write_bytes(content)
+    return here / "train.py"
+
+
 def run(arguments) -> None:
     out = output_path(arguments.out)
     torch.set_num_threads(2)
+    if arguments.resume and not arguments.freeze_shared_decoder:
+        available = checkpoint_files(out)
+        if available:
+            old = load_global(available[0])
+            recorded = old["identity"]["source_code_sha256"].get("train.py")
+            if not old["config"].get("freeze_shared_decoder") and recorded != sha256(HERE / "train.py"):
+                entry = legacy_joint_runtime(old)
+                environment = dict(os.environ)
+                environment["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + environment.get("PYTHONPATH", "")
+                result = subprocess.run([sys.executable, str(entry), *sys.argv[1:]],
+                                        env=environment, timeout=arguments.max_seconds + 600)
+                if result.returncode:
+                    raise RuntimeError(f"Frozen historical joint runtime exited {result.returncode}")
+                return
     config = {
         "seed": arguments.seed, "steps_per_source": arguments.steps_per_source,
         "samples_per_step": arguments.samples, "steps_per_visit": arguments.steps_per_visit,
@@ -646,6 +750,15 @@ def run(arguments) -> None:
         "cpu_rss_limit_bytes": 3 * GIB, "gpu_active_limit_bytes": 5 * GIB,
         "minimum_free_bytes": 40 * GIB, "checkpoint_quota_bytes": 24 * GIB,
     }
+    if arguments.freeze_shared_decoder:
+        if not arguments.bootstrap_checkpoint or arguments.steps_per_source != 2048:
+            raise ValueError("Frozen mode requires a bound bootstrap checkpoint and 2048 total steps/source")
+        config.update({"freeze_shared_decoder": True, "f32_steps_per_source": 1331,
+                       "initialization": "bound_scene_common_pca_and_pretrained_frozen_decoder",
+                       "bootstrap_checkpoint": str(Path(arguments.bootstrap_checkpoint).resolve()),
+                       "bootstrap_checkpoint_sha256": sha256(Path(arguments.bootstrap_checkpoint))})
+    elif arguments.bootstrap_checkpoint:
+        raise ValueError("Bootstrap import requires --freeze-shared-decoder")
     if min(arguments.steps_per_source, arguments.samples, arguments.steps_per_visit,
            arguments.max_steps) < 1 or arguments.max_seconds <= 0:
         raise ValueError("Training counts and timeout must be positive")
@@ -654,6 +767,11 @@ def run(arguments) -> None:
         manifest = Path(arguments.manifest).resolve()
         rows, owners = read_sources(manifest)
         identity = make_identity(manifest, config, rows)
+        if arguments.freeze_shared_decoder:
+            import bootstrap
+            frozen_identity = bootstrap.identity(manifest, bootstrap.default_config())
+            identity.update({key: frozen_identity[key] for key in ("protocol_commit", "protocol_sha256")})
+            identity["bootstrap_binding_identity_sha256"] = bootstrap.identity_digest(frozen_identity)
         if arguments.resume:
             available = checkpoint_files(out)
             if not available:
@@ -666,12 +784,18 @@ def run(arguments) -> None:
                 raise ValueError("Existing training state requires --resume")
             torch.manual_seed(config["seed"])
             decoder_cpu = build_shared_decoder()
+            imported = None
+            if arguments.freeze_shared_decoder:
+                imported = import_bootstrap(Path(arguments.bootstrap_checkpoint).resolve(), manifest, rows, out)
+                decoder_cpu.load_state_dict(imported["shared_state_dict"])
             generator = torch.Generator().manual_seed(config["seed"])
             target_steps = len(owners) * config["steps_per_source"]
             state = {
                 "format": MODEL_FORMAT, "identity": identity, "config": config,
                 "materials": rows, "global_step": 0, "visits": 0, "group_cursor": 0,
-                "target_steps": target_steps, "qat_boundary": math.floor(target_steps * .65),
+                "target_steps": target_steps,
+                "qat_boundary": (len(owners) * config["f32_steps_per_source"]
+                                 if config.get("freeze_shared_decoder") else math.floor(target_steps * .65)),
                 "phase": "f32", "quantized": False,
                 "shared_state_dict": cpu_tree(decoder_cpu.state_dict()),
                 "shared_optimizer_state": None, "rng_state": generator.get_state(),
@@ -702,8 +826,12 @@ def run(arguments) -> None:
             torch.cuda.reset_peak_memory_stats()
             decoder = build_shared_decoder().cuda()
             decoder.load_state_dict(state["shared_state_dict"])
-            optimizer = torch.optim.Adam(decoder.parameters(), lr=config["shared_lr"])
-            if state["shared_optimizer_state"] is not None:
+            optimizer = None
+            if config.get("freeze_shared_decoder"):
+                decoder.requires_grad_(False)
+            else:
+                optimizer = torch.optim.Adam(decoder.parameters(), lr=config["shared_lr"])
+            if optimizer is not None and state["shared_optimizer_state"] is not None:
                 optimizer.load_state_dict(state["shared_optimizer_state"])
             generator = torch.Generator()
             generator.set_state(state["rng_state"])
@@ -731,6 +859,10 @@ def run(arguments) -> None:
                 count = min(config["steps_per_visit"],
                             config["steps_per_source"] - row["steps"],
                             arguments.max_steps - executed)
+                if config.get("freeze_shared_decoder"):
+                    phase_limit = (config["f32_steps_per_source"] if state["global_step"] < state["qat_boundary"]
+                                   else config["steps_per_source"])
+                    count = min(count, phase_limit - row["steps"])
                 if arguments.command == "smokeGPU":
                     count = 1
                 if state["global_step"] < state["qat_boundary"]:
@@ -767,6 +899,8 @@ def main() -> None:
         command.add_argument("--max-steps", type=int, default=4096)
         command.add_argument("--max-seconds", type=float, default=900)
         command.add_argument("--seed", type=int, default=20261230)
+        command.add_argument("--bootstrap-checkpoint")
+        command.add_argument("--freeze-shared-decoder", action="store_true")
     arguments = parser.parse_args()
     if arguments.command == "qualify":
         from qualification import qualify
