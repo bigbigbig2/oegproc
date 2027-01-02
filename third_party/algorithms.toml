@@ -2434,7 +2434,7 @@ evidence = "Sole capacity protocol and local resource/fitting receipts. Optimize
 [[algorithm]]
 name = "K2 independent paid spatial capacity decoder, qualification, and source attribution"
 family = "research-offline"
-paths = ["scripts/research/k2_scene_capacity/spatial_packet.py", "scripts/research/k2_scene_capacity/spatial_decode.py", "scripts/research/k2_scene_capacity/spatial_packet_qualification.py", "scripts/research/k2_scene_capacity/spatial_source_diagnostic.py"]
+paths = ["scripts/research/k2_scene_capacity/spatial_packet.py", "scripts/research/k2_scene_capacity/spatial_decode.py", "scripts/research/k2_scene_capacity/spatial_packet_qualification.py", "scripts/research/k2_scene_capacity/spatial_source_diagnostic.py", "scripts/research/k2_scene_capacity/spatial_causal_ablation.py"]
 entrypoint = "spatial_packet.py, spatial_packet_qualification.py, spatial_source_diagnostic.py (--cpu-dry-run then full57 GPU), standalone paid spatial_decode.py, evaluation.py v6 prepare/render/score"
 runtime = "Standalone paid spatial_decode.py uses only paid bundle files, NumPy, SciPy dgemm and Zstandard (zero Torch, zero source files). Offline qualification/diagnostic uses CPU/GPU Torch against frozen checkpoints."
 priority = "P0"
