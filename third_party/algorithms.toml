@@ -2195,7 +2195,7 @@ evidence = "docs/research/20261230-k2-optical-cone-source-record.md"
 [[algorithm]]
 name = "K2 scene-capacity original AFNTC continuous shared model reference"
 family = "research-offline"
-paths = ["scripts/research/k2_scene_capacity"]
+paths = ["scripts/research/k2_scene_capacity/baseline.py", "scripts/research/k2_scene_capacity/bootstrap.py", "scripts/research/k2_scene_capacity/bootstrap_qualification.py", "scripts/research/k2_scene_capacity/decode.py", "scripts/research/k2_scene_capacity/diagnose.py", "scripts/research/k2_scene_capacity/evaluation.py", "scripts/research/k2_scene_capacity/model.py", "scripts/research/k2_scene_capacity/optics.py", "scripts/research/k2_scene_capacity/optics_texture_qualification.py", "scripts/research/k2_scene_capacity/packet.py", "scripts/research/k2_scene_capacity/qualification.py", "scripts/research/k2_scene_capacity/train.py", "scripts/research/k2_scene_capacity/verify_packet.py", "scripts/research/k2_scene_capacity/upstream/afntc_codec.py", "scripts/research/k2_scene_capacity/upstream/train_afntc.py", "scripts/research/k2_scene_capacity/upstream/LICENSE"]
 entrypoint = "train.py qualify / smokeGPU / train; packet.py; source-free NumPy decode.py; verify_packet.py; independent evaluation.py and optics.py"
 runtime = "One scene-paid 15-to-64x3-to-9 ReLU MLP, periodic continuous 8-channel stride2 and 4-channel stride8 grids, F32/Q8 controls, fixed64 latent restart tiles. Native M0 capacity research, not target-rate or production ABI certification."
 priority = "P0"
@@ -2211,7 +2211,7 @@ evidence = "docs/research/20261230-k2-scene-capacity.md"
 [[algorithm]]
 name = "K2 native9 neural random field author operator and explicit periodic PCG3D"
 family = "research-offline"
-paths = ["scripts/research/k2_scene_capacity/upstream/neuraltexture", "scripts/research/k2_scene_capacity/upstream/pcg3d", "scripts/research/k2_scene_capacity/noise_reference.py", "scripts/research/k2_scene_capacity/stable_noise.py", "scripts/research/k2_scene_capacity/stable_noise_reference.cpp", "scripts/research/k2_scene_capacity/stable_noise.wgsl"]
+paths = ["scripts/research/k2_scene_capacity/upstream/neuraltexture/config_default.yaml", "scripts/research/k2_scene_capacity/upstream/neuraltexture/core_layers.py", "scripts/research/k2_scene_capacity/upstream/neuraltexture/LICENSE", "scripts/research/k2_scene_capacity/upstream/neuraltexture/manifest.json", "scripts/research/k2_scene_capacity/upstream/neuraltexture/mlp.py", "scripts/research/k2_scene_capacity/upstream/neuraltexture/noise.py", "scripts/research/k2_scene_capacity/upstream/neuraltexture/noise_cuda.cpp", "scripts/research/k2_scene_capacity/upstream/neuraltexture/noise_cuda_kernel.cu", "scripts/research/k2_scene_capacity/upstream/neuraltexture/standard_block.py", "scripts/research/k2_scene_capacity/upstream/neuraltexture/UPSTREAM.md", "scripts/research/k2_scene_capacity/upstream/pcg3d/LICENSE", "scripts/research/k2_scene_capacity/upstream/pcg3d/manifest.json", "scripts/research/k2_scene_capacity/upstream/pcg3d/pcg3d.hlsl", "scripts/research/k2_scene_capacity/noise_reference.py", "scripts/research/k2_scene_capacity/stable_noise.py", "scripts/research/k2_scene_capacity/stable_noise_reference.cpp", "scripts/research/k2_scene_capacity/stable_noise.wgsl"]
 entrypoint = "noise_qualification.py and stable_noise_qualification.py, selected original device branches and independent integer CPU/C++/WGSL corpus"
 runtime = "Bounded graphics random-field operator only. No PBR expression, compression, target-GPU or product qualification from operator parity."
 priority = "P0"
@@ -2243,7 +2243,7 @@ evidence = "docs/research/20261230-k2-scene-capacity.md"
 [[algorithm]]
 name = "K2 shared Henzler direct native9 field and Khronos source reflection loss"
 family = "research-offline"
-paths = ["scripts/research/k2_scene_capacity/g_model.py", "scripts/research/k2_scene_capacity/g_train.py", "scripts/research/k2_scene_capacity/g_continue.py", "scripts/research/k2_scene_capacity/g_packet.py", "scripts/research/k2_scene_capacity/g_decode.py", "scripts/research/k2_scene_capacity/g_losses.py", "scripts/research/k2_scene_capacity/g_physics.py", "scripts/research/k2_scene_capacity/upstream/gltf_ibl_sampler"]
+paths = ["scripts/research/k2_scene_capacity/g_model.py", "scripts/research/k2_scene_capacity/g_train.py", "scripts/research/k2_scene_capacity/g_continue.py", "scripts/research/k2_scene_capacity/g_packet.py", "scripts/research/k2_scene_capacity/g_decode.py", "scripts/research/k2_scene_capacity/g_losses.py", "scripts/research/k2_scene_capacity/g_physics.py", "scripts/research/k2_scene_capacity/upstream/gltf_ibl_sampler/filter.frag", "scripts/research/k2_scene_capacity/upstream/gltf_ibl_sampler/LICENSE", "scripts/research/k2_scene_capacity/upstream/gltf_ibl_sampler/UPSTREAM.json"]
 entrypoint = "g_model_qualification.py; g_loss_qualification.py; g_train.py resource-only then recoverable source fitting; g_continue.py bounded segments; g_packet.py paid directory bundle; standalone NumPy g_decode.py; g_packet_qualification.py"
 runtime = "One genuinely shared 243-to-128x5-to-9 model, paid style input and coarse9 data. VGG16 and differentiable reflection are offline loss networks, excluded from runtime."
 priority = "P0"
@@ -2355,7 +2355,7 @@ evidence = "docs/research/20261230-k2-scene-capacity.md"
 [[algorithm]]
 name = "K2 stable fixed-mean Bernoulli native leaf field"
 family = "research-offline"
-paths = ["scripts/research/k2_scene_capacity/field_scalar.py", "scripts/research/k2_scene_capacity/field_scalar_torch.py", "scripts/research/k2_scene_capacity/field_scalar_reference.py", "scripts/research/k2_scene_capacity/field_scalar_qualification.py", "scripts/research/k2_scene_capacity/upstream/scipy_bisect", "scripts/research/k2_scene_capacity/upstream/soft_topk"]
+paths = ["scripts/research/k2_scene_capacity/field_scalar.py", "scripts/research/k2_scene_capacity/field_scalar_torch.py", "scripts/research/k2_scene_capacity/field_scalar_reference.py", "scripts/research/k2_scene_capacity/field_scalar_qualification.py", "scripts/research/k2_scene_capacity/upstream/scipy_bisect/bisect.c", "scripts/research/k2_scene_capacity/upstream/scipy_bisect/LICENSE.txt", "scripts/research/k2_scene_capacity/upstream/scipy_bisect/manifest.json", "scripts/research/k2_scene_capacity/upstream/soft_topk/LICENSE", "scripts/research/k2_scene_capacity/upstream/soft_topk/manifest.json", "scripts/research/k2_scene_capacity/upstream/soft_topk/soft_ot.py"]
 entrypoint = "field_scalar.calibrate and field_scalar_torch.calibrate, field_scalar_qualification.py --stage cpu/gpu/source"
 runtime = "Source-free NumPy fixed32 row-local bisection. Torch autograd and SciPy/POT/mpmath independent references are offline only."
 priority = "P0"
@@ -2386,7 +2386,7 @@ evidence = "docs/research/20261230-k2-scene-capacity.md and field_model_qualific
 [[algorithm]]
 name = "K2 original PSGAN bounded global-latent eval qualification"
 family = "research-offline"
-paths = ["scripts/research/k2_scene_capacity/spatial_original_qualification.py", "scripts/research/k2_scene_capacity/upstream/famos"]
+paths = ["scripts/research/k2_scene_capacity/spatial_original_qualification.py", "scripts/research/k2_scene_capacity/upstream/famos/config.py", "scripts/research/k2_scene_capacity/upstream/famos/LICENSE", "scripts/research/k2_scene_capacity/upstream/famos/manifest.json", "scripts/research/k2_scene_capacity/upstream/famos/network.py", "scripts/research/k2_scene_capacity/upstream/famos/PSGAN.py", "scripts/research/k2_scene_capacity/upstream/famos/README.md"]
 entrypoint = "spatial_original_qualification.py --stage cpu, then --stage gpu; --ieee records current Torch IEEE API separately"
 runtime = "Original Torch NetG offline only, NumPy qualified PCG3D input indexing. No optimizer, source pixels, templates or pretrained weights."
 priority = "P0"
@@ -2430,3 +2430,19 @@ license = "Original GeomLoss MIT, Torch BSD-style, existing source-registered de
 differences = "Original ordered physical10 patches plus original physical alpha BCE and aligned standardized physical10 squared error. Unit-to-physical Aux logit conversion only for non-[0,1] paid ranges. One shared model with all57 nonconstant owners, common BN,8192 fixed actual updates,batch8; all scene-private inputs/model paid."
 parity_test = "Physical alpha probability/VJP, native128 group layout, exact source units SHA, complete batch8 zero-update resource point before fitting, code/data/RNG/BN transactional restore identities"
 evidence = "Sole capacity protocol and local resource/fitting receipts. Optimizer steps or reduced source objective alone do not certify expression quality, compression or product."
+
+[[algorithm]]
+name = "K2 independent paid spatial capacity decoder, qualification, and source attribution"
+family = "research-offline"
+paths = ["scripts/research/k2_scene_capacity/spatial_packet.py", "scripts/research/k2_scene_capacity/spatial_decode.py", "scripts/research/k2_scene_capacity/spatial_packet_qualification.py", "scripts/research/k2_scene_capacity/spatial_source_diagnostic.py"]
+entrypoint = "spatial_packet.py, spatial_packet_qualification.py, spatial_source_diagnostic.py (--cpu-dry-run then full57 GPU), standalone paid spatial_decode.py, evaluation.py v6 prepare/render/score"
+runtime = "Standalone paid spatial_decode.py uses only paid bundle files, NumPy, SciPy dgemm and Zstandard (zero Torch, zero source files). Offline qualification/diagnostic uses CPU/GPU Torch against frozen checkpoints."
+priority = "P0"
+status = "pending"
+upstream = "https://github.com/zalandoresearch/famos ; https://github.com/scipy/scipy ; https://github.com/jeanfeydy/geomloss ; https://github.com/facebook/zstd"
+revision = "Protocol 3ec2c9f610e78566d1ad123d3d356c494e8955de and 767f9936102066fc32810add6bc61554c84e8e0b; FAMOS e6872853f8f3e599fdca82420a8446b4e72ead68; GeomLoss v0.2.6"
+upstream_files = "Archived FAMOS NetG, PCG3D, SciPy bisect.c and installed SciPy dgemm / Zstandard / GeomLoss providers bound by SHA in receipts"
+license = "FAMOS MIT, PCG3D MIT, SciPy BSD-3-Clause, NumPy BSD-3, Zstandard BSD/GPL dual, GeomLoss MIT; original bundle/qualification/attribution glue"
+differences = "Binds immutable initial.pt and frozen_step_8192.pt into complete paid directory bundles, verifies Tanh F32 bit parity, UNORM9 <=2e-6 and signed native9 <=4e-6 normal / <=2e-6 scalar invariants, 288 overlap/periodic bit-identity, strict -B -I audit-hook paid-only subprocess isolation, Python -O negative controls, and read-only 57-owner initial/final source attribution."
+parity_test = "spatial_packet_qualification.py 58 owners / 60 bindings F64 parity, 288 overlap/periodic windows, -B -I isolation, and Python -O negative controls; spatial_source_diagnostic.py 57-owner source attribution"
+evidence = "docs/research/20261230-k2-scene-capacity.md"

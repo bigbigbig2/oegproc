@@ -251,7 +251,7 @@ def paid_bundle_header(path):
         raise ValueError("Bundle manifest exceeds directory bound")
     bundle = read(path)
     if bundle.get("schema") not in {"OEG_DIRECT_G_BUNDLE_V1", "OEG_JOINT16_BUNDLE_V1",
-                                     "OEG_SHARED_LEAF_FIELD_BUNDLE_V1"}:
+                                     "OEG_SHARED_LEAF_FIELD_BUNDLE_V1", "OEG_SPATIAL_COMMON_BUNDLE_V1"}:
         raise ValueError("Unsupported paid directory bundle")
     root = path.resolve().parent
     listed = {path.resolve()}
@@ -302,6 +302,62 @@ def paid_bundle_header(path):
                 "bundle_decoder": str((root / bundle["decoder"]).resolve()),
                 "variant": ("JOINT16_NATIVE9_V1" if bundle["schema"] == "OEG_JOINT16_BUNDLE_V1"
                             else "SHARED_LEAF_FIELD_NATIVE9_V1")}, path.stat().st_size + conditions_path.stat().st_size
+    if bundle["schema"] == "OEG_SPATIAL_COMMON_BUNDLE_V1":
+        conditions_name = bundle["conditions_manifest"]
+        ranges_name = bundle["ranges_manifest"]
+        if (conditions_name not in bundle["files"] or ranges_name not in bundle["files"]
+                or bundle["decoder"] not in bundle["files"] or bundle["model"] not in bundle["files"]):
+            raise ValueError("Missing paid spatial conditions, ranges, shared model or independent decoder")
+        conditions_path = (root / conditions_name).resolve()
+        conditions = read(conditions_path)
+        if conditions.get("format") != "OEG_SPATIAL_NORMALIZED_ROOT10_BUNDLE_V1" or not conditions.get("complete_cohort"):
+            raise ValueError("Incomplete spatial normalized-root research cohort")
+        condition_bytes = conditions_path.stat().st_size
+        for relative, record in conditions["files"].items():
+            item = (conditions_path.parent / relative).resolve()
+            if Path(relative).is_absolute() or not item.is_relative_to(conditions_path.parent):
+                raise ValueError("Inner spatial conditions escape the paid directory")
+            outer_name = item.relative_to(root).as_posix()
+            if outer_name not in bundle["files"] or any(
+                    record[key] != bundle["files"][outer_name][key] for key in ("sha256", "bytes")):
+                raise ValueError("Spatial inner conditions fee differs from actual outer paid files")
+            condition_bytes += record["bytes"]
+        if (condition_bytes != conditions["actual_paid_bytes"]
+                or conditions["manifest_bytes"] != conditions_path.stat().st_size):
+            raise ValueError("Spatial normalized conditions byte ledger differs")
+        ranges_path = (root / ranges_name).resolve()
+        ranges = read(ranges_path)
+        if ranges.get("format") != "OEG_SPATIAL_RANGES_V1":
+            raise ValueError("Unsupported paid spatial range sub-bundle")
+        range_bytes = ranges_path.stat().st_size
+        for relative, record in ranges["files"].items():
+            item = (ranges_path.parent / relative).resolve()
+            if Path(relative).is_absolute() or not item.is_relative_to(ranges_path.parent):
+                raise ValueError("Inner spatial ranges escape the paid directory")
+            outer_name = item.relative_to(root).as_posix()
+            if outer_name not in bundle["files"] or any(
+                    record[key] != bundle["files"][outer_name][key] for key in ("sha256", "bytes")):
+                raise ValueError("Spatial inner ranges fee differs from actual outer paid files")
+            range_bytes += record["bytes"]
+        if (range_bytes != ranges["actual_paid_bytes"]
+                or ranges["manifest_B"] != ranges_path.stat().st_size
+                or range_bytes != conditions["ranges_bundle_bytes"]):
+            raise ValueError("Spatial physical ranges byte ledger differs")
+        if conditions["materials"] != bundle["materials"] or ranges["materials"] != bundle["materials"]:
+            raise ValueError("Spatial material directory differs across top, condition and range manifests")
+        materials = []
+        for source in conditions["materials"]:
+            row = dict(source)
+            row["source_sha256"] = row.pop("source_sha")
+            materials.append(row)
+        logical = sum(row["native_shape"][0] * row["native_shape"][1] for row in materials)
+        if (len(materials) != 60 or logical != 411045888
+                or bundle["cohort_logical_texels"] != logical or bundle["full_Bistro_encoded"] is not False):
+            raise ValueError("Spatial paid material or cohort scope differs")
+        return {"materials": materials, "actual_paid_bytes": total,
+                "bundle_decoder": str((root / bundle["decoder"]).resolve()),
+                "variant": bundle["native_variant"]}, (
+            path.stat().st_size + conditions_path.stat().st_size + ranges_path.stat().st_size)
     coarse_name = bundle["coarse_packet"]
     if coarse_name not in bundle["files"] or bundle["decoder"] not in bundle["files"]:
         raise ValueError("Missing paid coarse packet or decoder")

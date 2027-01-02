@@ -196,3 +196,5 @@ field_source_scale.py按0008a89流式核完整58唯一源原生有效范围的ph
 43d7e36在拟合前封存F32 SGEMM跨provider超过native2e-6的反证，独立宽容量参考改用原Torch模型.double与SciPy dgemm、F64非线性，Tanh最后统一转F32再执行原物理接口。必须记录F32训练eval到该F64参考的真实差异及F64工作集/时延，不能声称F32客户端数值通过。全58资格及交集条件沿原注册，不放宽容差。
 
 spatial_train.py --resource-only执行完整batch8混owner、原共享BN的前后向，optimizer更新0但BN running buffers会按原训练语义改变，报告变化并隔离该模型。通过后从fresh状态运行无该标志的300秒事务片，实际8192更新，lr/weight_decay1e-4、F32 IEEE/cuDNN禁用，64步及片末保存模型/共同BN/优化器/owner输入/完整RNG及样本前缀。GPU共用gpu_lock，5GiB/RSS3GiB/输出2GiB、磁盘40GiB底线。资源点默认180秒，完整样本不能缩为代理目标。最终权重全额付费、独立native9与v6动态光学在候选冻结后进行；生产GPU、C++/WGSL、BC/Mip/Halo仍需完整独立验收。
+
+spatial_packet.py绑定不可变initial.pt或frozen_step_8192.pt构建OEG_SPATIAL_COMMON_BUNDLE_V1全费目录；spatial_packet_qualification.py以CPU2执行全58源/60绑定Tanh F32、UNORM9≤2e-6与有符号native9（标量≤2e-6、法线≤4e-6）对拍、288重叠/周期窗口、-B -I无Torch无源隔离子进程及Python -O负控。spatial_source_diagnostic.py在任何v6渲染前先`--cpu-dry-run`点测两源，再经gpu_lock只读对比initial.pt与frozen_step_8192.pt在57个固定源哈希选块上的SpatialSourceLoss与空间统计。实包内code/spatial_decode.py以≤180秒可恢复行事务导出无源原生M0，经evaluation.py prepare/render/score对接已冻结v6三维轨迹与官方整图DISTS。
