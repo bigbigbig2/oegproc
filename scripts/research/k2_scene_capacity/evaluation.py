@@ -251,7 +251,8 @@ def paid_bundle_header(path):
         raise ValueError("Bundle manifest exceeds directory bound")
     bundle = read(path)
     if bundle.get("schema") not in {"OEG_DIRECT_G_BUNDLE_V1", "OEG_JOINT16_BUNDLE_V1",
-                                     "OEG_SHARED_LEAF_FIELD_BUNDLE_V1", "OEG_SPATIAL_COMMON_BUNDLE_V1"}:
+                                     "OEG_SHARED_LEAF_FIELD_BUNDLE_V1", "OEG_SPATIAL_COMMON_BUNDLE_V1",
+                                     "OEG_SC_VRP_BUNDLE_V1"}:
         raise ValueError("Unsupported paid directory bundle")
     root = path.resolve().parent
     listed = {path.resolve()}
@@ -358,6 +359,27 @@ def paid_bundle_header(path):
                 "bundle_decoder": str((root / bundle["decoder"]).resolve()),
                 "variant": bundle["native_variant"]}, (
             path.stat().st_size + conditions_path.stat().st_size + ranges_path.stat().st_size)
+    if bundle["schema"] == "OEG_SC_VRP_BUNDLE_V1":
+        if (bundle.get("decoder") not in bundle["files"]
+                or bundle.get("shared_decoder_spec") not in bundle["files"]
+                or bundle.get("shared_decoder_weights") not in bundle["files"]):
+            raise ValueError("Missing paid SC-VRP shared decoder weights/spec or independent runtime decoder")
+        materials = bundle.get("materials", [])
+        if not materials:
+            raise ValueError("Empty SC-VRP material directory")
+        for row in materials:
+            if row.get("chunks_file") not in bundle["files"]:
+                raise ValueError(f"Unpaid SC-VRP chunks_file for material {row.get('material')}")
+        logical = sum(int(row["native_shape"][0]) * int(row["native_shape"][1]) for row in materials)
+        complete_cohort = bool(bundle.get("complete_cohort", False))
+        if complete_cohort and (len(materials) != 60 or logical != 411045888):
+            raise ValueError("SC-VRP complete_cohort flag requires full 60-material closed cohort")
+        if bundle.get("cohort_logical_texels") != logical or bundle.get("full_Bistro_encoded") is not False:
+            raise ValueError("SC-VRP cohort_logical_texels or full_Bistro_encoded mismatch")
+        return {"materials": materials, "actual_paid_bytes": total,
+                "bundle_decoder": str((root / bundle["decoder"]).resolve()),
+                "variant": bundle["native_variant"],
+                "allow_pilot_subset": not complete_cohort}, path.stat().st_size
     coarse_name = bundle["coarse_packet"]
     if coarse_name not in bundle["files"] or bundle["decoder"] not in bundle["files"]:
         raise ValueError("Missing paid coarse packet or decoder")
@@ -384,15 +406,16 @@ def paid_bundle_header(path):
             "variant": bundle["variant"]}, path.stat().st_size + 12 + length
 
 
-def compare_paid_semantics(header, expected):
+def compare_paid_semantics(header, expected, *, allow_subset=False):
     """Compare expected legal inputs, retain the paid values without substitution."""
     rows = header["materials"]
     paid = {r["material"]: r for r in rows}
-    if len(paid) != len(rows) or set(paid) != set(expected):
+    if len(paid) != len(rows) or (not set(paid).issubset(set(expected)) if allow_subset else set(paid) != set(expected)):
         raise ValueError("Paid material directory differs from closed source cohort")
     differences = []
     semantics = {}
-    for mi, reference in expected.items():
+    target_items = [(mi, expected[mi]) for mi in sorted(paid)] if allow_subset else list(expected.items())
+    for mi, reference in target_items:
         item = paid[mi]
         actual = item.get("source_semantics", {})
         if not isinstance(actual, dict):
@@ -428,7 +451,9 @@ def prepare(args):
             raise ValueError("Native receipt differs from full paid bundle fee")
         if Path(candidate["decoder"]["path"]).resolve() != Path(header["bundle_decoder"]):
             raise ValueError("Native decoder is outside paid bundle")
-    semantics, differences = compare_paid_semantics(header, expected)
+    selected_groups = set(args.group) if args.group else None
+    allow_subset = bool(header.get("allow_pilot_subset", False)) and (selected_groups is not None)
+    semantics, differences = compare_paid_semantics(header, expected, allow_subset=allow_subset)
     comparison = {"packet": candidate["packet"], "actual_paid_directory_bytes": directory_bytes,
                   "actual_paid_bytes": header.get("actual_paid_bytes", packet.stat().st_size),
                   "materials": len(semantics), "fields": list(SEMANTIC_FIELDS),
@@ -442,7 +467,6 @@ def prepare(args):
         raise ValueError(f"Paid optical semantics differ from legal evaluation input, see {out / 'paid_semantics_comparison.json'}")
     rows = candidate["materials"]
     natives = {r["material"]: r for r in rows}
-    selected_groups = set(args.group) if args.group else None
     observations = [r for r in inputs["observations"]
                     if selected_groups is None or r["group"] in selected_groups]
     if selected_groups is not None and {r["group"] for r in observations} != selected_groups:

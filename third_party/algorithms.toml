@@ -2446,3 +2446,19 @@ license = "FAMOS MIT, PCG3D MIT, SciPy BSD-3-Clause, NumPy BSD-3, Zstandard BSD/
 differences = "Binds immutable initial.pt and frozen_step_8192.pt into complete paid directory bundles, verifies Tanh F32 bit parity, UNORM9 <=2e-6 and signed native9 <=4e-6 normal / <=2e-6 scalar invariants, 288 overlap/periodic bit-identity, strict -B -I audit-hook paid-only subprocess isolation, Python -O negative controls, and read-only 57-owner initial/final source attribution."
 parity_test = "spatial_packet_qualification.py 58 owners / 60 bindings F64 parity, 288 overlap/periodic windows, -B -I isolation, and Python -O negative controls; spatial_source_diagnostic.py 57-owner source attribution"
 evidence = "docs/research/20261230-k2-scene-capacity.md"
+
+[[algorithm]]
+name = "K2-SC-VRP scene-compiled variable-rate coupled physical field"
+family = "research-offline"
+paths = ["scripts/research/k2_sc_vrp/sc_vrp_numpy.py", "scripts/research/k2_sc_vrp/sc_vrp_model.py", "scripts/research/k2_sc_vrp/sc_vrp_train.py", "scripts/research/k2_sc_vrp/sc_vrp_decode.py", "scripts/research/k2_sc_vrp/sc_vrp_qualify.py"]
+entrypoint = "sc_vrp_train.py, sc_vrp_qualify.py, standalone paid sc_vrp_decode.py, evaluation.py v6 prepare/render/score"
+runtime = "Offline compilation uses PyTorch CUDA under gpu_lock with GenCodec/PULSE SOAP optimizer and GeomLoss0.2.6 Sinkhorn OT. Standalone paid sc_vrp_decode.py runs under -B -I with NumPy and Zstandard only (zero Torch, zero external opens)."
+priority = "P0"
+status = "pending"
+upstream = "open_source_refs/GenCodec/PULSE ; scripts/research/k2_scene_capacity/upstream/afntc_codec.py ; scripts/research/k2_scene_capacity/upstream/pcg3d ; https://github.com/jeanfeydy/geomloss ; https://github.com/facebook/zstd"
+revision = "Protocol 6e9438e05a73a523641bfad9993f38d21d2cfe62; local GenCodec/PULSE archive (SOAP MIT Nikhil Vyas 2024, DCB/AdaLNRenderer/HardGELU MIT); PCG3D 1fb719e274fcb81a4bcbb10ba01d4f0021d1aaef; GeomLoss v0.2.6"
+upstream_files = "open_source_refs/GenCodec/PULSE/codec/models/modules/blocks.py, open_source_refs/GenCodec/PULSE/codec/models/modules/decoder.py, open_source_refs/GenCodec/PULSE/codec/models/activations.py, open_source_refs/GenCodec/PULSE/codec/optim/soap.py, scripts/research/k2_scene_capacity/stable_noise.py, src/oegproc/bitstream.py"
+license = "PULSE MIT, SOAP MIT, PCG3D MIT, GeomLoss MIT, NumPy BSD-3, Zstandard BSD/GPLv2 dual"
+differences = "Adapts PULSE zero-norm DCB and AdaLNRenderer PixelShuffle(4) to strict padding=0 finite-support (288x288 -> 272x272, 6px <= 8px moat, 0-bit Halo overlap) with IEEE FP16 shared scene weights (0 B per-material neural weights), coupled 1-px central-difference curl-free micro-height potential dh -> grad_dh, rotated coprime Q4 periodic PCG3D micro-grain, exact constant-channel/MASK/UV-dead-space bypass, and 256x256 chunked 8x8-zero-block-skip Lorenzo + Zstandard-19 ANS container."
+parity_test = "sc_vrp_qualify.py verifies 0-ULP GPU vs CPU rotated PCG3D parity, <=5e-6 Torch FP16->FP32 vs pure-NumPy FP16->FP32 parity, 0-bit constant channel match, 0-bit 288->272 16px Halo & negative-origin periodic overlap parity, strict -B -I audit-hook zero-Torch/zero-external-open isolation, and Python -O 5 negative controls"
+evidence = "docs/research/20270102-k2-coupled-variable-rate-physical-field.md"
