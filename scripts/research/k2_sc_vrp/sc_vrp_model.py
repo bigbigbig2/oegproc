@@ -228,14 +228,15 @@ DECODER_PRESETS: dict[str, tuple[int, int, int, int]] = {
 }
 
 
-def decoder_dims_from_state_dict(state_dict: dict[str, torch.Tensor]) -> tuple[int, int, int, int, int, bool]:
+def decoder_dims_from_state_dict(state_dict: dict[str, torch.Tensor]) -> tuple[int, int, int, int, int, bool, bool]:
     body_ch = int(state_dict["up0.weight"].shape[0])
     in_ch = int(state_dict["up0.weight"].shape[1])
     render_ch = int(state_dict["ren_input_proj.weight"].shape[0])
     bottleneck_ch = int(state_dict["ren_input_proj.weight"].shape[1])
     fine_ch = int(state_dict["fine_in.weight"].shape[0])
     waffle_free = (int(state_dict["ren_condition_proj.weight"].shape[0]) == render_ch)
-    return body_ch, render_ch, bottleneck_ch, fine_ch, in_ch, waffle_free
+    ycocg_skip = (float(state_dict["direct_skip.weight"][3, 1, 0, 0].item()) > 0.5)
+    return body_ch, render_ch, bottleneck_ch, fine_ch, in_ch, waffle_free, ycocg_skip
 
 
 class SCVRPSharedDecoder(nn.Module):
@@ -249,11 +250,13 @@ class SCVRPSharedDecoder(nn.Module):
         fine_ch: int = 32,
         in_ch: int = Y4_CHANNELS + Z16_CHANNELS,
         waffle_free: bool = False,
+        ycocg_skip: bool = False,
     ):
         super().__init__()
         self.in_ch = int(in_ch)
         self.is_v3 = (self.in_ch == PYR14_CHANNELS)
         self.is_v4 = bool(self.is_v3 and waffle_free)
+        self.ycocg_skip = bool(ycocg_skip)
         lat_up_in = Z4_V3_CHANNELS if self.is_v4 else ((Z4_V3_CHANNELS + Z8_V3_CHANNELS) if self.is_v3 else Y4_CHANNELS)
         self.up0 = nn.Conv2d(self.in_ch, body_ch, 1, bias=True)
 
@@ -305,12 +308,26 @@ class SCVRPSharedDecoder(nn.Module):
             self.direct_skip.weight.zero_()
             self.direct_skip.weight[1, 3, 0, 0] = 1.0  # sx
             self.direct_skip.weight[2, 4, 0, 0] = 1.0  # sy
-            self.direct_skip.weight[3, 0, 0, 0] = 1.0  # R
-            self.direct_skip.weight[4, 1, 0, 0] = 1.0  # G
-            self.direct_skip.weight[5, 2, 0, 0] = 1.0  # B
+            if self.ycocg_skip:
+                # Exact FP16-lossless orthogonal YCoCg -> RGB inverse:
+                # R = Y + Co - Cg, G = Y + Cg, B = Y - Co - Cg (guarantees Co=Cg=0 => exact neutral gray R===G===B)
+                self.direct_skip.weight[3, 0, 0, 0] = 1.0
+                self.direct_skip.weight[3, 1, 0, 0] = 1.0
+                self.direct_skip.weight[3, 2, 0, 0] = -1.0
+                self.direct_skip.weight[4, 0, 0, 0] = 1.0
+                self.direct_skip.weight[4, 2, 0, 0] = 1.0
+                self.direct_skip.weight[5, 0, 0, 0] = 1.0
+                self.direct_skip.weight[5, 1, 0, 0] = -1.0
+                self.direct_skip.weight[5, 2, 0, 0] = -1.0
+            else:
+                self.direct_skip.weight[3, 0, 0, 0] = 1.0  # R
+                self.direct_skip.weight[4, 1, 0, 0] = 1.0  # G
+                self.direct_skip.weight[5, 2, 0, 0] = 1.0  # B
             self.direct_skip.weight[7, 5, 0, 0] = 1.0  # Rough
             self.direct_skip.weight[8, 6, 0, 0] = 1.0  # Metal
-            self.direct_skip.weight[9, 7, 0, 0] = 1.0  # Aux
+            self.direct_skip.weight[9, 7, 0, 0] = 1.0  # Aux (masked out by const_mask9[8] on OPAQUE)
+        if self.ycocg_skip:
+            self.direct_skip.weight.requires_grad_(False)
 
     def ordered_tensor_map(self) -> list[tuple[str, torch.Tensor]]:
         items: list[tuple[str, torch.Tensor]] = [
@@ -342,7 +359,14 @@ class SCVRPSharedDecoder(nn.Module):
         return items
 
     @torch.no_grad()
+    def clamp_head_row_norms_(self, max_norm: float = 2.2) -> None:
+        rn = self.head.weight.data.flatten(1).norm(dim=1, keepdim=True)
+        sc = (float(max_norm) / rn.clamp_min(float(max_norm))).view(-1, 1, 1, 1)
+        self.head.weight.data.mul_(sc)
+
+    @torch.no_grad()
     def snap_weights_to_fp16_(self) -> None:
+        self.clamp_head_row_norms_(2.2)
         for _, p in self.ordered_tensor_map():
             p.copy_(p.to(torch.float16).to(torch.float32))
 
@@ -606,8 +630,10 @@ class MaterialLatentField(nn.Module):
         self.pcg_seeds_u32 = [int(s) & MASK32 for s in pcg_seeds_u32]
         self.z16_interp = str(z16_interp)
         self.arch = str(arch)
-        self.is_v3 = (self.arch == "v3_pyr14")
+        self.is_v5 = (self.arch == "v5_ycocg_bimodal")
+        self.is_v3 = self.arch in ("v3_pyr14", "v5_ycocg_bimodal")
         self.cell_deadzone = float(cell_deadzone)
+        self.chroma_deadzone_val = 0.72 if self.is_v5 else 0.50
         h, w, _ = self.native_shape
         self.h4, self.w4 = h // 4, w // 4
         self.h8, self.w8 = max(1, h // 8), max(1, w // 8)
@@ -615,7 +641,20 @@ class MaterialLatentField(nn.Module):
 
         self.z16 = nn.Parameter(torch.zeros(1, Z16_CHANNELS, self.h16, self.w16))
         self.pcg_scales_param = nn.Parameter(torch.ones(4))
-        step_z = np.full(Z16_CHANNELS, step_z_base, dtype=np.float16)
+        if self.is_v5:
+            # Perceptually matched YCoCg + Slope + Rough + Metal + GrainEnvelope/Aux Z16 steps
+            step_z = np.array([
+                step_z_base,               # Y (Luma)
+                step_z_base * 1.15,        # Co (Chroma orange-blue)
+                step_z_base * 1.15,        # Cg (Chroma green-magenta)
+                step_z_base,               # sx (Macro slope X)
+                step_z_base,               # sy (Macro slope Y)
+                step_z_base * 1.15,        # Roughness
+                step_z_base * 1.35,        # Metallic
+                step_z_base * 1.60,        # Aux (MASK) / Bimodal Micro-Grain Envelope (OPAQUE)
+            ], dtype=np.float16)
+        else:
+            step_z = np.full(Z16_CHANNELS, step_z_base, dtype=np.float16)
         self.register_buffer("step_z", torch.from_numpy(step_z.astype(np.float32)).view(1, Z16_CHANNELS, 1, 1))
         self.step_z_fp16 = [float(x) for x in step_z]
         self.deadzone_meso_val = max(0.5, float(deadzone_meso))
@@ -658,13 +697,25 @@ class MaterialLatentField(nn.Module):
         bg_init = torch.zeros(1, Z16_CHANNELS, 1, 1)
         bg_init[0, 7, 0, 0] = -1.5
         self.register_buffer("mask_bg_z16", bg_init)
-        # Constant channels in meso8 [R(0),G(1),B(2),sx(3),sy(4),Rough(5),Metal(6),Aux(7)]
-        meso_active = np.array([
-            not const_mask9[0], not const_mask9[1], not const_mask9[2],
-            not (const_mask9[3] and const_mask9[4]),
-            not (const_mask9[3] and const_mask9[4]),
-            not const_mask9[6], not const_mask9[7], not const_mask9[8],
-        ], dtype=np.float32)
+        self.register_buffer("has_inactive_z16", torch.zeros(1, dtype=torch.bool))
+        # Constant channels in meso8 [R/Y(0),G/Co(1),B/Cg(2),sx(3),sy(4),Rough(5),Metal(6),Aux/GrainEnv(7)]
+        if self.is_v5:
+            rgb_act = not (bool(const_mask9[0]) and bool(const_mask9[1]) and bool(const_mask9[2]))
+            is_const_all = bool(np.all(const_mask9))
+            slot7_act = (not bool(const_mask9[8])) or (not is_const_all)
+            meso_active = np.array([
+                rgb_act, rgb_act, rgb_act,
+                not (const_mask9[3] and const_mask9[4]),
+                not (const_mask9[3] and const_mask9[4]),
+                not const_mask9[6], not const_mask9[7], slot7_act,
+            ], dtype=np.float32)
+        else:
+            meso_active = np.array([
+                not const_mask9[0], not const_mask9[1], not const_mask9[2],
+                not (const_mask9[3] and const_mask9[4]),
+                not (const_mask9[3] and const_mask9[4]),
+                not const_mask9[6], not const_mask9[7], not const_mask9[8],
+            ], dtype=np.float32)
         self.register_buffer("meso_chan_mask", torch.from_numpy(meso_active).view(1, MESO_CHANNELS, 1, 1))
 
     @torch.no_grad()
@@ -698,32 +749,6 @@ class MaterialLatentField(nn.Module):
                 u7 = ((phys7 - lo.view(1, 7, 1, 1)) / span.view(1, 7, 1, 1)).clamp(1e-4, 1.0 - 1e-4)
                 logit7 = torch.log(u7 / (1.0 - u7)).clamp(-6.0, 6.0) * 0.25
 
-                meso8 = torch.cat((logit7[:, 0:3], sx, sy, logit7[:, 4:7]), dim=1)
-                m4 = F.avg_pool2d(meso8, 4, 4)
-                m16 = F.avg_pool2d(m4, 4, 4)
-                res4 = m4 - m16.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)
-
-                y4_s, y4_e = y0 // 4, (y0 + sh) // 4
-                x4_s, x4_e = x0 // 4, (x0 + sw) // 4
-                y8_s, y8_e = y0 // 8, (y0 + sh) // 8
-                x8_s, x8_e = x0 // 8, (x0 + sw) // 8
-                y16_s, y16_e = y0 // 16, (y0 + sh) // 16
-                x16_s, x16_e = x0 // 16, (x0 + sw) // 16
-
-                self.z16.data[:, :, y16_s:y16_e, x16_s:x16_e] = m16.to(dev) * self.meso_chan_mask
-                if self.is_v3:
-                    m8 = F.avg_pool2d(m4, 2, 2)
-                    res8 = (m8 - m16.repeat_interleave(2, dim=2).repeat_interleave(2, dim=3)).to(dev) * self.meso_chan_mask
-                    res4_v3 = (m4 - m8.repeat_interleave(2, dim=2).repeat_interleave(2, dim=3)).to(dev) * self.meso_chan_mask
-                    # Compact intrinsic seed: [luma, sx, sy, aux_or_rough] at /8; [relief, aux_or_luma] at /4
-                    luma8 = res8[:, 0:3].mean(dim=1, keepdim=True)
-                    aux_r8 = res8[:, 7:8] if is_mask_mode else res8[:, 5:6]
-                    self.z8.data[:, :, y8_s:y8_e, x8_s:x8_e] = 0.25 * torch.cat((luma8, res8[:, 3:5], aux_r8), dim=1)
-                    rel4 = 0.5 * (res4_v3[:, 3:4] + res4_v3[:, 4:5])
-                    aux_l4 = res4_v3[:, 7:8] if is_mask_mode else res4_v3[:, 0:3].mean(dim=1, keepdim=True)
-                    self.z4.data[:, :, y4_s:y4_e, x4_s:x4_e] = 0.25 * torch.cat((rel4, aux_l4), dim=1)
-                else:
-                    self.y4.data[:, :MESO_CHANNELS, y4_s:y4_e, x4_s:x4_e] = res4.to(dev) * self.meso_chan_mask
                 # Measure interior sub-4px stochastic micro-grain away from sharp silhouette/step edges
                 sub_p = sub[:, :8]
                 box_p = F.avg_pool2d(sub_p, 4, 4)
@@ -738,6 +763,52 @@ class MaterialLatentField(nn.Module):
                 if n_flat > 0.0:
                     grain_num += float((hf_cell * flat4.float()).sum().item())
                     grain_den += n_flat
+
+                if self.is_v5:
+                    r_l, g_l, b_l = logit7[:, 0:1], logit7[:, 1:2], logit7[:, 2:3]
+                    y_l = 0.25 * r_l + 0.50 * g_l + 0.25 * b_l
+                    co_l = 0.50 * (r_l - b_l)
+                    cg_l = 0.50 * g_l - 0.25 * (r_l + b_l)
+                    slot7_4 = (
+                        F.avg_pool2d(logit7[:, 6:7], 4, 4)
+                        if is_mask_mode
+                        else ((torch.sqrt(hf_cell.clamp_min(1e-6)) - 0.06) * 4.0).clamp(-0.6, 0.8)
+                    )
+                    m4_head = F.avg_pool2d(torch.cat((y_l, co_l, cg_l, sx, sy, logit7[:, 4:6]), dim=1), 4, 4)
+                    m4 = torch.cat((m4_head, slot7_4), dim=1)
+                    m16 = F.avg_pool2d(m4, 4, 4)
+                    res4 = m4 - m16.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)
+                else:
+                    meso8 = torch.cat((logit7[:, 0:3], sx, sy, logit7[:, 4:7]), dim=1)
+                    m4 = F.avg_pool2d(meso8, 4, 4)
+                    m16 = F.avg_pool2d(m4, 4, 4)
+                    res4 = m4 - m16.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)
+
+                y4_s, y4_e = y0 // 4, (y0 + sh) // 4
+                x4_s, x4_e = x0 // 4, (x0 + sw) // 4
+                y8_s, y8_e = y0 // 8, (y0 + sh) // 8
+                x8_s, x8_e = x0 // 8, (x0 + sw) // 8
+                y16_s, y16_e = y0 // 16, (y0 + sh) // 16
+                x16_s, x16_e = x0 // 16, (x0 + sw) // 16
+
+                self.z16.data[:, :, y16_s:y16_e, x16_s:x16_e] = m16.to(dev) * self.meso_chan_mask
+                if self.is_v3:
+                    m8 = F.avg_pool2d(m4, 2, 2)
+                    res8 = (m8 - m16.repeat_interleave(2, dim=2).repeat_interleave(2, dim=3)).to(dev) * self.meso_chan_mask
+                    res4_v3 = (m4 - m8.repeat_interleave(2, dim=2).repeat_interleave(2, dim=3)).to(dev) * self.meso_chan_mask
+                    # Compact intrinsic seed: [luma, sx, sy, aux_or_rough_grain] at /8; [relief, aux_or_luma] at /4
+                    luma8 = res8[:, 0:1] if self.is_v5 else res8[:, 0:3].mean(dim=1, keepdim=True)
+                    aux_r8 = res8[:, 7:8] if is_mask_mode else (
+                        (0.6 * res8[:, 5:6] + 0.4 * res8[:, 7:8]) if self.is_v5 else res8[:, 5:6]
+                    )
+                    self.z8.data[:, :, y8_s:y8_e, x8_s:x8_e] = 0.25 * torch.cat((luma8, res8[:, 3:5], aux_r8), dim=1)
+                    rel4 = 0.5 * (res4_v3[:, 3:4] + res4_v3[:, 4:5])
+                    aux_l4 = res4_v3[:, 7:8] if is_mask_mode else (
+                        res4_v3[:, 0:1] if self.is_v5 else res4_v3[:, 0:3].mean(dim=1, keepdim=True)
+                    )
+                    self.z4.data[:, :, y4_s:y4_e, x4_s:x4_e] = 0.25 * torch.cat((rel4, aux_l4), dim=1)
+                else:
+                    self.y4.data[:, :MESO_CHANNELS, y4_s:y4_e, x4_s:x4_e] = res4.to(dev) * self.meso_chan_mask
                 if is_mask_mode:
                     fg_cell = F.max_pool2d((sub[:, 8:9] >= 0.02).float(), 4, 4)
                     fg_grid4[:, :, y4_s:y4_e, x4_s:x4_e] = fg_cell
@@ -768,6 +839,19 @@ class MaterialLatentField(nn.Module):
             if self.is_v3:
                 self.active_z8.mul_(F.max_pool2d(uv_t, 2, 2))
             self.active_z16.mul_(F.max_pool2d(uv_t, 4, 4))
+
+        if self.is_v5 and float(self.active_z16.min().item()) < 0.5:
+            self.has_inactive_z16.fill_(True)
+            act_z_mask = (self.active_z16 > 0.5).float()
+            denom_z = act_z_mask.sum().clamp_min(1.0)
+            fg_mean = ((self.z16.data * act_z_mask).sum(dim=(2, 3), keepdim=True) / denom_z) * self.meso_chan_mask
+            if is_mask_mode:
+                fg_mean[:, 7:8] = -1.5
+            # Snap mask_bg_z16 directly to exact step_z grid (with chroma deadzone) so exterior has 0 quantization drift!
+            u_bg = fg_mean / self.step_z
+            if self.chroma_deadzone_val > 0.5:
+                u_bg[:, 1:3] = torch.where(u_bg[:, 1:3].abs() < self.chroma_deadzone_val, torch.zeros_like(u_bg[:, 1:3]), u_bg[:, 1:3])
+            self.mask_bg_z16.copy_(torch.round(u_bg).clamp(-32767.0, 32767.0) * self.step_z)
 
         if (not self.is_v3) and self.z16_interp == "bilinear":
             ys4_all = torch.arange(self.h4, dtype=torch.int64, device=dev)
@@ -805,7 +889,7 @@ class MaterialLatentField(nn.Module):
         if self.is_v3:
             self.z4.data.mul_(self.active_y4)
             self.z8.data.mul_(self.active_z8)
-            if is_mask_mode:
+            if is_mask_mode or (self.is_v5 and bool(self.has_inactive_z16.item())):
                 self.z16.data.copy_(self.z16.data * self.active_z16 + self.mask_bg_z16 * (1.0 - self.active_z16))
             else:
                 self.z16.data.mul_(self.active_z16)
@@ -821,19 +905,27 @@ class MaterialLatentField(nn.Module):
 
     def quantize_v3_pyramid(self, *, mode: str = "ste", noise_scale: float = 0.0) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         z16 = self.z16 * self.meso_chan_mask
-        if self.source_semantics.get("alpha_mode") != "MASK":
+        is_mask_mode = (self.source_semantics.get("alpha_mode") == "MASK")
+        if is_mask_mode or (self.is_v5 and bool(self.has_inactive_z16.item())):
+            z16 = z16 * self.active_z16 + self.mask_bg_z16 * (1.0 - self.active_z16)
+        else:
             z16 = z16 * self.active_z16
         z8 = self.z8 * self.active_z8
         z4 = self.z4 * self.active_y4
         if mode == "continuous":
             return z16, z8, z4
         if mode == "noise":
-            n16 = (torch.rand_like(z16) - 0.5) * (noise_scale * self.step_z)
-            n8 = (torch.rand_like(z8) - 0.5) * (noise_scale * self.step_z8)
-            n4 = (torch.rand_like(z4) - 0.5) * (noise_scale * self.step_z4)
+            n16 = ((torch.rand_like(z16) - 0.5) * (noise_scale * self.step_z)) * self.active_z16
+            n8 = ((torch.rand_like(z8) - 0.5) * (noise_scale * self.step_z8)) * self.active_z8
+            n4 = ((torch.rand_like(z4) - 0.5) * (noise_scale * self.step_z4)) * self.active_y4
             return z16 + n16, z8 + n8, z4 + n4
         if mode == "ste":
-            q16 = torch.round(z16 / self.step_z).clamp(-32767.0, 32767.0) * self.step_z
+            u16 = z16 / self.step_z
+            i16 = torch.round(u16).clamp(-32767.0, 32767.0)
+            if self.chroma_deadzone_val > 0.5:
+                c_sub = torch.where(u16[:, 1:3].abs() < self.chroma_deadzone_val, torch.zeros_like(i16[:, 1:3]), i16[:, 1:3])
+                i16 = torch.cat((i16[:, 0:1], c_sub, i16[:, 3:]), dim=1)
+            q16 = i16 * self.step_z
             u8 = z8 / self.step_z8
             i8 = torch.round(u8).clamp(-32767.0, 32767.0)
             if self.deadzone_meso_val > 0.5:
@@ -978,6 +1070,23 @@ class MaterialLatentField(nn.Module):
     def export_v3_quantized_int16(self, deadzone_fine_thresh: float = 0.0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         self.enforce_support_constraints_()
         z16_r = (self.z16 / self.step_z).detach().cpu().numpy()[0]
+        if self.chroma_deadzone_val > 0.5:
+            z16_r[1:3] = np.where(np.abs(z16_r[1:3]) < self.chroma_deadzone_val, 0.0, z16_r[1:3])
+        z16_q = np.clip(np.round(z16_r), -32767, 32767).astype(np.int16)
+        if self.is_v5 and bool(self.has_inactive_z16.item()):
+            is_mask_mode = (self.source_semantics.get("alpha_mode") == "MASK")
+            act16 = (self.active_z16.detach().cpu().numpy()[0, 0] > 0.5)
+            if not is_mask_mode and np.any(act16):
+                # Snap OPAQUE dead-UV exterior directly to active foreground modal base -> 100% 8-byte 0xFF chunks!
+                modal_fg = np.zeros(Z16_CHANNELS, dtype=np.int16)
+                for c in range(Z16_CHANNELS):
+                    vals, cnts = np.unique(z16_q[c][act16], return_counts=True)
+                    modal_fg[c] = int(vals[int(np.argmax(cnts))])
+                for c in range(Z16_CHANNELS):
+                    z16_q[c][~act16] = modal_fg[c]
+                self.mask_bg_z16.copy_(
+                    torch.from_numpy(modal_fg.astype(np.float32)).to(self.z16.device).view(1, Z16_CHANNELS, 1, 1) * self.step_z
+                )
         z8_r = (self.z8 / self.step_z8).detach().cpu().numpy()[0]
         z4_r = (self.z4 / self.step_z4).detach().cpu().numpy()[0]
         dz8 = self.deadzone_meso_val
@@ -990,10 +1099,25 @@ class MaterialLatentField(nn.Module):
         if dz4 > 0.5:
             z4_r = np.where(np.abs(z4_r) < dz4, 0.0, z4_r)
         return (
-            np.clip(np.round(z16_r), -32767, 32767).astype(np.int16),
+            z16_q,
             np.clip(np.round(z8_r), -32767, 32767).astype(np.int16),
             np.clip(np.round(z4_r), -32767, 32767).astype(np.int16),
         )
+
+    @torch.no_grad()
+    def compute_z16_base_i16(self, z16_q: np.ndarray | None = None) -> list[int]:
+        if bool(self.mask9.all()):
+            return [0] * Z16_CHANNELS
+        if z16_q is None:
+            z16_q, _, _ = self.export_v3_quantized_int16()
+        if self.is_v5 and bool(self.has_inactive_z16.item()):
+            bg_i16 = np.clip(np.round((self.mask_bg_z16 / self.step_z).detach().cpu().numpy()[0, :, 0, 0]), -32767, 32767).astype(np.int16)
+            return [int(x) for x in bg_i16.tolist()]
+        base = []
+        for c in range(Z16_CHANNELS):
+            vals, cnts = np.unique(z16_q[c], return_counts=True)
+            base.append(int(vals[int(np.argmax(cnts))]))
+        return base
 
     @torch.no_grad()
     def export_quantized_int16(self, deadzone_fine_thresh: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
@@ -1037,6 +1161,8 @@ class MaterialLatentField(nn.Module):
         if self.is_v3:
             hdr["step_z8_fp16"] = self.step_z8_fp16
             hdr["step_z4_fp16"] = self.step_z4_fp16
+        if self.is_v5:
+            hdr["z16_base_i16"] = self.compute_z16_base_i16()
         return hdr
 
 
@@ -1194,6 +1320,8 @@ class SCVRPSourceLoss(nn.Module):
         self.ot_solver = SamplesLoss("sinkhorn", p=2, blur=blur, scaling=0.9, debias=True, backend="tensorized")
         y_weights = [0.35] * MESO_CHANNELS + [1.15] * FINE_CHANNELS
         self.register_buffer("y_rate_weights", torch.tensor(y_weights, dtype=torch.float32).view(1, Y4_CHANNELS, 1, 1))
+        z16_v5_w = [0.06, 0.35, 0.35, 0.06, 0.06, 0.08, 0.10, 0.08]
+        self.register_buffer("z16_rate_weights", torch.tensor(z16_v5_w, dtype=torch.float32).view(1, Z16_CHANNELS, 1, 1))
         # Deterministic 64 unit projections on 3x3 x 6-channel ([RGB3, nx, ny, rough] = 54D) high-pass micro-patches
         gen = torch.Generator()
         gen.manual_seed(20270102)
@@ -1223,6 +1351,7 @@ class SCVRPSourceLoss(nn.Module):
         step_y_batch: torch.Tensor,
         step_z_batch: torch.Tensor,
         *,
+        active_uv_b1hw: torch.Tensor | None = None,
         rate_lambda: float = 2e-4,
         include_ot: bool = True,
     ) -> tuple[torch.Tensor, dict[str, float]]:
@@ -1234,13 +1363,17 @@ class SCVRPSourceLoss(nn.Module):
         with torch.no_grad():
             ggx_t = eight_light_ggx_render(targ_unorm9)
             # Multi-scale coherent structure gate w_coh in [0.0, 1.0]:
-            # High along coherent mortar lines, bevels, moldings, and silhouettes; ZERO on stationary grain!
+            # High along coherent mortar lines, bevels, moldings, friezes, and silhouettes; ZERO on stationary grain!
             p4_t = F.avg_pool2d(p10_t[:, :8], 4, 4)
             gx4 = F.pad((p4_t[:, :, :, 1:] - p4_t[:, :, :, :-1]).abs().mean(dim=1, keepdim=True), (0, 1, 0, 0))
             gy4 = F.pad((p4_t[:, :, 1:, :] - p4_t[:, :, :-1, :]).abs().mean(dim=1, keepdim=True), (0, 0, 0, 1))
-            g4 = F.max_pool2d(gx4 + gy4, kernel_size=3, stride=1, padding=1)
+            p8_t = F.avg_pool2d(p4_t, 2, 2)
+            gx8 = F.pad((p8_t[:, :, :, 1:] - p8_t[:, :, :, :-1]).abs().mean(dim=1, keepdim=True), (0, 1, 0, 0))
+            gy8 = F.pad((p8_t[:, :, 1:, :] - p8_t[:, :, :-1, :]).abs().mean(dim=1, keepdim=True), (0, 0, 0, 1))
+            g8_at4 = (gx8 + gy8).repeat_interleave(2, dim=2).repeat_interleave(2, dim=3)
+            g4 = F.max_pool2d(torch.maximum(gx4 + gy4, 0.85 * g8_at4), kernel_size=3, stride=1, padding=1)
             g4_rel = g4 / (g4.mean(dim=(2, 3), keepdim=True) + 2e-3)
-            w_coh4 = ((g4_rel - 1.10) / 1.40).clamp(0.0, 1.0)
+            w_coh4 = ((g4_rel - 1.05) / 1.35).clamp(0.0, 1.0)
             w_coh = w_coh4.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)
 
             fg_weights = []
@@ -1251,16 +1384,22 @@ class SCVRPSourceLoss(nn.Module):
                     fg = (a_b >= 0.02).float()
                     fg_dil = F.max_pool2d(fg, kernel_size=13, stride=1, padding=6)
                     fg_weights.append(0.95 * fg_dil + 0.05)
-                    a_max = F.max_pool2d(a_b, kernel_size=7, stride=1, padding=3)
-                    a_min = -F.max_pool2d(-a_b, kernel_size=7, stride=1, padding=3)
+                    a_max = F.max_pool2d(a_b, kernel_size=9, stride=1, padding=4)
+                    a_min = -F.max_pool2d(-a_b, kernel_size=9, stride=1, padding=4)
                     sil_gates.append(((a_max >= 0.03) & (a_min <= 0.97)).float())
                 else:
                     fg_weights.append(torch.ones_like(w_coh[b_idx:b_idx + 1]))
                     sil_gates.append(torch.zeros_like(w_coh[b_idx:b_idx + 1]))
             w_fg = torch.cat(fg_weights, dim=0)
+            if active_uv_b1hw is not None:
+                uv_norm = 1.0 / active_uv_b1hw.mean(dim=(1, 2, 3), keepdim=True).clamp_min(0.20)
+                w_fg = w_fg * active_uv_b1hw * uv_norm
             w_sil = torch.cat(sil_gates, dim=0)
-            w_edge = torch.maximum(w_coh, w_sil) * w_fg
-            w_stat = ((1.0 - 0.80 * torch.maximum(w_coh, w_sil)) * w_fg).clamp_min(0.0)
+            w_edge_raw = torch.maximum(w_coh, w_sil)
+            w_edge = w_edge_raw * w_fg
+            w_stat = ((1.0 - 0.80 * w_edge_raw) * w_fg).clamp_min(0.0)
+            w_edge4 = F.max_pool2d(w_edge_raw, 4, 4)
+            w_rate4 = F.pad(1.35 - 1.00 * w_edge4.clamp(0.0, 1.0), (2, 2, 2, 2), mode="replicate")
 
         # 1. Coherent-edge-gated 1-px phase & gradient sharpness (ZERO on stationary grain!)
         phys_1px = ((p10_c - p10_t).abs() * w_edge).mean()
@@ -1268,33 +1407,37 @@ class SCVRPSourceLoss(nn.Module):
         grad_phys = self._grad_l1(p10_c[:, :6], p10_t[:, :6], w_edge)
         grad_ggx = self._grad_l1(ggx_c, ggx_t, w_edge)
 
-        # 2. Full-surface multi-scale coherent pyramid (4x4, 8x8, 16x16 across 100% of surface!)
+        # 2. Full-surface multi-scale coherent pyramid + 4-px meso relief gradients (friezes/bevels/bimodal islands)
         w_fg4 = F.avg_pool2d(w_fg, 4, 4)
         w_fg8 = F.avg_pool2d(w_fg, 8, 8)
         w_fg16 = F.avg_pool2d(w_fg, 16, 16)
-        box4_phys = ((F.avg_pool2d(p10_c, 4, 4) - F.avg_pool2d(p10_t, 4, 4)).abs() * w_fg4).mean()
-        box4_ggx = ((F.avg_pool2d(ggx_c, 4, 4) - F.avg_pool2d(ggx_t, 4, 4)).abs() * w_fg4).mean()
+        p4_c, p4_targ = F.avg_pool2d(p10_c, 4, 4), F.avg_pool2d(p10_t, 4, 4)
+        g4_c, g4_targ = F.avg_pool2d(ggx_c, 4, 4), F.avg_pool2d(ggx_t, 4, 4)
+        box4_phys = ((p4_c - p4_targ).abs() * w_fg4).mean()
+        box4_ggx = ((g4_c - g4_targ).abs() * w_fg4).mean()
+        grad4_meso = self._grad_l1(p4_c[:, :8], p4_targ[:, :8], w_fg4) + 0.8 * self._grad_l1(g4_c, g4_targ, w_fg4)
         box8_phys = ((F.avg_pool2d(p10_c, 8, 8) - F.avg_pool2d(p10_t, 8, 8)).abs() * w_fg8).mean()
         box8_ggx = ((F.avg_pool2d(ggx_c, 8, 8) - F.avg_pool2d(ggx_t, 8, 8)).abs() * w_fg8).mean()
         box16_phys = ((F.avg_pool2d(p10_c, 16, 16) - F.avg_pool2d(p10_t, 16, 16)).abs() * w_fg16).mean()
         box16_ggx = ((F.avg_pool2d(ggx_c, 16, 16) - F.avg_pool2d(ggx_t, 16, 16)).abs() * w_fg16).mean()
         box2_edge = ((F.avg_pool2d(p10_c, 2, 2) - F.avg_pool2d(p10_t, 2, 2)).abs() * F.avg_pool2d(w_edge, 2, 2)).mean()
 
-        # 3. MASK silhouette exactness (full canvas BCE + L1 on Aux channel)
+        # 3. MASK silhouette exactness (full canvas BCE + L1 + narrow-gap emphasis on Aux channel)
         alpha_loss = torch.zeros((), device=cand_unorm9.device)
         mask_indices = [i for i, flag in enumerate(is_mask_batch) if flag]
         if mask_indices:
             idx_t = torch.tensor(mask_indices, device=cand_unorm9.device)
             a_targ = targ_unorm9[idx_t, 8:9].clamp(0.0, 1.0)
-            a_bce = F.binary_cross_entropy_with_logits(aux_logit[idx_t], a_targ)
-            a_l1 = (cand_unorm9[idx_t, 8:9] - a_targ).abs().mean()
-            alpha_loss = 0.25 * a_bce + 2.5 * a_l1
+            gap_w = 1.0 + 2.0 * w_sil[idx_t]
+            a_bce = (F.binary_cross_entropy_with_logits(aux_logit[idx_t], a_targ, reduction="none") * gap_w).mean()
+            a_l1 = ((cand_unorm9[idx_t, 8:9] - a_targ).abs() * gap_w).mean()
+            alpha_loss = 0.30 * a_bce + 2.8 * a_l1
 
-        # 4. High-pass micro-relief distribution: 16x16 local RMS + 1-px derivative RMS + crater coupling + 3x3 SWD
-        lp_p_c = F.interpolate(F.avg_pool2d(p10_c[:, :8], 4, 4), size=(h_px, w_px), mode="bilinear", align_corners=False)
-        lp_p_t = F.interpolate(F.avg_pool2d(p10_t[:, :8], 4, 4), size=(h_px, w_px), mode="bilinear", align_corners=False)
-        lp_g_c = F.interpolate(F.avg_pool2d(ggx_c, 4, 4), size=(h_px, w_px), mode="bilinear", align_corners=False)
-        lp_g_t = F.interpolate(F.avg_pool2d(ggx_t, 4, 4), size=(h_px, w_px), mode="bilinear", align_corners=False)
+        # 4. High-pass micro-relief distribution: 16x16 RMS + 8x8 Weber sqrt(RMS) bimodal contrast + derivative + crater + 3x3 SWD
+        lp_p_c = F.interpolate(p4_c[:, :8], size=(h_px, w_px), mode="bilinear", align_corners=False)
+        lp_p_t = F.interpolate(p4_targ[:, :8], size=(h_px, w_px), mode="bilinear", align_corners=False)
+        lp_g_c = F.interpolate(g4_c, size=(h_px, w_px), mode="bilinear", align_corners=False)
+        lp_g_t = F.interpolate(g4_targ, size=(h_px, w_px), mode="bilinear", align_corners=False)
 
         hp_p_c = (p10_c[:, :8] - lp_p_c) * w_stat
         hp_p_t = (p10_t[:, :8] - lp_p_t) * w_stat
@@ -1305,7 +1448,15 @@ class SCVRPSourceLoss(nn.Module):
         rms_pt = torch.sqrt(F.avg_pool2d(hp_p_t.pow(2), 16, 16) + 1e-6)
         rms_gc = torch.sqrt(F.avg_pool2d(hp_g_c.pow(2), 16, 16) + 1e-6)
         rms_gt = torch.sqrt(F.avg_pool2d(hp_g_t.pow(2), 16, 16) + 1e-6)
-        micro_rms = (rms_pc - rms_pt).abs().mean() + (rms_gc - rms_gt).abs().mean()
+        rms8_pc = torch.sqrt(F.avg_pool2d(hp_p_c.pow(2), 8, 8) + 1e-6)
+        rms8_pt = torch.sqrt(F.avg_pool2d(hp_p_t.pow(2), 8, 8) + 1e-6)
+        rms8_gc = torch.sqrt(F.avg_pool2d(hp_g_c.pow(2), 8, 8) + 1e-6)
+        rms8_gt = torch.sqrt(F.avg_pool2d(hp_g_t.pow(2), 8, 8) + 1e-6)
+        bimodal_weber = (
+            (torch.sqrt(rms8_pc + 1e-4) - torch.sqrt(rms8_pt + 1e-4)).abs().mean()
+            + 0.7 * (torch.sqrt(rms8_gc + 1e-4) - torch.sqrt(rms8_gt + 1e-4)).abs().mean()
+        )
+        micro_rms = (rms_pc - rms_pt).abs().mean() + (rms_gc - rms_gt).abs().mean() + 0.85 * bimodal_weber
 
         dx_hc = hp_p_c[:, :, :, 1:] - hp_p_c[:, :, :, :-1]
         dx_ht = hp_p_t[:, :, :, 1:] - hp_p_t[:, :, :, :-1]
@@ -1331,12 +1482,16 @@ class SCVRPSourceLoss(nn.Module):
         pr_t, _ = torch.sort(torch.matmul(uf3_t, self.swd_proj), dim=1)
         swd_loss = (pr_c - pr_t).abs().mean()
 
-        # 5. Variable-rate Shannon-density-weighted Laplace sparsity proxy
+        # 5. Spatially-adaptive edge-protected Laplace sparsity proxy (4.6x lighter on coherent edges/friezes/silhouettes!)
         if feat24_win.shape[1] == PYR14_CHANNELS:
             z4_w = feat24_win[:, :Z4_V3_CHANNELS] / step_y_batch[:, :Z4_V3_CHANNELS]
             z8_w = feat24_win[:, Z4_V3_CHANNELS:(Z4_V3_CHANNELS + Z8_V3_CHANNELS)] / step_y_batch[:, Z4_V3_CHANNELS:]
             z16_w = feat24_win[:, (Z4_V3_CHANNELS + Z8_V3_CHANNELS):] / step_z_batch
-            rate_proxy = 1.00 * z4_w.abs().mean() + 0.45 * z8_w.abs().mean() + 0.15 * z16_w.abs().mean()
+            rate_proxy = (
+                1.00 * (z4_w.abs() * w_rate4).mean()
+                + 0.42 * (z8_w.abs() * w_rate4).mean()
+                + (z16_w.abs() * self.z16_rate_weights).mean()
+            )
         else:
             y_win = feat24_win[:, :Y4_CHANNELS] / step_y_batch
             z_win = feat24_win[:, Y4_CHANNELS:] / step_z_batch
@@ -1345,22 +1500,23 @@ class SCVRPSourceLoss(nn.Module):
         rate_term = float(rate_lambda) * rate_proxy
 
         total = (
-            3.0 * phys_1px
-            + 2.6 * ggx_1px
-            + 1.8 * grad_phys
-            + 1.6 * grad_ggx
-            + 0.8 * box2_edge
-            + 2.8 * box4_phys
-            + 2.2 * box4_ggx
-            + 2.4 * box8_phys
-            + 1.8 * box8_ggx
-            + 2.6 * box16_phys
-            + 1.8 * box16_ggx
+            3.2 * phys_1px
+            + 2.8 * ggx_1px
+            + 2.0 * grad_phys
+            + 1.8 * grad_ggx
+            + 1.0 * box2_edge
+            + 3.2 * box4_phys
+            + 2.5 * box4_ggx
+            + 2.2 * grad4_meso
+            + 2.6 * box8_phys
+            + 2.0 * box8_ggx
+            + 3.2 * box16_phys
+            + 2.2 * box16_ggx
             + alpha_loss
             + 2.8 * micro_rms
             + 1.6 * micro_sharp
             + 2.0 * crater_cov
-            + 2.4 * swd_loss
+            + 2.2 * swd_loss
             + rate_term
         )
         metrics = {

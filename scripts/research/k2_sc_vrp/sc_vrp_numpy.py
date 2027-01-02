@@ -31,6 +31,7 @@ CHUNK_STREAM_MAGIC = b"SCVP01\x00\x00"
 CHUNK_BLOB_MAGIC = 0x5652     # 'RV' little-endian (per-channel sparse bitplanes)
 CHUNK_BLOB_V2_MAGIC = 0x5653  # 'SV' little-endian (coupled 2D cell-gated sparse bitplanes)
 CHUNK_BLOB_V3_MAGIC = 0x5654  # 'TV' little-endian (v3_pyr14: compact Z16[8] + coupled Z8[4] + coupled Z4[2])
+CHUNK_BLOB_V4_MAGIC = 0x5655  # 'UV' little-endian (v5_ycocg_bimodal: self-delimiting Z16-base/Z8/Z4 bitplanes)
 
 # Four coprime rotated Q4 integer lattice matrices (|B0|+|B1| <= 128, det != 0)
 # eliminating axis-aligned 4x4 FFT harmonic spikes while preserving exact 2K/4K integer periodicity.
@@ -638,6 +639,254 @@ def decode_v3_pyramid_chunk(blob: bytes, zstd_dict: Any | None = None) -> tuple[
     return z16_q, z8_q, z4_q
 
 
+def _pack_self_delimiting_grid(q_chw: np.ndarray, c_expected: int, hw_expected: int) -> bytes:
+    """Pack (C<=8, H, W) int32 grid with zero redundant uint32 length headers (self-delimiting via popcount)."""
+    if q_chw.shape != (c_expected, hw_expected, hw_expected) or not (1 <= c_expected <= 8) or hw_expected % 8 != 0:
+        raise ValueError(f"Expected {(c_expected, hw_expected, hw_expected)} grid, got {q_chw.shape}")
+    yc_mask = 0
+    act_chans: list[int] = []
+    for c in range(c_expected):
+        if np.any(q_chw[c] != 0):
+            yc_mask |= (1 << c)
+            act_chans.append(c)
+    if yc_mask == 0:
+        return b"\x00"
+
+    gh = hw_expected // 8
+    n_sb_tot = gh * gh
+    cell_act = np.any(q_chw != 0, axis=0)
+    blks = cell_act.reshape(gh, 8, gh, 8).transpose(0, 2, 1, 3).reshape(n_sb_tot, 64)
+    sb_act = np.any(blks, axis=1)
+    sb_bytes = np.packbits(sb_act.astype(np.uint8)).tobytes()
+    cell_bits = np.packbits(blks[sb_act].ravel().astype(np.uint8)).tobytes()
+
+    v_mat = q_chw[act_chans][:, cell_act].astype(np.int64).ravel()
+    if len(act_chans) == 1:
+        nz_b = b""
+        vnz = v_mat
+    else:
+        nz = (v_mat != 0)
+        nz_b = np.packbits(nz.astype(np.uint8)).tobytes()
+        vnz = v_mat[nz]
+    sign_b = np.packbits((vnz < 0).astype(np.uint8)).tobytes()
+    ab = np.abs(vnz)
+    gt1 = (ab > 1)
+    gt1_b = np.packbits(gt1.astype(np.uint8)).tobytes()
+    if not np.any(gt1):
+        return b"".join((bytes([yc_mask]), sb_bytes, cell_bits, nz_b, sign_b, gt1_b))
+    rem = ab[gt1] - 2
+    max_rem = int(rem.max())
+    if max_rem < 256:
+        w_b = b"\x00"
+        rem_b = rem.astype(np.uint8).tobytes()
+    elif max_rem < 65536:
+        w_b = b"\x01"
+        rem_b = rem.astype("<u2").tobytes()
+    else:
+        w_b = b"\x02"
+        rem_b = rem.astype("<u4").tobytes()
+    return b"".join((bytes([yc_mask]), sb_bytes, cell_bits, nz_b, sign_b, gt1_b, w_b, rem_b))
+
+
+def _unpack_self_delimiting_grid(buf: bytes, c_expected: int, hw_expected: int, offset: int = 0) -> tuple[np.ndarray, int]:
+    """Exact bounds-checked inverse of _pack_self_delimiting_grid returning (int32[C,H,W], next_pos)."""
+    if offset < 0 or offset >= len(buf):
+        raise ValueError("Truncated self-delimiting grid mask")
+    yc_mask = buf[offset]
+    pos = offset + 1
+    if yc_mask == 0:
+        return np.zeros((c_expected, hw_expected, hw_expected), dtype=np.int32), pos
+    if (yc_mask >> c_expected) != 0:
+        raise ValueError("Invalid self-delimiting channel mask")
+    act_chans = [c for c in range(c_expected) if (yc_mask & (1 << c))]
+    c_cnt = len(act_chans)
+
+    gh = hw_expected // 8
+    n_sb_tot = gh * gh
+    sb_len = (n_sb_tot + 7) // 8
+    if pos + sb_len > len(buf):
+        raise ValueError("Truncated self-delimiting superblock mask")
+    sb_bits = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=sb_len, offset=pos))
+    if n_sb_tot < len(sb_bits) and np.any(sb_bits[n_sb_tot:] != 0):
+        raise ValueError("Nonzero padding bits in self-delimiting superblock mask")
+    sb_act = sb_bits[:n_sb_tot].astype(bool)
+    pos += sb_len
+    n_sb = int(np.count_nonzero(sb_act))
+    if n_sb == 0 or pos + n_sb * 8 > len(buf):
+        raise ValueError("Invalid or truncated self-delimiting cell mask")
+    act_sub = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=n_sb * 8, offset=pos))[:n_sb * 64].astype(bool)
+    pos += n_sb * 8
+    n_act_cells = int(np.count_nonzero(act_sub))
+    if n_act_cells == 0:
+        raise ValueError("Zero active cells inside active superblock")
+
+    blks = np.zeros((n_sb_tot, 64), dtype=bool)
+    blks[sb_act] = act_sub.reshape(n_sb, 64)
+    cell_act = blks.reshape(gh, gh, 8, 8).transpose(0, 2, 1, 3).reshape(hw_expected, hw_expected)
+
+    total_slots = c_cnt * n_act_cells
+    if c_cnt == 1:
+        nz_mask = None
+        n_nz = total_slots
+    else:
+        l_nz = (total_slots + 7) // 8
+        if pos + l_nz > len(buf):
+            raise ValueError("Truncated self-delimiting nonzero bitplane")
+        nz_mask = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=l_nz, offset=pos))[:total_slots].astype(bool)
+        pos += l_nz
+        n_nz = int(np.count_nonzero(nz_mask))
+        if n_nz == 0:
+            raise ValueError("Empty nonzero mask in multi-channel self-delimiting grid")
+
+    l_sg = (n_nz + 7) // 8
+    if pos + 2 * l_sg > len(buf):
+        raise ValueError("Truncated self-delimiting sign/gt1 bitplanes")
+    sg = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=l_sg, offset=pos))[:n_nz].astype(bool)
+    pos += l_sg
+    gt1 = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=l_sg, offset=pos))[:n_nz].astype(bool)
+    pos += l_sg
+    n_gt1 = int(np.count_nonzero(gt1))
+    if n_gt1 == 0:
+        rem = np.zeros(0, dtype=np.int64)
+    else:
+        if pos >= len(buf):
+            raise ValueError("Truncated self-delimiting width code")
+        width_code = buf[pos]
+        pos += 1
+        if width_code not in (0, 1, 2):
+            raise ValueError("Invalid self-delimiting width code")
+        elem_b = 1 << width_code
+        if pos + n_gt1 * elem_b > len(buf):
+            raise ValueError("Truncated self-delimiting magnitude remainders")
+        dt = "<u1" if width_code == 0 else ("<u2" if width_code == 1 else "<u4")
+        rem = np.frombuffer(buf, dtype=dt, count=n_gt1, offset=pos).astype(np.int64)
+        pos += n_gt1 * elem_b
+
+    ab = np.ones(n_nz, dtype=np.int64)
+    ab[gt1] = rem + 2
+    if np.any(ab > 131072):
+        raise ValueError("Self-delimiting grid residual overflow")
+    vals = np.where(sg, -ab, ab).astype(np.int32)
+    if nz_mask is None:
+        v_mat = vals.reshape(1, n_act_cells)
+    else:
+        v_flat = np.zeros(total_slots, dtype=np.int32)
+        v_flat[nz_mask] = vals
+        v_mat = v_flat.reshape(c_cnt, n_act_cells)
+
+    out = np.zeros((c_expected, hw_expected, hw_expected), dtype=np.int32)
+    for idx_c, ch in enumerate(act_chans):
+        plane = out[ch]
+        plane[cell_act] = v_mat[idx_c]
+    return out, pos
+
+
+def build_raw_v4_pyramid_chunk(
+    z16_q: np.ndarray,
+    z8_q: np.ndarray,
+    z4_q: np.ndarray,
+    z16_base_i16: np.ndarray,
+) -> tuple[int, bytes] | None:
+    """Build raw uncompressed V4 (0x5655) self-delimiting pyramid chunk relative to header z16_base_i16."""
+    z16_q = np.ascontiguousarray(z16_q, dtype=np.int16)
+    z8_q = np.ascontiguousarray(z8_q, dtype=np.int16)
+    z4_q = np.ascontiguousarray(z4_q, dtype=np.int16)
+    base = np.asarray(z16_base_i16, dtype=np.int32).reshape(Z16_CHANNELS, 1, 1)
+    if (
+        z16_q.shape != (Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16)
+        or z8_q.shape != (Z8_V3_CHANNELS, CHUNK_Z8, CHUNK_Z8)
+        or z4_q.shape != (Z4_V3_CHANNELS, CHUNK_Y4, CHUNK_Y4)
+    ):
+        raise ValueError(f"Unexpected V4 chunk shapes: {z16_q.shape}, {z8_q.shape}, {z4_q.shape}")
+    zd = z16_q.astype(np.int32) - base
+    if not np.any(zd) and not np.any(z8_q) and not np.any(z4_q):
+        return None
+    if not np.any(zd):
+        best_m = 0
+        rz = b"\x00"
+    else:
+        probe = zstd.ZstdCompressor(level=3)
+        best_m = 0
+        rz = b""
+        best_len = 1 << 30
+        for m_pred in (0, 1, 2):
+            cand_rz = _pack_self_delimiting_grid(_apply_lorenzo_forward(zd, m_pred), Z16_CHANNELS, CHUNK_Z16)
+            zlen = len(probe.compress(cand_rz))
+            if zlen < best_len:
+                best_len = zlen
+                best_m = m_pred
+                rz = cand_rz
+    r8 = _pack_self_delimiting_grid(z8_q.astype(np.int32), Z8_V3_CHANNELS, CHUNK_Z8)
+    r4 = _pack_self_delimiting_grid(z4_q.astype(np.int32), Z4_V3_CHANNELS, CHUNK_Y4)
+    return best_m, (rz + r8 + r4)
+
+
+def finalize_v4_pyramid_chunk(cand: tuple[int, bytes] | None, comp: zstd.ZstdCompressor) -> bytes:
+    if cand is None:
+        payload = struct.pack("<HBB", CHUNK_BLOB_V4_MAGIC, 0xFF, 0)
+        crc = zlib.crc32(payload) & MASK32
+        return payload + struct.pack("<I", crc)
+    mode_byte, raw = cand
+    compressed = comp.compress(raw)
+    header = struct.pack("<HBBI", CHUNK_BLOB_V4_MAGIC, mode_byte, 0, len(compressed))
+    body = header + compressed
+    crc = zlib.crc32(body) & MASK32
+    return body + struct.pack("<I", crc)
+
+
+def decode_v4_pyramid_chunk(
+    blob: bytes,
+    z16_base_i16: np.ndarray,
+    zstd_dict: Any | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Losslessly decode V4 (0x5655) self-delimiting pyramid chunk with CRC32 & int16 range validation."""
+    if len(blob) < 8:
+        raise ValueError("Truncated SC-VRP V4 chunk (< 8 bytes)")
+    magic, mode_byte, reserved = struct.unpack_from("<HBB", blob, 0)
+    if magic != CHUNK_BLOB_V4_MAGIC or reserved != 0:
+        raise ValueError("Invalid SC-VRP V4 chunk magic or reserved byte")
+    base_i16 = np.asarray(z16_base_i16, dtype=np.int16).reshape(Z16_CHANNELS, 1, 1)
+    if mode_byte == 0xFF:
+        if len(blob) != 8:
+            raise ValueError("Invalid V4 base-only chunk length")
+        (expected_crc,) = struct.unpack_from("<I", blob, 4)
+        if (zlib.crc32(blob[:4]) & MASK32) != expected_crc:
+            raise ValueError("SC-VRP V4 base-only chunk CRC32 mismatch")
+        return (
+            np.broadcast_to(base_i16, (Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16)).copy(),
+            np.zeros((Z8_V3_CHANNELS, CHUNK_Z8, CHUNK_Z8), dtype=np.int16),
+            np.zeros((Z4_V3_CHANNELS, CHUNK_Y4, CHUNK_Y4), dtype=np.int16),
+        )
+    if mode_byte not in (0, 1, 2) or len(blob) < 12:
+        raise ValueError("Invalid SC-VRP V4 predictor mode or header")
+    (_, _, _, comp_len) = struct.unpack_from("<HBBI", blob, 0)
+    if 8 + comp_len + 4 != len(blob):
+        raise ValueError("SC-VRP V4 chunk compressed length mismatch")
+    (expected_crc,) = struct.unpack_from("<I", blob, 8 + comp_len)
+    if (zlib.crc32(blob[:8 + comp_len]) & MASK32) != expected_crc:
+        raise ValueError("SC-VRP V4 chunk CRC32 mismatch")
+    decomp = zstd.ZstdDecompressor(dict_data=zstd_dict) if zstd_dict is not None else zstd.ZstdDecompressor()
+    raw = decomp.decompress(blob[8:8 + comp_len], max_output_size=2 * 1024 * 1024)
+    zd_pred, pos = _unpack_self_delimiting_grid(raw, Z16_CHANNELS, CHUNK_Z16, 0)
+    z8_i32, pos = _unpack_self_delimiting_grid(raw, Z8_V3_CHANNELS, CHUNK_Z8, pos)
+    z4_i32, pos = _unpack_self_delimiting_grid(raw, Z4_V3_CHANNELS, CHUNK_Y4, pos)
+    if pos != len(raw):
+        raise ValueError("Corrupted SC-VRP V4 chunk payload")
+    if mode_byte == 1:
+        np.cumsum(zd_pred, axis=2, out=zd_pred)
+    elif mode_byte == 2:
+        np.cumsum(zd_pred, axis=1, out=zd_pred)
+        np.cumsum(zd_pred, axis=2, out=zd_pred)
+    z16_i32 = zd_pred + base_i16.astype(np.int32)
+    if (
+        np.any(z16_i32 < -32768) or np.any(z16_i32 > 32767)
+        or np.any(z8_i32 < -32768) or np.any(z8_i32 > 32767)
+        or np.any(z4_i32 < -32768) or np.any(z4_i32 > 32767)
+    ):
+        raise ValueError("Decoded SC-VRP V4 int16 overflow")
+    return z16_i32.astype(np.int16), z8_i32.astype(np.int16), z4_i32.astype(np.int16)
+
+
 def build_raw_chunk_candidates(z16_q: np.ndarray, y4_q: np.ndarray) -> tuple[tuple[int, bytes], tuple[int, bytes]] | None:
     """Build raw uncompressed V1 (per-channel) and V2 (coupled cell-gated) chunk payloads, or None if all-zero."""
     z16_q = np.ascontiguousarray(z16_q, dtype=np.int16)
@@ -840,7 +1089,9 @@ class MaterialChunkReader:
                 raise ValueError("Chunk count mismatch vs native_shape")
         self.step_z = np.asarray(self.header["step_z_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
         self.arch = str(self.header.get("arch", "v1_coupled24"))
-        if self.arch == "v3_pyr14":
+        self.is_pyramid = self.arch in ("v3_pyr14", "v5_ycocg_bimodal")
+        self.z16_base_i16 = np.asarray(self.header.get("z16_base_i16", [0] * Z16_CHANNELS), dtype=np.int16)
+        if self.is_pyramid:
             self.step_z8 = np.asarray(self.header["step_z8_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
             self.step_z4 = np.asarray(self.header["step_z4_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
             self.step_y = self.step_z4
@@ -881,7 +1132,10 @@ class MaterialChunkReader:
         blob = self._fp.read(length)
         if len(blob) != length:
             raise ValueError("Truncated V3 chunk payload read")
-        z16_q, z8_q, z4_q = decode_v3_pyramid_chunk(blob, zstd_dict=self._zdict)
+        if len(blob) >= 2 and struct.unpack_from("<H", blob, 0)[0] == CHUNK_BLOB_V4_MAGIC:
+            z16_q, z8_q, z4_q = decode_v4_pyramid_chunk(blob, self.z16_base_i16, zstd_dict=self._zdict)
+        else:
+            z16_q, z8_q, z4_q = decode_v3_pyramid_chunk(blob, zstd_dict=self._zdict)
         return z16_q, z8_q, z4_q, length
 
     def gather_latent_window(self, x0: int, y0: int, w_out: int, h_out: int) -> tuple[np.ndarray, dict[str, Any]]:
@@ -891,7 +1145,7 @@ class MaterialChunkReader:
         h_full, w_full, _ = self.header["native_shape"]
         h4, w4 = h_out // 4, w_out // 4
         win_h4, win_w4 = h4 + 4, w4 + 4
-        out_c = PYR14_CHANNELS if self.arch == "v3_pyr14" else (Y4_CHANNELS + Z16_CHANNELS)
+        out_c = PYR14_CHANNELS if self.is_pyramid else (Y4_CHANNELS + Z16_CHANNELS)
         if self.is_const_all:
             receipt = {
                 "chunks_touched": 0,
@@ -909,7 +1163,7 @@ class MaterialChunkReader:
         xs4 = (np.arange(cx4_start, cx4_start + win_w4, dtype=np.int64) % w4_full)
         h16_full, w16_full = h_full // 16, w_full // 16
 
-        if self.arch == "v3_pyr14":
+        if self.is_pyramid:
             h8_full, w8_full = h_full // 8, w_full // 8
             n8y = 2 * ys4 - 1
             iy8_0 = (n8y // 4) % h8_full

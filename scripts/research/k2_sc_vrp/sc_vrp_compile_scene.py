@@ -51,8 +51,10 @@ from sc_vrp_numpy import (
     Z16_CHANNELS,
     build_raw_chunk_candidates,
     build_raw_v3_pyramid_chunk,
+    build_raw_v4_pyramid_chunk,
     finalize_chunk_from_candidates,
     finalize_v3_pyramid_chunk,
+    finalize_v4_pyramid_chunk,
     pack_material_stream,
 )
 from sc_vrp_model import (
@@ -110,6 +112,7 @@ def _serialize_cached_owners_bundle(
     (bundle_dir / bin_rel).write_bytes(bin_bytes)
 
     is_v3_bundle = decoder.is_v3
+    is_v5_bundle = bool(getattr(decoder, "ycocg_skip", False))
     owner_raw_cands: dict[int, list] = {}
     owner_headers: dict[int, dict[str, Any]] = {}
     owner_diag_raw: dict[int, dict[str, float]] = {}
@@ -135,13 +138,18 @@ def _serialize_cached_owners_bundle(
                     continue
                 h, w, _ = hdr["native_shape"]
                 gh, gw = h // CHUNK_NATIVE, w // CHUNK_NATIVE
+                base_arr = np.asarray(hdr.get("z16_base_i16", [0] * Z16_CHANNELS), dtype=np.int16)
                 cands_list = []
                 for cy in range(gh):
                     for cx in range(gw):
                         zc = z16_q[:, cy * CHUNK_Z16:(cy + 1) * CHUNK_Z16, cx * CHUNK_Z16:(cx + 1) * CHUNK_Z16]
                         z8c = z8_q[:, cy * CHUNK_Z8:(cy + 1) * CHUNK_Z8, cx * CHUNK_Z8:(cx + 1) * CHUNK_Z8]
                         z4c = z4_q[:, cy * CHUNK_Y4:(cy + 1) * CHUNK_Y4, cx * CHUNK_Y4:(cx + 1) * CHUNK_Y4]
-                        cv3 = build_raw_v3_pyramid_chunk(zc, z8c, z4c)
+                        cv3 = (
+                            build_raw_v4_pyramid_chunk(zc, z8c, z4c, base_arr)
+                            if is_v5_bundle
+                            else build_raw_v3_pyramid_chunk(zc, z8c, z4c)
+                        )
                         cands_list.append(cv3)
                         if cv3 is not None:
                             dict_samples.append(cv3[1])
@@ -170,7 +178,7 @@ def _serialize_cached_owners_bundle(
                             dict_samples.append(cand[1][1])
                 owner_raw_cands[owner_id] = cands_list
 
-    fin_fn = finalize_v3_pyramid_chunk if is_v3_bundle else finalize_chunk_from_candidates
+    fin_fn = finalize_v4_pyramid_chunk if is_v5_bundle else (finalize_v3_pyramid_chunk if is_v3_bundle else finalize_chunk_from_candidates)
     comp_plain = zstd.ZstdCompressor(level=19)
     plain_blobs_by_owner: dict[int, list[bytes]] = {}
     plain_total = 0
@@ -315,20 +323,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--basis-materials", type=int, nargs="+", default=DEFAULT_BASIS_MATERIALS)
     parser.add_argument("--basis-steps", type=int, default=800)
-    parser.add_argument("--owner-ste-steps", type=int, default=120)
-    parser.add_argument("--owner-refine-steps", type=int, default=20)
-    parser.add_argument("--arch", type=str, choices=["v4_pyr14_wafflefree", "v3_pyr14", "v1_coupled24"], default="v4_pyr14_wafflefree")
+    parser.add_argument("--owner-ste-steps", type=int, default=0)
+    parser.add_argument("--owner-refine-steps", type=int, default=28)
+    parser.add_argument("--arch", type=str, choices=["v5_ycocg_bimodal", "v4_pyr14_wafflefree", "v3_pyr14", "v1_coupled24"], default="v5_ycocg_bimodal")
     parser.add_argument("--decoder-preset", type=str, choices=["standard", "compact", "micro"], default="compact")
     parser.add_argument("--init-decoder-from", type=Path, default=None)
     parser.add_argument("--z16-interp", type=str, choices=["nearest", "bilinear"], default="bilinear")
-    parser.add_argument("--step-z", type=float, default=0.28)
-    parser.add_argument("--step-y-meso", type=float, default=0.24)
-    parser.add_argument("--step-y-fine", type=float, default=0.30)
-    parser.add_argument("--deadzone-meso", type=float, default=0.85)
-    parser.add_argument("--deadzone-fine", type=float, default=1.00)
-    parser.add_argument("--cell-deadzone", type=float, default=0.95)
-    parser.add_argument("--top-cell-frac", type=float, default=0.007)
-    parser.add_argument("--rate-lambda", type=float, default=0.045)
+    parser.add_argument("--step-z", type=float, default=0.095)
+    parser.add_argument("--step-y-meso", type=float, default=0.13)
+    parser.add_argument("--step-y-fine", type=float, default=0.15)
+    parser.add_argument("--deadzone-meso", type=float, default=0.65)
+    parser.add_argument("--deadzone-fine", type=float, default=0.72)
+    parser.add_argument("--cell-deadzone", type=float, default=0.0)
+    parser.add_argument("--top-cell-frac", type=float, default=1.0)
+    parser.add_argument("--rate-lambda", type=float, default=0.018)
     parser.add_argument("--use-uv-safe-mask", action="store_true")
     parser.add_argument("--max-seconds", type=float, default=280.0)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT / "stage3_full_cohort_v1")
@@ -347,7 +355,7 @@ def main() -> None:
 
     native_manifest_path = CAPACITY_WORK / "g_data_full_v1/manifest.json"
     cond_manifest_path = CAPACITY_WORK / "spatial_conditions_v1/bundle/manifest.json"
-    geom_manifest_path = TMP_GPU_PROBES_DIR / "k2_scene_full_independent_optics_20261230/geometry_manifest.json"
+    geom_manifest_path = TMP_GPU_PROBES_DIR / "k2_scene_full_independent_optics_20261230/authored_scene_geometry_manifest.json"
     if reference(native_manifest_path)["sha256"] != NATIVE_MANIFEST_SHA:
         raise ValueError("g_data_full_v1 manifest SHA mismatch")
     if reference(cond_manifest_path)["sha256"] != CONDITIONS_MANIFEST_SHA:
@@ -384,6 +392,8 @@ def main() -> None:
             raise RuntimeError(f"GPU free memory {free_gpu} below 3 GiB")
         torch.cuda.set_per_process_memory_fraction(min(4 * GIB / total_gpu, 1.0))
         torch.cuda.reset_peak_memory_stats()
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.benchmark = True
         device = torch.device("cuda")
         loss_fn = SCVRPSourceLoss(blur=0.025).to(device)
@@ -409,16 +419,19 @@ def main() -> None:
             compiled_owners = set()
             history = []
         else:
-            in_ch_new = PYR14_CHANNELS if args.arch in ("v4_pyr14_wafflefree", "v3_pyr14") else (Y4_CHANNELS + Z16_CHANNELS)
-            wf_new = (args.arch == "v4_pyr14_wafflefree")
-            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset], in_ch=in_ch_new, waffle_free=wf_new).to(device)
+            in_ch_new = PYR14_CHANNELS if args.arch in ("v5_ycocg_bimodal", "v4_pyr14_wafflefree", "v3_pyr14") else (Y4_CHANNELS + Z16_CHANNELS)
+            wf_new = args.arch in ("v5_ycocg_bimodal", "v4_pyr14_wafflefree")
+            ycocg_new = (args.arch == "v5_ycocg_bimodal")
+            decoder = SCVRPSharedDecoder(
+                *DECODER_PRESETS[args.decoder_preset], in_ch=in_ch_new, waffle_free=wf_new, ycocg_skip=ycocg_new
+            ).to(device)
             st = None
             basis_step = 0
             basis_done = (args.basis_steps <= 0)
             compiled_owners = set()
             history = []
 
-        arch_eff = "v3_pyr14" if decoder.is_v3 else "v1_coupled24"
+        arch_eff = "v5_ycocg_bimodal" if getattr(decoder, "ycocg_skip", False) else ("v3_pyr14" if decoder.is_v3 else "v1_coupled24")
 
         # --- STAGE 1: Diverse 12-Owner Bistro Basis Joint Training of Shared FP16 Decoder ---
         if not basis_done:
@@ -459,7 +472,8 @@ def main() -> None:
             torch.cuda.empty_cache()
 
             act_b_mats = sorted(b_fields)
-            opt_dec = SOAP(list(decoder.parameters()), lr=1.2e-3, betas=(0.95, 0.95),
+            dec_train_params = [p for p in decoder.parameters() if p.requires_grad]
+            opt_dec = SOAP(dec_train_params, lr=1.2e-3, betas=(0.95, 0.95),
                            weight_decay=1e-4, precondition_frequency=20)
             lat_p = []
             for mi in act_b_mats:
@@ -499,20 +513,23 @@ def main() -> None:
                         basis_locked = True
 
                 picks = [act_b_mats[int(i) % len(act_b_mats)] for i in rng.permutation(len(act_b_mats))[:8]]
-                feat_l, targ_l, sh_l, x0_l, y0_l, sd_l, im_l = [], [], [], [], [], [], []
+                feat_l, targ_l, uv_l, sh_l, x0_l, y0_l, sd_l, im_l = [], [], [], [], [], [], [], []
                 lo_l, hi_l, m9_l, cu_l, sy_l, sz_l, ps_l = [], [], [], [], [], [], []
                 for mi in picks:
                     f = b_fields[mi]
                     h, w, _ = f.native_shape
                     x0 = int(rng.integers(0, w // 4)) * 4
                     y0 = int(rng.integers(0, h // 4)) * 4
-                    if f.source_semantics.get("alpha_mode") == "MASK" and rng.random() < 0.80:
+                    if (f.source_semantics.get("alpha_mode") == "MASK" or float(f.active_y4.mean().item()) < 0.90) and rng.random() < 0.85:
                         act_yx = torch.nonzero(f.active_y4[0, 0] > 0.5, as_tuple=False)
                         if len(act_yx) > 0:
                             pk = act_yx[int(rng.integers(0, len(act_yx)))]
                             y0 = int((int(pk[0]) * 4 - csz // 2) % h) // 4 * 4
                             x0 = int((int(pk[1]) * 4 - csz // 2) % w) // 4 * 4
                     feat_l.append(f.gather_window_torch(x0, y0, csz, csz, mode=qmode, noise_scale=nscale))
+                    ys4_u = torch.arange(y0 // 4, (y0 + csz) // 4, device=device) % f.h4
+                    xs4_u = torch.arange(x0 // 4, (x0 + csz) // 4, device=device) % f.w4
+                    uv_l.append(f.active_y4[:, :, ys4_u][:, :, :, xs4_u].repeat_interleave(4, dim=2).repeat_interleave(4, dim=3))
                     tex = b_tex_u16[mi]
                     ys = np.arange(y0, y0 + csz) % h
                     xs = np.arange(x0, x0 + csz) % w
@@ -542,11 +559,13 @@ def main() -> None:
                 )
                 loss, terms = loss_fn(
                     cu9, alog, tb, im_l, fb, torch.cat(sy_l), torch.cat(sz_l),
+                    active_uv_b1hw=torch.cat(uv_l, dim=0),
                     rate_lambda=args.rate_lambda, include_ot=(basis_step % 2 == 0),
                 )
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(decoder.parameters(), 1.5)
                 opt_dec.step()
+                decoder.clamp_head_row_norms_(2.2)
                 opt_lat.step()
                 if basis_step % 50 == 0:
                     for mi in act_b_mats:
@@ -571,7 +590,7 @@ def main() -> None:
                 npz_out = owner_cache_dir / f"owner_{ow:03d}.npz"
                 if ow in compiled_owners and npz_out.is_file():
                     continue
-                if time.monotonic() - started > args.max_seconds - 28.0:
+                if time.monotonic() - started > args.max_seconds - 42.0:
                     _atomic_save_torch(state_path, {
                         "decoder_state": decoder.state_dict(),
                         "basis_step": basis_step,
@@ -609,6 +628,7 @@ def main() -> None:
                         "step_z8_fp16": [float(np.float16(args.step_y_meso))] * 4,
                         "step_z4_fp16": [float(np.float16(args.step_y_fine))] * 2,
                         "pcg_scales_fp16": [0.0, 0.0, 0.0, 0.0],
+                        "z16_base_i16": [0] * 8,
                     }
                     np.savez(
                         npz_out,
@@ -652,11 +672,11 @@ def main() -> None:
                             comp_scale = max(comp_scale, 1.35)
                         owner_cell_frac = min(act_frac, args.top_cell_frac * comp_scale)
 
-                targ_gpu = torch.from_numpy(full_f32.transpose(2, 0, 1)).to(device)  # (9, H, W) on GPU!
+                targ_cpu = torch.from_numpy(full_f32.transpose(2, 0, 1))
                 del full_f32
                 is_m = (f.source_semantics.get("alpha_mode") == "MASK")
 
-                # Fast Phase-B random-crop STE discovery
+                # Fast Phase-B random-crop STE discovery (optional when owner_ste_steps > 0)
                 if args.owner_ste_steps > 0:
                     opt_o = torch.optim.RMSprop(f.latent_parameters(), lr=4.5e-3, alpha=0.99, eps=1e-6)
                     rng_o = np.random.default_rng(20270200 + ow)
@@ -674,9 +694,9 @@ def main() -> None:
                                     y0 = int((int(pk[0]) * 4 - csz // 2) % h) // 4 * 4
                                     x0 = int((int(pk[1]) * 4 - csz // 2) % w) // 4 * 4
                             feats_o.append(f.gather_window_torch(x0, y0, csz, csz, mode="ste"))
-                            ys_t = torch.arange(y0, y0 + csz, device=device) % h
-                            xs_t = torch.arange(x0, x0 + csz, device=device) % w
-                            targs_o.append(targ_gpu[:, ys_t][:, :, xs_t])
+                            ys_t = torch.arange(y0, y0 + csz) % h
+                            xs_t = torch.arange(x0, x0 + csz) % w
+                            targs_o.append(targ_cpu[:, ys_t][:, :, xs_t].to(device))
                             x0_o.append(x0 - 4)
                             y0_o.append(y0 - 4)
                         pcg_o = evaluate_rotated_pcg_batch_torch([(h, w)] * nb_c, x0_o, y0_o, csz + 8, csz + 8, [f.pcg_seeds_u32] * nb_c, device)
@@ -702,33 +722,55 @@ def main() -> None:
                 if (not decoder.is_v3) and (0.0 <= args.top_cell_frac < 1.0):
                     f.lock_top_structural_cells_(owner_cell_frac)
 
-                # Phase C: 100%-coverage full-tile STE co-refinement directly against GPU targ_gpu
+                # Phase C: 100%-coverage full-tile (256x256) noise-warmup -> exact STE co-refinement (<1.8 GiB VRAM!)
+                tsize = 256
                 coords = []
-                for y0 in range(0, h, 256):
-                    for x0 in range(0, w, 256):
-                        sub_act = f.active_y4[0, 0, y0 // 4:(y0 + 256) // 4, x0 // 4:(x0 + 256) // 4]
-                        sub_z = f.active_z16[0, 0, y0 // 16:(y0 + 256) // 16, x0 // 16:(x0 + 256) // 16]
+                for y0 in range(0, h, tsize):
+                    for x0 in range(0, w, tsize):
+                        sub_act = f.active_y4[0, 0, y0 // 4:(y0 + tsize) // 4, x0 // 4:(x0 + tsize) // 4]
+                        sub_z = f.active_z16[0, 0, y0 // 16:(y0 + tsize) // 16, x0 // 16:(x0 + tsize) // 16]
                         if float(sub_act.max()) < 0.5 and float(sub_z.max()) < 0.5:
                             continue
                         coords.append((x0, y0))
 
                 if coords and args.owner_refine_steps > 0:
-                    opt_ref = torch.optim.Adam(f.latent_parameters(), lr=5e-3)
+                    opt_ref = torch.optim.Adam(f.latent_parameters(), lr=6e-3)
                     sched_ref = torch.optim.lr_scheduler.CosineAnnealingLR(opt_ref, T_max=args.owner_refine_steps, eta_min=5e-4)
-                    b_tile = 4
-                    for _ in range(args.owner_refine_steps):
+                    b_tile = 8
+                    pcg_batches_cpu = []
+                    uv_batches = []
+                    for si in range(0, len(coords), b_tile):
+                        sub_c = coords[si:si + b_tile]
+                        nb = len(sub_c)
+                        pcg_batches_cpu.append(evaluate_rotated_pcg_batch_torch(
+                            [(h, w)] * nb, [x0 - 4 for x0, _ in sub_c], [y0 - 4 for _, y0 in sub_c],
+                            tsize + 8, tsize + 8, [f.pcg_seeds_u32] * nb, device,
+                        ).cpu())
+                        uv_batches.append(torch.cat([
+                            f.active_y4[:, :, y0 // 4:(y0 + tsize) // 4, x0 // 4:(x0 + tsize) // 4]
+                            .repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)
+                            for x0, y0 in sub_c
+                        ], dim=0))
+                    torch.cuda.empty_cache()
+
+                    warm_n = max(4, args.owner_refine_steps // 4) if args.owner_ste_steps == 0 else 0
+                    for rstep in range(args.owner_refine_steps):
+                        if rstep < warm_n:
+                            rmode, rnscale = "noise", float(rstep + 1) / float(warm_n)
+                        else:
+                            rmode, rnscale = "ste", 0.0
                         opt_ref.zero_grad(set_to_none=True)
-                        for si in range(0, len(coords), b_tile):
+                        for b_idx, si in enumerate(range(0, len(coords), b_tile)):
                             sub_c = coords[si:si + b_tile]
                             nb = len(sub_c)
-                            feats = torch.cat([f.gather_window_torch(x0, y0, 256, 256, mode="ste") for x0, y0 in sub_c], dim=0)
-                            targs = torch.stack([targ_gpu[:, y0:y0 + 256, x0:x0 + 256] for x0, y0 in sub_c], dim=0)
-                            pcgs = evaluate_rotated_pcg_batch_torch(
-                                [(h, w)] * nb, [x0 - 4 for x0, _ in sub_c], [y0 - 4 for _, y0 in sub_c],
-                                264, 264, [f.pcg_seeds_u32] * nb, device,
-                            )
+                            feats = torch.cat([
+                                f.gather_window_torch(x0, y0, tsize, tsize, mode=rmode, noise_scale=rnscale)
+                                for x0, y0 in sub_c
+                            ], dim=0)
+                            targs = torch.stack([targ_cpu[:, y0:y0 + tsize, x0:x0 + tsize] for x0, y0 in sub_c], dim=0).to(device, non_blocking=True)
+                            pcg_b = pcg_batches_cpu[b_idx].to(device, non_blocking=True)
                             cu9, alog = decoder.decode_unorm9(
-                                feats, pcgs,
+                                feats, pcg_b,
                                 f.lo7.unsqueeze(0).expand(nb, -1), f.hi7.unsqueeze(0).expand(nb, -1),
                                 f.mask9.unsqueeze(0).expand(nb, -1), f.const_unorm9.unsqueeze(0).expand(nb, -1),
                                 pcg_scales_b4=f.pcg_scales_param.unsqueeze(0).expand(nb, -1),
@@ -737,25 +779,28 @@ def main() -> None:
                             loss, _ = loss_fn(
                                 cu9, alog, targs, [is_m] * nb, feats,
                                 f.step_y.expand(nb, -1, -1, -1), f.step_z.expand(nb, -1, -1, -1),
+                                active_uv_b1hw=uv_batches[b_idx],
                                 rate_lambda=args.rate_lambda, include_ot=False,
                             )
                             (loss * (nb / max(len(coords), 1))).backward()
                         opt_ref.step()
                         sched_ref.step()
                         f.enforce_support_constraints_()
-                    del opt_ref, sched_ref
+                    del opt_ref, sched_ref, pcg_batches_cpu, uv_batches
 
                 hdr_dict = f.header_dict()
                 tmp_npz = owner_cache_dir / f"owner_{ow:03d}.partial.npz"
                 if decoder.is_v3:
                     z16_q, z8_q, z4_q = f.export_v3_quantized_int16(deadzone_fine_thresh=args.deadzone_fine)
+                    if getattr(decoder, "ycocg_skip", False):
+                        hdr_dict["z16_base_i16"] = f.compute_z16_base_i16(z16_q)
                     np.savez(tmp_npz, header_json=np.array(json.dumps(hdr_dict)), zq=z16_q, z8q=z8_q, z4q=z4_q)
                 else:
                     zq, yq = f.export_quantized_int16(deadzone_fine_thresh=args.deadzone_fine)
                     np.savez(tmp_npz, header_json=np.array(json.dumps(hdr_dict)), zq=zq, yq=yq)
                 tmp_npz.replace(npz_out)
 
-                del targ_gpu, f
+                del targ_cpu, f
                 torch.cuda.empty_cache()
                 compiled_owners.add(ow)
 

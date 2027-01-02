@@ -151,14 +151,27 @@ try:
 finally:
     d.close()
 
-# Tamper 1 byte inside a copied chunk payload and verify CRC32 rejection under -O
-tampered_chunk = bytearray(mod.Decoder(manifest_path, verify_files=False).math.encode_latent_chunk(
-    __import__('numpy').zeros((8, 16, 16), dtype='int16'),
-    __import__('numpy').ones((16, 64, 64), dtype='int16'),
-))
-tampered_chunk[9] ^= 0x5A
-numpy_mod = mod.Decoder(manifest_path, verify_files=False).math
-expect_val_err('corrupted_chunk_crc32', lambda: numpy_mod.decode_latent_chunk(bytes(tampered_chunk)))
+# Tamper 1 byte inside an actual chunk payload of the bundle and verify CRC32 rejection under -O
+d_neg = mod.Decoder(manifest_path, verify_files=False)
+try:
+    non_const_mat = next(
+        int(r['material']) for r in manifest['materials']
+        if not all(d_neg._reader(int(r['material'])).header['const_mask9'])
+    )
+    rdr = d_neg._reader(non_const_mat)
+    s0, e0 = int(rdr.offsets[0]), int(rdr.offsets[1])
+    rdr._fp.seek(rdr.payload_base + s0)
+    real_blob = bytearray(rdr._fp.read(e0 - s0))
+    real_blob[-1] ^= 0x5A
+    if getattr(rdr, 'is_pyramid', False) or rdr.arch == 'v3_pyr14':
+        if hasattr(d_neg.math, 'CHUNK_BLOB_V4_MAGIC') and int.from_bytes(real_blob[:2], 'little') == d_neg.math.CHUNK_BLOB_V4_MAGIC:
+            expect_val_err('corrupted_chunk_crc32', lambda: d_neg.math.decode_v4_pyramid_chunk(bytes(real_blob), rdr.z16_base_i16, zstd_dict=rdr._zdict))
+        else:
+            expect_val_err('corrupted_chunk_crc32', lambda: d_neg.math.decode_v3_pyramid_chunk(bytes(real_blob), zstd_dict=rdr._zdict))
+    else:
+        expect_val_err('corrupted_chunk_crc32', lambda: d_neg.math.decode_latent_chunk(bytes(real_blob), zstd_dict=rdr._zdict))
+finally:
+    d_neg.close()
 
 print(json.dumps({'optimized_flag': sys.flags.optimize, 'checks': checks}))
 '''
