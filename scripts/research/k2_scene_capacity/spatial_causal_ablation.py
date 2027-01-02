@@ -454,7 +454,8 @@ def select_top_gradient_cells(target_1chw: torch.Tensor, top_k: int = 168) -> to
 
 def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Reader,
                        cache_desc: dict, spatial_loss_fn: SpatialSourceLoss,
-                       steps: int, output_dir: Path, started: float, max_seconds: float) -> dict:
+                       spatial_steps: int, fast_steps: int, output_dir: Path,
+                       started: float, max_seconds: float) -> dict:
     device = "cuda"
     with closing(NativeCacheReader(cache_desc["path"])) as nreader:
         tile = nreader.tile(*row["tile_xy"])
@@ -517,14 +518,17 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
     m1 = spatial_model.SpatialG().to(device).eval()  # eval() freezes BN running stats!
     m1.load_state_dict(copy.deepcopy(state8192["model_state"]), strict=True)
     style1 = nn.Parameter(state8192["owner_inputs"][owner]["style"].clone().to(device))
-    opt1 = torch.optim.Adam(list(m1.parameters()) + [style1], lr=2e-4)
-    sched1 = torch.optim.lr_scheduler.CosineAnnealingLR(opt1, T_max=steps, eta_min=2e-5)
-    for _ in range(steps):
+    opt1 = torch.optim.Adam(list(m1.parameters()) + [style1], lr=4e-4)
+    sched1 = torch.optim.lr_scheduler.CosineAnnealingLR(opt1, T_max=spatial_steps, eta_min=2e-5)
+    curve1 = []
+    for step_idx in range(spatial_steps):
         opt1.zero_grad(set_to_none=True)
         lat = torch.cat([style1.view(1, 20, 1, 1).expand(1, 20, 12, 12), noise16], dim=1)
         vals, diag = spatial_ranges_torch.decode(image_to_groups(m1(lat, cond32)[0]), roots_dev, bounds_dev, mask_dev, const_dev)
         cand = groups_to_image(vals)
         loss, _ = spatial_loss_fn(cand, target, row["source_semantics"], owner, rng1, diag, mask_dev, bounds_dev)
+        if step_idx % 100 == 0 or step_idx == spatial_steps - 1:
+            curve1.append([step_idx, float(loss.detach())])
         loss.backward()
         opt1.step()
         sched1.step()
@@ -535,7 +539,8 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
     arms_report["arm1_single_tile_same_loss"], p1 = evaluate_candidate(
         cand1, target, source_stats, spatial_loss_fn, local_ot_fn,
         row["source_semantics"], owner, mask_dev, bounds_dev, mask_np, const_np, patch_seed, source_corduroy)
-    arms_report["arm1_single_tile_same_loss"].update(spatial_floats=10240, steps=steps, seconds=time.monotonic() - t_arm)
+    arms_report["arm1_single_tile_same_loss"].update(
+        spatial_floats=10240, steps=spatial_steps, loss_curve=curve1, seconds=time.monotonic() - t_arm)
     columns.append(("arm1", p1))
     del m1, opt1
 
@@ -546,14 +551,17 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
     m2 = spatial_model.SpatialG().to(device).eval()
     m2.load_state_dict(copy.deepcopy(state8192["model_state"]), strict=True)
     style2 = nn.Parameter(state8192["owner_inputs"][owner]["style"].clone().to(device))
-    opt2 = torch.optim.Adam(list(m2.parameters()) + [style2], lr=2e-4)
-    sched2 = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=steps, eta_min=2e-5)
-    for _ in range(steps):
+    opt2 = torch.optim.Adam(list(m2.parameters()) + [style2], lr=4e-4)
+    sched2 = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=spatial_steps, eta_min=2e-5)
+    curve2 = []
+    for step_idx in range(spatial_steps):
         opt2.zero_grad(set_to_none=True)
         lat = torch.cat([style2.view(1, 20, 1, 1).expand(1, 20, 12, 12), noise16], dim=1)
         vals, _ = spatial_ranges_torch.decode(image_to_groups(m2(lat, cond32)[0]), roots_dev, bounds_dev, mask_dev, const_dev)
         cand = groups_to_image(vals)
         loss = local_ot_fn(cand, target, rng2)
+        if step_idx % 100 == 0 or step_idx == spatial_steps - 1:
+            curve2.append([step_idx, float(loss.detach())])
         loss.backward()
         opt2.step()
         sched2.step()
@@ -564,7 +572,8 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
     arms_report["arm2_single_tile_no_aligned_mse"], p2 = evaluate_candidate(
         cand2, target, source_stats, spatial_loss_fn, local_ot_fn,
         row["source_semantics"], owner, mask_dev, bounds_dev, mask_np, const_np, patch_seed, source_corduroy)
-    arms_report["arm2_single_tile_no_aligned_mse"].update(spatial_floats=10240, steps=steps, seconds=time.monotonic() - t_arm)
+    arms_report["arm2_single_tile_no_aligned_mse"].update(
+        spatial_floats=10240, steps=spatial_steps, loss_curve=curve2, seconds=time.monotonic() - t_arm)
     columns.append(("arm2", p2))
     del m2, opt2
 
@@ -574,10 +583,11 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
     rng3 = np.random.default_rng(patch_seed + 3)
     m3 = Root10FinePCGDecoder().to(device)
     opt3 = torch.optim.Adam(m3.parameters(), lr=2e-3)
-    sched3 = torch.optim.lr_scheduler.CosineAnnealingLR(opt3, T_max=steps, eta_min=1e-4)
+    sched3 = torch.optim.lr_scheduler.CosineAnnealingLR(opt3, T_max=fast_steps, eta_min=1e-4)
     p10_target_box4 = F.avg_pool2d(physical10(target), 4, 4)
     ggx_target_box4 = F.avg_pool2d(ggx_target, 4, 4)
-    for _ in range(steps):
+    curve3 = []
+    for step_idx in range(fast_steps):
         opt3.zero_grad(set_to_none=True)
         cand = m3(root10_grid, pcg18, bounds_dev, mask_dev, const_dev)
         box_l1 = (F.avg_pool2d(physical10(cand), 4, 4) - p10_target_box4).abs().mean()
@@ -585,6 +595,8 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
         ggx_box_l1 = (F.avg_pool2d(ggx_c, 4, 4) - ggx_target_box4).abs().mean()
         ot_l = local_ot_fn(cand, target, rng3)
         loss = 4.0 * box_l1 + 2.0 * ggx_box_l1 + 1.0 * ot_l
+        if step_idx % 200 == 0 or step_idx == fast_steps - 1:
+            curve3.append([step_idx, float(loss.detach())])
         loss.backward()
         opt3.step()
         sched3.step()
@@ -595,7 +607,7 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
         row["source_semantics"], owner, mask_dev, bounds_dev, mask_np, const_np, patch_seed, source_corduroy)
     arms_report["arm3_root10_fine_pcg_no_hard_rms"].update(
         spatial_floats=10240, decoder_params=sum(p.numel() for p in m3.parameters()),
-        steps=steps, seconds=time.monotonic() - t_arm)
+        steps=fast_steps, loss_curve=curve3, seconds=time.monotonic() - t_arm)
     columns.append(("arm3", p3))
     del m3, opt3
 
@@ -610,10 +622,10 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
     decoder_params = [p for name, p in m4.named_parameters() if not name.startswith("z")]
     opt4 = torch.optim.Adam([{"params": latent_params, "lr": 1.5e-2},
                              {"params": decoder_params, "lr": 3e-3}])
-    sched4 = torch.optim.lr_scheduler.CosineAnnealingLR(opt4, T_max=steps, eta_min=2e-4)
+    sched4 = torch.optim.lr_scheduler.CosineAnnealingLR(opt4, T_max=fast_steps, eta_min=2e-4)
     mask1 = m4.mask1  # 1.0 on active Z2 structural cells (16.4%), 0.0 on stationary interior (83.6%)
-    mask4 = m4.cell_mask4
-    for _ in range(steps):
+    curve4 = []
+    for step_idx in range(fast_steps):
         opt4.zero_grad(set_to_none=True)
         cand = m4(pcg18, bounds_dev, mask_dev, const_dev)
         p10_c = physical10(cand)
@@ -629,6 +641,8 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
         # 3) Local sharpened 4-scale Sinkhorn OT across whole tile
         ot_l = local_ot_fn(cand, target, rng4)
         loss = 3.0 * active_1px_l1 + 2.5 * active_ggx_1px + 3.0 * box4_l1 + 2.0 * ggx_box4_l1 + 0.6 * ot_l
+        if step_idx % 200 == 0 or step_idx == fast_steps - 1:
+            curve4.append([step_idx, float(loss.detach())])
         loss.backward()
         opt4.step()
         sched4.step()
@@ -638,7 +652,7 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
         cand4, target, source_stats, spatial_loss_fn, local_ot_fn,
         row["source_semantics"], owner, mask_dev, bounds_dev, mask_np, const_np, patch_seed, source_corduroy)
     arms_report["arm4_e2e_coupled_multiscale_latents"].update(
-        **m4.latent_float_equivalents(), steps=steps, seconds=time.monotonic() - t_arm)
+        **m4.latent_float_equivalents(), steps=fast_steps, loss_curve=curve4, seconds=time.monotonic() - t_arm)
     columns.append(("arm4", p4))
     del m4, opt4
 
@@ -668,11 +682,13 @@ def run_owner_ablation(owner: int, row: dict, state8192: dict, paid_reader: Read
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--owners", type=int, nargs="+", default=[215, 5])
-    parser.add_argument("--steps", type=int, default=1000)
+    parser.add_argument("--spatial-steps", type=int, default=350)
+    parser.add_argument("--steps", type=int, default=800)
     parser.add_argument("--seconds", type=float, default=300.0)
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--output", type=Path, default=WORK / "spatial_causal_ablation_v1")
     args = parser.parse_args()
-    if not 0 < args.seconds <= 300 or not 10 <= args.steps <= 2000:
+    if not 0 < args.seconds <= 300 or not 10 <= args.steps <= 2000 or not 10 <= args.spatial_steps <= 2000:
         raise ValueError("Causal ablation time/steps outside registered bounds")
 
     output = args.output.resolve()
@@ -714,10 +730,14 @@ def main():
             for owner in args.owners:
                 if owner not in selected_map:
                     raise ValueError(f"Owner {owner} not in fixed 57-owner selection")
+                owner_json = output / f"ablation_owner_{owner:03d}.json"
+                if args.resume and owner_json.exists():
+                    results[str(owner)] = json.loads(owner_json.read_bytes())
+                    continue
                 res = run_owner_ablation(owner, selected_map[owner], state8192, paid_reader,
-                                         cache_map[owner], spatial_loss_fn, args.steps,
-                                         output, started, args.seconds)
-                json_write(output / f"ablation_owner_{owner:03d}.json", res)
+                                         cache_map[owner], spatial_loss_fn, args.spatial_steps,
+                                         args.steps, output, started, args.seconds)
+                json_write(owner_json, res)
                 results[str(owner)] = res
 
         artifact_b = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
@@ -729,7 +749,8 @@ def main():
             "code": reference(__file__),
             "checkpoint": reference(ckpt_path),
             "selection": reference(selection_path),
-            "steps_per_arm": args.steps,
+            "spatial_steps": args.spatial_steps,
+            "fast_steps": args.steps,
             "owners": results,
             "resources": {
                 "elapsed_s": time.monotonic() - started,
