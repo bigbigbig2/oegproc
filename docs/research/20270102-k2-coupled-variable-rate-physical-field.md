@@ -165,4 +165,20 @@
      1. **`MASK` 镂空轮廓与前景耦合挤占**：`group 207` 花费 `369.5 KB`（`0.1762 bpp`）由 `/4` 神经 `Z4/Z8` 拟合密集 `1 px` 叶片 `alpha_cutoff` 剪影，近景仍将相邻椭圆黄杨叶融合为带针孔的裂叶轮廓；`group 15` `79%` 透明背景稀释前景损失约 `4×` 并挤占 `Z4/Z8` 自由度，使铁艺圆杆近景出现 `4–8 px` 倒角波纹。启用本协议 `2.1` 节预注册的显式 `1-bit` 二值剪影掩码平面 $M_\alpha$ 可在显著更低字节下实现 `100%` 像素级精确剪影，并将 `Z4/Z8` `100%` 释放给叶脉与平滑铁艺倒角。
      2. **`Z16` 斜率低频越界（`16 px` 暗色圆窝）与部分占空 UV 源预算欠配**：`SCVRPSourceLoss` 中 `Z16[0,3,4]` 率惩罚权重（`0.06`）较 `Z4`（`1.35`）低 `22.5×` 且无平滑约束，叠加全域统一 `rate_lambda=0.028` 对 `37.8%` 有效 UV 的 `owner 5` 仅分配 `0.0199 bpp`（全包尚余 `+413.6 KB` 预算），迫使优化器将 `2–8 px` 混凝土凹坑与铸铁锈坑塞入 `Z16[3,4]` 单格斜率顶点，在 `Rough=0.04` 镜面水泥与金属表面经双线性插值渲染成柔和 `16 px` 圆形暗窝，同时 `deadzone_meso=0.72` 削平了 `group 215` 柱础 `14 px` 螺旋卷草浮雕饰带。对 `Z16` 施加 `>=32 px` 宏观低通平滑正则、按有效前景/UV 占空比归一化 `rate_lambda` 释放 `Z8/Z4` 中细观浮雕容量，即可在不超出 `0.050 bpp` 前提下消除 `16 px` 暗窝并恢复近景凹坑唇边与卷草浮雕。
 
+### 6.5 Stage 3（`v6`）`10-bit` JBIG `ryg_rans` 精确剪影与宏观低通解耦阶段性实包及硬件验证（2027-01-03）
+
+针对 `6.4` 节锁定的两项 `1:1` 近景结构根因，实施 `SC-VRP v6` 阶段性闭环：
+- **源端拓扑自适应 `1-bit` 精确剪影平面**：在 `sc_vrp_numpy.py` 忠实接入 `ryg_rans` 16 条带交错 `10-bit` JBIG 因果邻域上下文自适应 `rANS` 无损二值位平面编解码器（每源拟合 `1024×u12` 概率表并以 Zstd 序列化入材质头），由 `sc_vrp_compile_scene.py::_is_binary_alpha_u16` 对纯二值硬边缘 `MASK` 源（半透明纹素占比 `< 0.5%`，如 `owner 207`）自动启用 `100%` 像素级无损剪影并对前景外色彩执行形态学内插，而含抗锯齿过渡肩部的细丝材质（如 `owner 15 / 60`）保持连续金字塔合成以兼顾远景 `M5` 覆盖率；同步在 `sc_vrp_decode.py`、`sc_vrp_cpu_ref.cpp` 与 `sc_vrp_wgsl_runtime.py`（`@binding(4) alpha_bits`）打通 `1-bit` 位平面精确覆盖。
+- **`Z16` `>=32 px` 宏观低通平滑解耦与有效占空率校准**：在 `sc_vrp_model.py` 对 `Z16` 施加二阶差分宏观平滑正则，阻止 `2–8 px` 碎石凹坑写入 `Z16` 斜率格点，迫使近景凹坑唇边与柱础卷草浮雕回归 `Z8/Z4`；修复高镂空源前景面积归一化对 `crater_cov` 二次项的放大偏差。
+
+1. **近景特写改善先行核验**：
+   - 6 重点源宽码率验证点（`stage3_v6_point6_optics_v6`，`prepared.json` SHA `4c98eb8620a34582cb7dbaad122dfcfa17c0794453828afe3de363264d672b1a`，`dists_scores.json` SHA `4d6f92dc1d8c06a257a7b4c0168017f7baa8d73929739d05c04e01882d9ac39b`）：8 帧 `DISTS` 均值 `group 5` 较 `v5` 下降 **`55.1%`（`0.272585 → 0.1224`）**，`group 207` 下降 **`46.1%`（`0.114248 → 0.0615`，`1:1` 叶片粘连 `100%` 消除）**，`group 215` 下降 **`22.8%`（`0.132232 → 0.1020`）**。
+   - 目标码率校准核验（`stage3_v6_0045_check_optics`，`prepared.json` SHA `431bee939d17aba8350c1f3b1076565657a31536f314e450a4256d4d870ade2a`，`dists_scores.json` SHA `f7d906fbbba1a2239e2ddd940ca1a6eefa197a90f7bc9f802ae8fae3ac9c2a75`）：在 `owner 5` 压入 `0.02638 bpp` 下 8 帧 `DISTS` 均值仍较 `v5` 下降 **`37.6%`（`0.272585 → 0.1702`）**，`group 215` 下降 **`15.6%`（`0.132232 → 0.1116`）**。
+
+2. **全 60 材质 / 58 唯一源 `SC-VRP v6` 实包、独立资格与 `C++20 / WebGPU WGSL + BC7/BC5` 硬件对拍**：
+   - **全队列实包（`stage3_full_cohort_v6_final/bundle`）**：`manifest.json` SHA `0395b63f4cb34d50d143a7f960f7c20d9307e261d0f153e52e79a8893a5468d9`（`compile_summary.json` SHA `27a1326ebaa1a2fdb56c4b383ffbae8b5be5cde3d1b0595fe892c99ec181d59c`）；**全额付费总字节 `2,426,906 B`（`2.3145 MiB`）= `0.0472337726 bpp`**（其中 58 份潜码与剪影流 `2,191,574 B = 0.042654 bpp`，固定公共开销 `235,332 B`，单源中位数 **`0.02043 bpp`**，`owner 5 = 52,076 B / 0.02483 bpp < 0.025 bpp`，`owner 215 = 85,289 B / 0.08134 bpp`，`owner 207 = 478,500 B / 0.22817 bpp`；**折算完整 Bistro `1,050,988,544` 逻辑纹素为 `5,838,889 B = 0.044445 bpp`**，命中 `0.025–0.050 bpp` 目标区间）。
+   - **全 60 材质独立资格（`stage3_full_cohort_v6_final_qual/qualification.json`，SHA `d96f734ee4018cfa79a436d9a53d7f82e65bcf7ac206c74fef3a842eea10167e`）**：`SC_VRP_PAID_BUNDLE_QUALIFIED`，Torch vs NumPy 最大绝对误差 `1.6689e-6 <= 5e-6`，跨块 `16 px` Halo `0` 位差，`-B -I` 零 Torch 隔离与 `-O` 5/5 负控通过。
+   - **`C++20 / WebGPU WGSL + 封存 BC7/BC5` 硬件验证（`stage3_full_cohort_v6_final_wgsl_cpp20/wgsl_cpp20_runtime_report.json`，SHA `ea0380bcf9b998d6f0ed404c4dd1fde1b8b4fd327be8c7dc152fb17e8730c72f`）**：`SC_VRP_CPP20_AND_WEBGPU_WGSL_RUNTIME_VERIFIED`（测试材质 `5, 215, 207, 15`），`C++20 vs NumPy = 1.6727e-6`、`WGSL vs C++20 = 1.1250e-6`、`WGSL vs NumPy = 1.8738e-6`，宏块内与跨宏块 `16 px` `BC7/BC5` Halo 字节差异 **`0 Bytes`**，瞬态显存 **`10.3613 MiB <= 24.0 MiB`**，端到端冷宏块时延 **`P50 = 1.1755 ms`（`P95 = 1.2700 ms` << `10.0 ms`）**。
+   - **阶段性未尽项与后续突破焦点**：终版实包四组 32 帧 Cycles 光追收据（`stage3_full_cohort_v6_final_optics_v6`）正在收尾落盘；当前非常量材质内部纹理仍统一由单一 `SC-VRP` 金字塔物理场承载，距离 `0.025 bpp` 极限挑战线与全视角 `1:1` 近乎无损仍需引入按材质族群异质路由（周期晶格/SDF 轮廓/跨材质叶片与风化共享原型字典）及补齐完整 Bistro 147 闭组整包与解析 LEAN Mip 链封板。
+
 

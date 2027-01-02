@@ -106,6 +106,8 @@ def _load_cpp_fn(dll_path: Path):
         ctypes.POINTER(ctypes.c_float),
         ctypes.POINTER(ctypes.c_float),
         ctypes.POINTER(ctypes.c_float),
+        ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_uint32),
         ctypes.POINTER(ctypes.c_float),
     ]
     fn.restype = ctypes.c_int32
@@ -527,6 +529,7 @@ struct HeadMeta {
 @group(0) @binding(1) var<uniform> hmeta: HeadMeta;
 @group(0) @binding(2) var<storage, read_write> out272_signed: array<f32>;
 @group(0) @binding(3) var<storage, read_write> pages_unorm: array<f32>;
+@group(0) @binding(4) var<storage, read> alpha_bits: array<u32>;
 
 fn lin_to_srgb(lin: f32) -> f32 {
   let x = clamp(lin, 0.0, 1.0);
@@ -571,6 +574,10 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   );
   for (var c: u32 = 0u; c < 9u; c = c + 1u) {
     if (cm[c] != 0u) { signed9[c] = cv[c]; }
+  }
+  if (hmeta.cmask2.y != 0u) {
+    let pbit = oy * 272u + ox;
+    signed9[8] = select(0.0, 1.0, ((alpha_bits[pbit >> 5u] >> (pbit & 31u)) & 1u) != 0u);
   }
 
   let dst272 = (oy * 272u + ox) * 9u;
@@ -676,6 +683,7 @@ async (req) => {
   device.queue.writeBuffer(bWeights, 0, wBytes);
 
   const bFeat14  = buf(14 * 72 * 72 * 4, ST | GPUBufferUsage.COPY_DST);
+  const bAlpha   = buf(2312 * 4, ST | GPUBufferUsage.COPY_DST);
   const bParams  = buf(48, GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST);
   const bHMeta   = buf(192, GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST);
 
@@ -689,7 +697,7 @@ async (req) => {
   const rb272 = buf(bOut272.size, GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ);
   const rbBC  = buf(bBCOut.size, GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ);
 
-  const transientScratchBytes = bFeat14.size + bParams.size + bHMeta.size + bScratchA.size + bScratchB.size + bBCOut.size;
+  const transientScratchBytes = bFeat14.size + bAlpha.size + bParams.size + bHMeta.size + bScratchA.size + bScratchB.size + bBCOut.size;
 
   const bg1a = device.createBindGroup({ layout: p1a.getBindGroupLayout(0), entries: [
     { binding: 0, resource: { buffer: bFeat14 } },
@@ -719,6 +727,7 @@ async (req) => {
     { binding: 1, resource: { buffer: bHMeta } },
     { binding: 2, resource: { buffer: bOut272 } },
     { binding: 3, resource: { buffer: bScratchA } },
+    { binding: 4, resource: { buffer: bAlpha } },
   ]});
   const bgBC = device.createBindGroup({ layout: pBC.getBindGroupLayout(0), entries: [
     { binding: 0, resource: { buffer: bScratchA } },
@@ -727,6 +736,7 @@ async (req) => {
 
   function uploadCase(c) {
     device.queue.writeBuffer(bFeat14, 0, decodeB64(c.feat14_b64));
+    device.queue.writeBuffer(bAlpha, 0, decodeB64(c.alpha_bits_b64));
     device.queue.writeBuffer(bParams, 0, decodeB64(c.params_b64));
     device.queue.writeBuffer(bHMeta, 0, decodeB64(c.hmeta_b64));
   }
@@ -853,8 +863,21 @@ def _pack_hmeta_bytes(hdr: dict[str, Any]) -> bytes:
     lo = [float(x) for x in hdr["ranges_lo7"]] + [0.0]
     hi = [float(x) for x in hdr["ranges_hi7"]] + [0.0]
     cv = [float(x) for x in hdr["const_values9"]] + [0.0, 0.0, 0.0]
-    cm = [1 if bool(x) else 0 for x in hdr["const_mask9"]] + [0, 0, 0]
+    has_a = 1 if bool(hdr.get("has_exact_alpha_mask", False)) else 0
+    cm = [1 if bool(x) else 0 for x in hdr["const_mask9"]] + [has_a, 0, 0]
     return struct.pack("<8f8f12f12I", *lo, *hi, *cv, *cm)
+
+
+def _pack_alpha_bits_u32(alpha_win: np.ndarray | None, h_out: int = 272, w_out: int = 272) -> np.ndarray:
+    n_words = (h_out * w_out + 31) // 32
+    if alpha_win is None:
+        return np.zeros(n_words, dtype=np.uint32)
+    bits = (np.asarray(alpha_win).ravel() >= 0.5).astype(np.uint8)
+    pad_n = n_words * 32 - len(bits)
+    if pad_n > 0:
+        bits = np.concatenate((bits, np.zeros(pad_n, dtype=np.uint8)))
+    packed_u8 = np.packbits(bits, bitorder="little")
+    return np.frombuffer(packed_u8.tobytes(), dtype="<u4").copy()
 
 
 def _run_chromium_webgpu_job(job_dir: Path, req_obj: dict[str, Any], timeout_sec: float = 90.0) -> dict[str, Any]:
@@ -1024,6 +1047,8 @@ def main() -> None:
                 x0, y0 = mx0 - 8, my0 - 8
                 np_out = paid_dec.aligned_window(mi, x0, y0, 272, 272)
                 feat14, _ = rdr.gather_latent_window(x0, y0, 272, 272)
+                has_a_int = 1 if bool(getattr(rdr, "has_exact_alpha_mask", False)) else 0
+                alpha_u32 = _pack_alpha_bits_u32(rdr.last_alpha_window if has_a_int else None, 272, 272)
                 feat14_c = np.ascontiguousarray(feat14, dtype=np.float32)
                 cpp_out = np.empty((272, 272, 9), dtype=np.float32)
                 rc = cpp_fn(
@@ -1037,6 +1062,8 @@ def main() -> None:
                     hi_arr.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
                     feat14_c.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
                     flat_w.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
+                    has_a_int,
+                    alpha_u32.ctypes.data_as(ctypes.POINTER(ctypes.c_uint32)),
                     cpp_out.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
                 )
                 if rc != 0:
@@ -1049,6 +1076,7 @@ def main() -> None:
                 wgsl_cases.append({
                     "name": cname,
                     "feat14_b64": base64.b64encode(feat14_c.tobytes()).decode("ascii"),
+                    "alpha_bits_b64": base64.b64encode(alpha_u32.tobytes()).decode("ascii"),
                     "params_b64": base64.b64encode(_pack_params_bytes(x0, y0, h_full, w_full, seeds_arr.tolist(), pscales)).decode("ascii"),
                     "hmeta_b64": base64.b64encode(_pack_hmeta_bytes(hdr)).decode("ascii"),
                 })

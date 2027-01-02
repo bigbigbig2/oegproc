@@ -167,6 +167,8 @@ class Decoder:
                 hdr["native_shape"][:2], x0 - 4, y0 - 4, width + 8, height + 8, hdr["pcg_seeds_u32"]
             )
         out = self.math.forward_window_numpy(self.weights, feat22, pcg12, hdr)
+        if getattr(reader, "has_exact_alpha_mask", False) and getattr(reader, "last_alpha_window", None) is not None:
+            out[..., 8] = reader.last_alpha_window
         self.last_read = {
             "material": int(material),
             "origin_xy": [int(x0), int(y0)],

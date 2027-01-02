@@ -175,6 +175,8 @@ OEG_EXPORT int sc_vrp_eval_wafflefree_window_f32(
     const float* ranges_hi7,
     const float* feat14,          // (14, h4+4, w4+4)
     const float* all_weights_f32, // packed ordered_tensor_map() FP16->FP32
+    int32_t has_alpha_mask,       // 1 if exact 1-bit alpha_mask_bits overrides channel 8, else 0
+    const uint32_t* alpha_mask_bits, // packed 1-bit plane of (h_out * w_out + 31) / 32 u32 words (or nullptr)
     float* out_hwc9               // (h_out, w_out, 9) signed native F32
 ) {
     if (h_out <= 0 || w_out <= 0 || (h_out % 4) != 0 || (w_out % 4) != 0) {
@@ -507,6 +509,10 @@ OEG_EXPORT int sc_vrp_eval_wafflefree_window_f32(
                 if (const_mask9[c]) {
                     dst[c] = const_values9[c];
                 }
+            }
+            if (has_alpha_mask != 0 && alpha_mask_bits != nullptr) {
+                const int pbit = oy * w_out + ox;
+                dst[8] = ((alpha_mask_bits[pbit >> 5] >> (pbit & 31)) & 1u) ? 1.0f : 0.0f;
             }
         }
     }

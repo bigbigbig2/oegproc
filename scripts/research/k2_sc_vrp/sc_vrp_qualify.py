@@ -165,7 +165,7 @@ try:
     real_blob[-1] ^= 0x5A
     if getattr(rdr, 'is_pyramid', False) or rdr.arch == 'v3_pyr14':
         if hasattr(d_neg.math, 'CHUNK_BLOB_V4_MAGIC') and int.from_bytes(real_blob[:2], 'little') == d_neg.math.CHUNK_BLOB_V4_MAGIC:
-            expect_val_err('corrupted_chunk_crc32', lambda: d_neg.math.decode_v4_pyramid_chunk(bytes(real_blob), rdr.z16_base_i16, zstd_dict=rdr._zdict))
+            expect_val_err('corrupted_chunk_crc32', lambda: d_neg.math.decode_v4_pyramid_chunk(bytes(real_blob), rdr.z16_base_i16, zstd_dict=rdr._zdict, alpha_p1_u12=getattr(rdr, 'alpha_p1_u12', None)))
         else:
             expect_val_err('corrupted_chunk_crc32', lambda: d_neg.math.decode_v3_pyramid_chunk(bytes(real_blob), zstd_dict=rdr._zdict))
     else:
@@ -290,6 +290,8 @@ def main() -> None:
                 t_signed[..., 3:5] = t_signed[..., 3:5] * np.float32(2.0) - np.float32(1.0)
                 if bool(mask9.any()):
                     t_signed[..., mask9] = const9[mask9]
+                if getattr(reader, "has_exact_alpha_mask", False) and getattr(reader, "last_alpha_window", None) is not None:
+                    t_signed[..., 8] = reader.last_alpha_window
                 max_diff = float(np.max(np.abs(paid_tile - t_signed)))
                 if max_diff > NUMERIC_TOLERANCE:
                     raise ValueError(f"Torch vs NumPy parity exceeded {NUMERIC_TOLERANCE} on mat {mi}: {max_diff}")

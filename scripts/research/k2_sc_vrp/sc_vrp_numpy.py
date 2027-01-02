@@ -786,8 +786,10 @@ def build_raw_v4_pyramid_chunk(
     z8_q: np.ndarray,
     z4_q: np.ndarray,
     z16_base_i16: np.ndarray,
+    alpha_blk_u8: np.ndarray | None = None,
+    alpha_p1_u12: np.ndarray | None = None,
 ) -> tuple[int, bytes] | None:
-    """Build raw uncompressed V4 (0x5655) self-delimiting pyramid chunk relative to header z16_base_i16."""
+    """Build raw uncompressed V4 (0x5655) self-delimiting pyramid chunk (+ optional exact 1-bit rANS silhouette)."""
     z16_q = np.ascontiguousarray(z16_q, dtype=np.int16)
     z8_q = np.ascontiguousarray(z8_q, dtype=np.int16)
     z4_q = np.ascontiguousarray(z4_q, dtype=np.int16)
@@ -799,7 +801,12 @@ def build_raw_v4_pyramid_chunk(
     ):
         raise ValueError(f"Unexpected V4 chunk shapes: {z16_q.shape}, {z8_q.shape}, {z4_q.shape}")
     zd = z16_q.astype(np.int32) - base
-    if not np.any(zd) and not np.any(z8_q) and not np.any(z4_q):
+    has_alpha = alpha_blk_u8 is not None
+    if has_alpha:
+        alpha_blk_u8 = np.ascontiguousarray(alpha_blk_u8, dtype=np.uint8)
+        if alpha_blk_u8.shape != (CHUNK_NATIVE, CHUNK_NATIVE) or alpha_p1_u12 is None:
+            raise ValueError("Expected (256, 256) uint8 alpha_blk_u8 and 1024-entry alpha_p1_u12")
+    if not np.any(zd) and not np.any(z8_q) and not np.any(z4_q) and (not has_alpha or not np.any(alpha_blk_u8)):
         return None
     if not np.any(zd):
         best_m = 0
@@ -818,7 +825,229 @@ def build_raw_v4_pyramid_chunk(
                 rz = cand_rz
     r8 = _pack_self_delimiting_grid(z8_q.astype(np.int32), Z8_V3_CHANNELS, CHUNK_Z8)
     r4 = _pack_self_delimiting_grid(z4_q.astype(np.int32), Z4_V3_CHANNELS, CHUNK_Y4)
+    if has_alpha:
+        ra = encode_binary_mask_rans16(alpha_blk_u8, alpha_p1_u12)  # type: ignore[arg-type]
+        return (best_m | 0x80), (rz + r8 + r4 + ra)
     return best_m, (rz + r8 + r4)
+
+
+RANS_BYTE_L = 1 << 23
+RANS_SCALE_BITS = 12
+RANS_SCALE_M = 1 << RANS_SCALE_BITS
+JBIG10_OFFSETS: tuple[tuple[int, int], ...] = (
+    (-2, -1), (-2, 0), (-2, 1),
+    (-1, -2), (-1, -1), (-1, 0), (-1, 1), (-1, 2),
+    (0, -2), (0, -1),
+)
+
+
+def _strip16_binary_contexts(blk256: np.ndarray) -> np.ndarray:
+    strips = (blk256 != 0).astype(np.int32).reshape(16, 16, 256)
+    pad = np.zeros((16, 18, 260), dtype=np.int32)
+    pad[:, 2:18, 2:258] = strips
+    ctx = np.zeros((16, 16, 256), dtype=np.int32)
+    for bi, (dy, dx) in enumerate(JBIG10_OFFSETS):
+        ctx |= (pad[:, 2 + dy:18 + dy, 2 + dx:258 + dx] << bi)
+    return ctx
+
+
+def fit_binary_mask_rans16_table(bmask_hw: np.ndarray, active_chunk_grid: np.ndarray | None = None) -> np.ndarray:
+    """Fit 1024-entry 12-bit rANS probability table P(bit=1 | 10-bit JBIG causal neighborhood) in [1, 4095]."""
+    h, w = bmask_hw.shape
+    c0 = np.ones(1024, dtype=np.float64)
+    c1 = np.ones(1024, dtype=np.float64)
+    gh, gw = h // CHUNK_NATIVE, w // CHUNK_NATIVE
+    for cy in range(gh):
+        for cx in range(gw):
+            if active_chunk_grid is not None and not bool(active_chunk_grid[cy, cx]):
+                continue
+            blk = (bmask_hw[cy * 256:(cy + 1) * 256, cx * 256:(cx + 1) * 256] != 0).astype(np.uint8)
+            if not np.any(blk) or np.all(blk):
+                continue
+            sbs = blk.reshape(16, 16, 16, 16).transpose(0, 2, 1, 3)
+            mixed = np.any(sbs != 0, axis=(2, 3)) & (~np.all(sbs != 0, axis=(2, 3)))
+            if np.any(mixed):
+                ct = _strip16_binary_contexts(blk).reshape(16, 16, 16, 16).transpose(0, 2, 1, 3)
+                np.add.at(c1, ct[mixed].ravel(), sbs[mixed].ravel())
+                np.add.at(c0, ct[mixed].ravel(), 1 - sbs[mixed].ravel())
+    return np.clip(np.round((c1 / (c0 + c1)) * float(RANS_SCALE_M)), 1, RANS_SCALE_M - 1).astype(np.int32)
+
+
+def encode_p1_u12_table_b64(p1_u12: np.ndarray) -> str:
+    arr = np.clip(np.asarray(p1_u12, dtype=np.int32), 1, RANS_SCALE_M - 1).astype("<u2")
+    if arr.shape != (1024,):
+        raise ValueError("Expected 1024-entry p1_u12 table")
+    comp = zstd.ZstdCompressor(level=19).compress(arr.tobytes())
+    return comp.hex()
+
+
+def decode_p1_u12_table_b64(b64_str: str) -> np.ndarray:
+    raw = zstd.ZstdDecompressor().decompress(bytes.fromhex(b64_str), max_output_size=4096)
+    if len(raw) != 2048:
+        raise ValueError("Invalid decoded alpha_p1_u12 byte length")
+    arr = np.frombuffer(raw, dtype="<u2").astype(np.int32)
+    if np.any(arr < 1) or np.any(arr >= RANS_SCALE_M):
+        raise ValueError("Out-of-range rANS binary probability entry")
+    return arr
+
+
+def encode_binary_mask_rans16(blk256_u8: np.ndarray, p1_u12: np.ndarray) -> bytes:
+    """Faithful 16-strip interleaved ryg_rans (rans_byte.h) 10-bit JBIG causal binary silhouette encoder."""
+    blk = (np.asarray(blk256_u8) != 0).astype(np.uint8)
+    if blk.shape != (CHUNK_NATIVE, CHUNK_NATIVE):
+        raise ValueError(f"Expected (256, 256) binary mask, got {blk.shape}")
+    if not np.any(blk):
+        return b"\x00"
+    if np.all(blk):
+        return b"\x01"
+    sbs = blk.reshape(16, 16, 16, 16).transpose(0, 2, 1, 3)  # (16_strip, 16_col, 16_sy, 16_sx)
+    has1 = np.any(sbs != 0, axis=(2, 3))
+    all1 = np.all(sbs != 0, axis=(2, 3))
+    mixed = has1 & (~all1)
+    mixed_b = np.packbits(mixed.ravel().astype(np.uint8)).tobytes()
+    fill_b = np.packbits(all1[~mixed].astype(np.uint8)).tobytes()
+    act_strips = np.nonzero(np.any(mixed, axis=1))[0]
+    ns = len(act_strips)
+    if ns == 0:
+        body = mixed_b + fill_b
+        return b"\x02" + struct.pack("<I", len(body)) + body
+
+    ctxs = _strip16_binary_contexts(blk)[act_strips].reshape(ns, 16, 16, 16)
+    bits_s = blk.reshape(16, 16, 256)[act_strips].reshape(ns, 16, 16, 16)
+    mix_s = mixed[act_strips]
+
+    r = np.full(ns, RANS_BYTE_L, dtype=np.uint64)
+    out_rev = bytearray()
+    p0_tbl = (RANS_SCALE_M - p1_u12).astype(np.uint64)
+    p1_tbl = p1_u12.astype(np.uint64)
+
+    for sy in range(15, -1, -1):
+        for col in range(15, -1, -1):
+            lanes = np.nonzero(mix_s[:, col])[0]
+            if len(lanes) == 0:
+                continue
+            b_sub = bits_s[lanes, sy, col]
+            c_sub = ctxs[lanes, sy, col]
+            rl = r[lanes]
+            for sx in range(15, -1, -1):
+                b = b_sub[:, sx]
+                c = c_sub[:, sx]
+                freq = np.where(b == 1, p1_tbl[c], p0_tbl[c])
+                start = np.where(b == 1, p0_tbl[c], np.uint64(0))
+                x_max = ((RANS_BYTE_L >> RANS_SCALE_BITS) << 8) * freq
+                over = np.nonzero(rl >= x_max)[0]
+                if len(over) > 0:
+                    for idx in over[::-1]:
+                        xi = int(rl[idx])
+                        xm = int(x_max[idx])
+                        while xi >= xm:
+                            out_rev.append(xi & 0xFF)
+                            xi >>= 8
+                        rl[idx] = xi
+                rl = ((rl // freq) << np.uint64(RANS_SCALE_BITS)) + (rl % freq) + start
+            r[lanes] = rl
+
+    out_rev.reverse()
+    body = mixed_b + fill_b + r.astype("<u4").tobytes() + bytes(out_rev)
+    return b"\x02" + struct.pack("<I", len(body)) + body
+
+
+def decode_binary_mask_rans16(buf: bytes, p1_u12: np.ndarray, offset: int = 0) -> tuple[np.ndarray, int]:
+    """Exact bounds-checked inverse of encode_binary_mask_rans16 (safe under python -O)."""
+    if offset < 0 or offset >= len(buf):
+        raise ValueError("Truncated binary mask tag")
+    first = buf[offset]
+    if first == 0:
+        return np.zeros((CHUNK_NATIVE, CHUNK_NATIVE), dtype=np.uint8), offset + 1
+    if first == 1:
+        return np.ones((CHUNK_NATIVE, CHUNK_NATIVE), dtype=np.uint8), offset + 1
+    if first != 2 or offset + 5 > len(buf):
+        raise ValueError("Invalid or truncated binary mask frame header")
+    (body_len,) = struct.unpack_from("<I", buf, offset + 1)
+    pos = offset + 5
+    end_pos = pos + body_len
+    if body_len < 32 or end_pos > len(buf):
+        raise ValueError("Invalid binary mask rANS frame")
+    mixed = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=32, offset=pos))[:256].astype(bool).reshape(16, 16)
+    pos += 32
+    n_unmixed = int(np.count_nonzero(~mixed))
+    fill_len = (n_unmixed + 7) // 8
+    if pos + fill_len > end_pos:
+        raise ValueError("Truncated binary mask fill plane")
+    fill_bits = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=fill_len, offset=pos))[:n_unmixed]
+    pos += fill_len
+    sbs = np.zeros((16, 16, 16, 16), dtype=np.uint8)
+    if n_unmixed > 0:
+        sbs[~mixed] = fill_bits[:, None, None]
+    act_strips = np.nonzero(np.any(mixed, axis=1))[0]
+    ns = len(act_strips)
+    if ns == 0:
+        if pos != end_pos:
+            raise ValueError("Trailing bytes in unmixed binary mask frame")
+        return sbs.transpose(0, 2, 1, 3).reshape(CHUNK_NATIVE, CHUNK_NATIVE), end_pos
+
+    if pos + 4 * ns > end_pos:
+        raise ValueError("Truncated binary mask rANS state header")
+    r = np.frombuffer(buf, dtype="<u4", count=ns, offset=pos).astype(np.uint64).copy()
+    pos += 4 * ns
+    stream = np.frombuffer(buf, dtype=np.uint8, count=end_pos - pos, offset=pos)
+    s_len = len(stream)
+    s_pos = 0
+
+    pad = np.zeros((ns, 18, 260), dtype=np.int32)
+    pad[:, 2:18, 2:258] = sbs[act_strips].transpose(0, 2, 1, 3).reshape(ns, 16, 256)
+    mix_s = mixed[act_strips]
+    p0_tbl = (RANS_SCALE_M - p1_u12).astype(np.uint64)
+    p1_tbl = p1_u12.astype(np.uint64)
+    mask_m = np.uint64(RANS_SCALE_M - 1)
+    col_lanes = [np.nonzero(mix_s[:, col])[0] for col in range(16)]
+
+    for sy in range(16):
+        ry = sy + 2
+        for col in range(16):
+            lanes = col_lanes[col]
+            if len(lanes) == 0:
+                continue
+            rl = r[lanes]
+            x_base = 2 + col * 16
+            for sx in range(16):
+                rx = x_base + sx
+                ctx = (
+                    pad[lanes, ry - 2, rx - 1]
+                    | (pad[lanes, ry - 2, rx] << 1)
+                    | (pad[lanes, ry - 2, rx + 1] << 2)
+                    | (pad[lanes, ry - 1, rx - 2] << 3)
+                    | (pad[lanes, ry - 1, rx - 1] << 4)
+                    | (pad[lanes, ry - 1, rx] << 5)
+                    | (pad[lanes, ry - 1, rx + 1] << 6)
+                    | (pad[lanes, ry - 1, rx + 2] << 7)
+                    | (pad[lanes, ry, rx - 2] << 8)
+                    | (pad[lanes, ry, rx - 1] << 9)
+                )
+                p0 = p0_tbl[ctx]
+                xm = rl & mask_m
+                bit = (xm >= p0)
+                freq = np.where(bit, p1_tbl[ctx], p0)
+                start = np.where(bit, p0, np.uint64(0))
+                rl = freq * (rl >> np.uint64(RANS_SCALE_BITS)) + xm - start
+                pad[lanes, ry, rx] = bit.astype(np.int32)
+                under = np.nonzero(rl < RANS_BYTE_L)[0]
+                if len(under) > 0:
+                    for idx in under:
+                        xi = int(rl[idx])
+                        while xi < RANS_BYTE_L:
+                            if s_pos >= s_len:
+                                raise ValueError("Truncated binary mask rANS byte stream")
+                            xi = (xi << 8) | int(stream[s_pos])
+                            s_pos += 1
+                        rl[idx] = xi
+            r[lanes] = rl
+
+    if s_pos != s_len:
+        raise ValueError("Unconsumed trailing bytes in binary mask rANS stream")
+    out = sbs.transpose(0, 2, 1, 3).reshape(CHUNK_NATIVE, CHUNK_NATIVE)
+    out.reshape(16, 16, 256)[act_strips] = pad[:, 2:18, 2:258].astype(np.uint8)
+    return out, end_pos
 
 
 def finalize_v4_pyramid_chunk(cand: tuple[int, bytes] | None, comp: zstd.ZstdCompressor) -> bytes:
@@ -834,12 +1063,15 @@ def finalize_v4_pyramid_chunk(cand: tuple[int, bytes] | None, comp: zstd.ZstdCom
     return body + struct.pack("<I", crc)
 
 
-def decode_v4_pyramid_chunk(
+def decode_v4_pyramid_chunk_ex(
     blob: bytes,
     z16_base_i16: np.ndarray,
     zstd_dict: Any | None = None,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Losslessly decode V4 (0x5655) self-delimiting pyramid chunk with CRC32 & int16 range validation."""
+    alpha_p1_u12: np.ndarray | None = None,
+    *,
+    decode_alpha: bool = True,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray | None]:
+    """Losslessly decode V4 (0x5655) self-delimiting pyramid chunk (+ optional 1-bit rANS alpha mask)."""
     if len(blob) < 8:
         raise ValueError("Truncated SC-VRP V4 chunk (< 8 bytes)")
     magic, mode_byte, reserved = struct.unpack_from("<HBB", blob, 0)
@@ -852,12 +1084,16 @@ def decode_v4_pyramid_chunk(
         (expected_crc,) = struct.unpack_from("<I", blob, 4)
         if (zlib.crc32(blob[:4]) & MASK32) != expected_crc:
             raise ValueError("SC-VRP V4 base-only chunk CRC32 mismatch")
+        alpha_zero = np.zeros((CHUNK_NATIVE, CHUNK_NATIVE), dtype=np.uint8) if alpha_p1_u12 is not None else None
         return (
             np.broadcast_to(base_i16, (Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16)).copy(),
             np.zeros((Z8_V3_CHANNELS, CHUNK_Z8, CHUNK_Z8), dtype=np.int16),
             np.zeros((Z4_V3_CHANNELS, CHUNK_Y4, CHUNK_Y4), dtype=np.int16),
+            alpha_zero,
         )
-    if mode_byte not in (0, 1, 2) or len(blob) < 12:
+    has_alpha = (mode_byte & 0x80) != 0
+    pred_mode = mode_byte & 0x7F
+    if pred_mode not in (0, 1, 2) or len(blob) < 12:
         raise ValueError("Invalid SC-VRP V4 predictor mode or header")
     (_, _, _, comp_len) = struct.unpack_from("<HBBI", blob, 0)
     if 8 + comp_len + 4 != len(blob):
@@ -870,11 +1106,33 @@ def decode_v4_pyramid_chunk(
     zd_pred, pos = _unpack_self_delimiting_grid(raw, Z16_CHANNELS, CHUNK_Z16, 0)
     z8_i32, pos = _unpack_self_delimiting_grid(raw, Z8_V3_CHANNELS, CHUNK_Z8, pos)
     z4_i32, pos = _unpack_self_delimiting_grid(raw, Z4_V3_CHANNELS, CHUNK_Y4, pos)
+    alpha_u8: np.ndarray | None = None
+    if has_alpha:
+        if alpha_p1_u12 is None:
+            raise ValueError("V4 chunk contains 1-bit alpha mask without header alpha_p1_u12 table")
+        if decode_alpha:
+            alpha_u8, pos = decode_binary_mask_rans16(raw, alpha_p1_u12, pos)
+        else:
+            # Validate framing without running 16-strip rANS when chunk is only accessed for 8px latent moat
+            if pos >= len(raw):
+                raise ValueError("Truncated binary mask tag")
+            tag0 = raw[pos]
+            if tag0 in (0, 1):
+                pos += 1
+            elif tag0 == 2:
+                if pos + 5 > len(raw):
+                    raise ValueError("Truncated binary mask frame length")
+                (blen,) = struct.unpack_from("<I", raw, pos + 1)
+                if blen < 32 or pos + 5 + blen > len(raw):
+                    raise ValueError("Invalid binary mask frame length")
+                pos += 5 + blen
+            else:
+                raise ValueError("Invalid binary mask tag byte")
     if pos != len(raw):
         raise ValueError("Corrupted SC-VRP V4 chunk payload")
-    if mode_byte == 1:
+    if pred_mode == 1:
         np.cumsum(zd_pred, axis=2, out=zd_pred)
-    elif mode_byte == 2:
+    elif pred_mode == 2:
         np.cumsum(zd_pred, axis=1, out=zd_pred)
         np.cumsum(zd_pred, axis=2, out=zd_pred)
     z16_i32 = zd_pred + base_i16.astype(np.int32)
@@ -884,7 +1142,18 @@ def decode_v4_pyramid_chunk(
         or np.any(z4_i32 < -32768) or np.any(z4_i32 > 32767)
     ):
         raise ValueError("Decoded SC-VRP V4 int16 overflow")
-    return z16_i32.astype(np.int16), z8_i32.astype(np.int16), z4_i32.astype(np.int16)
+    return z16_i32.astype(np.int16), z8_i32.astype(np.int16), z4_i32.astype(np.int16), alpha_u8
+
+
+def decode_v4_pyramid_chunk(
+    blob: bytes,
+    z16_base_i16: np.ndarray,
+    zstd_dict: Any | None = None,
+    alpha_p1_u12: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Losslessly decode V4 (0x5655) self-delimiting pyramid chunk with CRC32 & int16 range validation."""
+    z16_q, z8_q, z4_q, _ = decode_v4_pyramid_chunk_ex(blob, z16_base_i16, zstd_dict=zstd_dict, alpha_p1_u12=alpha_p1_u12)
+    return z16_q, z8_q, z4_q
 
 
 def build_raw_chunk_candidates(z16_q: np.ndarray, y4_q: np.ndarray) -> tuple[tuple[int, bytes], tuple[int, bytes]] | None:
@@ -1091,6 +1360,13 @@ class MaterialChunkReader:
         self.arch = str(self.header.get("arch", "v1_coupled24"))
         self.is_pyramid = self.arch in ("v3_pyr14", "v5_ycocg_bimodal")
         self.z16_base_i16 = np.asarray(self.header.get("z16_base_i16", [0] * Z16_CHANNELS), dtype=np.int16)
+        self.has_exact_alpha_mask = bool(self.header.get("has_exact_alpha_mask", False))
+        self.alpha_p1_u12 = (
+            decode_p1_u12_table_b64(self.header["alpha_p1_u12_zstd_b64"])
+            if self.has_exact_alpha_mask
+            else None
+        )
+        self.last_alpha_window: np.ndarray | None = None
         if self.is_pyramid:
             self.step_z8 = np.asarray(self.header["step_z8_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
             self.step_z4 = np.asarray(self.header["step_z4_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
@@ -1119,7 +1395,9 @@ class MaterialChunkReader:
         z16_q, y4_q = decode_latent_chunk(blob, zstd_dict=self._zdict)
         return z16_q, y4_q, length
 
-    def read_v3_chunk(self, cy: int, cx: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    def read_v3_chunk_ex(
+        self, cy: int, cx: int, *, decode_alpha: bool = True
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray | None, int]:
         gy = int(cy) % self.grid_h
         gx = int(cx) % self.grid_w
         idx = gy * self.grid_w + gx
@@ -1133,9 +1411,17 @@ class MaterialChunkReader:
         if len(blob) != length:
             raise ValueError("Truncated V3 chunk payload read")
         if len(blob) >= 2 and struct.unpack_from("<H", blob, 0)[0] == CHUNK_BLOB_V4_MAGIC:
-            z16_q, z8_q, z4_q = decode_v4_pyramid_chunk(blob, self.z16_base_i16, zstd_dict=self._zdict)
+            z16_q, z8_q, z4_q, alpha_u8 = decode_v4_pyramid_chunk_ex(
+                blob, self.z16_base_i16, zstd_dict=self._zdict, alpha_p1_u12=self.alpha_p1_u12,
+                decode_alpha=decode_alpha,
+            )
         else:
             z16_q, z8_q, z4_q = decode_v3_pyramid_chunk(blob, zstd_dict=self._zdict)
+            alpha_u8 = None
+        return z16_q, z8_q, z4_q, alpha_u8, length
+
+    def read_v3_chunk(self, cy: int, cx: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+        z16_q, z8_q, z4_q, _, length = self.read_v3_chunk_ex(cy, cx, decode_alpha=False)
         return z16_q, z8_q, z4_q, length
 
     def gather_latent_window(self, x0: int, y0: int, w_out: int, h_out: int) -> tuple[np.ndarray, dict[str, Any]]:
@@ -1203,13 +1489,54 @@ class MaterialChunkReader:
                 | {int(x // CHUNK_Z16) for x in ix16_0}
                 | {int(x // CHUNK_Z16) for x in ix16_1}
             )
+            if self.has_exact_alpha_mask:
+                ys_px = (np.arange(int(y0), int(y0) + int(h_out), dtype=np.int64) % h_full)
+                xs_px = (np.arange(int(x0), int(x0) + int(w_out), dtype=np.int64) % w_full)
+                need_alpha_coords = {
+                    (int(cy_a), int(cx_a))
+                    for cy_a in {int(y // CHUNK_NATIVE) for y in ys_px}
+                    for cx_a in {int(x // CHUNK_NATIVE) for x in xs_px}
+                }
+            else:
+                ys_px = None
+                xs_px = None
+                need_alpha_coords = set()
+
             v3_cache: dict[tuple[int, int], tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+            alpha_cache: dict[tuple[int, int], np.ndarray] = {}
             payload_b = 0
             for cy in chunk_ys:
                 for cx in chunk_xs:
-                    z16_q, z8_q, z4_q, nb = self.read_v3_chunk(cy, cx)
+                    want_a = (cy, cx) in need_alpha_coords
+                    z16_q, z8_q, z4_q, alpha_u8, nb = self.read_v3_chunk_ex(cy, cx, decode_alpha=want_a)
                     v3_cache[(cy, cx)] = (z16_q, z8_q, z4_q)
+                    if want_a:
+                        alpha_cache[(cy, cx)] = (
+                            alpha_u8 if alpha_u8 is not None else np.zeros((CHUNK_NATIVE, CHUNK_NATIVE), dtype=np.uint8)
+                        )
                     payload_b += nb
+
+            if self.has_exact_alpha_mask and ys_px is not None and xs_px is not None:
+                alpha_win = np.empty((h_out, w_out), dtype=np.float32)
+                for cy_a in sorted({int(y // CHUNK_NATIVE) for y in ys_px}):
+                    ym_a = (ys_px // CHUNK_NATIVE) == cy_a
+                    yi_a = np.flatnonzero(ym_a)
+                    ly_a = ys_px[yi_a] % CHUNK_NATIVE
+                    for cx_a in sorted({int(x // CHUNK_NATIVE) for x in xs_px}):
+                        xm_a = (xs_px // CHUNK_NATIVE) == cx_a
+                        xi_a = np.flatnonzero(xm_a)
+                        lx_a = xs_px[xi_a] % CHUNK_NATIVE
+                        if (cy_a, cx_a) not in alpha_cache:
+                            _, _, _, a_extra, nb_e = self.read_v3_chunk_ex(cy_a, cx_a, decode_alpha=True)
+                            alpha_cache[(cy_a, cx_a)] = (
+                                a_extra if a_extra is not None else np.zeros((CHUNK_NATIVE, CHUNK_NATIVE), dtype=np.uint8)
+                            )
+                            payload_b += nb_e
+                        blk_a = alpha_cache[(cy_a, cx_a)]
+                        alpha_win[yi_a[:, None], xi_a[None, :]] = blk_a[ly_a[:, None], lx_a[None, :]].astype(np.float32)
+                self.last_alpha_window = alpha_win
+            else:
+                self.last_alpha_window = None
 
             def _fetch_v3(gy: np.ndarray, gx: np.ndarray, c_dim: int, ch_sz: int, slot: int, step_arr: np.ndarray) -> np.ndarray:
                 out_g = np.empty((c_dim, len(gy), len(gx)), dtype=np.float32)

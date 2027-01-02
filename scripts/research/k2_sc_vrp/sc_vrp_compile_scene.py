@@ -52,9 +52,12 @@ from sc_vrp_numpy import (
     build_raw_chunk_candidates,
     build_raw_v3_pyramid_chunk,
     build_raw_v4_pyramid_chunk,
+    decode_p1_u12_table_b64,
+    encode_p1_u12_table_b64,
     finalize_chunk_from_candidates,
     finalize_v3_pyramid_chunk,
     finalize_v4_pyramid_chunk,
+    fit_binary_mask_rans16_table,
     pack_material_stream,
 )
 from sc_vrp_model import (
@@ -64,6 +67,7 @@ from sc_vrp_model import (
     SCVRPSourceLoss,
     decoder_dims_from_state_dict,
     evaluate_rotated_pcg_batch_torch,
+    inpaint_mask_foreground_u16,
     load_pulse_soap_class,
     lock_cohort_structural_cells_,
 )
@@ -84,6 +88,15 @@ from sc_vrp_train import (
 # 12 diverse Bistro basis materials spanning 4K masonry/concrete/cobble, 2K wood/plaster/metal/brick, and all 3 MASK owners
 DEFAULT_BASIS_MATERIALS = [2, 4, 5, 8, 12, 15, 18, 24, 60, 87, 207, 215]
 FULL_BISTRO_LOGICAL_TEXELS = 1_050_988_544
+
+
+def _is_binary_alpha_u16(tex_u16: np.ndarray, row_meta: dict[str, Any], m9: np.ndarray) -> bool:
+    """Source-only check: True iff MASK Aux channel is a true 1-bit binary bitmap (<0.5% anti-aliased transition texels)."""
+    if row_meta["source_semantics"].get("alpha_mode") != "MASK" or bool(m9[8]):
+        return False
+    a = tex_u16[:, :, 8]
+    semi_frac = float(np.mean((a > 655) & (a < 64880)))
+    return semi_frac < 0.005
 
 
 def _serialize_cached_owners_bundle(
@@ -120,6 +133,8 @@ def _serialize_cached_owners_bundle(
 
     for owner_id in sorted(owner_to_rep):
         npz_path = owner_cache_dir / f"owner_{owner_id:03d}.npz"
+        if not npz_path.is_file():
+            continue
         with np.load(npz_path, allow_pickle=False) as npz:
             hdr = json.loads(str(npz["header_json"]))
             is_const_all = bool(np.asarray(hdr["const_mask9"], dtype=bool).all())
@@ -128,10 +143,14 @@ def _serialize_cached_owners_bundle(
                 z16_q = npz["zq"]
                 z8_q = npz["z8q"]
                 z4_q = npz["z4q"]
+                has_exact_a = bool(hdr.get("has_exact_alpha_mask", False)) and ("alpha_mask_u8" in npz)
+                alpha_full = npz["alpha_mask_u8"] if has_exact_a else None
+                alpha_p1 = decode_p1_u12_table_b64(hdr["alpha_p1_u12_zstd_b64"]) if has_exact_a else None
                 owner_diag_raw[owner_id] = {
                     "active_y4_cells_fraction": 0.0 if is_const_all else float(np.mean(np.any(z4_q != 0, axis=0))),
                     "y4_fine_nonzero_fraction": 0.0 if is_const_all else float(np.mean(z4_q != 0)),
                     "y4_meso_nonzero_fraction": 0.0 if is_const_all else float(np.mean(z8_q != 0)),
+                    "has_exact_alpha_mask": has_exact_a,
                 }
                 if is_const_all:
                     owner_raw_cands[owner_id] = [None]
@@ -145,8 +164,13 @@ def _serialize_cached_owners_bundle(
                         zc = z16_q[:, cy * CHUNK_Z16:(cy + 1) * CHUNK_Z16, cx * CHUNK_Z16:(cx + 1) * CHUNK_Z16]
                         z8c = z8_q[:, cy * CHUNK_Z8:(cy + 1) * CHUNK_Z8, cx * CHUNK_Z8:(cx + 1) * CHUNK_Z8]
                         z4c = z4_q[:, cy * CHUNK_Y4:(cy + 1) * CHUNK_Y4, cx * CHUNK_Y4:(cx + 1) * CHUNK_Y4]
+                        ablk = (
+                            alpha_full[cy * CHUNK_NATIVE:(cy + 1) * CHUNK_NATIVE, cx * CHUNK_NATIVE:(cx + 1) * CHUNK_NATIVE]
+                            if alpha_full is not None
+                            else None
+                        )
                         cv3 = (
-                            build_raw_v4_pyramid_chunk(zc, z8c, z4c, base_arr)
+                            build_raw_v4_pyramid_chunk(zc, z8c, z4c, base_arr, alpha_blk_u8=ablk, alpha_p1_u12=alpha_p1)
                             if is_v5_bundle
                             else build_raw_v3_pyramid_chunk(zc, z8c, z4c)
                         )
@@ -218,7 +242,7 @@ def _serialize_cached_owners_bundle(
 
     owner_chunk_rel: dict[int, str] = {}
     owner_stats: dict[int, dict[str, Any]] = {}
-    for owner_id in sorted(owner_to_rep):
+    for owner_id in sorted(owner_headers):
         hdr = owner_headers[owner_id]
         h, w, _ = hdr["native_shape"]
         blobs = chosen_blobs_by_owner[owner_id]
@@ -240,6 +264,8 @@ def _serialize_cached_owners_bundle(
     for row in materials_meta:
         mi = int(row["material"])
         owner = int(row["owner"])
+        if owner not in owner_chunk_rel:
+            continue
         logical_texels += int(row["native_shape"][0]) * int(row["native_shape"][1])
         manifest_materials.append({
             "material": mi,
@@ -266,7 +292,7 @@ def _serialize_cached_owners_bundle(
         "shared_decoder_spec": spec_rel,
         "shared_decoder_weights": bin_rel,
         "zstd_dict": zdict_rel,
-        "complete_cohort": len(materials_meta) == 60,
+        "complete_cohort": len(manifest_materials) == 60,
         "full_Bistro_encoded": False,
         "cohort_logical_texels": logical_texels,
         "manifest_bytes": 0,
@@ -338,6 +364,8 @@ def main() -> None:
     parser.add_argument("--top-cell-frac", type=float, default=1.0)
     parser.add_argument("--rate-lambda", type=float, default=0.018)
     parser.add_argument("--use-uv-safe-mask", action="store_true")
+    parser.add_argument("--exact-mask-alpha", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--only-owners", type=int, nargs="*", default=None)
     parser.add_argument("--max-seconds", type=float, default=280.0)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT / "stage3_full_cohort_v1")
     args = parser.parse_args()
@@ -450,15 +478,19 @@ def main() -> None:
                         continue
                     r2x7 = creader.ranges(rep_mi)
                     seeds = _derive_pcg_seeds(row["source_sha"])
+                    tex_u16 = _load_owner_u16_texture(Path(cache_by_owner[ow]["path"]), row["native_shape"])
+                    use_exact_b = bool(args.exact_mask_alpha) and _is_binary_alpha_u16(tex_u16, row, m9)
                     bf = MaterialLatentField(
                         rep_mi, ow, row["native_shape"], r2x7, m9, c9, row["source_semantics"], seeds,
                         step_z_base=args.step_z, step_y_meso=args.step_y_meso, step_y_fine=args.step_y_fine,
                         deadzone_meso=args.deadzone_meso, deadzone_fine=args.deadzone_fine,
                         cell_deadzone=args.cell_deadzone, z16_interp=args.z16_interp,
-                        arch=arch_eff,
+                        arch=arch_eff, use_exact_alpha_mask=use_exact_b,
                     ).to(device)
                     b_fields[rep_mi] = bf
-                    tex_u16 = _load_owner_u16_texture(Path(cache_by_owner[ow]["path"]), bf.native_shape)
+                    if bf.has_exact_alpha_mask:
+                        cutoff_b = float(row["source_semantics"].get("alpha_cutoff", 0.5))
+                        tex_u16, _ = inpaint_mask_foreground_u16(tex_u16, alpha_cutoff=cutoff_b, device=device)
                     b_tex_u16[rep_mi] = tex_u16
                     if st is None or "basis_fields" not in st:
                         uv_m = _compute_uv_safe_mask4(owner_to_mats[ow], bf.native_shape, geom_manifest_path) if args.use_uv_safe_mask else None
@@ -513,7 +545,7 @@ def main() -> None:
                         basis_locked = True
 
                 picks = [act_b_mats[int(i) % len(act_b_mats)] for i in rng.permutation(len(act_b_mats))[:8]]
-                feat_l, targ_l, uv_l, sh_l, x0_l, y0_l, sd_l, im_l = [], [], [], [], [], [], [], []
+                feat_l, targ_l, uv_l, sh_l, x0_l, y0_l, sd_l, im_l, ea_l = [], [], [], [], [], [], [], [], []
                 lo_l, hi_l, m9_l, cu_l, sy_l, sz_l, ps_l = [], [], [], [], [], [], []
                 for mi in picks:
                     f = b_fields[mi]
@@ -540,6 +572,7 @@ def main() -> None:
                     y0_l.append(y0 - 4)
                     sd_l.append(f.pcg_seeds_u32)
                     im_l.append(f.source_semantics.get("alpha_mode") == "MASK")
+                    ea_l.append(bool(f.has_exact_alpha_mask))
                     lo_l.append(f.lo7)
                     hi_l.append(f.hi7)
                     m9_l.append(f.mask9)
@@ -559,6 +592,7 @@ def main() -> None:
                 )
                 loss, terms = loss_fn(
                     cu9, alog, tb, im_l, fb, torch.cat(sy_l), torch.cat(sz_l),
+                    exact_alpha_batch=ea_l,
                     active_uv_b1hw=torch.cat(uv_l, dim=0),
                     rate_lambda=args.rate_lambda, include_ot=(basis_step % 2 == 0),
                 )
@@ -585,8 +619,11 @@ def main() -> None:
         _atomic_save_torch(qual_ckpt_path, {"decoder_state": decoder.state_dict()})
 
         # --- STAGE 2: Streaming Bounded-VRAM Per-Owner GPU Compilation Across All 58 Unique Owners ---
+        target_owners = set(int(x) for x in args.only_owners) if args.only_owners else set(owner_to_rep.keys())
         with closing(ConditionsReader(cond_manifest_path, verify_files=False)) as creader:
             for ow, rep_mi in sorted(owner_to_rep.items()):
+                if ow not in target_owners:
+                    continue
                 npz_out = owner_cache_dir / f"owner_{ow:03d}.npz"
                 if ow in compiled_owners and npz_out.is_file():
                     continue
@@ -601,7 +638,7 @@ def main() -> None:
                     print(json.dumps({
                         "status": "PAUSED_OWNERS",
                         "compiled_count": len(compiled_owners),
-                        "total_owners": len(owner_to_rep),
+                        "total_owners": len(target_owners),
                     }))
                     return
 
@@ -641,15 +678,7 @@ def main() -> None:
                     compiled_owners.add(ow)
                     continue
 
-                f = MaterialLatentField(
-                    rep_mi, ow, row["native_shape"], r2x7, m9, c9, row["source_semantics"], seeds,
-                    step_z_base=args.step_z, step_y_meso=args.step_y_meso, step_y_fine=args.step_y_fine,
-                    deadzone_meso=args.deadzone_meso, deadzone_fine=args.deadzone_fine,
-                    cell_deadzone=args.cell_deadzone, z16_interp=args.z16_interp,
-                    arch=arch_eff,
-                ).to(device)
-
-                h, w, _ = f.native_shape
+                h, w, _ = [int(x) for x in row["native_shape"]]
                 full_f32 = np.empty((h, w, 9), dtype=np.float32)
                 with closing(NativeCacheReader(Path(cache_by_owner[ow]["path"]))) as nr:
                     for ty in range(h // 128):
@@ -657,9 +686,25 @@ def main() -> None:
                             full_f32[ty * 128:(ty + 1) * 128, tx * 128:(tx + 1) * 128] = nr.tile(tx, ty)["values"]
 
                 tex_u16 = np.clip(np.floor(full_f32 * np.float32(65535.0) + np.float32(0.5)), 0.0, 65535.0).astype(np.uint16)
+                use_exact_o = bool(args.exact_mask_alpha) and _is_binary_alpha_u16(tex_u16, row, m9)
+                f = MaterialLatentField(
+                    rep_mi, ow, row["native_shape"], r2x7, m9, c9, row["source_semantics"], seeds,
+                    step_z_base=args.step_z, step_y_meso=args.step_y_meso, step_y_fine=args.step_y_fine,
+                    deadzone_meso=args.deadzone_meso, deadzone_fine=args.deadzone_fine,
+                    cell_deadzone=args.cell_deadzone, z16_interp=args.z16_interp,
+                    arch=arch_eff, use_exact_alpha_mask=use_exact_o,
+                ).to(device)
                 uv_m = _compute_uv_safe_mask4(owner_to_mats[ow], f.native_shape, geom_manifest_path) if args.use_uv_safe_mask else None
+                exact_bmask_u8: np.ndarray | None = None
+                if f.has_exact_alpha_mask:
+                    cutoff_o = float(row["source_semantics"].get("alpha_cutoff", 0.5))
+                    exact_bmask_u8 = (full_f32[:, :, 8] >= cutoff_o).astype(np.uint8)
+                    tex_u16, _ = inpaint_mask_foreground_u16(tex_u16, alpha_cutoff=cutoff_o, device=device)
+                    full_f32[:, :, :8] = tex_u16[:, :, :8].astype(np.float32) * np.float32(1.0 / 65535.0)
+                    full_f32[:, :, 8] = exact_bmask_u8.astype(np.float32)
                 f.init_from_unorm_u16(tex_u16, uv_safe_mask_4=uv_m)
                 del tex_u16
+                owner_rate_lambda = float(args.rate_lambda)
 
                 owner_cell_frac = args.top_cell_frac
                 if not decoder.is_v3:
@@ -711,7 +756,8 @@ def main() -> None:
                         loss_o, _ = loss_fn(
                             cu9_o, alog_o, torch.stack(targs_o, dim=0), [is_m] * nb_c, torch.cat(feats_o, dim=0),
                             f.step_y.expand(nb_c, -1, -1, -1), f.step_z.expand(nb_c, -1, -1, -1),
-                            rate_lambda=args.rate_lambda, include_ot=(ostep % 4 == 0),
+                            exact_alpha_batch=[bool(f.has_exact_alpha_mask)] * nb_c,
+                            rate_lambda=owner_rate_lambda, include_ot=(ostep % 4 == 0),
                         )
                         loss_o.backward()
                         opt_o.step()
@@ -779,8 +825,9 @@ def main() -> None:
                             loss, _ = loss_fn(
                                 cu9, alog, targs, [is_m] * nb, feats,
                                 f.step_y.expand(nb, -1, -1, -1), f.step_z.expand(nb, -1, -1, -1),
+                                exact_alpha_batch=[bool(f.has_exact_alpha_mask)] * nb,
                                 active_uv_b1hw=uv_batches[b_idx],
-                                rate_lambda=args.rate_lambda, include_ot=False,
+                                rate_lambda=owner_rate_lambda, include_ot=False,
                             )
                             (loss * (nb / max(len(coords), 1))).backward()
                         opt_ref.step()
@@ -794,7 +841,20 @@ def main() -> None:
                     z16_q, z8_q, z4_q = f.export_v3_quantized_int16(deadzone_fine_thresh=args.deadzone_fine)
                     if getattr(decoder, "ycocg_skip", False):
                         hdr_dict["z16_base_i16"] = f.compute_z16_base_i16(z16_q)
-                    np.savez(tmp_npz, header_json=np.array(json.dumps(hdr_dict)), zq=z16_q, z8q=z8_q, z4q=z4_q)
+                    if f.has_exact_alpha_mask and exact_bmask_u8 is not None:
+                        gh_a, gw_a = h // CHUNK_NATIVE, w // CHUNK_NATIVE
+                        # Keep full authored 1-bit silhouette across all chunks (empty 256x256 chunks cost 1 B in rANS
+                        # and M4-M6 far-view box Mips sample up to 64px across periodic UV boundaries!)
+                        act_cgrid = np.ones((gh_a, gw_a), dtype=bool)
+                        p1_u12 = fit_binary_mask_rans16_table(exact_bmask_u8, act_cgrid)
+                        hdr_dict["alpha_p1_u12_zstd_b64"] = encode_p1_u12_table_b64(p1_u12)
+                        np.savez(
+                            tmp_npz,
+                            header_json=np.array(json.dumps(hdr_dict)),
+                            zq=z16_q, z8q=z8_q, z4q=z4_q, alpha_mask_u8=exact_bmask_u8,
+                        )
+                    else:
+                        np.savez(tmp_npz, header_json=np.array(json.dumps(hdr_dict)), zq=z16_q, z8q=z8_q, z4q=z4_q)
                 else:
                     zq, yq = f.export_quantized_int16(deadzone_fine_thresh=args.deadzone_fine)
                     np.savez(tmp_npz, header_json=np.array(json.dumps(hdr_dict)), zq=zq, yq=yq)
