@@ -431,47 +431,58 @@ def main() -> None:
 
         loss_fn = SCVRPSourceLoss(blur=0.025).to(device)
 
-        # --- PHASE A & B: Joint SOAP Training ---
+        # --- PHASE A & B: Joint Training (SOAP on dense shared decoder + zero-drift beta1=0 Adam on spatial grids) ---
         if cur_step < args.joint_steps and active_rep_mats:
-            param_groups = []
+            opt_dec = None
             if not args.freeze_decoder:
-                param_groups.append({"params": list(decoder.parameters()), "lr": 2.5e-3, "weight_decay": 1e-4})
+                opt_dec = SOAP(list(decoder.parameters()), lr=1.2e-3, betas=(0.95, 0.95),
+                               weight_decay=1e-4, precondition_frequency=20)
             else:
                 decoder.requires_grad_(False)
             latent_params = []
             for mi in active_rep_mats:
                 latent_params.extend([fields[mi].z16, fields[mi].y4])
-            param_groups.append({"params": latent_params, "lr": 1.2e-2, "weight_decay": 0.0})
+            # beta1=0.0 guarantees exact zero momentum drift on unvisited spatial tiles outside the current crop!
+            opt_lat = torch.optim.Adam(latent_params, lr=3.5e-3, betas=(0.0, 0.99), eps=1e-6)
 
-            opt = SOAP(param_groups, betas=(0.95, 0.95), precondition_frequency=20)
-            if ckpt_path.is_file() and "opt_state" in state:
-                try:
-                    opt.load_state_dict(state["opt_state"])
-                except Exception:
-                    pass
+            if ckpt_path.is_file():
+                if opt_dec is not None and "opt_dec_state" in state:
+                    try:
+                        opt_dec.load_state_dict(state["opt_dec_state"])
+                    except Exception:
+                        pass
+                if "opt_lat_state" in state:
+                    try:
+                        opt_lat.load_state_dict(state["opt_lat_state"])
+                    except Exception:
+                        pass
 
             rng = np.random.default_rng(20270102 + cur_step)
             csz = args.crop_size
+            warmup_steps = min(120, max(20, args.joint_steps // 10))
             while cur_step < args.joint_steps:
                 if time.monotonic() - started > args.max_seconds - 22.0:
-                    _atomic_save_torch(ckpt_path, {
+                    save_payload = {
                         "decoder_state": decoder.state_dict(),
                         "fields_state": {k: v.state_dict() for k, v in fields.items()},
-                        "opt_state": opt.state_dict(),
+                        "opt_lat_state": opt_lat.state_dict(),
                         "joint_step": cur_step,
                         "refined_owners": sorted(refined_owners),
                         "history": history,
-                    })
+                    }
+                    if opt_dec is not None:
+                        save_payload["opt_dec_state"] = opt_dec.state_dict()
+                    _atomic_save_torch(ckpt_path, save_payload)
                     print(json.dumps({"status": "PAUSED_JOINT", "joint_step": cur_step, "target_steps": args.joint_steps}))
                     return
 
                 frac = cur_step / max(args.joint_steps, 1)
-                lr_scale = 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * frac))
-                if not args.freeze_decoder:
-                    opt.param_groups[0]["lr"] = 2.5e-3 * lr_scale
-                    opt.param_groups[1]["lr"] = 1.2e-2 * lr_scale
-                else:
-                    opt.param_groups[0]["lr"] = 1.2e-2 * lr_scale
+                warm = min(1.0, (cur_step + 1) / float(warmup_steps))
+                cosine = 0.12 + 0.88 * 0.5 * (1.0 + math.cos(math.pi * frac))
+                lr_scale = warm * cosine
+                if opt_dec is not None:
+                    opt_dec.param_groups[0]["lr"] = 1.2e-3 * lr_scale
+                opt_lat.param_groups[0]["lr"] = 3.5e-3 * lr_scale
 
                 if frac < 0.15:
                     qmode, nscale = "continuous", 0.0
@@ -489,7 +500,6 @@ def main() -> None:
                 for mi in batch_mats:
                     f = fields[mi]
                     h, w, _ = f.native_shape
-                    # Prefer foreground tiles 80% of the time on MASK materials so leaves/ironwork get high sample density!
                     x0 = int(rng.integers(0, w // 4)) * 4
                     y0 = int(rng.integers(0, h // 4)) * 4
                     if f.source_semantics.get("alpha_mode") == "MASK" and rng.random() < 0.80:
@@ -507,7 +517,6 @@ def main() -> None:
                         patch = tex[ys[:, None], xs[None, :]].astype(np.float32) * np.float32(1.0 / 65535.0)
                     else:
                         with closing(NativeCacheReader(Path(cache_by_owner[f.owner]["path"]))) as nr:
-                            # Assemble from 128x128 tiles
                             patch = np.empty((csz, csz, 9), dtype=np.float32)
                             for dy in range(0, csz, 64):
                                 for dx in range(0, csz, 64):
@@ -534,7 +543,9 @@ def main() -> None:
                 targ_batch = torch.stack(targ_list, dim=0)
                 pcg_batch = evaluate_rotated_pcg_batch_torch(shapes_hw, x0s, y0s, csz + 8, csz + 8, seeds_b, device)
 
-                opt.zero_grad(set_to_none=True)
+                if opt_dec is not None:
+                    opt_dec.zero_grad(set_to_none=True)
+                opt_lat.zero_grad(set_to_none=True)
                 cand_u9, aux_logit = decoder.decode_unorm9(
                     feat_batch, pcg_batch,
                     torch.stack(lo_b, dim=0), torch.stack(hi_b, dim=0),
@@ -547,8 +558,10 @@ def main() -> None:
                     rate_lambda=args.rate_lambda, include_ot=(cur_step % 2 == 0),
                 )
                 loss.backward()
-                torch.nn.utils.clip_grad_norm_(decoder.parameters(), 2.0)
-                opt.step()
+                if opt_dec is not None:
+                    torch.nn.utils.clip_grad_norm_(decoder.parameters(), 1.5)
+                    opt_dec.step()
+                opt_lat.step()
                 if cur_step % 50 == 0:
                     for mi in active_rep_mats:
                         fields[mi].enforce_support_constraints_()
@@ -556,7 +569,7 @@ def main() -> None:
                     history.append({"step": cur_step, "mode": qmode, **terms})
                 cur_step += 1
 
-            del opt
+            del opt_dec, opt_lat
             textures_u16.clear()
 
         # --- PHASE C: Freeze Exact FP16 Decoder & 100%-Coverage Tiled F32 Source STE Refinement ---
