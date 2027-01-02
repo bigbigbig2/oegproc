@@ -553,3 +553,25 @@ spatial_training_v1已按24c4406/4dd211a/43d7e36完成全部8192次混合owner b
 在任何v6私有图渲染或观察前，锁定spatial_source_diagnostic.py只读比较不可变initial.pt（SHA 998baf446a38f48ed3ea6dbd422093eafc6252bb07506b702b5c9216652e1daa）与frozen_step_8192.pt（SHA a8f61a4ddb88047f0528ca95a550e9a79a2ad504e4b16941eb109b8ef84cadb7）。固定复用g_source_diagnostic_v2/selection.json（SHA 5af57ae5190f1645667b64ffddb32e3525bd44e45b8f0e59a5b8840da8857e1a）的57个源侧哈希选块，每owner按sha256(source_sha+'spatial-source-diagnostic-v1')前8字节little-endian重置相同patch RNG，并列记录训练F32 eval与独立F64提升参考两路径上的注册SpatialSourceLoss（四尺度OT、物理alpha BCE、标准化physical10对齐MSE）、4×4组内及整块XYZ离散度、组内与跨4×4边界physical10 RMS、unit/physical标量4×4均值偏差及原生常量位差。无optimizer、不改模型/BN状态并核验前后指纹一致、不读私有视图或评分。先CPU两owner（≤60秒、零CUDA）点测，再经gpu_lock跑全57owner（GPU≤2GiB、RSS≤3GiB、每片≤300秒可恢复、产物≤16MiB、磁盘底线40GiB）。
 
 终点实包spatial_paid_step8192_v1/bundle由spatial_packet.py绑定frozen_step_8192.pt构建，288窗口资格覆盖首四闭组代表材质5/215/207/15。evaluation.py仅在paid_bundle_header新增OEG_SPATIAL_COMMON_BUNDLE_V1顶层及嵌套conditions/ranges全文件字节与SHA核验，不改动optics.py或已冻结的evaluation_v6_private/evaluation_inputs_agx_native_v6.json（SHA c268d9aa51a51e9d22a97c36e9b054cb5aa6a7bac7e8b39e75e1ab41cbc7f6b8）。由实包内code/spatial_decode.py以180秒可恢复行事务导出5/215/207/15无源原生M0并逐批冻结收据，送入v6独立Cycles CPU2 OSL渲染与官方整图DISTS评分（派生输出预算≤8GiB、磁盘保留≥40GiB）。随后对实际768²原图/重建帧进行独立目检，区分空间卷积是否改善此前点函数的砖面磨损平滑与金属细纹/规则噪点，再决定扩19组或机制止损。
+
+### stageB 8192实包资格、57源归因与group215 v6视觉实证及五臂根因剥离协议
+
+initial.pt（v2）与frozen_step_8192.pt两套完整实包均已通过3ec2c9f资格验证：
+1. spatial_initial_packet_qualification_v2（report SHA在目录qualification.json）：58/58源（60绑定）数值与-B/-I隔离、2/2组288窗口0位差、5/5项Python -O负控通过；Tanh F32最大差0.0（0位差），UNORM9最大1.13248825e-6≤2e-6，有符号native9标量最大6.556511e-7、法线最大2.26497650e-6≤4e-6，常量位精确。
+2. spatial_paid_step8192_v1/bundle：实际付费455620686B / 8.8675391104 cohort bpp，manifest SHA f22d7bf84ae01dde8c123b653bae5c64229feee4b61d1de19dfb6783b3134f07。spatial_step8192_packet_qualification_v1完成58/58源（60绑定）数值与-B/-I隔离、5/215/207/15四组288跨块32px交集及负原点周期窗口0位差、5/5项Python -O负控通过；Tanh F32最大差0.0（0位差），UNORM9最大1.93715096e-6≤2e-6，有符号标量最大5.960464e-7、法线最大3.87430191e-6≤4e-6，常量位精确。
+
+全57源只读归因spatial_source_diagnostic_v1（CPU双源点测SHA c9eb1f8b4d0f3c4a8921c47465c274f82754957eec3455737026a09d7e30ba15，GPU全57源summary SHA 01e3fadf1ef4931a15e011ed8d0a4d6b7eb5ae2e7887dc15ab8f332519f65523，耗时68.703秒、峰GPU 792342016B）：
+- 总目标由initial 2.013383降至0.428073（F32 eval与F64参考差<3e-8），四尺度Sinkhorn OT均值0.546392→0.102699（较shared-leaf v2的0.157246进一步下降34.7%），alpha BCE 0.021748→0.010306（消除点函数alpha停滞）。
+- 4×4组内法线XYZ标准差为[0.045683, 0.063707, 0.016708]，恢复至真实源[0.052751, 0.059884, 0.018708]的86.6%–106.4%，彻底消除了shared-leaf v2的Nx→Ny单轴坍缩（[0.004202, 0.084688, 0.016336]）。
+- 暴露两项定量瓶颈：aligned_physical_mse为0.315068，占剩余总损失73.6%，压制了root10未锁定相位的组内标量细节——组内RGB内部RMS仅[0.003784, 0.003523, 0.003504]（源[0.013574, 0.012920, 0.012171]的27%–29%），粗糙度内部RMS仅2.78e-5（源5.19e-4的5.4%）。
+
+group215（LMBR_0000188_metal铸铁街灯，2048×4096）已由实包内code/spatial_decode.py无源导出原生M0并完成v6连续8帧768² Cycles OSL渲染与官方整图DISTS评分（prepared SHA 37b55c35e4c26b72434b0935b7148369152b9b95224448aa5b3a2113066d571d）：帧0..7整图DISTS依次为0.004265、0.005419、0.021489、0.042881、0.033968、0.049874、0.061637、0.105936（8帧均值0.040684，显著优于旧pointwise G的0.062111及coarse9双线性的0.059199）。root实际目检768²原图/候选帧0、5、7（归档于visual_review_group215.json）：
+- 帧0全灯柱远景近乎不可分辨；帧5与帧7近景中，跨≥4–8px的螺旋波浪饰带、叶片浮雕、圆形凸饰及锈迹轮廓均清晰保持立体高光（证实邻域空间卷积相对点函数的结构恢复能力）。
+- 但在帧7约1:1原生近景下，平坦铸铁面板原本各向同性的随机砂铸麻点与细小褐锈斑点变成了规则的4px高纵向齿状/灯芯绒压花（4×4周期网格伪影），且局部褐锈微色差被抹平，裁定为VISIBLE_DEGRADATION（group 5砖墙v6渲染同步推进中）。
+
+为严格落实“区分表达能力不足、原始信息丢失、求解/覆盖不足与评价目标失配，不凭固定步数否定表示原理”的科研要求，在启动下一代架构前预先锁定五臂单块受控因果剥离实验spatial_causal_ablation.py（只读复用g_source_diagnostic_v2/selection.json中owner215与owner5的固定128²源块，零私有v6视图输入，GPU经gpu_lock≤2GiB、RSS≤3GiB、总时长≤300秒、产物≤32MiB）：
+- Arm 0（frozen_step_8192）：现57源混训8192步（平均1.12遍/4K源）冻结基线（root10=10240 floats/tile）。
+- Arm 1（single_tile_converged_same_loss）：冻结BN统计量，在目标单块上以相同frozen root10与相同SpatialSourceLoss专训SpatialG+style 1000步（消除57源容量稀释与1.12遍覆盖不足）。
+- Arm 2（single_tile_no_aligned_mse）：同Arm 1固定SpatialG与frozen root10（保留decode_head的4×4均值/RMS硬锚定），置aligned_weight=0并改用块内局部标准差归一化的锐化四尺度Sinkhorn OT（blur=0.025），单独剥离aligned_physical_mse条件期望平滑与blur=0.1微方差淹没。
+- Arm 3（root10_fine_pcg_no_hard_rms）：仍严格只输入frozen root10（10240 floats，零新增源信息），但移除decode_head的4×4硬RMS除法放大与2×2最近邻上采样锁相，注入1–16px多倍频程PCG3D原生噪声并以4×4低通L1+六向GGX光学L1+局部Sinkhorn OT训练1000步，单独剥离decode_head硬RMS放大导致的4×4灯芯绒伪影与root10不可逆丢弃的1–3px结构相位信息。
+- Arm 4（e2e_coupled_multiscale_latents）：将非优化盒式均值root10（10240 floats）替换为严格更少浮点数（Z16 8×8×8=512 + Z4 6×32×32=6144 + 稀疏50%高梯度区Z2耦合微高度δh与双色差3×64×64×0.5=2048，合计8704 floats < 10240 floats）的端到端梯度优化多尺度潜码，配无BN、支撑≤6px（满足288域8px余量及0-Halo）的轻量共享解码核（约2.5万参数，较SpatialG小80倍）+门控1px PCG3D微起伏，验证端到端耦合多尺度潜码能否在更少自由度下同时消除4×4伪影并恢复1–2px锁相裂纹/砂铸麻点与多角GGX高光。每臂统一输出六向（含80°掠射）GGX物理渲染对比图、4px晶格FFT谐波伪影比、内部RGB/法线RMS恢复率及局部OT距离。
