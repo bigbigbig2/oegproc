@@ -44,9 +44,15 @@ from spatial_conditions import Reader as ConditionsReader
 from sc_vrp_numpy import (
     CHUNK_NATIVE,
     CHUNK_Y4,
+    CHUNK_Z8,
     CHUNK_Z16,
+    PYR14_CHANNELS,
+    Y4_CHANNELS,
+    Z16_CHANNELS,
     build_raw_chunk_candidates,
+    build_raw_v3_pyramid_chunk,
     finalize_chunk_from_candidates,
+    finalize_v3_pyramid_chunk,
     pack_material_stream,
 )
 from sc_vrp_model import (
@@ -102,13 +108,21 @@ def _derive_pcg_seeds(source_sha: str) -> list[int]:
     return [int.from_bytes(digest[4 * i:4 * (i + 1)], "little") for i in range(6)]
 
 
-def _compute_uv_safe_mask4(material: int, native_shape: list[int], geometry_manifest_path: Path) -> np.ndarray | None:
-    """Compute legal authored-mesh active UV triangle mask dilated by 16 native px (4 /4-cells)."""
+def _compute_uv_safe_mask4(
+    material_or_list: int | list[int] | set[int],
+    native_shape: list[int],
+    geometry_manifest_path: Path,
+) -> np.ndarray | None:
+    """Compute legal authored-mesh active UV triangle mask (union across bound materials) dilated by 16 native px."""
     if not geometry_manifest_path.is_file():
         return None
     import cv2
+    if isinstance(material_or_list, (list, set, tuple)):
+        mat_set = {int(m) for m in material_or_list}
+    else:
+        mat_set = {int(material_or_list)}
     geom = json.loads(geometry_manifest_path.read_bytes())
-    meshes = [r for r in geom["meshes"] if int(r["material"]) == int(material)]
+    meshes = [r for r in geom["meshes"] if int(r["material"]) in mat_set]
     if not meshes:
         return None
     h4, w4 = int(native_shape[0]) // 4, int(native_shape[1]) // 4
@@ -190,32 +204,66 @@ def build_paid_bundle(
     _json_write(bundle_dir / spec_rel, spec_dict)
     (bundle_dir / bin_rel).write_bytes(bin_bytes)
 
-    # 3. Build raw V1/V2 chunk candidates across all owners, evaluate optional shared 8KiB Zstd dictionary
+    # 3. Build raw V1/V2 or V3 chunk candidates across all owners, evaluate optional shared 8KiB Zstd dictionary
+    is_v3_bundle = decoder.is_v3
     owner_raw_cands: dict[int, list] = {}
-    owner_quant: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+    owner_diag_raw: dict[int, dict[str, float]] = {}
     dict_samples: list[bytes] = []
     for owner_id, rep_mat in sorted(owner_to_field_mat.items()):
         field = fields[rep_mat]
-        zq, yq = field.export_quantized_int16(deadzone_fine_thresh=deadzone_fine_thresh)
-        owner_quant[owner_id] = (zq, yq)
-        h, w, _ = field.native_shape
-        gh, gw = h // CHUNK_NATIVE, w // CHUNK_NATIVE
-        cands_list = []
-        for cy in range(gh):
-            for cx in range(gw):
-                zc = zq[:, cy * CHUNK_Z16:(cy + 1) * CHUNK_Z16, cx * CHUNK_Z16:(cx + 1) * CHUNK_Z16]
-                yc = yq[:, cy * CHUNK_Y4:(cy + 1) * CHUNK_Y4, cx * CHUNK_Y4:(cx + 1) * CHUNK_Y4]
-                cand = build_raw_chunk_candidates(zc, yc)
-                cands_list.append(cand)
-                if cand is not None:
-                    dict_samples.append(cand[1][1])  # V2 coupled raw buffer
-        owner_raw_cands[owner_id] = cands_list
+        is_const_all = bool(field.mask9.all())
+        if is_v3_bundle:
+            z16_q, z8_q, z4_q = field.export_v3_quantized_int16(deadzone_fine_thresh=deadzone_fine_thresh)
+            owner_diag_raw[owner_id] = {
+                "active_y4_cells_fraction": 0.0 if is_const_all else float(np.mean(np.any(z4_q != 0, axis=0))),
+                "y4_fine_nonzero_fraction": 0.0 if is_const_all else float(np.mean(z4_q != 0)),
+                "y4_meso_nonzero_fraction": 0.0 if is_const_all else float(np.mean(z8_q != 0)),
+            }
+            if is_const_all:
+                owner_raw_cands[owner_id] = [None]
+                continue
+            h, w, _ = field.native_shape
+            gh, gw = h // CHUNK_NATIVE, w // CHUNK_NATIVE
+            cands_list = []
+            for cy in range(gh):
+                for cx in range(gw):
+                    zc = z16_q[:, cy * CHUNK_Z16:(cy + 1) * CHUNK_Z16, cx * CHUNK_Z16:(cx + 1) * CHUNK_Z16]
+                    z8c = z8_q[:, cy * CHUNK_Z8:(cy + 1) * CHUNK_Z8, cx * CHUNK_Z8:(cx + 1) * CHUNK_Z8]
+                    z4c = z4_q[:, cy * CHUNK_Y4:(cy + 1) * CHUNK_Y4, cx * CHUNK_Y4:(cx + 1) * CHUNK_Y4]
+                    cand_v3 = build_raw_v3_pyramid_chunk(zc, z8c, z4c)
+                    cands_list.append(cand_v3)
+                    if cand_v3 is not None:
+                        dict_samples.append(cand_v3[1])
+            owner_raw_cands[owner_id] = cands_list
+        else:
+            zq, yq = field.export_quantized_int16(deadzone_fine_thresh=deadzone_fine_thresh)
+            owner_diag_raw[owner_id] = {
+                "active_y4_cells_fraction": 0.0 if is_const_all else float(np.mean(np.any(yq != 0, axis=0))),
+                "y4_fine_nonzero_fraction": 0.0 if is_const_all else float(np.mean(yq[8:] != 0)),
+                "y4_meso_nonzero_fraction": 0.0 if is_const_all else float(np.mean(yq[:8] != 0)),
+            }
+            if is_const_all:
+                owner_raw_cands[owner_id] = [None]
+                continue
+            h, w, _ = field.native_shape
+            gh, gw = h // CHUNK_NATIVE, w // CHUNK_NATIVE
+            cands_list = []
+            for cy in range(gh):
+                for cx in range(gw):
+                    zc = zq[:, cy * CHUNK_Z16:(cy + 1) * CHUNK_Z16, cx * CHUNK_Z16:(cx + 1) * CHUNK_Z16]
+                    yc = yq[:, cy * CHUNK_Y4:(cy + 1) * CHUNK_Y4, cx * CHUNK_Y4:(cx + 1) * CHUNK_Y4]
+                    cand = build_raw_chunk_candidates(zc, yc)
+                    cands_list.append(cand)
+                    if cand is not None:
+                        dict_samples.append(cand[1][1])
+            owner_raw_cands[owner_id] = cands_list
 
+    fin_fn = finalize_v3_pyramid_chunk if is_v3_bundle else finalize_chunk_from_candidates
     comp_plain = zstd.ZstdCompressor(level=19)
     plain_blobs_by_owner: dict[int, list[bytes]] = {}
     plain_total = 0
     for owner_id, cands_list in owner_raw_cands.items():
-        blobs = [finalize_chunk_from_candidates(c, comp_plain) for c in cands_list]
+        blobs = [fin_fn(c, comp_plain) for c in cands_list]
         plain_blobs_by_owner[owner_id] = blobs
         plain_total += sum(len(b) for b in blobs)
 
@@ -223,13 +271,13 @@ def build_paid_bundle(
     chosen_blobs_by_owner = plain_blobs_by_owner
     if len(dict_samples) >= 32:
         try:
-            trained_dict = zstd.train_dictionary(8192, dict_samples)
+            trained_dict = zstd.train_dictionary(8192, dict_samples[:2048])
             raw_dict = trained_dict.as_bytes()
             comp_dict = zstd.ZstdCompressor(level=19, dict_data=zstd.ZstdCompressionDict(raw_dict))
             dict_blobs_by_owner: dict[int, list[bytes]] = {}
             dict_total = len(raw_dict)
             for owner_id, cands_list in owner_raw_cands.items():
-                blobs = [finalize_chunk_from_candidates(c, comp_dict) for c in cands_list]
+                blobs = [fin_fn(c, comp_dict) for c in cands_list]
                 dict_blobs_by_owner[owner_id] = blobs
                 dict_total += sum(len(b) for b in blobs)
             if dict_total + 128 < plain_total:
@@ -247,7 +295,6 @@ def build_paid_bundle(
     owner_stats: dict[int, dict[str, Any]] = {}
     for owner_id, rep_mat in sorted(owner_to_field_mat.items()):
         field = fields[rep_mat]
-        zq, yq = owner_quant[owner_id]
         h, w, _ = field.native_shape
         blobs = chosen_blobs_by_owner[owner_id]
         zero_chunks = sum(1 for b in blobs if len(b) == 8)
@@ -259,9 +306,7 @@ def build_paid_bundle(
             "stream_bytes": len(stream_bytes),
             "chunks_total": len(blobs),
             "zero_chunks": zero_chunks,
-            "active_y4_cells_fraction": float(np.mean(np.any(yq != 0, axis=0))),
-            "y4_fine_nonzero_fraction": float(np.mean(yq[8:] != 0)),
-            "y4_meso_nonzero_fraction": float(np.mean(yq[:8] != 0)),
+            **owner_diag_raw[owner_id],
             "bpp_latent_only": float(len(stream_bytes) * 8.0 / (h * w)),
         }
 
@@ -372,6 +417,7 @@ def main() -> None:
     parser.add_argument("--deadzone-fine", type=float, default=0.5)
     parser.add_argument("--cell-deadzone", type=float, default=0.0)
     parser.add_argument("--top-cell-frac", type=float, default=1.0)
+    parser.add_argument("--arch", type=str, choices=["v3_pyr14", "v1_coupled24"], default="v3_pyr14")
     parser.add_argument("--decoder-preset", type=str, choices=["standard", "compact", "micro"], default="standard")
     parser.add_argument("--z16-interp", type=str, choices=["nearest", "bilinear"], default="bilinear")
     parser.add_argument("--use-uv-safe-mask", action="store_true")
@@ -415,10 +461,14 @@ def main() -> None:
     else:
         selected_rows = [mat_map[int(m)] for m in args.materials]
 
-    # Map unique owners to representative material id
+    # Map unique owners to representative material id & full set of bound materials
     owner_to_rep: dict[int, int] = {}
+    owner_to_mats: dict[int, list[int]] = {}
     for r in selected_rows:
-        owner_to_rep.setdefault(int(r["owner"]), int(r["material"]))
+        ow_i = int(r["owner"])
+        mi_i = int(r["material"])
+        owner_to_rep.setdefault(ow_i, mi_i)
+        owner_to_mats.setdefault(ow_i, []).append(mi_i)
 
     started = time.monotonic()
     SOAP = load_pulse_soap_class()
@@ -445,8 +495,10 @@ def main() -> None:
             decoder = SCVRPSharedDecoder(*dec_dims).to(device)
             del tmp_st
         else:
-            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset]).to(device)
+            in_ch_new = PYR14_CHANNELS if args.arch == "v3_pyr14" else (Y4_CHANNELS + Z16_CHANNELS)
+            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset], in_ch=in_ch_new).to(device)
 
+        arch_eff = "v3_pyr14" if decoder.is_v3 else "v1_coupled24"
         fields: dict[int, MaterialLatentField] = {}
         textures_u16: dict[int, np.ndarray] = {}
 
@@ -462,6 +514,7 @@ def main() -> None:
                     step_z_base=args.step_z, step_y_meso=args.step_y_meso, step_y_fine=args.step_y_fine,
                     deadzone_meso=args.deadzone_meso, deadzone_fine=args.deadzone_fine,
                     cell_deadzone=args.cell_deadzone, z16_interp=args.z16_interp,
+                    arch=arch_eff,
                 ).to(device)
                 fields[rep_mi] = field
 
@@ -485,7 +538,11 @@ def main() -> None:
                     continue
                 cpath = Path(cache_by_owner[owner_id]["path"])
                 tex_u16 = _load_owner_u16_texture(cpath, field.native_shape)
-                uv_mask = _compute_uv_safe_mask4(rep_mi, field.native_shape, geom_manifest_path) if args.use_uv_safe_mask else None
+                uv_mask = (
+                    _compute_uv_safe_mask4(owner_to_mats[owner_id], field.native_shape, geom_manifest_path)
+                    if args.use_uv_safe_mask
+                    else None
+                )
                 field.init_from_unorm_u16(tex_u16, uv_safe_mask_4=uv_mask)
                 if len(owner_to_rep) <= 8:
                     textures_u16[rep_mi] = tex_u16
@@ -512,7 +569,7 @@ def main() -> None:
                 decoder.requires_grad_(False)
             latent_params = []
             for mi in active_rep_mats:
-                latent_params.extend([fields[mi].z16, fields[mi].y4, fields[mi].pcg_scales_param])
+                latent_params.extend(fields[mi].latent_parameters())
             # beta1=0.0 guarantees exact zero momentum drift on unvisited spatial tiles outside the current crop!
             opt_lat = torch.optim.Adam(latent_params, lr=3.5e-3, betas=(0.0, 0.99), eps=1e-6)
 
@@ -564,7 +621,7 @@ def main() -> None:
                     qmode, nscale = "noise", min(1.0, (frac - 0.15) / 0.45)
                 else:
                     qmode, nscale = "ste", 0.0
-                    if not cells_locked and (0.0 <= args.top_cell_frac < 1.0):
+                    if (not decoder.is_v3) and (not cells_locked) and (0.0 <= args.top_cell_frac < 1.0):
                         lock_cohort_structural_cells_([fields[mi] for mi in active_rep_mats], args.top_cell_frac)
                         cells_locked = True
 
@@ -657,7 +714,7 @@ def main() -> None:
         decoder.snap_weights_to_fp16_()
         decoder.eval().requires_grad_(False)
 
-        if not cells_locked and (0.0 <= args.top_cell_frac < 1.0) and active_rep_mats:
+        if (not decoder.is_v3) and (not cells_locked) and (0.0 <= args.top_cell_frac < 1.0) and active_rep_mats:
             lock_cohort_structural_cells_([fields[mi] for mi in active_rep_mats], args.top_cell_frac)
             cells_locked = True
 
@@ -685,6 +742,9 @@ def main() -> None:
                     for tx in range(w // 128):
                         full_f32[ty * 128:(ty + 1) * 128, tx * 128:(tx + 1) * 128] = nr.tile(tx, ty)["values"]
 
+            targ_gpu = torch.from_numpy(full_f32.transpose(2, 0, 1)).to(device)
+            del full_f32
+
             # Build list of active 256x256 chunks
             coords = []
             for y0 in range(0, h, 256):
@@ -695,7 +755,7 @@ def main() -> None:
                             continue
                     coords.append((x0, y0))
 
-            opt_ref = torch.optim.Adam([f.z16, f.y4, f.pcg_scales_param], lr=5e-3)
+            opt_ref = torch.optim.Adam(f.latent_parameters(), lr=5e-3)
             sched_ref = torch.optim.lr_scheduler.CosineAnnealingLR(opt_ref, T_max=args.refine_steps, eta_min=5e-4)
             is_m = (f.source_semantics.get("alpha_mode") == "MASK")
             b_tile = 4
@@ -706,10 +766,7 @@ def main() -> None:
                     sub_c = coords[start_i:start_i + b_tile]
                     nb = len(sub_c)
                     feats = torch.cat([f.gather_window_torch(x0, y0, 256, 256, mode="ste") for x0, y0 in sub_c], dim=0)
-                    targs = torch.stack([
-                        torch.from_numpy(full_f32[y0:y0 + 256, x0:x0 + 256].transpose(2, 0, 1))
-                        for x0, y0 in sub_c
-                    ], dim=0).to(device)
+                    targs = torch.stack([targ_gpu[:, y0:y0 + 256, x0:x0 + 256] for x0, y0 in sub_c], dim=0)
                     pcgs = evaluate_rotated_pcg_batch_torch(
                         [(h, w)] * nb, [x0 - 4 for x0, _ in sub_c], [y0 - 4 for _, y0 in sub_c],
                         264, 264, [f.pcg_seeds_u32] * nb, device,
@@ -731,7 +788,8 @@ def main() -> None:
                 sched_ref.step()
                 f.enforce_support_constraints_()
 
-            del full_f32, opt_ref
+            del targ_gpu, opt_ref
+            torch.cuda.empty_cache()
             refined_owners.add(f.owner)
 
         # Save final checkpoint & serialize paid OEG_SC_VRP_BUNDLE_V1 directory

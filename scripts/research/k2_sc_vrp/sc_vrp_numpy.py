@@ -17,8 +17,12 @@ import zstandard as zstd
 PROTOCOL = "6e9438e05a73a523641bfad9993f38d21d2cfe62"
 CHUNK_NATIVE = 256
 CHUNK_Y4 = 64
+CHUNK_Z8 = 32
 CHUNK_Z16 = 16
 Z16_CHANNELS = 8
+Z8_V3_CHANNELS = 4
+Z4_V3_CHANNELS = 2
+PYR14_CHANNELS = Z4_V3_CHANNELS + Z8_V3_CHANNELS + Z16_CHANNELS
 Y4_CHANNELS = 16
 MESO_CHANNELS = 8
 FINE_CHANNELS = 8
@@ -26,6 +30,7 @@ MASK32 = 0xFFFFFFFF
 CHUNK_STREAM_MAGIC = b"SCVP01\x00\x00"
 CHUNK_BLOB_MAGIC = 0x5652     # 'RV' little-endian (per-channel sparse bitplanes)
 CHUNK_BLOB_V2_MAGIC = 0x5653  # 'SV' little-endian (coupled 2D cell-gated sparse bitplanes)
+CHUNK_BLOB_V3_MAGIC = 0x5654  # 'TV' little-endian (v3_pyr14: compact Z16[8] + coupled Z8[4] + coupled Z4[2])
 
 # Four coprime rotated Q4 integer lattice matrices (|B0|+|B1| <= 128, det != 0)
 # eliminating axis-aligned 4x4 FFT harmonic spikes while preserving exact 2K/4K integer periodicity.
@@ -423,27 +428,29 @@ def _unpack_compact_z16(buf: bytes, mode_v2: int, offset: int = 0) -> tuple[np.n
     return zq_i32.astype(np.int16), pos
 
 
-def _pack_coupled_y4(y4_q: np.ndarray) -> bytes:
-    """Pack (16, 64, 64) int16 Y4 using ONE shared 2D active-cell bitmask + active vector bitplanes."""
-    if y4_q.shape != (Y4_CHANNELS, CHUNK_Y4, CHUNK_Y4):
-        raise ValueError(f"Expected (16, 64, 64) Y4 chunk, got {y4_q.shape}")
+def _pack_coupled_grid(q_chw: np.ndarray, c_expected: int, hw_expected: int) -> bytes:
+    """Pack (C, H, W) int16 grid (1<=C<=16, H==W in {32,64}) using 8x8 superblock-skip + shared 2D cell bitmask."""
+    if q_chw.shape != (c_expected, hw_expected, hw_expected) or hw_expected % 8 != 0:
+        raise ValueError(f"Expected {(c_expected, hw_expected, hw_expected)} grid, got {q_chw.shape}")
     yc_mask = 0
     act_chans: list[int] = []
-    for c in range(Y4_CHANNELS):
-        if np.any(y4_q[c] != 0):
+    for c in range(c_expected):
+        if np.any(q_chw[c] != 0):
             yc_mask |= (1 << c)
             act_chans.append(c)
     if yc_mask == 0:
         return struct.pack("<H", 0)
 
-    cell_act = np.any(y4_q != 0, axis=0)  # (64, 64)
+    gh = hw_expected // 8
+    n_sb_tot = gh * gh
+    cell_act = np.any(q_chw != 0, axis=0)
     n_act_cells = int(np.count_nonzero(cell_act))
-    blks = cell_act.reshape(8, 8, 8, 8).transpose(0, 2, 1, 3).reshape(64, 64)
-    sb_act = np.any(blks, axis=1)  # (64,)
-    sb_bytes = np.packbits(sb_act.astype(np.uint8)).tobytes()  # 8 bytes
-    cell_bits = np.packbits(blks[sb_act].ravel().astype(np.uint8)).tobytes()  # n_sb * 8 bytes
+    blks = cell_act.reshape(gh, 8, gh, 8).transpose(0, 2, 1, 3).reshape(n_sb_tot, 64)
+    sb_act = np.any(blks, axis=1)
+    sb_bytes = np.packbits(sb_act.astype(np.uint8)).tobytes()
+    cell_bits = np.packbits(blks[sb_act].ravel().astype(np.uint8)).tobytes()
 
-    v_mat = y4_q[act_chans][:, cell_act].astype(np.int32).ravel()
+    v_mat = q_chw[act_chans][:, cell_act].astype(np.int32).ravel()
     if len(act_chans) == 1:
         nz_b = b""
         vnz = v_mat
@@ -469,53 +476,57 @@ def _pack_coupled_y4(y4_q: np.ndarray) -> bytes:
     return b"".join((hdr, sb_bytes, cell_bits, nz_b, sign_b, gt1_b, rem_b))
 
 
-def _unpack_coupled_y4(buf: bytes, offset: int = 0) -> tuple[np.ndarray, int]:
-    """Exact inverse of _pack_coupled_y4 with strict structural validation."""
+def _unpack_coupled_grid(buf: bytes, c_expected: int, hw_expected: int, offset: int = 0) -> tuple[np.ndarray, int]:
+    """Exact inverse of _pack_coupled_grid with strict structural validation."""
     if offset < 0 or len(buf) - offset < 2:
-        raise ValueError("Truncated coupled Y4 header")
+        raise ValueError("Truncated coupled grid header")
     (yc_mask,) = struct.unpack_from("<H", buf, offset)
     if yc_mask == 0:
-        return np.zeros((Y4_CHANNELS, CHUNK_Y4, CHUNK_Y4), dtype=np.int16), offset + 2
-    if len(buf) - offset < 17 + 8:
-        raise ValueError("Truncated coupled Y4 active descriptor")
+        return np.zeros((c_expected, hw_expected, hw_expected), dtype=np.int16), offset + 2
+    gh = hw_expected // 8
+    n_sb_tot = gh * gh
+    sb_len = (n_sb_tot + 7) // 8
+    max_cells = hw_expected * hw_expected
+    if len(buf) - offset < 17 + sb_len:
+        raise ValueError("Truncated coupled grid active descriptor")
     yc_mask, n_act_cells, n_nz, l_rem, l_nz, width_code = struct.unpack_from("<HHIIIB", buf, offset)
     pos = offset + 17
-    if width_code not in (0, 1) or n_act_cells == 0 or n_act_cells > 4096:
-        raise ValueError("Invalid coupled Y4 descriptor")
-    act_chans = [c for c in range(Y4_CHANNELS) if (yc_mask & (1 << c))]
+    if width_code not in (0, 1) or n_act_cells == 0 or n_act_cells > max_cells or (yc_mask >> c_expected) != 0:
+        raise ValueError("Invalid coupled grid descriptor")
+    act_chans = [c for c in range(c_expected) if (yc_mask & (1 << c))]
     c_cnt = len(act_chans)
 
-    sb_act = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=8, offset=pos))[:64].astype(bool)
-    pos += 8
+    sb_act = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=sb_len, offset=pos))[:n_sb_tot].astype(bool)
+    pos += sb_len
     n_sb = int(np.count_nonzero(sb_act))
     if n_sb == 0 or pos + n_sb * 8 > len(buf):
-        raise ValueError("Truncated coupled Y4 cell mask")
+        raise ValueError("Truncated coupled grid cell mask")
     act_sub = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=n_sb * 8, offset=pos))[:n_sb * 64].astype(bool)
     pos += n_sb * 8
     if int(np.count_nonzero(act_sub)) != n_act_cells:
-        raise ValueError("Coupled Y4 active cell count mismatch")
+        raise ValueError("Coupled grid active cell count mismatch")
 
-    blks = np.zeros((64, 64), dtype=bool)
+    blks = np.zeros((n_sb_tot, 64), dtype=bool)
     blks[sb_act] = act_sub.reshape(n_sb, 64)
-    cell_act = blks.reshape(8, 8, 8, 8).transpose(0, 2, 1, 3).reshape(64, 64)
+    cell_act = blks.reshape(gh, gh, 8, 8).transpose(0, 2, 1, 3).reshape(hw_expected, hw_expected)
 
     total_slots = c_cnt * n_act_cells
     exp_l_nz = 0 if c_cnt == 1 else (total_slots + 7) // 8
     exp_l_sg = (n_nz + 7) // 8
     if l_nz != exp_l_nz or n_nz == 0 or n_nz > total_slots:
-        raise ValueError("Coupled Y4 nonzero bitplane mismatch")
+        raise ValueError("Coupled grid nonzero bitplane mismatch")
     if pos + l_nz + 2 * exp_l_sg + l_rem > len(buf):
-        raise ValueError("Truncated coupled Y4 bitplanes")
+        raise ValueError("Truncated coupled grid bitplanes")
 
     if c_cnt == 1:
         if n_nz != total_slots:
-            raise ValueError("Single-channel coupled Y4 n_nz mismatch")
+            raise ValueError("Single-channel coupled grid n_nz mismatch")
         nz_mask = None
     else:
         nz_mask = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=l_nz, offset=pos))[:total_slots].astype(bool)
         pos += l_nz
         if int(np.count_nonzero(nz_mask)) != n_nz:
-            raise ValueError("Coupled Y4 nz bitcount mismatch")
+            raise ValueError("Coupled grid nz bitcount mismatch")
 
     sg = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=exp_l_sg, offset=pos))[:n_nz].astype(bool)
     pos += exp_l_sg
@@ -524,7 +535,7 @@ def _unpack_coupled_y4(buf: bytes, offset: int = 0) -> tuple[np.ndarray, int]:
     n_gt1 = int(np.count_nonzero(gt1))
     elem_b = 1 << width_code
     if l_rem != n_gt1 * elem_b:
-        raise ValueError("Coupled Y4 remainder length mismatch")
+        raise ValueError("Coupled grid remainder length mismatch")
     if n_gt1 > 0:
         dt = "<u1" if width_code == 0 else "<u2"
         rem = np.frombuffer(buf, dtype=dt, count=n_gt1, offset=pos).astype(np.int32)
@@ -535,7 +546,7 @@ def _unpack_coupled_y4(buf: bytes, offset: int = 0) -> tuple[np.ndarray, int]:
     ab = np.ones(n_nz, dtype=np.int32)
     ab[gt1] = rem + 2
     if np.any(ab > 32767):
-        raise ValueError("Coupled Y4 int16 magnitude overflow")
+        raise ValueError("Coupled grid int16 magnitude overflow")
     vals = np.where(sg, -ab, ab).astype(np.int16)
     if nz_mask is None:
         v_mat = vals.reshape(1, n_act_cells)
@@ -544,11 +555,87 @@ def _unpack_coupled_y4(buf: bytes, offset: int = 0) -> tuple[np.ndarray, int]:
         v_flat[nz_mask] = vals
         v_mat = v_flat.reshape(c_cnt, n_act_cells)
 
-    out = np.zeros((Y4_CHANNELS, CHUNK_Y4, CHUNK_Y4), dtype=np.int16)
+    out = np.zeros((c_expected, hw_expected, hw_expected), dtype=np.int16)
     for idx_c, ch in enumerate(act_chans):
         plane = out[ch]
         plane[cell_act] = v_mat[idx_c]
     return out, pos
+
+
+def _pack_coupled_y4(y4_q: np.ndarray) -> bytes:
+    return _pack_coupled_grid(y4_q, Y4_CHANNELS, CHUNK_Y4)
+
+
+def _unpack_coupled_y4(buf: bytes, offset: int = 0) -> tuple[np.ndarray, int]:
+    return _unpack_coupled_grid(buf, Y4_CHANNELS, CHUNK_Y4, offset)
+
+
+def build_raw_v3_pyramid_chunk(z16_q: np.ndarray, z8_q: np.ndarray, z4_q: np.ndarray) -> tuple[int, bytes] | None:
+    """Build raw uncompressed V3 (0x5654) pyramid chunk payload (Z16[8,16,16] + Z8[4,32,32] + Z4[2,64,64])."""
+    z16_q = np.ascontiguousarray(z16_q, dtype=np.int16)
+    z8_q = np.ascontiguousarray(z8_q, dtype=np.int16)
+    z4_q = np.ascontiguousarray(z4_q, dtype=np.int16)
+    if (
+        z16_q.shape != (Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16)
+        or z8_q.shape != (Z8_V3_CHANNELS, CHUNK_Z8, CHUNK_Z8)
+        or z4_q.shape != (Z4_V3_CHANNELS, CHUNK_Y4, CHUNK_Y4)
+    ):
+        raise ValueError(f"Unexpected V3 chunk shapes: {z16_q.shape}, {z8_q.shape}, {z4_q.shape}")
+    if not np.any(z16_q) and not np.any(z8_q) and not np.any(z4_q):
+        return None
+    mode_z16, rz = _pack_compact_z16(z16_q)
+    r8 = _pack_coupled_grid(z8_q, Z8_V3_CHANNELS, CHUNK_Z8)
+    r4 = _pack_coupled_grid(z4_q, Z4_V3_CHANNELS, CHUNK_Y4)
+    return mode_z16, (rz + r8 + r4)
+
+
+def finalize_v3_pyramid_chunk(cand: tuple[int, bytes] | None, comp: zstd.ZstdCompressor) -> bytes:
+    if cand is None:
+        payload = struct.pack("<HBB", CHUNK_BLOB_V3_MAGIC, 0xFF, 0)
+        crc = zlib.crc32(payload) & MASK32
+        return payload + struct.pack("<I", crc)
+    mode_byte, raw = cand
+    compressed = comp.compress(raw)
+    header = struct.pack("<HBBI", CHUNK_BLOB_V3_MAGIC, mode_byte, 0, len(compressed))
+    body = header + compressed
+    crc = zlib.crc32(body) & MASK32
+    return body + struct.pack("<I", crc)
+
+
+def decode_v3_pyramid_chunk(blob: bytes, zstd_dict: Any | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Losslessly decode V3 (0x5654) pyramid chunk into (z16_q, z8_q, z4_q) with CRC32 validation."""
+    if len(blob) < 8:
+        raise ValueError("Truncated SC-VRP V3 chunk (< 8 bytes)")
+    magic, mode_byte, reserved = struct.unpack_from("<HBB", blob, 0)
+    if magic != CHUNK_BLOB_V3_MAGIC or reserved != 0:
+        raise ValueError("Invalid SC-VRP V3 chunk magic or reserved byte")
+    if mode_byte == 0xFF:
+        if len(blob) != 8:
+            raise ValueError("Invalid V3 all-zero chunk length")
+        (expected_crc,) = struct.unpack_from("<I", blob, 4)
+        if (zlib.crc32(blob[:4]) & MASK32) != expected_crc:
+            raise ValueError("SC-VRP V3 all-zero chunk CRC32 mismatch")
+        return (
+            np.zeros((Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16), dtype=np.int16),
+            np.zeros((Z8_V3_CHANNELS, CHUNK_Z8, CHUNK_Z8), dtype=np.int16),
+            np.zeros((Z4_V3_CHANNELS, CHUNK_Y4, CHUNK_Y4), dtype=np.int16),
+        )
+    if len(blob) < 12:
+        raise ValueError("Truncated SC-VRP V3 compressed chunk header")
+    (_, _, _, comp_len) = struct.unpack_from("<HBBI", blob, 0)
+    if 8 + comp_len + 4 != len(blob):
+        raise ValueError("SC-VRP V3 chunk compressed length mismatch")
+    (expected_crc,) = struct.unpack_from("<I", blob, 8 + comp_len)
+    if (zlib.crc32(blob[:8 + comp_len]) & MASK32) != expected_crc:
+        raise ValueError("SC-VRP V3 chunk CRC32 mismatch")
+    decomp = zstd.ZstdDecompressor(dict_data=zstd_dict) if zstd_dict is not None else zstd.ZstdDecompressor()
+    raw = decomp.decompress(blob[8:8 + comp_len], max_output_size=2 * 1024 * 1024)
+    z16_q, pos = _unpack_compact_z16(raw, mode_byte, 0)
+    z8_q, pos = _unpack_coupled_grid(raw, Z8_V3_CHANNELS, CHUNK_Z8, pos)
+    z4_q, pos = _unpack_coupled_grid(raw, Z4_V3_CHANNELS, CHUNK_Y4, pos)
+    if pos != len(raw):
+        raise ValueError("Corrupted SC-VRP V3 chunk payload")
+    return z16_q, z8_q, z4_q
 
 
 def build_raw_chunk_candidates(z16_q: np.ndarray, y4_q: np.ndarray) -> tuple[tuple[int, bytes], tuple[int, bytes]] | None:
@@ -735,16 +822,30 @@ class MaterialChunkReader:
         self.payload_base = 16 + hdr_len + (n_chunks + 1) * 4 + 4
         self.directory_bytes = self.payload_base
         h, w, c = self.header["native_shape"]
-        if h % CHUNK_NATIVE != 0 or w % CHUNK_NATIVE != 0 or c != 9:
-            self._fp.close()
-            raise ValueError(f"Unsupported native_shape in .scvrp: {(h, w, c)}")
-        self.grid_h = h // CHUNK_NATIVE
-        self.grid_w = w // CHUNK_NATIVE
-        if self.grid_h * self.grid_w != n_chunks:
-            self._fp.close()
-            raise ValueError("Chunk count mismatch vs native_shape")
+        self.is_const_all = bool(np.asarray(self.header["const_mask9"], dtype=bool).all())
+        if self.is_const_all:
+            if h < 4 or w < 4 or h % 4 != 0 or w % 4 != 0 or c != 9 or n_chunks < 1:
+                self._fp.close()
+                raise ValueError(f"Unsupported constant native_shape in .scvrp: {(h, w, c)}")
+            self.grid_h = max(1, h // CHUNK_NATIVE)
+            self.grid_w = max(1, w // CHUNK_NATIVE)
+        else:
+            if h % CHUNK_NATIVE != 0 or w % CHUNK_NATIVE != 0 or c != 9:
+                self._fp.close()
+                raise ValueError(f"Unsupported native_shape in .scvrp: {(h, w, c)}")
+            self.grid_h = h // CHUNK_NATIVE
+            self.grid_w = w // CHUNK_NATIVE
+            if self.grid_h * self.grid_w != n_chunks:
+                self._fp.close()
+                raise ValueError("Chunk count mismatch vs native_shape")
         self.step_z = np.asarray(self.header["step_z_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
-        self.step_y = np.asarray(self.header["step_y_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
+        self.arch = str(self.header.get("arch", "v1_coupled24"))
+        if self.arch == "v3_pyr14":
+            self.step_z8 = np.asarray(self.header["step_z8_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
+            self.step_z4 = np.asarray(self.header["step_z4_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
+            self.step_y = self.step_z4
+        else:
+            self.step_y = np.asarray(self.header["step_y_fp16"], dtype=np.float16).astype(np.float32)[:, None, None]
 
     def close(self) -> None:
         if getattr(self, "_fp", None) is not None:
@@ -767,24 +868,138 @@ class MaterialChunkReader:
         z16_q, y4_q = decode_latent_chunk(blob, zstd_dict=self._zdict)
         return z16_q, y4_q, length
 
-    def gather_latent_window(self, x0: int, y0: int, w_out: int, h_out: int) -> tuple[np.ndarray, dict[str, Any]]:
-        """Gather (22, h4+4, w4+4) dequantized /4 latent window covering [x0-8, x0+w_out+8) x [y0-8, y0+h_out+8).
+    def read_v3_chunk(self, cy: int, cx: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+        gy = int(cy) % self.grid_h
+        gx = int(cx) % self.grid_w
+        idx = gy * self.grid_w + gx
+        start = int(self.offsets[idx])
+        end = int(self.offsets[idx + 1])
+        length = end - start
+        if length < 8:
+            raise ValueError("Invalid V3 chunk byte span")
+        self._fp.seek(self.payload_base + start)
+        blob = self._fp.read(length)
+        if len(blob) != length:
+            raise ValueError("Truncated V3 chunk payload read")
+        z16_q, z8_q, z4_q = decode_v3_pyramid_chunk(blob, zstd_dict=self._zdict)
+        return z16_q, z8_q, z4_q, length
 
-        Touches at most 4 chunks for any 272x272 / 288x288 window!
-        """
+    def gather_latent_window(self, x0: int, y0: int, w_out: int, h_out: int) -> tuple[np.ndarray, dict[str, Any]]:
+        """Gather dequantized /4 latent window covering [x0-8, x0+w_out+8) x [y0-8, y0+h_out+8)."""
         if x0 % 4 != 0 or y0 % 4 != 0 or w_out % 4 != 0 or h_out % 4 != 0:
             raise ValueError("Latent window origin/size must align to 4 native pixels")
         h_full, w_full, _ = self.header["native_shape"]
-        h4_full, w4_full = h_full // 4, w_full // 4
         h4, w4 = h_out // 4, w_out // 4
         win_h4, win_w4 = h4 + 4, w4 + 4
+        out_c = PYR14_CHANNELS if self.arch == "v3_pyr14" else (Y4_CHANNELS + Z16_CHANNELS)
+        if self.is_const_all:
+            receipt = {
+                "chunks_touched": 0,
+                "chunk_coords": [],
+                "chunk_payload_bytes": 0,
+                "directory_bytes": self.directory_bytes,
+                "cold_read_total_bytes": self.directory_bytes,
+            }
+            return np.zeros((out_c, win_h4, win_w4), dtype=np.float32), receipt
+        h4_full, w4_full = h_full // 4, w_full // 4
 
         cy4_start = (y0 // 4) - 2
         cx4_start = (x0 // 4) - 2
         ys4 = (np.arange(cy4_start, cy4_start + win_h4, dtype=np.int64) % h4_full)
         xs4 = (np.arange(cx4_start, cx4_start + win_w4, dtype=np.int64) % w4_full)
-        use_bilinear_z16 = (self.header.get("z16_interp", "nearest") == "bilinear")
         h16_full, w16_full = h_full // 16, w_full // 16
+
+        if self.arch == "v3_pyr14":
+            h8_full, w8_full = h_full // 8, w_full // 8
+            n8y = 2 * ys4 - 1
+            iy8_0 = (n8y // 4) % h8_full
+            iy8_1 = (iy8_0 + 1) % h8_full
+            wy8_1 = (n8y % 4).astype(np.float32) * np.float32(0.25)
+            wy8_0 = np.float32(1.0) - wy8_1
+
+            n8x = 2 * xs4 - 1
+            ix8_0 = (n8x // 4) % w8_full
+            ix8_1 = (ix8_0 + 1) % w8_full
+            wx8_1 = (n8x % 4).astype(np.float32) * np.float32(0.25)
+            wx8_0 = np.float32(1.0) - wx8_1
+
+            n16y = 2 * ys4 - 3
+            iy16_0 = (n16y // 8) % h16_full
+            iy16_1 = (iy16_0 + 1) % h16_full
+            wy16_1 = (n16y % 8).astype(np.float32) * np.float32(0.125)
+            wy16_0 = np.float32(1.0) - wy16_1
+
+            n16x = 2 * xs4 - 3
+            ix16_0 = (n16x // 8) % w16_full
+            ix16_1 = (ix16_0 + 1) % w16_full
+            wx16_1 = (n16x % 8).astype(np.float32) * np.float32(0.125)
+            wx16_0 = np.float32(1.0) - wx16_1
+
+            chunk_ys = sorted(
+                {int(y // CHUNK_Y4) for y in ys4}
+                | {int(y // CHUNK_Z8) for y in iy8_0}
+                | {int(y // CHUNK_Z8) for y in iy8_1}
+                | {int(y // CHUNK_Z16) for y in iy16_0}
+                | {int(y // CHUNK_Z16) for y in iy16_1}
+            )
+            chunk_xs = sorted(
+                {int(x // CHUNK_Y4) for x in xs4}
+                | {int(x // CHUNK_Z8) for x in ix8_0}
+                | {int(x // CHUNK_Z8) for x in ix8_1}
+                | {int(x // CHUNK_Z16) for x in ix16_0}
+                | {int(x // CHUNK_Z16) for x in ix16_1}
+            )
+            v3_cache: dict[tuple[int, int], tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+            payload_b = 0
+            for cy in chunk_ys:
+                for cx in chunk_xs:
+                    z16_q, z8_q, z4_q, nb = self.read_v3_chunk(cy, cx)
+                    v3_cache[(cy, cx)] = (z16_q, z8_q, z4_q)
+                    payload_b += nb
+
+            def _fetch_v3(gy: np.ndarray, gx: np.ndarray, c_dim: int, ch_sz: int, slot: int, step_arr: np.ndarray) -> np.ndarray:
+                out_g = np.empty((c_dim, len(gy), len(gx)), dtype=np.float32)
+                for cy in sorted({int(y // ch_sz) for y in gy}):
+                    ym = (gy // ch_sz) == cy
+                    yi = np.flatnonzero(ym)
+                    ly = gy[yi] % ch_sz
+                    for cx in sorted({int(x // ch_sz) for x in gx}):
+                        xm = (gx // ch_sz) == cx
+                        xi = np.flatnonzero(xm)
+                        lx = gx[xi] % ch_sz
+                        q_arr = v3_cache[(cy, cx)][slot]
+                        out_g[:, yi[:, None], xi[None, :]] = q_arr[:, ly[:, None], lx[None, :]].astype(np.float32) * step_arr
+                return out_g
+
+            z4_win = _fetch_v3(ys4, xs4, Z4_V3_CHANNELS, CHUNK_Y4, 2, self.step_z4)
+            z8_00 = _fetch_v3(iy8_0, ix8_0, Z8_V3_CHANNELS, CHUNK_Z8, 1, self.step_z8)
+            z8_01 = _fetch_v3(iy8_0, ix8_1, Z8_V3_CHANNELS, CHUNK_Z8, 1, self.step_z8)
+            z8_10 = _fetch_v3(iy8_1, ix8_0, Z8_V3_CHANNELS, CHUNK_Z8, 1, self.step_z8)
+            z8_11 = _fetch_v3(iy8_1, ix8_1, Z8_V3_CHANNELS, CHUNK_Z8, 1, self.step_z8)
+            z8_at_4 = (
+                (z8_00 * wx8_0[None, None, :] + z8_01 * wx8_1[None, None, :]) * wy8_0[None, :, None]
+                + (z8_10 * wx8_0[None, None, :] + z8_11 * wx8_1[None, None, :]) * wy8_1[None, :, None]
+            ).astype(np.float32)
+
+            z16_00 = _fetch_v3(iy16_0, ix16_0, Z16_CHANNELS, CHUNK_Z16, 0, self.step_z)
+            z16_01 = _fetch_v3(iy16_0, ix16_1, Z16_CHANNELS, CHUNK_Z16, 0, self.step_z)
+            z16_10 = _fetch_v3(iy16_1, ix16_0, Z16_CHANNELS, CHUNK_Z16, 0, self.step_z)
+            z16_11 = _fetch_v3(iy16_1, ix16_1, Z16_CHANNELS, CHUNK_Z16, 0, self.step_z)
+            z16_at_4 = (
+                (z16_00 * wx16_0[None, None, :] + z16_01 * wx16_1[None, None, :]) * wy16_0[None, :, None]
+                + (z16_10 * wx16_0[None, None, :] + z16_11 * wx16_1[None, None, :]) * wy16_1[None, :, None]
+            ).astype(np.float32)
+
+            receipt = {
+                "chunks_touched": len(v3_cache),
+                "chunk_coords": [[cy, cx] for cy, cx in sorted(v3_cache)],
+                "chunk_payload_bytes": payload_b,
+                "directory_bytes": self.directory_bytes,
+                "cold_read_total_bytes": self.directory_bytes + payload_b,
+            }
+            return np.concatenate((z4_win, z8_at_4, z16_at_4), axis=0), receipt
+
+        use_bilinear_z16 = (self.header.get("z16_interp", "nearest") == "bilinear")
 
         if use_bilinear_z16:
             num_y = 2 * ys4 - 3
@@ -961,8 +1176,14 @@ def forward_window_numpy(
     if bool(mask9.all()):
         return np.broadcast_to(const9, (h_out, w_out, 9)).copy()
 
-    y4_center = feat24_win[:Y4_CHANNELS, 1:-1, 1:-1]  # (16, h4+2, w4+2)
-    z16_center = feat24_win[Y4_CHANNELS:, 1:-1, 1:-1]  # (8, h4+2, w4+2)
+    is_v3 = (feat24_win.shape[0] == PYR14_CHANNELS)
+    if is_v3:
+        lat_center = feat24_win[:(Z4_V3_CHANNELS + Z8_V3_CHANNELS), 1:-1, 1:-1]  # (6, h4+2, w4+2)
+        z16_center = feat24_win[(Z4_V3_CHANNELS + Z8_V3_CHANNELS):, 1:-1, 1:-1]  # (8, h4+2, w4+2)
+        y4_center = lat_center
+    else:
+        y4_center = feat24_win[:Y4_CHANNELS, 1:-1, 1:-1]  # (16, h4+2, w4+2)
+        z16_center = feat24_win[Y4_CHANNELS:, 1:-1, 1:-1]  # (8, h4+2, w4+2)
 
     # 1. /4 Body: up0 + PULSE DCB (valid 3x3 depthwise, zero norm)
     b0 = _conv1x1_np(feat24_win, weights["up0.weight"], weights["up0.bias"])
@@ -1005,9 +1226,12 @@ def forward_window_numpy(
     f_dw = _hard_gelu_np(_dwconv3x3_valid_np(f_in, weights["fine_dw.weight"], weights["fine_dw.bias"]))
     f_feat = f_in[:, 1:-1, 1:-1] + f_dw  # (32, H_out+6, W_out+6) covering [-3, H_out+3)
 
-    # Meso direct skip anchor (exact dyadic padding=0 /4 -> /1 bilinear when z16_interp == 'bilinear')
-    if header.get("z16_interp", "nearest") == "bilinear":
-        meso8_full = feat24_win[Y4_CHANNELS:] + feat24_win[:MESO_CHANNELS]  # (8, h4+4, w4+4) covering [-8, W_out+8)
+    # Meso direct skip anchor (in v3_pyr14: ONLY smooth bilinear Z16 so zero 4x4 polka-dot blobs can form!)
+    if is_v3 or header.get("z16_interp", "nearest") == "bilinear":
+        if is_v3:
+            meso8_full = feat24_win[(Z4_V3_CHANNELS + Z8_V3_CHANNELS):]
+        else:
+            meso8_full = feat24_win[Y4_CHANNELS:] + feat24_win[:MESO_CHANNELS]
         uy_px = np.arange(5, h_out + 11, dtype=np.int64)  # [-3, H_out+3) relative to -8 -> H_out+6 pixels
         ux_px = np.arange(5, w_out + 11, dtype=np.int64)
         ny_m = 2 * uy_px - 3

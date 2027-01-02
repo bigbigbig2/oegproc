@@ -2450,8 +2450,8 @@ evidence = "docs/research/20261230-k2-scene-capacity.md"
 [[algorithm]]
 name = "K2-SC-VRP scene-compiled variable-rate coupled physical field"
 family = "research-offline"
-paths = ["scripts/research/k2_sc_vrp/sc_vrp_numpy.py", "scripts/research/k2_sc_vrp/sc_vrp_model.py", "scripts/research/k2_sc_vrp/sc_vrp_train.py", "scripts/research/k2_sc_vrp/sc_vrp_decode.py", "scripts/research/k2_sc_vrp/sc_vrp_qualify.py"]
-entrypoint = "sc_vrp_train.py, sc_vrp_qualify.py, standalone paid sc_vrp_decode.py, evaluation.py v6 prepare/render/score"
+paths = ["scripts/research/k2_sc_vrp/sc_vrp_numpy.py", "scripts/research/k2_sc_vrp/sc_vrp_model.py", "scripts/research/k2_sc_vrp/sc_vrp_train.py", "scripts/research/k2_sc_vrp/sc_vrp_compile_scene.py", "scripts/research/k2_sc_vrp/sc_vrp_decode.py", "scripts/research/k2_sc_vrp/sc_vrp_qualify.py"]
+entrypoint = "sc_vrp_train.py, sc_vrp_compile_scene.py, sc_vrp_qualify.py, standalone paid sc_vrp_decode.py, evaluation.py v6 prepare/render/score"
 runtime = "Offline compilation uses PyTorch CUDA under gpu_lock with GenCodec/PULSE SOAP optimizer and GeomLoss0.2.6 Sinkhorn OT. Standalone paid sc_vrp_decode.py runs under -B -I with NumPy and Zstandard only (zero Torch, zero external opens)."
 priority = "P0"
 status = "pending"

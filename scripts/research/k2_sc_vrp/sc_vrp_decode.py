@@ -268,8 +268,10 @@ def export_native(
                 if time.monotonic() - started > max_seconds - 1.5:
                     paused = True
                     break
+                sh = min(256, h - y0)
                 for x0 in range(0, w, 256):
-                    arr[y0:y0 + 256, x0:x0 + 256] = dec.aligned_window(mi, x0, y0, 256, 256)
+                    sw = min(256, w - x0)
+                    arr[y0:y0 + sh, x0:x0 + sw] = dec.aligned_window(mi, x0, y0, sw, sh)
             if paused:
                 break
             if not np.isfinite(arr).all():
