@@ -317,7 +317,7 @@ def main() -> None:
     parser.add_argument("--basis-steps", type=int, default=800)
     parser.add_argument("--owner-ste-steps", type=int, default=120)
     parser.add_argument("--owner-refine-steps", type=int, default=20)
-    parser.add_argument("--arch", type=str, choices=["v3_pyr14", "v1_coupled24"], default="v3_pyr14")
+    parser.add_argument("--arch", type=str, choices=["v4_pyr14_wafflefree", "v3_pyr14", "v1_coupled24"], default="v4_pyr14_wafflefree")
     parser.add_argument("--decoder-preset", type=str, choices=["standard", "compact", "micro"], default="compact")
     parser.add_argument("--init-decoder-from", type=Path, default=None)
     parser.add_argument("--z16-interp", type=str, choices=["nearest", "bilinear"], default="bilinear")
@@ -409,8 +409,9 @@ def main() -> None:
             compiled_owners = set()
             history = []
         else:
-            in_ch_new = PYR14_CHANNELS if args.arch == "v3_pyr14" else (Y4_CHANNELS + Z16_CHANNELS)
-            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset], in_ch=in_ch_new).to(device)
+            in_ch_new = PYR14_CHANNELS if args.arch in ("v4_pyr14_wafflefree", "v3_pyr14") else (Y4_CHANNELS + Z16_CHANNELS)
+            wf_new = (args.arch == "v4_pyr14_wafflefree")
+            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset], in_ch=in_ch_new, waffle_free=wf_new).to(device)
             st = None
             basis_step = 0
             basis_done = (args.basis_steps <= 0)

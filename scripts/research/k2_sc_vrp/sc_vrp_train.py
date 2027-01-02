@@ -417,7 +417,7 @@ def main() -> None:
     parser.add_argument("--deadzone-fine", type=float, default=0.5)
     parser.add_argument("--cell-deadzone", type=float, default=0.0)
     parser.add_argument("--top-cell-frac", type=float, default=1.0)
-    parser.add_argument("--arch", type=str, choices=["v3_pyr14", "v1_coupled24"], default="v3_pyr14")
+    parser.add_argument("--arch", type=str, choices=["v4_pyr14_wafflefree", "v3_pyr14", "v1_coupled24"], default="v4_pyr14_wafflefree")
     parser.add_argument("--decoder-preset", type=str, choices=["standard", "compact", "micro"], default="standard")
     parser.add_argument("--z16-interp", type=str, choices=["nearest", "bilinear"], default="bilinear")
     parser.add_argument("--use-uv-safe-mask", action="store_true")
@@ -495,8 +495,9 @@ def main() -> None:
             decoder = SCVRPSharedDecoder(*dec_dims).to(device)
             del tmp_st
         else:
-            in_ch_new = PYR14_CHANNELS if args.arch == "v3_pyr14" else (Y4_CHANNELS + Z16_CHANNELS)
-            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset], in_ch=in_ch_new).to(device)
+            in_ch_new = PYR14_CHANNELS if args.arch in ("v4_pyr14_wafflefree", "v3_pyr14") else (Y4_CHANNELS + Z16_CHANNELS)
+            wf_new = (args.arch == "v4_pyr14_wafflefree")
+            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset], in_ch=in_ch_new, waffle_free=wf_new).to(device)
 
         arch_eff = "v3_pyr14" if decoder.is_v3 else "v1_coupled24"
         fields: dict[int, MaterialLatentField] = {}

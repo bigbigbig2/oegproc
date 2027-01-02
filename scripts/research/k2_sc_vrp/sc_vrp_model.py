@@ -228,13 +228,14 @@ DECODER_PRESETS: dict[str, tuple[int, int, int, int]] = {
 }
 
 
-def decoder_dims_from_state_dict(state_dict: dict[str, torch.Tensor]) -> tuple[int, int, int, int, int]:
+def decoder_dims_from_state_dict(state_dict: dict[str, torch.Tensor]) -> tuple[int, int, int, int, int, bool]:
     body_ch = int(state_dict["up0.weight"].shape[0])
     in_ch = int(state_dict["up0.weight"].shape[1])
     render_ch = int(state_dict["ren_input_proj.weight"].shape[0])
     bottleneck_ch = int(state_dict["ren_input_proj.weight"].shape[1])
     fine_ch = int(state_dict["fine_in.weight"].shape[0])
-    return body_ch, render_ch, bottleneck_ch, fine_ch, in_ch
+    waffle_free = (int(state_dict["ren_condition_proj.weight"].shape[0]) == render_ch)
+    return body_ch, render_ch, bottleneck_ch, fine_ch, in_ch, waffle_free
 
 
 class SCVRPSharedDecoder(nn.Module):
@@ -247,11 +248,13 @@ class SCVRPSharedDecoder(nn.Module):
         bottleneck_ch: int = 16,
         fine_ch: int = 32,
         in_ch: int = Y4_CHANNELS + Z16_CHANNELS,
+        waffle_free: bool = False,
     ):
         super().__init__()
         self.in_ch = int(in_ch)
         self.is_v3 = (self.in_ch == PYR14_CHANNELS)
-        lat_up_in = (Z4_V3_CHANNELS + Z8_V3_CHANNELS) if self.is_v3 else Y4_CHANNELS
+        self.is_v4 = bool(self.is_v3 and waffle_free)
+        lat_up_in = Z4_V3_CHANNELS if self.is_v4 else ((Z4_V3_CHANNELS + Z8_V3_CHANNELS) if self.is_v3 else Y4_CHANNELS)
         self.up0 = nn.Conv2d(self.in_ch, body_ch, 1, bias=True)
 
         # PULSE DCB (padding=0 on 3x3 depthwise conv2, mlp_ratio=2.0, zero RMSNorm/BatchNorm)
@@ -261,11 +264,15 @@ class SCVRPSharedDecoder(nn.Module):
         self.dcb_conv4 = nn.Conv2d(body_ch, body_ch * 2, 1, bias=True)
         self.dcb_conv5 = nn.Conv2d(body_ch * 2, body_ch, 1, bias=True)
 
-        # PULSE AdaLNRenderer (PixelShuffle(4))
-        self.ren_latent_upsample = nn.Conv2d(lat_up_in, bottleneck_ch * 16, 1, bias=True)
+        # PULSE AdaLNRenderer (waffle_free v4 uses dyadic /4->/1 bilinear cond + zero-bias Z4 contour PixelShuffle)
+        self.ren_latent_upsample = nn.Conv2d(lat_up_in, bottleneck_ch * 16, 1, bias=(not self.is_v4))
         self.ren_input_proj = nn.Conv2d(bottleneck_ch, render_ch, 1, bias=False)
-        self.ren_position_bias = nn.Parameter(torch.zeros(1, render_ch, 4, 4))
-        self.ren_condition_proj = nn.Conv2d(body_ch, 16 * render_ch, 1, bias=True)
+        if self.is_v4:
+            self.register_buffer("ren_position_bias", torch.zeros(1, 1, 1, 1))
+            self.ren_condition_proj = nn.Conv2d(body_ch, render_ch, 1, bias=True)
+        else:
+            self.ren_position_bias = nn.Parameter(torch.zeros(1, render_ch, 4, 4))
+            self.ren_condition_proj = nn.Conv2d(body_ch, 16 * render_ch, 1, bias=True)
         self.ren_adaln = nn.Conv2d(render_ch, 3 * render_ch, 1, bias=True)
         self.ren_mlp0 = nn.Conv2d(render_ch, render_ch, 1, bias=True)
         self.ren_mlp2 = nn.Conv2d(render_ch, render_ch, 1, bias=True)
@@ -306,7 +313,7 @@ class SCVRPSharedDecoder(nn.Module):
             self.direct_skip.weight[9, 7, 0, 0] = 1.0  # Aux
 
     def ordered_tensor_map(self) -> list[tuple[str, torch.Tensor]]:
-        return [
+        items: list[tuple[str, torch.Tensor]] = [
             ("up0.weight", self.up0.weight), ("up0.bias", self.up0.bias),
             ("dcb.conv1.weight", self.dcb_conv1.weight), ("dcb.conv1.bias", self.dcb_conv1.bias),
             ("dcb.conv2.weight", self.dcb_conv2.weight), ("dcb.conv2.bias", self.dcb_conv2.bias),
@@ -314,9 +321,13 @@ class SCVRPSharedDecoder(nn.Module):
             ("dcb.conv4.weight", self.dcb_conv4.weight), ("dcb.conv4.bias", self.dcb_conv4.bias),
             ("dcb.conv5.weight", self.dcb_conv5.weight), ("dcb.conv5.bias", self.dcb_conv5.bias),
             ("renderer.latent_upsample.weight", self.ren_latent_upsample.weight),
-            ("renderer.latent_upsample.bias", self.ren_latent_upsample.bias),
-            ("renderer.input_proj.weight", self.ren_input_proj.weight),
-            ("renderer.position_bias", self.ren_position_bias),
+        ]
+        if self.ren_latent_upsample.bias is not None:
+            items.append(("renderer.latent_upsample.bias", self.ren_latent_upsample.bias))
+        items.append(("renderer.input_proj.weight", self.ren_input_proj.weight))
+        if not self.is_v4:
+            items.append(("renderer.position_bias", self.ren_position_bias))
+        items.extend([
             ("renderer.condition_proj.weight", self.ren_condition_proj.weight),
             ("renderer.condition_proj.bias", self.ren_condition_proj.bias),
             ("renderer.adaln.weight", self.ren_adaln.weight), ("renderer.adaln.bias", self.ren_adaln.bias),
@@ -327,7 +338,8 @@ class SCVRPSharedDecoder(nn.Module):
             ("fine_dw.weight", self.fine_dw.weight), ("fine_dw.bias", self.fine_dw.bias),
             ("head.weight", self.head.weight), ("head.bias", self.head.bias),
             ("direct_skip.weight", self.direct_skip.weight),
-        ]
+        ])
+        return items
 
     @torch.no_grad()
     def snap_weights_to_fp16_(self) -> None:
@@ -373,6 +385,81 @@ class SCVRPSharedDecoder(nn.Module):
         h4 = feat24_win.shape[2] - 4
         w4 = feat24_win.shape[3] - 4
         h_out, w_out = h4 * 4, w4 * 4
+
+        if self.is_v4:
+            dev = feat24_win.device
+            z4_center = feat24_win[:, :Z4_V3_CHANNELS, 1:-1, 1:-1]
+            b0 = c1(feat24_win, self.up0)
+            d1 = c1(b0, self.dcb_conv1)
+            d2 = hard_gelu(dw3(d1, self.dcb_conv2))
+            d3 = c1(d2, self.dcb_conv3)
+            body = b0[:, :, 1:-1, 1:-1] + d3
+            ffn = c1(hard_gelu(c1(body, self.dcb_conv4)), self.dcb_conv5)
+            body = body + ffn
+
+            cond_4 = c1(body, self.ren_condition_proj)
+            uy_c = torch.arange(2, h_out + 6, dtype=torch.int64, device=dev)
+            ux_c = torch.arange(2, w_out + 6, dtype=torch.int64, device=dev)
+            nyc = 2 * uy_c - 3
+            cy0 = torch.div(nyc, 8, rounding_mode="floor")
+            cy1 = cy0 + 1
+            cwy1 = torch.remainder(nyc, 8).to(torch.float32).view(1, 1, -1, 1) * 0.125
+            cwy0 = 1.0 - cwy1
+            nxc = 2 * ux_c - 3
+            cx0 = torch.div(nxc, 8, rounding_mode="floor")
+            cx1 = cx0 + 1
+            cwx1 = torch.remainder(nxc, 8).to(torch.float32).view(1, 1, 1, -1) * 0.125
+            cwx0 = 1.0 - cwx1
+            c00 = cond_4[:, :, cy0][:, :, :, cx0]
+            c01 = cond_4[:, :, cy0][:, :, :, cx1]
+            c10 = cond_4[:, :, cy1][:, :, :, cx0]
+            c11 = cond_4[:, :, cy1][:, :, :, cx1]
+            cond = (c00 * cwx0 + c01 * cwx1) * cwy0 + (c10 * cwx0 + c11 * cwx1) * cwy1
+
+            lat_up_full = F.pixel_shuffle(c1(z4_center, self.ren_latent_upsample), 4)
+            x = c1(lat_up_full[:, :, 2:-2, 2:-2], self.ren_input_proj)
+
+            shift, scale, gate = c1(F.silu(cond), self.ren_adaln).chunk(3, dim=1)
+            res = x * leaky_hard_sigmoid(scale) + shift
+            mlp_out = c1(F.silu(c1(res, self.ren_mlp0)), self.ren_mlp2)
+            x = x + leaky_hard_sigmoid(gate) * mlp_out
+
+            pcg_sub = pcg12_280[:, :, 2:-2, 2:-2]
+            if pcg_scales_b4 is not None:
+                s12 = _fp16_ste(pcg_scales_b4.clamp(0.0, 2.0), fp16_ste).repeat_interleave(3, dim=1).unsqueeze(-1).unsqueeze(-1)
+                pcg_sub = pcg_sub * s12
+            gated_pcg = leaky_hard_sigmoid(c1(cond, self.pcg_gate)) * pcg_sub
+
+            f_in = c1(torch.cat((x, gated_pcg), dim=1), self.fine_in)
+            f_dw = hard_gelu(dw3(f_in, self.fine_dw))
+            f_feat = f_in[:, :, 1:-1, 1:-1] + f_dw
+
+            meso8_full = feat24_win[:, (Z4_V3_CHANNELS + Z8_V3_CHANNELS):]
+            uy_m = torch.arange(7, h_out + 9, dtype=torch.int64, device=dev)
+            ux_m = torch.arange(7, w_out + 9, dtype=torch.int64, device=dev)
+            nym = 2 * uy_m - 3
+            jy0 = torch.div(nym, 8, rounding_mode="floor")
+            jy1 = jy0 + 1
+            mwy1 = torch.remainder(nym, 8).to(torch.float32).view(1, 1, -1, 1) * 0.125
+            mwy0 = 1.0 - mwy1
+            nxm = 2 * ux_m - 3
+            jx0 = torch.div(nxm, 8, rounding_mode="floor")
+            jx1 = jx0 + 1
+            mwx1 = torch.remainder(nxm, 8).to(torch.float32).view(1, 1, 1, -1) * 0.125
+            mwx0 = 1.0 - mwx1
+            m00 = meso8_full[:, :, jy0][:, :, :, jx0]
+            m01 = meso8_full[:, :, jy0][:, :, :, jx1]
+            m10 = meso8_full[:, :, jy1][:, :, :, jx0]
+            m11 = meso8_full[:, :, jy1][:, :, :, jx1]
+            meso8_1 = (m00 * mwx0 + m01 * mwx1) * mwy0 + (m10 * mwx0 + m11 * mwx1) * mwy1
+
+            raw10 = c1(f_feat, self.head) + c1(meso8_1, self.direct_skip)
+            dh = raw10[:, 0:1]
+            gx = 0.5 * (dh[:, :, 1:-1, 2:] - dh[:, :, 1:-1, :-2])
+            gy = 0.5 * (dh[:, :, 2:, 1:-1] - dh[:, :, :-2, 1:-1])
+            core = raw10[:, :, 1:-1, 1:-1]
+            return core, gx, gy
+
         if self.is_v3:
             y4_center = feat24_win[:, :(Z4_V3_CHANNELS + Z8_V3_CHANNELS), 1:-1, 1:-1]
             z16_center = feat24_win[:, (Z4_V3_CHANNELS + Z8_V3_CHANNELS):, 1:-1, 1:-1]

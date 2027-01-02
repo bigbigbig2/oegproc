@@ -1177,6 +1177,106 @@ def forward_window_numpy(
         return np.broadcast_to(const9, (h_out, w_out, 9)).copy()
 
     is_v3 = (feat24_win.shape[0] == PYR14_CHANNELS)
+    rc_expected = weights["renderer.input_proj.weight"].shape[0]
+    is_v4 = is_v3 and (weights["renderer.condition_proj.weight"].shape[0] == rc_expected)
+    if is_v4:
+        # Shift-invariant waffle-free pyramid path: smooth dyadic bilinear /4->/1 cond + zero-bias Z4 contour renderer
+        z4_center = feat24_win[:Z4_V3_CHANNELS, 1:-1, 1:-1]  # (2, h4+2, w4+2) covering [-4, H_out+4)
+        b0 = _conv1x1_np(feat24_win, weights["up0.weight"], weights["up0.bias"])
+        d1 = _conv1x1_np(b0, weights["dcb.conv1.weight"], weights["dcb.conv1.bias"])
+        d2 = _hard_gelu_np(_dwconv3x3_valid_np(d1, weights["dcb.conv2.weight"], weights["dcb.conv2.bias"]))
+        d3 = _conv1x1_np(d2, weights["dcb.conv3.weight"], weights["dcb.conv3.bias"])
+        body = b0[:, 1:-1, 1:-1] + d3
+        ffn = _conv1x1_np(_hard_gelu_np(_conv1x1_np(body, weights["dcb.conv4.weight"], weights["dcb.conv4.bias"])),
+                          weights["dcb.conv5.weight"], weights["dcb.conv5.bias"])
+        body = body + ffn  # (body_ch, h4+2, w4+2) covering [-4, H_out+4)
+
+        cond_4 = _conv1x1_np(body, weights["renderer.condition_proj.weight"], weights["renderer.condition_proj.bias"])
+        uy_c = np.arange(2, h_out + 6, dtype=np.int64)
+        ux_c = np.arange(2, w_out + 6, dtype=np.int64)
+        nyc = 2 * uy_c - 3
+        cy0, cy1 = nyc // 8, (nyc // 8) + 1
+        cwy1 = (nyc % 8).astype(np.float32) * np.float32(0.125)
+        cwy0 = np.float32(1.0) - cwy1
+        nxc = 2 * ux_c - 3
+        cx0, cx1 = nxc // 8, (nxc // 8) + 1
+        cwx1 = (nxc % 8).astype(np.float32) * np.float32(0.125)
+        cwx0 = np.float32(1.0) - cwx1
+        c00 = cond_4[:, cy0[:, None], cx0[None, :]]
+        c01 = cond_4[:, cy0[:, None], cx1[None, :]]
+        c10 = cond_4[:, cy1[:, None], cx0[None, :]]
+        c11 = cond_4[:, cy1[:, None], cx1[None, :]]
+        cond = (
+            (c00 * cwx0[None, None, :] + c01 * cwx1[None, None, :]) * cwy0[None, :, None]
+            + (c10 * cwx0[None, None, :] + c11 * cwx1[None, None, :]) * cwy1[None, :, None]
+        ).astype(np.float32)  # (render_ch, H_out+4, W_out+4) covering [-2, H_out+2)
+
+        lat_up_full = _pixel_shuffle_np(_conv1x1_np(z4_center, weights["renderer.latent_upsample.weight"], None), 4)
+        x = _conv1x1_np(lat_up_full[:, 2:-2, 2:-2], weights["renderer.input_proj.weight"], None)
+
+        adaln_out = _conv1x1_np(_silu_np(cond), weights["renderer.adaln.weight"], weights["renderer.adaln.bias"])
+        rc = x.shape[0]
+        shift, scale, gate = adaln_out[:rc], adaln_out[rc:2 * rc], adaln_out[2 * rc:3 * rc]
+        res = x * _leaky_hard_sigmoid_np(scale) + shift
+        mlp_h = _silu_np(_conv1x1_np(res, weights["renderer.mlp0.weight"], weights["renderer.mlp0.bias"]))
+        mlp_out = _conv1x1_np(mlp_h, weights["renderer.mlp2.weight"], weights["renderer.mlp2.bias"])
+        x = x + _leaky_hard_sigmoid_np(gate) * mlp_out
+
+        pcg_scales = header.get("pcg_scales_fp16")
+        pcg_sub = pcg12_280[:, 2:-2, 2:-2]
+        if pcg_scales is not None:
+            s12 = np.repeat(np.asarray(pcg_scales, dtype=np.float16).astype(np.float32), 3)[:, None, None]
+            pcg_sub = (pcg_sub * s12).astype(np.float32, copy=False)
+        pcg_g = _leaky_hard_sigmoid_np(_conv1x1_np(cond, weights["pcg_gate.weight"], weights["pcg_gate.bias"]))
+        gated_pcg = pcg_g * pcg_sub
+
+        f_in = _conv1x1_np(np.concatenate((x, gated_pcg), axis=0), weights["fine_in.weight"], weights["fine_in.bias"])
+        f_dw = _hard_gelu_np(_dwconv3x3_valid_np(f_in, weights["fine_dw.weight"], weights["fine_dw.bias"]))
+        f_feat = f_in[:, 1:-1, 1:-1] + f_dw  # (fine_ch, H_out+2, W_out+2) covering [-1, H_out+1)
+
+        meso8_full = feat24_win[(Z4_V3_CHANNELS + Z8_V3_CHANNELS):]
+        uy_m = np.arange(7, h_out + 9, dtype=np.int64)
+        ux_m = np.arange(7, w_out + 9, dtype=np.int64)
+        nym = 2 * uy_m - 3
+        jy0, jy1 = nym // 8, (nym // 8) + 1
+        mwy1 = (nym % 8).astype(np.float32) * np.float32(0.125)
+        mwy0 = np.float32(1.0) - mwy1
+        nxm = 2 * ux_m - 3
+        jx0, jx1 = nxm // 8, (nxm // 8) + 1
+        mwx1 = (nxm % 8).astype(np.float32) * np.float32(0.125)
+        mwx0 = np.float32(1.0) - mwx1
+        m00 = meso8_full[:, jy0[:, None], jx0[None, :]]
+        m01 = meso8_full[:, jy0[:, None], jx1[None, :]]
+        m10 = meso8_full[:, jy1[:, None], jx0[None, :]]
+        m11 = meso8_full[:, jy1[:, None], jx1[None, :]]
+        meso8_1 = (
+            (m00 * mwx0[None, None, :] + m01 * mwx1[None, None, :]) * mwy0[None, :, None]
+            + (m10 * mwx0[None, None, :] + m11 * mwx1[None, None, :]) * mwy1[None, :, None]
+        ).astype(np.float32)
+
+        raw10 = (_conv1x1_np(f_feat, weights["head.weight"], weights["head.bias"])
+                 + _conv1x1_np(meso8_1, weights["direct_skip.weight"], None))  # (10, H_out+2, W_out+2)
+        dh = raw10[0]
+        gx = np.float32(0.5) * (dh[1:-1, 2:] - dh[1:-1, :-2])
+        gy = np.float32(0.5) * (dh[2:, 1:-1] - dh[:-2, 1:-1])
+        core = raw10[:, 1:-1, 1:-1]
+        sx = np.float32(2.5) * core[1] + np.float32(3.0) * gx
+        sy = np.float32(2.5) * core[2] + np.float32(3.0) * gy
+        inv_len = np.float32(1.0) / np.sqrt(np.float32(1.0) + sx * sx + sy * sy)
+        nx_signed = (-sx * inv_len).astype(np.float32)
+        ny_signed = (-sy * inv_len).astype(np.float32)
+        raw_scalars = np.clip(np.float32(4.0) * core[3:10], np.float32(-40.0), np.float32(40.0))
+        unit_scalars = np.float32(1.0) / (np.float32(1.0) + np.exp(-raw_scalars, dtype=np.float32))
+        lo = np.asarray(header["ranges_lo7"], dtype=np.float32)[:, None, None]
+        hi = np.asarray(header["ranges_hi7"], dtype=np.float32)[:, None, None]
+        phys7 = lo + (hi - lo) * unit_scalars
+        srgb3 = _linear_to_srgb_np(phys7[0:3])
+        out_chw = np.concatenate((srgb3, nx_signed[None], ny_signed[None], phys7[3:7]), axis=0)
+        out_hwc = np.ascontiguousarray(out_chw.transpose(1, 2, 0), dtype=np.float32)
+        if bool(mask9.any()):
+            out_hwc[..., mask9] = const9[mask9]
+        return out_hwc
+
     if is_v3:
         lat_center = feat24_win[:(Z4_V3_CHANNELS + Z8_V3_CHANNELS), 1:-1, 1:-1]  # (6, h4+2, w4+2)
         z16_center = feat24_win[(Z4_V3_CHANNELS + Z8_V3_CHANNELS):, 1:-1, 1:-1]  # (8, h4+2, w4+2)
