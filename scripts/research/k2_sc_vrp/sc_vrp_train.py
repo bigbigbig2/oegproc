@@ -400,7 +400,7 @@ def main() -> None:
                 fields[rep_mi] = field
 
         if ckpt_path.is_file():
-            state = torch.load(ckpt_path, map_location=device, weights_only=False)
+            state = torch.load(ckpt_path, map_location="cpu", weights_only=False)
             decoder.load_state_dict(state["decoder_state"], strict=True)
             for rep_mi, fstate in state["fields_state"].items():
                 fields[int(rep_mi)].load_state_dict(fstate, strict=True)
@@ -408,6 +408,7 @@ def main() -> None:
             refined_owners: set[int] = set(int(x) for x in state.get("refined_owners", []))
             history: list[dict[str, Any]] = list(state.get("history", []))
         else:
+            state = None
             # Load compact u16 textures & initialize clean Step-0 latents
             for owner_id, rep_mi in sorted(owner_to_rep.items()):
                 field = fields[rep_mi]
@@ -445,7 +446,7 @@ def main() -> None:
             # beta1=0.0 guarantees exact zero momentum drift on unvisited spatial tiles outside the current crop!
             opt_lat = torch.optim.Adam(latent_params, lr=3.5e-3, betas=(0.0, 0.99), eps=1e-6)
 
-            if ckpt_path.is_file():
+            if state is not None:
                 if opt_dec is not None and "opt_dec_state" in state:
                     try:
                         opt_dec.load_state_dict(state["opt_dec_state"])
@@ -456,6 +457,8 @@ def main() -> None:
                         opt_lat.load_state_dict(state["opt_lat_state"])
                     except Exception:
                         pass
+            state = None
+            torch.cuda.empty_cache()
 
             rng = np.random.default_rng(20270102 + cur_step)
             csz = args.crop_size
@@ -573,6 +576,8 @@ def main() -> None:
             textures_u16.clear()
 
         # --- PHASE C: Freeze Exact FP16 Decoder & 100%-Coverage Tiled F32 Source STE Refinement ---
+        state = None
+        torch.cuda.empty_cache()
         decoder.snap_weights_to_fp16_()
         decoder.eval().requires_grad_(False)
 
@@ -609,10 +614,10 @@ def main() -> None:
                             continue
                     coords.append((x0, y0))
 
-            opt_ref = torch.optim.Adam([f.z16, f.y4], lr=6e-3)
+            opt_ref = torch.optim.Adam([f.z16, f.y4], lr=5e-3)
             sched_ref = torch.optim.lr_scheduler.CosineAnnealingLR(opt_ref, T_max=args.refine_steps, eta_min=5e-4)
             is_m = (f.source_semantics.get("alpha_mode") == "MASK")
-            b_tile = 8
+            b_tile = 4
 
             for rstep in range(args.refine_steps):
                 opt_ref.zero_grad(set_to_none=True)
