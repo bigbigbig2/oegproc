@@ -96,15 +96,18 @@ def build_native_pcg_features(seeds_u32: np.ndarray, native_shape: list[int], tx
     h_full, w_full = int(native_shape[0]), int(native_shape[1])
     yy, xx = np.mgrid[ty * 128:(ty + 1) * 128, tx * 128:(tx + 1) * 128]
     xy = np.column_stack((xx.ravel() % w_full, yy.ravel() % h_full)).astype(np.int64)
-    identity_b = np.array([[16, 0], [0, 16]], dtype=np.int16)
     chans = []
     # Octaves 2..7 correspond to lattice spacings 32, 16, 8, 4, 2, 1 native px on 2K/4K
     for idx, octave in enumerate((2, 3, 4, 5, 6, 7)):
         seed = int(seeds_u32[idx % len(seeds_u32)])
-        near, bilin, dx, dy = stable_noise.evaluate_octave_numpy(xy, (h_full, w_full), identity_b, octave, seed)
-        chans.append((bilin.reshape(128, 128).astype(np.float32) * np.float32(2.0) - np.float32(1.0)))
-        chans.append((dx.reshape(128, 128).astype(np.float32) * np.float32(8.0)).clip(-1.0, 1.0))
-        chans.append((dy.reshape(128, 128).astype(np.float32) * np.float32(8.0)).clip(-1.0, 1.0))
+        cfg = np.array([[w_full, h_full, octave, 0, 16, 0, 0, 16]], dtype=np.int32)
+        queries = stable_noise.pack_queries(xy, seed, configuration_indices=0)
+        words = stable_noise.evaluate_numpy(queries, cfg)
+        centered = words[:, 6:8].view(np.float32)
+        dnative = (words[:, 4:6].view(np.float32) * np.float32(16.0)).clip(-1.0, 1.0)
+        chans.append(centered[:, 1].reshape(128, 128).copy())
+        chans.append(dnative[:, 0].reshape(128, 128).copy())
+        chans.append(dnative[:, 1].reshape(128, 128).copy())
     return np.stack(chans, axis=0)  # (18, 128, 128)
 
 
@@ -179,10 +182,13 @@ class LocalSharpenedPatchLoss(nn.Module):
         _, _, h, w = nc.shape
         cand_vecs, targ_vecs = [], []
         for s in self.sizes:
-            ys = rng.integers(0, h - s + 1, size=256)
-            xs = rng.integers(0, w - s + 1, size=256)
-            cp = torch.stack([nc[0, :, int(y):int(y) + s, int(x):int(x) + s].reshape(-1) for y, x in zip(ys, xs)], dim=0)
-            tp = torch.stack([nt[0, :, int(y):int(y) + s, int(x):int(x) + s].reshape(-1) for y, x in zip(ys, xs)], dim=0)
+            span_h = h - s + 1
+            span_w = w - s + 1
+            ys = rng.integers(0, span_h, size=256)
+            xs = rng.integers(0, span_w, size=256)
+            flat_idx = torch.from_numpy((ys * span_w + xs).astype(np.int64)).to(nc.device)
+            cp = F.unfold(nc, kernel_size=s)[0, :, flat_idx].transpose(0, 1)
+            tp = F.unfold(nt, kernel_size=s)[0, :, flat_idx].transpose(0, 1)
             scale = 1.0 / math.sqrt(10.0 * s * s)
             cand_vecs.append(F.pad(cp * scale, (0, 640 - 10 * s * s)))
             targ_vecs.append(F.pad(tp * scale, (0, 640 - 10 * s * s)))
