@@ -104,3 +104,36 @@
 
 - 开发 GPU（`RTX 5060 8 GiB`）全部任务统一通过 `oegproc.bc_tail.gpu_lock` 串行互斥，单次 GPU 进程显存上限 `≤ 4 GiB`、主机 `RSS ≤ 4 GiB`、CPU 线程限制 `OMP/OPENBLAS/MKL = 2`，长训练按 `≤ 300 s` 可恢复事务分段自然释放锁，磁盘空闲底线 `≥ 40 GiB`。
 - 所有运行产物仅写入 `artifacts/tmp_probes/k2_sc_vrp_20270102/`，绝不改动或删除任何既有 Stage B / K2 历史证据、冻结检查点或生产封存文件。
+
+---
+
+## 6. Stage 1–3（`v1`–`v4`）实包执行证据、动态光学审阅与因果根因定位（2027-01-02）
+
+### 6.1 Stage 1：四类复杂物理模态（`5, 215, 207, 15`）近景与掠射动态表达能力确证
+
+在宽容量工作点 `stage1_expressive_v2/bundle`（`manifest.json` SHA `e2573e2c3f350a3e6015e98ca09367399ad751684096d102e851058370268f2d`，四材质全费 `17,743,792 B = 2.4174 bpp`，共享 `FP16` 解码器 `147,276 B`，跨块 `16 px` Halo `0` 位差，`-B -I` 零 Torch 隔离与 `-O` 5/5 负控通过）完成无源独立解码与 `v6` 八帧 `768×768` Cycles 三维动态渲染、官方整图 `DISTS` 及 `1:1` 目检：
+
+- **`group 215`（铸铁街灯 `OPAQUE` 金属）**：8 帧 `DISTS` 均值 **`0.035706`**（`frame 7` `1:1` 近景 `0.071648`，较 `SpatialG` `0.10599` 下降 `32.4%`）；目检收据 `visual_review_group215.json` 裁定 **`VISUALLY_NEAR_LOSSLESS`**（`4×4` 竖向灯芯绒 `100%` 根除，螺旋浮雕饰带、`1 px` 褐锈边界与各向同性砂铸麻点完整恢复）。
+- **`group 5`（风化混凝土大砖 `OPAQUE` 电介质）**：8 帧 `DISTS` 均值 **`0.051059`**（`frame 7` 掠射背光近景 `0.087988`，较 `SpatialG` `0.12956` 下降 `32.1%`）；目检收据 `visual_review_group005.json` 裁定 **`VISUALLY_NEAR_LOSSLESS`**（`4×4` 水珠状高光点阵 `100%` 根除，`1 px` 背光新月形高光边缘与平滑水泥岛完整保留）。
+- **`group 207`（灌木叶片 `MASK` 镂空）**：`prepared.json` SHA `76288baf72b25bb2ce98a04c2f47bfc957da7fb12333e2669baa665286f5f553`，8 帧 `DISTS` 均值 **`0.020830`**（`frames 0..7`：`0.001551..0.041347`）；目检收据 `visual_review_group207.json` 裁定 **`VISUALLY_NEAR_LOSSLESS`**。
+- **`group 15`（几何铁艺 `MASK` 镂空）**：8 帧 `DISTS` 均值 **`0.037520`**（`frames 0..2`：`0.044846, 0.015398, 0.001720`）；目检收据 `visual_review_group015.json` 裁定 **`SHARP_SILHOUETTE_WITH_MINOR_SURFACE_MOTTLING`**，定位共享 `pcg_gate` 轻微颗粒泄漏与 `nearest Z16` `16 px` 阶跃。
+
+### 6.2 Stage 2：低码率退化机理剥离与平移不变零华夫格金字塔（`v2 → v3_pyr14 → v4_pyr14_wafflefree`）
+
+1. **硬空间剪枝与全域 `1 px` L1 反证（`stage2_midrate_v1`，`0.2160 bpp`，manifest SHA `41cfe8d1…`）**：硬性裁除 `96%` `/4` 格并将稀疏残差注入 `direct_skip` 产生斑点状深色伪影（`group 5` `DISTS 0.2379`），且平稳区全域 `1 px` L1 压制非锁相 `PCG3D` 振幅。
+2. **连续低秩金字塔 `Z16[8]+Z8[4]+Z4[2]` + 带宽分离损失（`v3_pyr14`，提交 `d4a11d1`）**：取消硬格剪枝，`direct_skip` 仅接二进双线性 `Z16`，`1 px` 相位 L1 严格限制于相干边缘（平稳区 `w_coh == 0`），平稳微起伏由 `16×16` 高通 RMS + `3×3` 闭合 Sliced Wasserstein（`SWD`）驱动。在 `0.1770 bpp`（SHA `5aeb1d73…`）与 `0.0816 bpp`（SHA `0a61bd38…`，其中 `owner 5 = 0.0345 bpp`、`owner 15 = 0.0408 bpp`、`owner 215 = 0.0579 bpp`）四组 `DISTS` 全面下降 `25%–40%`，目检锁定唯一高频周期伪影来自 `PixelShuffle(4)` 16 子像素偏置盖印的 `4×4` 华夫格纱窗纹。
+3. **平移不变零华夫格解码器（`v4_pyr14_wafflefree`，提交 `d00f3a0`）**：以精确二进 `{1/8, 3/8, 5/8, 7/8}` `/4 → /1` 双线性插值替代 `cond` 的 `PixelShuffle(4)` 并令 `Z4` 上采样零偏置，将 `compact` 共享解码器缩减 `46.5%` 至 **`43,740 B` `FP16`（占 Bistro 全景仅 `0.00033 bpp`）**。在 `stage2_v4_wafflefree_target`（`1,027,049 B = 0.1399 bpp`，manifest SHA `b40e5b1d310010ed4f59480f4f8f4c2ecb0674ee249f28f3736b1fbc366d25af`，`prepared.json` SHA `eba81875aeae88a8a6ca6e30699d15fc69c1b743030e8373120f53b39178d568`）：`4×4` 周期 RGB 能量骤降 `100×` 至 `0.00027`（四组 `100%` 无华夫格），**`group 15` 在 `0.0687 bpp` 达成 `DISTS = 0.063430`（铁艺缎面圆角比 Stage 1 更平滑干净）**，`group 207 = 0.082519`，`group 215 = 0.119989`，`group 5 = 0.171378`（目检收据 `visual_review_stage2_v4.json`）。
+
+### 6.3 Stage 3（`v4`）：全 60 材质（58 唯一源）首次全费压入 `0.049015 bpp <= 0.050 bpp` 及近景差距根因诊断
+
+- **全队列实包与独立资格（`stage3_full_cohort_v4_004bpp/bundle`）**：
+  - `manifest.json` SHA `fe0a938862ca04d2af6dfbb67fba2baada04381032ae9f2d35d943019372c6eb`；全 60 绑定 / 58 唯一源（`411,045,888` 逻辑纹素，`complete_cohort: true`）**全额付费总字节 `2,518,410 B`（`2.402 MiB`）= `0.0490146735 bpp`**（较 `SpatialG` 的 `8.8675 bpp` 压缩 **`180.9×`**；其中 58 份 `.scvrp` 潜码流 `2,311,576 B = 0.044989 bpp`，固定场景公共开销 `206,834 B = 0.004026 bpp`；折算完整 Bistro `1,050,988,544` 逻辑纹素为 `6,117,220 B = 0.046564 bpp`）。
+  - 独立资格收据 `stage3_full_cohort_v4_004bpp_qual/qualification.json`（SHA `6b43fd12609ef6afa7f0a37ca3931af5b834f6f0b2b078abeb54a8afd651c1ae`）：全 60 材质 `SC_VRP_PAID_BUNDLE_QUALIFIED`，`PCG3D` GPU/CPU `0` 位差，Torch vs NumPy 最大误差 `1.073e-6 <= 5e-6`，跨块 `16 px` Halo `0` 位差，单窗冷读中位数 `2,548 B` / 最大 `7,577 B`（含共享权重与字典总驻留 `62.66 KiB << 24 MiB`），`-B -I` 零 Torch 隔离与 `-O` 5/5 负控全部通过。
+- **独立 `v6` 动态光学与 `1:1` 近景根因审阅（`stage3_full_cohort_v4_004bpp_optics_v6`，`prepared.json` SHA `a7279ef4a26e34ef1250758bf8449b6092a09b96be5f7062f1588e158b380544`，目检收据 `visual_review_stage3_v4.json`）**：
+  - 8 帧 `DISTS` 均值：`group 15`（`0.0485 bpp`）`0.124599`（远景 `frames 0..2` `0.0199..0.0397` 锐利，近景出现 `16 px` 倒角阶梯）、`group 215`（`0.0633 bpp`）`0.152031`、`group 5`（`0.0368 bpp`）`0.299089`。
+  - **定量字节审计与目检锁定四项精确根因（驱动 `v5_ycocg_bimodal` 升级）**：
+    1. **独立 `RGB` `Z16` 粗量化伪彩斑块与熵浪费**：全 58 源中 `Z16` 独占 `1,579,230 B`（`64%` 潜码字节），在 `step_z = 0.25`（`1.0` logit 步长）下对相关 `(R, G, B)` 独立取整，不仅浪费三倍色度比特，还在 `group 5` 灰色混凝土与 `group 215` 黑色铸铁上跨半步边界产生 `16×16` 绿/洋红伪彩云斑，且令 `group 5` `Z16[5]` 粗糙度全零化抹平 `Rough=0.04` 镜面水泥岛。
+    2. **`OPAQUE` 双模态微颗粒包络缺失**：`55/58` 个 `OPAQUE` 源上 `Z16[7]` 因 `Aux=1` 闲置置零，`pcg_gate` 缺乏独立局部颗粒包络通道，无法在 `group 5` 镜面水泥岛关闭颗粒并在粗糙石面开启颗粒。
+    3. **`cell_deadzone = 0.95` 孤立脉冲麻点与相干边缘欠预算**：全域硬 `cell_deadzone = 0.95` 将 `Z4` 压至 `0.02%–0.18%` 孤立高幅单格尖峰，在 `group 5` 产生黑白孤立斑点并抹平 `group 215` 螺旋浮雕饰带。
+    4. **无损封装与有效 UV 死区空转**：原分块冗余 `u32` 长度头及未接入 `authored_scene_geometry_manifest.json`（已核验全 60 绑定 `25/57` 源存在 `21.06%` 三角形外无效 UV 死区）虚耗约 `30%–35%` 无损码率。
+
