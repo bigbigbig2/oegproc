@@ -528,3 +528,9 @@ G4原Texton法线共享实际净省177,114B，但三个真实mesh独立18帧近�
 ### 2026-12-30　共享原生点头与真实空间表达重审
 
 [唯一容量研究](research/20261230-k2-scene-capacity.md)追加joint16及shared-leaf v2真实反证。v2全部57owner实际8192更新、完整paid包440755293B/8.57822069734 cohort bpp，独立native5/215及16对真实动态帧保留，root原生近景均明显失真。source57目标均值大降但细RGB/rough变化收缩、Nx向Ny转移、alpha BCE几乎不动。最终qual默认3e-5偏离注册2e-6，六材质实际超限，原报告保留并独立erratum，不签工程通过。该条件点函数主攻变体停止低率扫描与机械续训；新真正邻域共同表示先核作者完整PSGAN NetG与可逆物理域接口，不以源码资格或高费诊断当压缩突破。
+
+### 2027-01-02　Stage B（SpatialG）8192终点实包验证、v6动态光学审阅与五臂因果剥离结题
+
+[唯一容量研究](research/20261230-k2-scene-capacity.md)完成Stage B完整57源8192次batch8更新（`frozen_step_8192.pt` SHA `a8f61a4d…`）、全费包`spatial_paid_step8192_v1/bundle`（`455,620,686 B` / `8.867539 bpp`，manifest SHA `f22d7bf8…`）、全58源/60绑定F64独立`dgemm`对拍与`-B -I`零Torch隔离资格（Tanh F32 `0`位差、UNORM9 `≤1.937e-6`、有符号法线`≤3.874e-6`、四组288窗口`0`位差、`-O`五项负控通过）及全57源只读归因（`summary.json` SHA `01e3fadf…`，总损失`2.0134→0.4281`，四尺度OT `0.5464→0.1027`，4×4法线XYZ标准差恢复真实各向同性，彻底消除`shared-leaf v2`的`Nx→Ny`单轴坍缩，但`aligned_physical_mse`占剩余损失`73.6%`，压制格内RGB RMS至源的`28%`）。
+
+独立无源原生导出与`v6`八帧768² Cycles三维动态光学审阅（`group 215`铸铁街灯DISTS均值`0.040684`、`group 5`风化砖墙DISTS均值`0.061341`，均显著优于旧pointwise G的`0.062111/0.115`，目检收据`visual_review_group215.json`/`visual_review_group005.json`）：远景不可分辨、中近景跨格浮雕饰带与宏观灰缝清晰，但`1:1`近景与掠射背光下分别出现`4×4`竖向灯芯绒压花（`215`）与圆润水珠状颗粒高光（`5`），均裁定为`VISIBLE_DEGRADATION`。五臂受控因果剥离（`spatial_causal_ablation.py`，`summary.json` SHA `e94f24be…`）定量证伪了固定机制续训价值并严格分离四项根因：① 57源混训稀释导致单块欠拟合，但过拟合209万共享权重不可扩展至整景；② `decode_head`硬`4×4` RMS除法将`Upsample(nearest)`纹波放大40倍成灯芯绒/水珠伪影；③ 纯前向`4×4`盒均值`root10`不可逆丢弃`1–3px`亚格边缘相位；④ `/4→/1`双线性插值属秩-1低通核，无法恢复格内`1px`反照率阶跃，而微高度势梯度$\nabla \delta h$+门控`PCG3D`在`10.8k`参数下已消除法线灯芯绒并恢复掠射凹槽唇边。依协议正式停止`SpatialG + root10`扩展，转入基于`PULSE`有界`DCB + AdaLN PixelShuffle(4)`耦合微高度势与`RANS_ARM`变率稀疏编码的新一代场景专用研究。
