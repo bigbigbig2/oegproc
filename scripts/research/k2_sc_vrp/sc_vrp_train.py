@@ -45,16 +45,21 @@ from sc_vrp_numpy import (
     CHUNK_NATIVE,
     CHUNK_Y4,
     CHUNK_Z16,
-    encode_latent_chunk,
+    build_raw_chunk_candidates,
+    finalize_chunk_from_candidates,
     pack_material_stream,
 )
 from sc_vrp_model import (
+    DECODER_PRESETS,
     MaterialLatentField,
     SCVRPSharedDecoder,
     SCVRPSourceLoss,
+    decoder_dims_from_state_dict,
     evaluate_rotated_pcg_batch_torch,
     load_pulse_soap_class,
+    lock_cohort_structural_cells_,
 )
+import zstandard as zstd
 
 PROTOCOL = "6e9438e05a73a523641bfad9993f38d21d2cfe62"
 NATIVE_MANIFEST_SHA = "650d05fe2f74cd14aa9d4cb3aea076089164ccbfa05d11e61dbaf1839160d689"
@@ -185,24 +190,67 @@ def build_paid_bundle(
     _json_write(bundle_dir / spec_rel, spec_dict)
     (bundle_dir / bin_rel).write_bytes(bin_bytes)
 
-    # 3. Export per-owner chunked .scvrp latent files (aliased bindings share owner's .scvrp file!)
-    owner_chunk_rel: dict[int, str] = {}
-    owner_stats: dict[int, dict[str, Any]] = {}
+    # 3. Build raw V1/V2 chunk candidates across all owners, evaluate optional shared 8KiB Zstd dictionary
+    owner_raw_cands: dict[int, list] = {}
+    owner_quant: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+    dict_samples: list[bytes] = []
     for owner_id, rep_mat in sorted(owner_to_field_mat.items()):
         field = fields[rep_mat]
         zq, yq = field.export_quantized_int16(deadzone_fine_thresh=deadzone_fine_thresh)
+        owner_quant[owner_id] = (zq, yq)
         h, w, _ = field.native_shape
         gh, gw = h // CHUNK_NATIVE, w // CHUNK_NATIVE
-        blobs: list[bytes] = []
-        zero_chunks = 0
+        cands_list = []
         for cy in range(gh):
             for cx in range(gw):
                 zc = zq[:, cy * CHUNK_Z16:(cy + 1) * CHUNK_Z16, cx * CHUNK_Z16:(cx + 1) * CHUNK_Z16]
                 yc = yq[:, cy * CHUNK_Y4:(cy + 1) * CHUNK_Y4, cx * CHUNK_Y4:(cx + 1) * CHUNK_Y4]
-                b = encode_latent_chunk(zc, yc, zstd_level=19)
-                if len(b) == 8:
-                    zero_chunks += 1
-                blobs.append(b)
+                cand = build_raw_chunk_candidates(zc, yc)
+                cands_list.append(cand)
+                if cand is not None:
+                    dict_samples.append(cand[1][1])  # V2 coupled raw buffer
+        owner_raw_cands[owner_id] = cands_list
+
+    comp_plain = zstd.ZstdCompressor(level=19)
+    plain_blobs_by_owner: dict[int, list[bytes]] = {}
+    plain_total = 0
+    for owner_id, cands_list in owner_raw_cands.items():
+        blobs = [finalize_chunk_from_candidates(c, comp_plain) for c in cands_list]
+        plain_blobs_by_owner[owner_id] = blobs
+        plain_total += sum(len(b) for b in blobs)
+
+    use_dict_bytes: bytes | None = None
+    chosen_blobs_by_owner = plain_blobs_by_owner
+    if len(dict_samples) >= 32:
+        try:
+            trained_dict = zstd.train_dictionary(8192, dict_samples)
+            raw_dict = trained_dict.as_bytes()
+            comp_dict = zstd.ZstdCompressor(level=19, dict_data=zstd.ZstdCompressionDict(raw_dict))
+            dict_blobs_by_owner: dict[int, list[bytes]] = {}
+            dict_total = len(raw_dict)
+            for owner_id, cands_list in owner_raw_cands.items():
+                blobs = [finalize_chunk_from_candidates(c, comp_dict) for c in cands_list]
+                dict_blobs_by_owner[owner_id] = blobs
+                dict_total += sum(len(b) for b in blobs)
+            if dict_total + 128 < plain_total:
+                use_dict_bytes = raw_dict
+                chosen_blobs_by_owner = dict_blobs_by_owner
+        except Exception:
+            pass
+
+    zdict_rel: str | None = None
+    if use_dict_bytes is not None:
+        zdict_rel = "model/latent_zstd.dict"
+        (bundle_dir / zdict_rel).write_bytes(use_dict_bytes)
+
+    owner_chunk_rel: dict[int, str] = {}
+    owner_stats: dict[int, dict[str, Any]] = {}
+    for owner_id, rep_mat in sorted(owner_to_field_mat.items()):
+        field = fields[rep_mat]
+        zq, yq = owner_quant[owner_id]
+        h, w, _ = field.native_shape
+        blobs = chosen_blobs_by_owner[owner_id]
+        zero_chunks = sum(1 for b in blobs if len(b) == 8)
         stream_bytes = pack_material_stream(field.header_dict(), blobs)
         rel = f"latents/owner_{owner_id:03d}.scvrp"
         (bundle_dir / rel).write_bytes(stream_bytes)
@@ -211,6 +259,7 @@ def build_paid_bundle(
             "stream_bytes": len(stream_bytes),
             "chunks_total": len(blobs),
             "zero_chunks": zero_chunks,
+            "active_y4_cells_fraction": float(np.mean(np.any(yq != 0, axis=0))),
             "y4_fine_nonzero_fraction": float(np.mean(yq[8:] != 0)),
             "y4_meso_nonzero_fraction": float(np.mean(yq[:8] != 0)),
             "bpp_latent_only": float(len(stream_bytes) * 8.0 / (h * w)),
@@ -248,6 +297,7 @@ def build_paid_bundle(
         "decoder": "code/sc_vrp_decode.py",
         "shared_decoder_spec": spec_rel,
         "shared_decoder_weights": bin_rel,
+        "zstd_dict": zdict_rel,
         "complete_cohort": bool(complete_cohort),
         "full_Bistro_encoded": False,
         "cohort_logical_texels": logical_texels,
@@ -318,7 +368,12 @@ def main() -> None:
     parser.add_argument("--step-z", type=float, default=0.030)
     parser.add_argument("--step-y-meso", type=float, default=0.030)
     parser.add_argument("--step-y-fine", type=float, default=0.045)
-    parser.add_argument("--deadzone-fine", type=float, default=0.0)
+    parser.add_argument("--deadzone-meso", type=float, default=0.5)
+    parser.add_argument("--deadzone-fine", type=float, default=0.5)
+    parser.add_argument("--cell-deadzone", type=float, default=0.0)
+    parser.add_argument("--top-cell-frac", type=float, default=1.0)
+    parser.add_argument("--decoder-preset", type=str, choices=["standard", "compact", "micro"], default="standard")
+    parser.add_argument("--z16-interp", type=str, choices=["nearest", "bilinear"], default="bilinear")
     parser.add_argument("--use-uv-safe-mask", action="store_true")
     parser.add_argument("--init-decoder-from", type=Path, default=None)
     parser.add_argument("--freeze-decoder", action="store_true")
@@ -378,10 +433,19 @@ def main() -> None:
         torch.backends.cudnn.benchmark = True
         device = torch.device("cuda")
 
-        decoder = SCVRPSharedDecoder().to(device)
         if args.init_decoder_from is not None:
-            init_state = torch.load(args.init_decoder_from, map_location=device, weights_only=False)
+            init_state = torch.load(args.init_decoder_from, map_location="cpu", weights_only=False)
+            dec_dims = decoder_dims_from_state_dict(init_state["decoder_state"])
+            decoder = SCVRPSharedDecoder(*dec_dims).to(device)
             decoder.load_state_dict(init_state["decoder_state"], strict=True)
+            del init_state
+        elif ckpt_path.is_file():
+            tmp_st = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+            dec_dims = decoder_dims_from_state_dict(tmp_st["decoder_state"])
+            decoder = SCVRPSharedDecoder(*dec_dims).to(device)
+            del tmp_st
+        else:
+            decoder = SCVRPSharedDecoder(*DECODER_PRESETS[args.decoder_preset]).to(device)
 
         fields: dict[int, MaterialLatentField] = {}
         textures_u16: dict[int, np.ndarray] = {}
@@ -396,6 +460,8 @@ def main() -> None:
                     rep_mi, owner_id, row["native_shape"], ranges2x7, mask9, const9,
                     row["source_semantics"], seeds,
                     step_z_base=args.step_z, step_y_meso=args.step_y_meso, step_y_fine=args.step_y_fine,
+                    deadzone_meso=args.deadzone_meso, deadzone_fine=args.deadzone_fine,
+                    cell_deadzone=args.cell_deadzone, z16_interp=args.z16_interp,
                 ).to(device)
                 fields[rep_mi] = field
 
@@ -403,8 +469,11 @@ def main() -> None:
             state = torch.load(ckpt_path, map_location="cpu", weights_only=False)
             decoder.load_state_dict(state["decoder_state"], strict=True)
             for rep_mi, fstate in state["fields_state"].items():
-                fields[int(rep_mi)].load_state_dict(fstate, strict=True)
+                missing, unexpected = fields[int(rep_mi)].load_state_dict(fstate, strict=False)
+                if unexpected or (set(missing) - {"edge_priority_y4", "pcg_scales_param", "mask_bg_z16"}):
+                    raise RuntimeError(f"Field state mismatch on {rep_mi}: missing={missing}, unexpected={unexpected}")
             cur_step = int(state["joint_step"])
+            cells_locked = bool(state.get("cells_locked", False))
             refined_owners: set[int] = set(int(x) for x in state.get("refined_owners", []))
             history: list[dict[str, Any]] = list(state.get("history", []))
         else:
@@ -421,6 +490,7 @@ def main() -> None:
                 if len(owner_to_rep) <= 8:
                     textures_u16[rep_mi] = tex_u16
             cur_step = 0
+            cells_locked = False
             refined_owners = set()
             history = []
 
@@ -442,7 +512,7 @@ def main() -> None:
                 decoder.requires_grad_(False)
             latent_params = []
             for mi in active_rep_mats:
-                latent_params.extend([fields[mi].z16, fields[mi].y4])
+                latent_params.extend([fields[mi].z16, fields[mi].y4, fields[mi].pcg_scales_param])
             # beta1=0.0 guarantees exact zero momentum drift on unvisited spatial tiles outside the current crop!
             opt_lat = torch.optim.Adam(latent_params, lr=3.5e-3, betas=(0.0, 0.99), eps=1e-6)
 
@@ -470,6 +540,7 @@ def main() -> None:
                         "fields_state": {k: v.state_dict() for k, v in fields.items()},
                         "opt_lat_state": opt_lat.state_dict(),
                         "joint_step": cur_step,
+                        "cells_locked": cells_locked,
                         "refined_owners": sorted(refined_owners),
                         "history": history,
                     }
@@ -493,12 +564,15 @@ def main() -> None:
                     qmode, nscale = "noise", min(1.0, (frac - 0.15) / 0.45)
                 else:
                     qmode, nscale = "ste", 0.0
+                    if not cells_locked and (0.0 <= args.top_cell_frac < 1.0):
+                        lock_cohort_structural_cells_([fields[mi] for mi in active_rep_mats], args.top_cell_frac)
+                        cells_locked = True
 
                 batch_mats = [active_rep_mats[int(i) % len(active_rep_mats)]
                               for i in rng.permutation(max(args.batch_size, len(active_rep_mats)))[:args.batch_size]]
                 feat_list, targ_list = [], []
                 shapes_hw, x0s, y0s, seeds_b, is_mask_b = [], [], [], [], []
-                lo_b, hi_b, mask9_b, cu9_b, sy_b, sz_b = [], [], [], [], [], []
+                lo_b, hi_b, mask9_b, cu9_b, sy_b, sz_b, ps_b = [], [], [], [], [], [], []
 
                 for mi in batch_mats:
                     f = fields[mi]
@@ -541,6 +615,7 @@ def main() -> None:
                     cu9_b.append(f.const_unorm9)
                     sy_b.append(f.step_y)
                     sz_b.append(f.step_z)
+                    ps_b.append(f.pcg_scales_param)
 
                 feat_batch = torch.cat(feat_list, dim=0)
                 targ_batch = torch.stack(targ_list, dim=0)
@@ -553,7 +628,8 @@ def main() -> None:
                     feat_batch, pcg_batch,
                     torch.stack(lo_b, dim=0), torch.stack(hi_b, dim=0),
                     torch.stack(mask9_b, dim=0), torch.stack(cu9_b, dim=0),
-                    fp16_ste=True,
+                    pcg_scales_b4=torch.stack(ps_b, dim=0),
+                    fp16_ste=True, z16_interp=args.z16_interp,
                 )
                 loss, terms = loss_fn(
                     cand_u9, aux_logit, targ_batch, is_mask_b, feat_batch,
@@ -581,6 +657,10 @@ def main() -> None:
         decoder.snap_weights_to_fp16_()
         decoder.eval().requires_grad_(False)
 
+        if not cells_locked and (0.0 <= args.top_cell_frac < 1.0) and active_rep_mats:
+            lock_cohort_structural_cells_([fields[mi] for mi in active_rep_mats], args.top_cell_frac)
+            cells_locked = True
+
         for mi in active_rep_mats:
             f = fields[mi]
             if f.owner in refined_owners or args.refine_steps <= 0:
@@ -590,6 +670,7 @@ def main() -> None:
                     "decoder_state": decoder.state_dict(),
                     "fields_state": {k: v.state_dict() for k, v in fields.items()},
                     "joint_step": cur_step,
+                    "cells_locked": cells_locked,
                     "refined_owners": sorted(refined_owners),
                     "history": history,
                 })
@@ -614,7 +695,7 @@ def main() -> None:
                             continue
                     coords.append((x0, y0))
 
-            opt_ref = torch.optim.Adam([f.z16, f.y4], lr=5e-3)
+            opt_ref = torch.optim.Adam([f.z16, f.y4, f.pcg_scales_param], lr=5e-3)
             sched_ref = torch.optim.lr_scheduler.CosineAnnealingLR(opt_ref, T_max=args.refine_steps, eta_min=5e-4)
             is_m = (f.source_semantics.get("alpha_mode") == "MASK")
             b_tile = 4
@@ -637,7 +718,8 @@ def main() -> None:
                         feats, pcgs,
                         f.lo7.unsqueeze(0).expand(nb, -1), f.hi7.unsqueeze(0).expand(nb, -1),
                         f.mask9.unsqueeze(0).expand(nb, -1), f.const_unorm9.unsqueeze(0).expand(nb, -1),
-                        fp16_ste=True,
+                        pcg_scales_b4=f.pcg_scales_param.unsqueeze(0).expand(nb, -1),
+                        fp16_ste=True, z16_interp=args.z16_interp,
                     )
                     loss, _ = loss_fn(
                         cand_u9, aux_logit, targs, [is_m] * nb, feats,
@@ -657,6 +739,7 @@ def main() -> None:
             "decoder_state": decoder.state_dict(),
             "fields_state": {k: v.state_dict() for k, v in fields.items()},
             "joint_step": cur_step,
+            "cells_locked": cells_locked,
             "refined_owners": sorted(refined_owners),
             "history": history,
         })

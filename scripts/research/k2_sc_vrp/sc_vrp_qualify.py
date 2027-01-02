@@ -18,6 +18,7 @@ for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -40,7 +41,12 @@ from oegproc.paths import REPO_ROOT, TMP_GPU_PROBES_DIR
 from g_dataset import reference, rss_bytes
 
 import sc_vrp_decode
-from sc_vrp_model import MaterialLatentField, SCVRPSharedDecoder, evaluate_rotated_pcg_batch_torch
+from sc_vrp_model import (
+    MaterialLatentField,
+    SCVRPSharedDecoder,
+    decoder_dims_from_state_dict,
+    evaluate_rotated_pcg_batch_torch,
+)
 import sc_vrp_numpy
 
 PROTOCOL = "6e9438e05a73a523641bfad9993f38d21d2cfe62"
@@ -194,11 +200,18 @@ def main() -> None:
         raise ValueError("Bundle actual_paid_bytes mismatch")
 
     state = torch.load(args.checkpoint.resolve(), map_location="cpu", weights_only=False)
-    torch_dec = SCVRPSharedDecoder().cpu().eval().requires_grad_(False)
+    dec_dims = decoder_dims_from_state_dict(state["decoder_state"])
+    torch_dec = SCVRPSharedDecoder(*dec_dims).cpu().eval().requires_grad_(False)
     torch_dec.load_state_dict(state["decoder_state"], strict=True)
     torch_dec.snap_weights_to_fp16_()
 
-    paid_dec = sc_vrp_decode.Decoder(manifest_path, expected_manifest_sha256=manifest_sha, verify_files=True)
+    paid_dec_path = (bundle_root / manifest["decoder"]).resolve()
+    paid_spec = importlib.util.spec_from_file_location("qual_paid_sc_vrp_decode", paid_dec_path)
+    if paid_spec is None or paid_spec.loader is None:
+        raise ValueError(f"Unable to load paid decoder module: {paid_dec_path}")
+    paid_mod = importlib.util.module_from_spec(paid_spec)
+    paid_spec.loader.exec_module(paid_mod)
+    paid_dec = paid_mod.Decoder(manifest_path, expected_manifest_sha256=manifest_sha, verify_files=True)
     try:
         # 2. Verify GPU vs CPU bit-exact rotated PCG3D parity
         with gpu_lock("oegproc-sc-vrp-qualify-pcg", timeout_sec=15):
@@ -246,6 +259,8 @@ def main() -> None:
                 )
                 cu = const9.copy()
                 cu[3:5] = (cu[3:5] + 1.0) * 0.5
+                ps_hdr = hdr.get("pcg_scales_fp16")
+                ps_t = torch.tensor(ps_hdr, dtype=torch.float32)[None] if ps_hdr is not None else None
                 with torch.no_grad():
                     t_u9, _ = torch_dec.decode_unorm9(
                         torch.from_numpy(feat24[None]),
@@ -254,7 +269,9 @@ def main() -> None:
                         torch.tensor(hdr["ranges_hi7"], dtype=torch.float32)[None],
                         torch.from_numpy(mask9[None]),
                         torch.from_numpy(cu[None]),
+                        pcg_scales_b4=ps_t,
                         fp16_ste=True,
+                        z16_interp=hdr.get("z16_interp", "nearest"),
                     )
                 t_signed = t_u9[0].permute(1, 2, 0).numpy().copy()
                 t_signed[..., 3:5] = t_signed[..., 3:5] * np.float32(2.0) - np.float32(1.0)

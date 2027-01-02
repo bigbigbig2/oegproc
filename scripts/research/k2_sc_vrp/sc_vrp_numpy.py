@@ -24,7 +24,8 @@ MESO_CHANNELS = 8
 FINE_CHANNELS = 8
 MASK32 = 0xFFFFFFFF
 CHUNK_STREAM_MAGIC = b"SCVP01\x00\x00"
-CHUNK_BLOB_MAGIC = 0x5652  # 'RV' little-endian
+CHUNK_BLOB_MAGIC = 0x5652     # 'RV' little-endian (per-channel sparse bitplanes)
+CHUNK_BLOB_V2_MAGIC = 0x5653  # 'SV' little-endian (coupled 2D cell-gated sparse bitplanes)
 
 # Four coprime rotated Q4 integer lattice matrices (|B0|+|B1| <= 128, det != 0)
 # eliminating axis-aligned 4x4 FFT harmonic spikes while preserving exact 2K/4K integer periodicity.
@@ -286,30 +287,290 @@ def unpack_sparse_i32_planes(buf: bytes, offset: int = 0) -> tuple[np.ndarray, i
     return out, pos
 
 
-def encode_latent_chunk(z16_q: np.ndarray, y4_q: np.ndarray, zstd_level: int = 19) -> bytes:
-    """Losslessly encode one 256x256-native-px chunk (Z16: 6x16x16 int16, Y4: 16x64x64 int16)."""
+def _pack_compact_z16(z16_q: np.ndarray) -> tuple[int, bytes]:
+    """Losslessly pack (8, 16, 16) int16 Z16 using modal base + reversible RGB decorrelation + vectorized Lorenzo + ZigZag."""
+    if z16_q.shape != (Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16):
+        raise ValueError(f"Expected (8, 16, 16) Z16 chunk, got {z16_q.shape}")
+    base = np.zeros(Z16_CHANNELS, dtype=np.int16)
+    base_mask = 0
+    for c in range(Z16_CHANNELS):
+        plane = z16_q[c]
+        if np.any(plane != 0):
+            vals, cnts = np.unique(plane, return_counts=True)
+            b_val = int(vals[int(np.argmax(cnts))])
+            base[c] = b_val
+            if b_val != 0:
+                base_mask |= (1 << c)
+
+    zd = z16_q.astype(np.int32) - base[:, None, None].astype(np.int32)
+    rgb_decorr = 0
+    if np.any(zd[0] != 0) and (np.any(zd[1] != 0) or np.any(zd[2] != 0)):
+        rgb_decorr = 1
+        zd[1] = zd[1] - zd[0]
+        zd[2] = zd[2] - zd[0]
+
+    res_mask = 0
+    act_chans: list[int] = []
+    for c in range(Z16_CHANNELS):
+        if np.any(zd[c] != 0):
+            res_mask |= (1 << c)
+            act_chans.append(c)
+
+    base_bytes = b"".join(struct.pack("<h", int(base[c])) for c in range(Z16_CHANNELS) if (base_mask & (1 << c)))
+    if res_mask == 0:
+        return (rgb_decorr << 2), struct.pack("<BB", base_mask, 0) + base_bytes
+
+    probe = zstd.ZstdCompressor(level=3)
+    best_m = 0
+    best_payload = b""
+    best_zlen = 1 << 30
+    sub_act = zd[act_chans]
+    for m_pred in (0, 1, 2):
+        pred_res = _apply_lorenzo_forward(sub_act, m_pred).ravel()
+        zz = np.where(pred_res >= 0, 2 * pred_res, -2 * pred_res - 1).astype(np.uint32)
+        if int(zz.max()) < 254:
+            zb = zz.astype(np.uint8).tobytes()
+        else:
+            buf = bytearray()
+            for v in zz.tolist():
+                if v < 254:
+                    buf.append(v)
+                elif v < 65536:
+                    buf.append(254)
+                    buf.extend(struct.pack("<H", v))
+                else:
+                    buf.append(255)
+                    buf.extend(struct.pack("<I", v))
+            zb = bytes(buf)
+        cand_b = struct.pack("<BB", base_mask, res_mask) + base_bytes + zb
+        zlen = len(probe.compress(cand_b))
+        if zlen < best_zlen:
+            best_zlen = zlen
+            best_m = m_pred
+            best_payload = cand_b
+    return (best_m & 3) | (rgb_decorr << 2), best_payload
+
+
+def _unpack_compact_z16(buf: bytes, mode_v2: int, offset: int = 0) -> tuple[np.ndarray, int]:
+    """Exact vectorized inverse of _pack_compact_z16 with strict bounds checking."""
+    mz = mode_v2 & 3
+    rgb_decorr = (mode_v2 >> 2) & 1
+    if mz > 2 or (mode_v2 >> 3) != 0:
+        raise ValueError("Invalid V2 Z16 mode flags")
+    if offset < 0 or len(buf) - offset < 2:
+        raise ValueError("Truncated V2 Z16 header")
+    base_mask, res_mask = struct.unpack_from("<BB", buf, offset)
+    pos = offset + 2
+
+    base = np.zeros(Z16_CHANNELS, dtype=np.int32)
+    for c in range(Z16_CHANNELS):
+        if base_mask & (1 << c):
+            if pos + 2 > len(buf):
+                raise ValueError("Truncated V2 Z16 modal base")
+            (b_val,) = struct.unpack_from("<h", buf, pos)
+            base[c] = int(b_val)
+            pos += 2
+
+    zd = np.zeros((Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16), dtype=np.int32)
+    act_chans = [c for c in range(Z16_CHANNELS) if (res_mask & (1 << c))]
+    if act_chans:
+        n_sym = len(act_chans) * CHUNK_Z16 * CHUNK_Z16
+        if pos + n_sym > len(buf):
+            raise ValueError("Truncated V2 Z16 residual stream")
+        raw_slice = np.frombuffer(buf, dtype=np.uint8, count=n_sym, offset=pos)
+        if int(raw_slice.max()) < 254:
+            zz = raw_slice.astype(np.uint32)
+            pos += n_sym
+        else:
+            zz_list = []
+            for _ in range(n_sym):
+                if pos >= len(buf):
+                    raise ValueError("Truncated V2 Z16 varint symbol")
+                tag = buf[pos]
+                pos += 1
+                if tag < 254:
+                    zz_list.append(tag)
+                elif tag == 254:
+                    if pos + 2 > len(buf):
+                        raise ValueError("Truncated V2 Z16 u16 escape")
+                    (v16,) = struct.unpack_from("<H", buf, pos)
+                    pos += 2
+                    zz_list.append(v16)
+                else:
+                    if pos + 4 > len(buf):
+                        raise ValueError("Truncated V2 Z16 u32 escape")
+                    (v32,) = struct.unpack_from("<I", buf, pos)
+                    pos += 4
+                    zz_list.append(v32)
+            zz = np.asarray(zz_list, dtype=np.uint32)
+
+        signed_res = np.where((zz & 1) == 0, (zz >> 1).astype(np.int64), -((zz >> 1).astype(np.int64)) - 1).astype(np.int32)
+        dq = signed_res.reshape(len(act_chans), CHUNK_Z16, CHUNK_Z16)
+        if mz == 1:
+            np.cumsum(dq, axis=2, out=dq)
+        elif mz == 2:
+            np.cumsum(dq, axis=1, out=dq)
+            np.cumsum(dq, axis=2, out=dq)
+        for idx_c, ch in enumerate(act_chans):
+            zd[ch] = dq[idx_c]
+
+    if rgb_decorr:
+        zd[1] = zd[1] + zd[0]
+        zd[2] = zd[2] + zd[0]
+    zq_i32 = zd + base[:, None, None]
+    if np.any(zq_i32 < -32768) or np.any(zq_i32 > 32767):
+        raise ValueError("Decoded V2 Z16 int16 overflow")
+    return zq_i32.astype(np.int16), pos
+
+
+def _pack_coupled_y4(y4_q: np.ndarray) -> bytes:
+    """Pack (16, 64, 64) int16 Y4 using ONE shared 2D active-cell bitmask + active vector bitplanes."""
+    if y4_q.shape != (Y4_CHANNELS, CHUNK_Y4, CHUNK_Y4):
+        raise ValueError(f"Expected (16, 64, 64) Y4 chunk, got {y4_q.shape}")
+    yc_mask = 0
+    act_chans: list[int] = []
+    for c in range(Y4_CHANNELS):
+        if np.any(y4_q[c] != 0):
+            yc_mask |= (1 << c)
+            act_chans.append(c)
+    if yc_mask == 0:
+        return struct.pack("<H", 0)
+
+    cell_act = np.any(y4_q != 0, axis=0)  # (64, 64)
+    n_act_cells = int(np.count_nonzero(cell_act))
+    blks = cell_act.reshape(8, 8, 8, 8).transpose(0, 2, 1, 3).reshape(64, 64)
+    sb_act = np.any(blks, axis=1)  # (64,)
+    sb_bytes = np.packbits(sb_act.astype(np.uint8)).tobytes()  # 8 bytes
+    cell_bits = np.packbits(blks[sb_act].ravel().astype(np.uint8)).tobytes()  # n_sb * 8 bytes
+
+    v_mat = y4_q[act_chans][:, cell_act].astype(np.int32).ravel()
+    if len(act_chans) == 1:
+        nz_b = b""
+        vnz = v_mat
+    else:
+        nz = (v_mat != 0)
+        nz_b = np.packbits(nz.astype(np.uint8)).tobytes()
+        vnz = v_mat[nz]
+    n_nz = int(len(vnz))
+    sign_b = np.packbits((vnz < 0).astype(np.uint8)).tobytes()
+    ab = np.abs(vnz)
+    gt1 = (ab > 1)
+    gt1_b = np.packbits(gt1.astype(np.uint8)).tobytes()
+    rem = ab[gt1] - 2
+    max_rem = int(rem.max()) if len(rem) > 0 else 0
+    if max_rem < 255:
+        width_code = 0
+        rem_b = rem.astype(np.uint8).tobytes()
+    else:
+        width_code = 1
+        rem_b = rem.astype("<u2").tobytes()
+
+    hdr = struct.pack("<HHIIIB", yc_mask, n_act_cells, n_nz, len(rem_b), len(nz_b), width_code)
+    return b"".join((hdr, sb_bytes, cell_bits, nz_b, sign_b, gt1_b, rem_b))
+
+
+def _unpack_coupled_y4(buf: bytes, offset: int = 0) -> tuple[np.ndarray, int]:
+    """Exact inverse of _pack_coupled_y4 with strict structural validation."""
+    if offset < 0 or len(buf) - offset < 2:
+        raise ValueError("Truncated coupled Y4 header")
+    (yc_mask,) = struct.unpack_from("<H", buf, offset)
+    if yc_mask == 0:
+        return np.zeros((Y4_CHANNELS, CHUNK_Y4, CHUNK_Y4), dtype=np.int16), offset + 2
+    if len(buf) - offset < 17 + 8:
+        raise ValueError("Truncated coupled Y4 active descriptor")
+    yc_mask, n_act_cells, n_nz, l_rem, l_nz, width_code = struct.unpack_from("<HHIIIB", buf, offset)
+    pos = offset + 17
+    if width_code not in (0, 1) or n_act_cells == 0 or n_act_cells > 4096:
+        raise ValueError("Invalid coupled Y4 descriptor")
+    act_chans = [c for c in range(Y4_CHANNELS) if (yc_mask & (1 << c))]
+    c_cnt = len(act_chans)
+
+    sb_act = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=8, offset=pos))[:64].astype(bool)
+    pos += 8
+    n_sb = int(np.count_nonzero(sb_act))
+    if n_sb == 0 or pos + n_sb * 8 > len(buf):
+        raise ValueError("Truncated coupled Y4 cell mask")
+    act_sub = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=n_sb * 8, offset=pos))[:n_sb * 64].astype(bool)
+    pos += n_sb * 8
+    if int(np.count_nonzero(act_sub)) != n_act_cells:
+        raise ValueError("Coupled Y4 active cell count mismatch")
+
+    blks = np.zeros((64, 64), dtype=bool)
+    blks[sb_act] = act_sub.reshape(n_sb, 64)
+    cell_act = blks.reshape(8, 8, 8, 8).transpose(0, 2, 1, 3).reshape(64, 64)
+
+    total_slots = c_cnt * n_act_cells
+    exp_l_nz = 0 if c_cnt == 1 else (total_slots + 7) // 8
+    exp_l_sg = (n_nz + 7) // 8
+    if l_nz != exp_l_nz or n_nz == 0 or n_nz > total_slots:
+        raise ValueError("Coupled Y4 nonzero bitplane mismatch")
+    if pos + l_nz + 2 * exp_l_sg + l_rem > len(buf):
+        raise ValueError("Truncated coupled Y4 bitplanes")
+
+    if c_cnt == 1:
+        if n_nz != total_slots:
+            raise ValueError("Single-channel coupled Y4 n_nz mismatch")
+        nz_mask = None
+    else:
+        nz_mask = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=l_nz, offset=pos))[:total_slots].astype(bool)
+        pos += l_nz
+        if int(np.count_nonzero(nz_mask)) != n_nz:
+            raise ValueError("Coupled Y4 nz bitcount mismatch")
+
+    sg = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=exp_l_sg, offset=pos))[:n_nz].astype(bool)
+    pos += exp_l_sg
+    gt1 = np.unpackbits(np.frombuffer(buf, dtype=np.uint8, count=exp_l_sg, offset=pos))[:n_nz].astype(bool)
+    pos += exp_l_sg
+    n_gt1 = int(np.count_nonzero(gt1))
+    elem_b = 1 << width_code
+    if l_rem != n_gt1 * elem_b:
+        raise ValueError("Coupled Y4 remainder length mismatch")
+    if n_gt1 > 0:
+        dt = "<u1" if width_code == 0 else "<u2"
+        rem = np.frombuffer(buf, dtype=dt, count=n_gt1, offset=pos).astype(np.int32)
+    else:
+        rem = np.zeros(0, dtype=np.int32)
+    pos += l_rem
+
+    ab = np.ones(n_nz, dtype=np.int32)
+    ab[gt1] = rem + 2
+    if np.any(ab > 32767):
+        raise ValueError("Coupled Y4 int16 magnitude overflow")
+    vals = np.where(sg, -ab, ab).astype(np.int16)
+    if nz_mask is None:
+        v_mat = vals.reshape(1, n_act_cells)
+    else:
+        v_flat = np.zeros(total_slots, dtype=np.int16)
+        v_flat[nz_mask] = vals
+        v_mat = v_flat.reshape(c_cnt, n_act_cells)
+
+    out = np.zeros((Y4_CHANNELS, CHUNK_Y4, CHUNK_Y4), dtype=np.int16)
+    for idx_c, ch in enumerate(act_chans):
+        plane = out[ch]
+        plane[cell_act] = v_mat[idx_c]
+    return out, pos
+
+
+def build_raw_chunk_candidates(z16_q: np.ndarray, y4_q: np.ndarray) -> tuple[tuple[int, bytes], tuple[int, bytes]] | None:
+    """Build raw uncompressed V1 (per-channel) and V2 (coupled cell-gated) chunk payloads, or None if all-zero."""
     z16_q = np.ascontiguousarray(z16_q, dtype=np.int16)
     y4_q = np.ascontiguousarray(y4_q, dtype=np.int16)
     if z16_q.shape != (Z16_CHANNELS, CHUNK_Z16, CHUNK_Z16) or y4_q.shape != (Y4_CHANNELS, CHUNK_Y4, CHUNK_Y4):
         raise ValueError(f"Unexpected chunk shapes: {z16_q.shape}, {y4_q.shape}")
     if not np.any(z16_q) and not np.any(y4_q):
-        # Compact 8-byte all-zero chunk record (magic + flags=0xFF + CRC32)
-        payload = struct.pack("<HBB", CHUNK_BLOB_MAGIC, 0xFF, 0)
-        crc = zlib.crc32(payload) & MASK32
-        return payload + struct.pack("<I", crc)
+        return None
 
-    comp = zstd.ZstdCompressor(level=int(zstd_level))
+    probe = zstd.ZstdCompressor(level=3)
     y_meso = y4_q[:MESO_CHANNELS]
     y_fine = y4_q[MESO_CHANNELS:]
 
-    # Choose optimal predictor per sub-band (3x3x2 = 18 fast combinations, or independent raw pre-selection)
     def best_raw(grid: np.ndarray, modes: tuple[int, ...]) -> tuple[int, bytes]:
         best_m = 0
         best_b = b""
         best_z = 1 << 30
         for m in modes:
             raw = pack_sparse_i32_planes(_apply_lorenzo_forward(grid, m))
-            zlen = len(comp.compress(raw))
+            zlen = len(probe.compress(raw))
             if zlen < best_z:
                 best_z = zlen
                 best_m = m
@@ -319,20 +580,59 @@ def encode_latent_chunk(z16_q: np.ndarray, y4_q: np.ndarray, zstd_level: int = 1
     mz, rz = best_raw(z16_q, (0, 1, 2))
     mm, rm = best_raw(y_meso, (0, 1, 2))
     mf, rf = best_raw(y_fine, (0, 1))
-    mode_byte = (mz & 3) | ((mm & 3) << 2) | ((mf & 3) << 4)
-    compressed = comp.compress(rz + rm + rf)
-    header = struct.pack("<HBBI", CHUNK_BLOB_MAGIC, mode_byte, 0, len(compressed))
+    mode_v1 = (mz & 3) | ((mm & 3) << 2) | ((mf & 3) << 4)
+    raw_v1 = rz + rm + rf
+
+    mode_v2, rz_v2 = _pack_compact_z16(z16_q)
+    raw_v2 = rz_v2 + _pack_coupled_y4(y4_q)
+    return (mode_v1, raw_v1), (mode_v2, raw_v2)
+
+
+def finalize_chunk_from_candidates(
+    cands: tuple[tuple[int, bytes], tuple[int, bytes]] | None,
+    comp: zstd.ZstdCompressor,
+) -> bytes:
+    if cands is None:
+        payload = struct.pack("<HBB", CHUNK_BLOB_MAGIC, 0xFF, 0)
+        crc = zlib.crc32(payload) & MASK32
+        return payload + struct.pack("<I", crc)
+    (mode_v1, raw_v1), (mode_v2, raw_v2) = cands
+    c1 = comp.compress(raw_v1)
+    c2 = comp.compress(raw_v2)
+    if len(c2) <= len(c1):
+        magic, mode_byte, compressed = CHUNK_BLOB_V2_MAGIC, mode_v2, c2
+    else:
+        magic, mode_byte, compressed = CHUNK_BLOB_MAGIC, mode_v1, c1
+    header = struct.pack("<HBBI", magic, mode_byte, 0, len(compressed))
     body = header + compressed
     crc = zlib.crc32(body) & MASK32
     return body + struct.pack("<I", crc)
 
 
-def decode_latent_chunk(blob: bytes) -> tuple[np.ndarray, np.ndarray]:
-    """Losslessly decode one 256x256-native-px chunk with strict CRC32 & structural validation."""
+def encode_latent_chunk(
+    z16_q: np.ndarray,
+    y4_q: np.ndarray,
+    zstd_level: int = 19,
+    zstd_dict_bytes: bytes | None = None,
+) -> bytes:
+    """Losslessly encode one 256x256-native-px chunk choosing min(V1 per-channel, V2 coupled cell-gated)."""
+    cands = build_raw_chunk_candidates(z16_q, y4_q)
+    if cands is None:
+        return finalize_chunk_from_candidates(None, None)  # type: ignore[arg-type]
+    if zstd_dict_bytes is not None:
+        zdict = zstd.ZstdCompressionDict(zstd_dict_bytes)
+        comp = zstd.ZstdCompressor(level=int(zstd_level), dict_data=zdict)
+    else:
+        comp = zstd.ZstdCompressor(level=int(zstd_level))
+    return finalize_chunk_from_candidates(cands, comp)
+
+
+def decode_latent_chunk(blob: bytes, zstd_dict: Any | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Losslessly decode V1 (0x5652) or V2 (0x5653) chunk with strict CRC32 & structural validation."""
     if len(blob) < 8:
         raise ValueError("Truncated SC-VRP latent chunk (< 8 bytes)")
     magic, mode_byte, reserved = struct.unpack_from("<HBB", blob, 0)
-    if magic != CHUNK_BLOB_MAGIC or reserved != 0:
+    if magic not in (CHUNK_BLOB_MAGIC, CHUNK_BLOB_V2_MAGIC) or reserved != 0:
         raise ValueError("Invalid SC-VRP latent chunk magic or reserved byte")
     if mode_byte == 0xFF:
         if len(blob) != 8:
@@ -354,13 +654,22 @@ def decode_latent_chunk(blob: bytes) -> tuple[np.ndarray, np.ndarray]:
     if (zlib.crc32(blob[:8 + comp_len]) & MASK32) != expected_crc:
         raise ValueError("SC-VRP chunk CRC32 mismatch")
 
+    decomp = zstd.ZstdDecompressor(dict_data=zstd_dict) if zstd_dict is not None else zstd.ZstdDecompressor()
+    raw = decomp.decompress(blob[8:8 + comp_len], max_output_size=2 * 1024 * 1024)
+
+    if magic == CHUNK_BLOB_V2_MAGIC:
+        z16_q, pos = _unpack_compact_z16(raw, mode_byte, 0)
+        y4_q, pos = _unpack_coupled_y4(raw, pos)
+        if pos != len(raw):
+            raise ValueError("Corrupted SC-VRP V2 chunk payload")
+        return z16_q, y4_q
+
     mz = mode_byte & 3
     mm = (mode_byte >> 2) & 3
     mf = (mode_byte >> 4) & 3
     if mz > 2 or mm > 2 or mf > 2 or (mode_byte >> 6) != 0:
         raise ValueError("Invalid predictor mode flags in SC-VRP chunk")
 
-    raw = zstd.ZstdDecompressor().decompress(blob[8:8 + comp_len], max_output_size=2 * 1024 * 1024)
     dz, pos = unpack_sparse_i32_planes(raw, 0)
     dm, pos = unpack_sparse_i32_planes(raw, pos)
     df, pos = unpack_sparse_i32_planes(raw, pos)
@@ -397,8 +706,9 @@ def pack_material_stream(header_dict: dict[str, Any], chunk_blobs: list[bytes]) 
 class MaterialChunkReader:
     """Bounded random-access reader for one paid .scvrp material stream (never decodes whole texture)."""
 
-    def __init__(self, path):
+    def __init__(self, path, zstd_dict_bytes: bytes | None = None):
         self.path = path
+        self._zdict = zstd.ZstdCompressionDict(zstd_dict_bytes) if zstd_dict_bytes is not None else None
         self._fp = open(path, "rb")
         head = self._fp.read(16)
         if len(head) != 16 or head[:8] != CHUNK_STREAM_MAGIC:
@@ -454,7 +764,7 @@ class MaterialChunkReader:
         blob = self._fp.read(length)
         if len(blob) != length:
             raise ValueError("Truncated chunk payload read")
-        z16_q, y4_q = decode_latent_chunk(blob)
+        z16_q, y4_q = decode_latent_chunk(blob, zstd_dict=self._zdict)
         return z16_q, y4_q, length
 
     def gather_latent_window(self, x0: int, y0: int, w_out: int, h_out: int) -> tuple[np.ndarray, dict[str, Any]]:
@@ -473,9 +783,28 @@ class MaterialChunkReader:
         cx4_start = (x0 // 4) - 2
         ys4 = (np.arange(cy4_start, cy4_start + win_h4, dtype=np.int64) % h4_full)
         xs4 = (np.arange(cx4_start, cx4_start + win_w4, dtype=np.int64) % w4_full)
+        use_bilinear_z16 = (self.header.get("z16_interp", "nearest") == "bilinear")
+        h16_full, w16_full = h_full // 16, w_full // 16
 
-        chunk_ys = sorted({int(y // CHUNK_Y4) for y in ys4})
-        chunk_xs = sorted({int(x // CHUNK_Y4) for x in xs4})
+        if use_bilinear_z16:
+            num_y = 2 * ys4 - 3
+            iy0 = (num_y // 8) % h16_full
+            iy1 = (iy0 + 1) % h16_full
+            wy1 = (num_y % 8).astype(np.float32) * np.float32(0.125)
+            wy0 = np.float32(1.0) - wy1
+
+            num_x = 2 * xs4 - 3
+            ix0 = (num_x // 8) % w16_full
+            ix1 = (ix0 + 1) % w16_full
+            wx1 = (num_x % 8).astype(np.float32) * np.float32(0.125)
+            wx0 = np.float32(1.0) - wx1
+
+            chunk_ys = sorted({int(y // CHUNK_Y4) for y in ys4} | {int(y // CHUNK_Z16) for y in iy0} | {int(y // CHUNK_Z16) for y in iy1})
+            chunk_xs = sorted({int(x // CHUNK_Y4) for x in xs4} | {int(x // CHUNK_Z16) for x in ix0} | {int(x // CHUNK_Z16) for x in ix1})
+        else:
+            chunk_ys = sorted({int(y // CHUNK_Y4) for y in ys4})
+            chunk_xs = sorted({int(x // CHUNK_Y4) for x in xs4})
+
         cache: dict[tuple[int, int], tuple[np.ndarray, np.ndarray]] = {}
         payload_bytes_read = 0
         for cy in chunk_ys:
@@ -487,21 +816,45 @@ class MaterialChunkReader:
         y4_win = np.empty((Y4_CHANNELS, win_h4, win_w4), dtype=np.float32)
         z16_at_4 = np.empty((Z16_CHANNELS, win_h4, win_w4), dtype=np.float32)
 
-        for cy in chunk_ys:
+        for cy in sorted({int(y // CHUNK_Y4) for y in ys4}):
             ymask = (ys4 // CHUNK_Y4) == cy
             y_indices = np.flatnonzero(ymask)
             ly4 = ys4[y_indices] % CHUNK_Y4
             ly16 = ly4 // 4
-            for cx in chunk_xs:
+            for cx in sorted({int(x // CHUNK_Y4) for x in xs4}):
                 xmask = (xs4 // CHUNK_Y4) == cx
                 x_indices = np.flatnonzero(xmask)
                 lx4 = xs4[x_indices] % CHUNK_Y4
                 lx16 = lx4 // 4
                 z_q, y_q = cache[(cy, cx)]
                 sub_y = y_q[:, ly4[:, None], lx4[None, :]].astype(np.float32) * self.step_y
-                sub_z = z_q[:, ly16[:, None], lx16[None, :]].astype(np.float32) * self.step_z
                 y4_win[:, y_indices[:, None], x_indices[None, :]] = sub_y
-                z16_at_4[:, y_indices[:, None], x_indices[None, :]] = sub_z
+                if not use_bilinear_z16:
+                    sub_z = z_q[:, ly16[:, None], lx16[None, :]].astype(np.float32) * self.step_z
+                    z16_at_4[:, y_indices[:, None], x_indices[None, :]] = sub_z
+
+        if use_bilinear_z16:
+            def _fetch_z16_grid(gy16: np.ndarray, gx16: np.ndarray) -> np.ndarray:
+                out_z = np.empty((Z16_CHANNELS, len(gy16), len(gx16)), dtype=np.float32)
+                for cy in sorted({int(y // CHUNK_Z16) for y in gy16}):
+                    ym = (gy16 // CHUNK_Z16) == cy
+                    yi = np.flatnonzero(ym)
+                    ly = gy16[yi] % CHUNK_Z16
+                    for cx in sorted({int(x // CHUNK_Z16) for x in gx16}):
+                        xm = (gx16 // CHUNK_Z16) == cx
+                        xi = np.flatnonzero(xm)
+                        lx = gx16[xi] % CHUNK_Z16
+                        z_q, _ = cache[(cy, cx)]
+                        out_z[:, yi[:, None], xi[None, :]] = z_q[:, ly[:, None], lx[None, :]].astype(np.float32) * self.step_z
+                return out_z
+
+            z00 = _fetch_z16_grid(iy0, ix0)
+            z01 = _fetch_z16_grid(iy0, ix1)
+            z10 = _fetch_z16_grid(iy1, ix0)
+            z11 = _fetch_z16_grid(iy1, ix1)
+            top = z00 * wx0[None, None, :] + z01 * wx1[None, None, :]
+            bot = z10 * wx0[None, None, :] + z11 * wx1[None, None, :]
+            z16_at_4 = (top * wy0[None, :, None] + bot * wy1[None, :, None]).astype(np.float32)
 
         receipt = {
             "chunks_touched": len(cache),
@@ -639,16 +992,46 @@ def forward_window_numpy(
     x = x + _leaky_hard_sigmoid_np(gate) * mlp_out  # (32, H_out+8, W_out+8)
 
     # 3. Gated Rotated PCG3D Micro-Grain + Native 1-px Valid 3x3 Coupled Head
+    pcg_scales = header.get("pcg_scales_fp16")
+    if pcg_scales is not None:
+        s12 = np.repeat(np.asarray(pcg_scales, dtype=np.float16).astype(np.float32), 3)[:, None, None]
+        pcg12_eff = (pcg12_280 * s12).astype(np.float32, copy=False)
+    else:
+        pcg12_eff = pcg12_280
     pcg_g = _leaky_hard_sigmoid_np(_conv1x1_np(cond, weights["pcg_gate.weight"], weights["pcg_gate.bias"]))
-    gated_pcg = pcg_g * pcg12_280  # (12, H_out+8, W_out+8)
+    gated_pcg = pcg_g * pcg12_eff  # (12, H_out+8, W_out+8)
 
     f_in = _conv1x1_np(np.concatenate((x, gated_pcg), axis=0), weights["fine_in.weight"], weights["fine_in.bias"])
     f_dw = _hard_gelu_np(_dwconv3x3_valid_np(f_in, weights["fine_dw.weight"], weights["fine_dw.bias"]))
     f_feat = f_in[:, 1:-1, 1:-1] + f_dw  # (32, H_out+6, W_out+6) covering [-3, H_out+3)
 
-    # Meso direct skip anchor from z16_center + y4_center[:8] repeated 4x4 to [-4, H_out+4), cropped [-3, H_out+3)
-    meso8_4 = z16_center + y4_center[:MESO_CHANNELS]
-    meso8_1 = np.repeat(np.repeat(meso8_4, 4, axis=1), 4, axis=2)[:, 1:-1, 1:-1]  # (8, H_out+6, W_out+6)
+    # Meso direct skip anchor (exact dyadic padding=0 /4 -> /1 bilinear when z16_interp == 'bilinear')
+    if header.get("z16_interp", "nearest") == "bilinear":
+        meso8_full = feat24_win[Y4_CHANNELS:] + feat24_win[:MESO_CHANNELS]  # (8, h4+4, w4+4) covering [-8, W_out+8)
+        uy_px = np.arange(5, h_out + 11, dtype=np.int64)  # [-3, H_out+3) relative to -8 -> H_out+6 pixels
+        ux_px = np.arange(5, w_out + 11, dtype=np.int64)
+        ny_m = 2 * uy_px - 3
+        jy0 = ny_m // 8
+        jy1 = jy0 + 1
+        mwy1 = (ny_m % 8).astype(np.float32) * np.float32(0.125)
+        mwy0 = np.float32(1.0) - mwy1
+
+        nx_m = 2 * ux_px - 3
+        jx0 = nx_m // 8
+        jx1 = jx0 + 1
+        mwx1 = (nx_m % 8).astype(np.float32) * np.float32(0.125)
+        mwx0 = np.float32(1.0) - mwx1
+
+        m00 = meso8_full[:, jy0[:, None], jx0[None, :]]
+        m01 = meso8_full[:, jy0[:, None], jx1[None, :]]
+        m10 = meso8_full[:, jy1[:, None], jx0[None, :]]
+        m11 = meso8_full[:, jy1[:, None], jx1[None, :]]
+        mtop = m00 * mwx0[None, None, :] + m01 * mwx1[None, None, :]
+        mbot = m10 * mwx0[None, None, :] + m11 * mwx1[None, None, :]
+        meso8_1 = (mtop * mwy0[None, :, None] + mbot * mwy1[None, :, None]).astype(np.float32)
+    else:
+        meso8_4 = z16_center + y4_center[:MESO_CHANNELS]
+        meso8_1 = np.repeat(np.repeat(meso8_4, 4, axis=1), 4, axis=2)[:, 1:-1, 1:-1]  # (8, H_out+6, W_out+6)
     raw10 = (_conv1x1_np(f_feat, weights["head.weight"], weights["head.bias"])
              + _conv1x1_np(meso8_1, weights["direct_skip.weight"], None))  # (10, H_out+6, W_out+6)
 

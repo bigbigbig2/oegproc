@@ -114,6 +114,15 @@ class Decoder:
         self.shared_weights_bytes = spec_path.stat().st_size + weights_path.stat().st_size
         self.weights = self.math.load_shared_decoder_fp16(spec_path, weights_path)
 
+        zdict_rel = self.manifest.get("zstd_dict")
+        if zdict_rel is not None:
+            if zdict_rel not in self.manifest["files"]:
+                raise ValueError(f"Unpaid zstd_dict in manifest: {zdict_rel}")
+            self.zstd_dict_bytes = (self.root / zdict_rel).resolve().read_bytes()
+            self.shared_weights_bytes += len(self.zstd_dict_bytes)
+        else:
+            self.zstd_dict_bytes = None
+
         self.materials: dict[int, dict[str, Any]] = {}
         self._readers: dict[int, Any] = {}
         for row in self.manifest["materials"]:
@@ -136,7 +145,10 @@ class Decoder:
             raise ValueError(f"Unknown material {mi} in paid SC-VRP bundle")
         if mi not in self._readers:
             cpath = (self.root / self.materials[mi]["chunks_file"]).resolve()
-            self._readers[mi] = self.math.MaterialChunkReader(cpath)
+            if self.zstd_dict_bytes is not None:
+                self._readers[mi] = self.math.MaterialChunkReader(cpath, zstd_dict_bytes=self.zstd_dict_bytes)
+            else:
+                self._readers[mi] = self.math.MaterialChunkReader(cpath)
         return self._readers[mi]
 
     def aligned_window(self, material: int, x0: int, y0: int, width: int = 272, height: int = 272) -> np.ndarray:

@@ -218,6 +218,21 @@ def _fp16_ste(param: torch.Tensor, use_fp16: bool = True) -> torch.Tensor:
     return param + (q - param).detach()
 
 
+DECODER_PRESETS: dict[str, tuple[int, int, int, int]] = {
+    "standard": (64, 32, 16, 32),  # ~73.6k params = 147.3 KB FP16 (0.00112 bpp whole Bistro)
+    "compact": (48, 24, 12, 24),   # ~41.7k params = 83.4 KB FP16  (0.00063 bpp whole Bistro)
+    "micro": (32, 16, 8, 16),      # ~19.1k params = 38.2 KB FP16  (0.00029 bpp whole Bistro)
+}
+
+
+def decoder_dims_from_state_dict(state_dict: dict[str, torch.Tensor]) -> tuple[int, int, int, int]:
+    body_ch = int(state_dict["up0.weight"].shape[0])
+    render_ch = int(state_dict["ren_input_proj.weight"].shape[0])
+    bottleneck_ch = int(state_dict["ren_input_proj.weight"].shape[1])
+    fine_ch = int(state_dict["fine_in.weight"].shape[0])
+    return body_ch, render_ch, bottleneck_ch, fine_ch
+
+
 class SCVRPSharedDecoder(nn.Module):
     """Zero-BatchNorm, padding=0 finite-support (6px <= 8px moat), <=150 KiB FP16 scene-shared decoder."""
 
@@ -317,7 +332,15 @@ class SCVRPSharedDecoder(nn.Module):
         }
         return spec, b"".join(chunks)
 
-    def forward_raw10(self, feat24_win: torch.Tensor, pcg12_280: torch.Tensor, *, fp16_ste: bool = True) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    def forward_raw10(
+        self,
+        feat24_win: torch.Tensor,
+        pcg12_280: torch.Tensor,
+        *,
+        pcg_scales_b4: torch.Tensor | None = None,
+        fp16_ste: bool = True,
+        z16_interp: str = "nearest",
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Execute exact padding=0 synthesis returning (core10 [B,10,H,W], gx [B,1,H,W], gy [B,1,H,W])."""
         def c1(x: torch.Tensor, conv: nn.Conv2d) -> torch.Tensor:
             w = _fp16_ste(conv.weight, fp16_ste)
@@ -331,6 +354,7 @@ class SCVRPSharedDecoder(nn.Module):
 
         h4 = feat24_win.shape[2] - 4
         w4 = feat24_win.shape[3] - 4
+        h_out, w_out = h4 * 4, w4 * 4
         y4_center = feat24_win[:, :Y4_CHANNELS, 1:-1, 1:-1]
         z16_center = feat24_win[:, Y4_CHANNELS:, 1:-1, 1:-1]
 
@@ -353,13 +377,43 @@ class SCVRPSharedDecoder(nn.Module):
         mlp_out = c1(F.silu(c1(res, self.ren_mlp0)), self.ren_mlp2)
         x = x + leaky_hard_sigmoid(gate) * mlp_out
 
-        gated_pcg = leaky_hard_sigmoid(c1(cond, self.pcg_gate)) * pcg12_280
+        if pcg_scales_b4 is not None:
+            s12 = _fp16_ste(pcg_scales_b4.clamp(0.0, 2.0), fp16_ste).repeat_interleave(3, dim=1).unsqueeze(-1).unsqueeze(-1)
+            pcg_eff = pcg12_280 * s12
+        else:
+            pcg_eff = pcg12_280
+        gated_pcg = leaky_hard_sigmoid(c1(cond, self.pcg_gate)) * pcg_eff
         f_in = c1(torch.cat((x, gated_pcg), dim=1), self.fine_in)
         f_dw = hard_gelu(dw3(f_in, self.fine_dw))
         f_feat = f_in[:, :, 1:-1, 1:-1] + f_dw
 
-        meso8_4 = z16_center + y4_center[:, :MESO_CHANNELS]
-        meso8_1 = meso8_4.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)[:, :, 1:-1, 1:-1]
+        if z16_interp == "bilinear":
+            meso8_full = feat24_win[:, Y4_CHANNELS:] + feat24_win[:, :MESO_CHANNELS]
+            dev = feat24_win.device
+            uy_px = torch.arange(5, h_out + 11, dtype=torch.int64, device=dev)
+            ux_px = torch.arange(5, w_out + 11, dtype=torch.int64, device=dev)
+            ny_m = 2 * uy_px - 3
+            jy0 = torch.div(ny_m, 8, rounding_mode="floor")
+            jy1 = jy0 + 1
+            mwy1 = torch.remainder(ny_m, 8).to(torch.float32).view(1, 1, -1, 1) * 0.125
+            mwy0 = 1.0 - mwy1
+
+            nx_m = 2 * ux_px - 3
+            jx0 = torch.div(nx_m, 8, rounding_mode="floor")
+            jx1 = jx0 + 1
+            mwx1 = torch.remainder(nx_m, 8).to(torch.float32).view(1, 1, 1, -1) * 0.125
+            mwx0 = 1.0 - mwx1
+
+            m00 = meso8_full[:, :, jy0][:, :, :, jx0]
+            m01 = meso8_full[:, :, jy0][:, :, :, jx1]
+            m10 = meso8_full[:, :, jy1][:, :, :, jx0]
+            m11 = meso8_full[:, :, jy1][:, :, :, jx1]
+            mtop = m00 * mwx0 + m01 * mwx1
+            mbot = m10 * mwx0 + m11 * mwx1
+            meso8_1 = mtop * mwy0 + mbot * mwy1
+        else:
+            meso8_4 = z16_center + y4_center[:, :MESO_CHANNELS]
+            meso8_1 = meso8_4.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)[:, :, 1:-1, 1:-1]
         raw10 = c1(f_feat, self.head) + c1(meso8_1, self.direct_skip)
 
         dh = raw10[:, 0:1]
@@ -379,10 +433,14 @@ class SCVRPSharedDecoder(nn.Module):
         mask9_b9: torch.Tensor,
         const_unorm9_b9: torch.Tensor,
         *,
+        pcg_scales_b4: torch.Tensor | None = None,
         fp16_ste: bool = True,
+        z16_interp: str = "nearest",
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Return (unorm9 [B,9,H,W], aux_logit [B,1,H,W]) matching UNORM network convention."""
-        core, gx, gy = self.forward_raw10(feat24_win, pcg12_280, fp16_ste=fp16_ste)
+        core, gx, gy = self.forward_raw10(
+            feat24_win, pcg12_280, pcg_scales_b4=pcg_scales_b4, fp16_ste=fp16_ste, z16_interp=z16_interp
+        )
         sx = 2.5 * core[:, 1:2] + 3.0 * gx
         sy = 2.5 * core[:, 2:3] + 3.0 * gy
         inv_len = torch.rsqrt(1.0 + sx * sx + sy * sy)
@@ -422,6 +480,10 @@ class MaterialLatentField(nn.Module):
         step_z_base: float = 0.035,
         step_y_meso: float = 0.035,
         step_y_fine: float = 0.055,
+        deadzone_meso: float = 0.5,
+        deadzone_fine: float = 0.5,
+        cell_deadzone: float = 0.0,
+        z16_interp: str = "bilinear",
     ):
         super().__init__()
         self.material = int(material)
@@ -429,17 +491,24 @@ class MaterialLatentField(nn.Module):
         self.native_shape = [int(x) for x in native_shape]
         self.source_semantics = dict(source_semantics)
         self.pcg_seeds_u32 = [int(s) & MASK32 for s in pcg_seeds_u32]
+        self.z16_interp = str(z16_interp)
+        self.cell_deadzone = float(cell_deadzone)
         h, w, _ = self.native_shape
         self.h4, self.w4 = h // 4, w // 4
         self.h16, self.w16 = h // 16, w // 16
 
         self.z16 = nn.Parameter(torch.zeros(1, Z16_CHANNELS, self.h16, self.w16))
         self.y4 = nn.Parameter(torch.zeros(1, Y4_CHANNELS, self.h4, self.w4))
+        self.pcg_scales_param = nn.Parameter(torch.ones(4))
 
         step_z = np.full(Z16_CHANNELS, step_z_base, dtype=np.float16)
         step_y = np.array([step_y_meso] * MESO_CHANNELS + [step_y_fine] * FINE_CHANNELS, dtype=np.float16)
+        dz_y = np.array([max(0.5, float(deadzone_meso))] * MESO_CHANNELS + [max(0.5, float(deadzone_fine))] * FINE_CHANNELS, dtype=np.float32)
         self.register_buffer("step_z", torch.from_numpy(step_z.astype(np.float32)).view(1, Z16_CHANNELS, 1, 1))
         self.register_buffer("step_y", torch.from_numpy(step_y.astype(np.float32)).view(1, Y4_CHANNELS, 1, 1))
+        self.register_buffer("deadzone_y", torch.from_numpy(dz_y).view(1, Y4_CHANNELS, 1, 1))
+        self.deadzone_meso_val = max(0.5, float(deadzone_meso))
+        self.deadzone_fine_val = max(0.5, float(deadzone_fine))
         self.step_z_fp16 = [float(x) for x in step_z]
         self.step_y_fp16 = [float(x) for x in step_y]
 
@@ -454,6 +523,10 @@ class MaterialLatentField(nn.Module):
         # Active foreground/UV masks at /4 and /16 grids (1.0 = active, 0.0 = dead exterior)
         self.register_buffer("active_y4", torch.ones(1, 1, self.h4, self.w4))
         self.register_buffer("active_z16", torch.ones(1, 1, self.h16, self.w16))
+        self.register_buffer("edge_priority_y4", torch.zeros(1, 1, self.h4, self.w4))
+        bg_init = torch.zeros(1, Z16_CHANNELS, 1, 1)
+        bg_init[0, 7, 0, 0] = -1.5
+        self.register_buffer("mask_bg_z16", bg_init)
         # Constant channels in meso8 [R(0),G(1),B(2),sx(3),sy(4),Rough(5),Metal(6),Aux(7)]
         meso_active = np.array([
             not const_mask9[0], not const_mask9[1], not const_mask9[2],
@@ -473,6 +546,9 @@ class MaterialLatentField(nn.Module):
         span = (hi - lo).clamp_min(1e-6)
         is_mask_mode = (self.source_semantics.get("alpha_mode") == "MASK")
         fg_grid4 = torch.ones(1, 1, self.h4, self.w4)
+        sil_edge4 = torch.zeros(1, 1, self.h4, self.w4)
+        grain_num = 0.0
+        grain_den = 0.0
 
         for y0 in range(0, h, 512):
             sh = min(512, h - y0)
@@ -503,9 +579,27 @@ class MaterialLatentField(nn.Module):
 
                 self.z16.data[:, :, y16_s:y16_e, x16_s:x16_e] = m16.to(dev) * self.meso_chan_mask
                 self.y4.data[:, :MESO_CHANNELS, y4_s:y4_e, x4_s:x4_e] = res4.to(dev) * self.meso_chan_mask
+                # Measure interior sub-4px stochastic micro-grain away from sharp silhouette/step edges
+                sub_p = sub[:, :8]
+                box_p = F.avg_pool2d(sub_p, 4, 4)
+                hf_cell = F.avg_pool2d((sub_p - box_p.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)).abs(), 4, 4).mean(dim=1, keepdim=True)
+                grad4_x = (box_p[:, :, :, 1:] - box_p[:, :, :, :-1]).abs().mean(dim=1, keepdim=True)
+                grad4_y = (box_p[:, :, 1:, :] - box_p[:, :, :-1, :]).abs().mean(dim=1, keepdim=True)
+                flat4 = (F.pad(grad4_x, (0, 1, 0, 0)) < 0.03) & (F.pad(grad4_y, (0, 0, 0, 1)) < 0.03)
+                if is_mask_mode:
+                    fg_interior = (-F.max_pool2d(-sub[:, 8:9], 4, 4)) > 0.95
+                    flat4 = flat4 & fg_interior
+                n_flat = float(flat4.float().sum().item())
+                if n_flat > 0.0:
+                    grain_num += float((hf_cell * flat4.float()).sum().item())
+                    grain_den += n_flat
                 if is_mask_mode:
                     fg_cell = F.max_pool2d((sub[:, 8:9] >= 0.02).float(), 4, 4)
                     fg_grid4[:, :, y4_s:y4_e, x4_s:x4_e] = fg_cell
+                    a_max = F.max_pool2d(sub[:, 8:9], 4, 4)
+                    a_min = -F.max_pool2d(-sub[:, 8:9], 4, 4)
+                    sil_cell = ((a_max >= 0.05) & (a_min <= 0.95)).float()
+                    sil_edge4[:, :, y4_s:y4_e, x4_s:x4_e] = sil_cell
 
         if is_mask_mode:
             # Dilate /4 foreground cells by 3 cells (12 native px >= 8px Halo + OIIO bilinear moat) with circular wrap
@@ -513,11 +607,45 @@ class MaterialLatentField(nn.Module):
             dil4 = F.max_pool2d(padded, kernel_size=7, stride=1, padding=0)
             self.active_y4.copy_(dil4.to(dev))
             self.active_z16.copy_(F.max_pool2d(dil4, 4, 4).to(dev))
+            self.edge_priority_y4.copy_(sil_edge4.to(dev))
+            # Pad invisible alpha==0 Z16 exterior with foreground mean color/normal/rough/metal to prevent halo bleed & step entropy
+            act_z_mask = (self.active_z16 > 0.5).float()
+            denom_z = act_z_mask.sum().clamp_min(1.0)
+            fg_mean = ((self.z16.data * act_z_mask).sum(dim=(2, 3), keepdim=True) / denom_z) * self.meso_chan_mask
+            fg_mean[:, 7:8] = -1.5
+            self.mask_bg_z16.copy_(fg_mean)
 
         if uv_safe_mask_4 is not None:
             uv_t = torch.from_numpy(uv_safe_mask_4.astype(np.float32)).view(1, 1, self.h4, self.w4).to(dev)
             self.active_y4.mul_(uv_t)
             self.active_z16.mul_(F.max_pool2d(uv_t, 4, 4))
+
+        if self.z16_interp == "bilinear":
+            ys4_all = torch.arange(self.h4, dtype=torch.int64, device=dev)
+            xs4_all = torch.arange(self.w4, dtype=torch.int64, device=dev)
+            ny = 2 * ys4_all - 3
+            iy0 = torch.remainder(torch.div(ny, 8, rounding_mode="floor"), self.h16)
+            iy1 = torch.remainder(iy0 + 1, self.h16)
+            wy1 = torch.remainder(ny, 8).to(torch.float32).view(1, 1, -1, 1) * 0.125
+            wy0 = 1.0 - wy1
+
+            nx = 2 * xs4_all - 3
+            ix0 = torch.remainder(torch.div(nx, 8, rounding_mode="floor"), self.w16)
+            ix1 = torch.remainder(ix0 + 1, self.w16)
+            wx1 = torch.remainder(nx, 8).to(torch.float32).view(1, 1, 1, -1) * 0.125
+            wx0 = 1.0 - wx1
+
+            z = self.z16.data
+            z_up = (z[:, :, iy0][:, :, :, ix0] * wx0 + z[:, :, iy0][:, :, :, ix1] * wx1) * wy0 + (
+                z[:, :, iy1][:, :, :, ix0] * wx0 + z[:, :, iy1][:, :, :, ix1] * wx1
+            ) * wy1
+            m4_full = self.y4.data[:, :MESO_CHANNELS] + z.repeat_interleave(4, dim=2).repeat_interleave(4, dim=3)
+            self.y4.data[:, :MESO_CHANNELS] = (m4_full - z_up) * self.meso_chan_mask
+
+        # Initialize per-material 4-octave PCG3D amplitude from measured flat-interior micro-grain
+        interior_grain = (grain_num / grain_den) if grain_den > 16.0 else 0.0
+        init_scale = float(min(1.0, max(0.0, (interior_grain - 0.0025) / 0.012)))
+        self.pcg_scales_param.data.fill_(init_scale)
 
         self.enforce_support_constraints_()
 
@@ -527,11 +655,9 @@ class MaterialLatentField(nn.Module):
         self.z16.data.mul_(self.meso_chan_mask)
         self.y4.data[:, :MESO_CHANNELS].mul_(self.meso_chan_mask)
         if is_mask_mode:
-            # Outside foreground+12px moat, zero Y4 and clamp Z16 to clean transparent background (Aux logit = -1.5 -> sigmoid(-6)=0.0025)
+            # Outside foreground+12px moat, zero Y4 and clamp Z16 to foreground-padded transparent background
             self.y4.data.mul_(self.active_y4)
-            bg_vec = torch.zeros(1, Z16_CHANNELS, 1, 1, device=self.z16.device)
-            bg_vec[0, 7, 0, 0] = -1.5
-            self.z16.data.copy_(self.z16.data * self.active_z16 + bg_vec * (1.0 - self.active_z16))
+            self.z16.data.copy_(self.z16.data * self.active_z16 + self.mask_bg_z16 * (1.0 - self.active_z16))
         else:
             self.y4.data.mul_(self.active_y4)
             self.z16.data.mul_(self.active_z16)
@@ -553,7 +679,13 @@ class MaterialLatentField(nn.Module):
             return z + nz, y + ny
         if mode == "ste":
             zq = torch.round(z / self.step_z).clamp(-32767.0, 32767.0) * self.step_z
-            yq = torch.round(y / self.step_y).clamp(-32767.0, 32767.0) * self.step_y
+            uy = y / self.step_y
+            qy_int = torch.round(uy).clamp(-32767.0, 32767.0)
+            qy_int = torch.where(uy.abs() < self.deadzone_y, torch.zeros_like(qy_int), qy_int)
+            if self.cell_deadzone > 0.0:
+                cell_rms = torch.sqrt((uy * uy).mean(dim=1, keepdim=True) + 1e-8)
+                qy_int = torch.where(cell_rms < self.cell_deadzone, torch.zeros_like(qy_int), qy_int)
+            yq = qy_int * self.step_y
             return z + (zq - z).detach(), y + (yq - y).detach()
         raise ValueError(f"Unknown quantization mode: {mode}")
 
@@ -574,12 +706,36 @@ class MaterialLatentField(nn.Module):
         cx4_start = (x0 // 4) - 2
         ys4 = torch.arange(cy4_start, cy4_start + h4 + 4, device=z.device) % self.h4
         xs4 = torch.arange(cx4_start, cx4_start + w4 + 4, device=z.device) % self.w4
-        ys16 = torch.div(ys4, 4, rounding_mode="floor")
-        xs16 = torch.div(xs4, 4, rounding_mode="floor")
-
         y_win = y[:, :, ys4][:, :, :, xs4]
-        z_win = z[:, :, ys16][:, :, :, xs16]
+
+        if self.z16_interp == "bilinear":
+            ny = 2 * ys4 - 3
+            iy0 = torch.remainder(torch.div(ny, 8, rounding_mode="floor"), self.h16)
+            iy1 = torch.remainder(iy0 + 1, self.h16)
+            wy1 = torch.remainder(ny, 8).to(torch.float32).view(1, 1, -1, 1) * 0.125
+            wy0 = 1.0 - wy1
+
+            nx = 2 * xs4 - 3
+            ix0 = torch.remainder(torch.div(nx, 8, rounding_mode="floor"), self.w16)
+            ix1 = torch.remainder(ix0 + 1, self.w16)
+            wx1 = torch.remainder(nx, 8).to(torch.float32).view(1, 1, 1, -1) * 0.125
+            wx0 = 1.0 - wx1
+
+            z00 = z[:, :, iy0][:, :, :, ix0]
+            z01 = z[:, :, iy0][:, :, :, ix1]
+            z10 = z[:, :, iy1][:, :, :, ix0]
+            z11 = z[:, :, iy1][:, :, :, ix1]
+            z_win = (z00 * wx0 + z01 * wx1) * wy0 + (z10 * wx0 + z11 * wx1) * wy1
+        else:
+            ys16 = torch.div(ys4, 4, rounding_mode="floor")
+            xs16 = torch.div(xs4, 4, rounding_mode="floor")
+            z_win = z[:, :, ys16][:, :, :, xs16]
         return torch.cat((y_win, z_win), dim=1)
+
+    @torch.no_grad()
+    def lock_top_structural_cells_(self, top_cell_frac: float) -> float:
+        """Restrict active_y4 to the top `top_cell_frac` structural /4 cells on a single field."""
+        return lock_cohort_structural_cells_([self], top_cell_frac)
 
     @torch.no_grad()
     def export_quantized_int16(self, deadzone_fine_thresh: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
@@ -587,10 +743,18 @@ class MaterialLatentField(nn.Module):
         z_raw = (self.z16 / self.step_z).detach().cpu().numpy()[0]
         y_raw = (self.y4 / self.step_y).detach().cpu().numpy()[0]
         zq = np.clip(np.round(z_raw), -32767, 32767).astype(np.int16)
-        if deadzone_fine_thresh > 0.5:
-            fine = y_raw[MESO_CHANNELS:]
-            fine = np.where(np.abs(fine) < deadzone_fine_thresh, 0.0, fine)
-            y_raw[MESO_CHANNELS:] = fine
+        if self.cell_deadzone > 0.0:
+            cell_rms = np.sqrt(np.mean(y_raw * y_raw, axis=0, keepdims=True) + 1e-8)
+            y_raw = np.where(cell_rms < self.cell_deadzone, 0.0, y_raw)
+        dz_m = self.deadzone_meso_val
+        dz_f = max(self.deadzone_fine_val, float(deadzone_fine_thresh))
+        meso = y_raw[:MESO_CHANNELS]
+        fine = y_raw[MESO_CHANNELS:]
+        if dz_m > 0.5:
+            meso = np.where(np.abs(meso) < dz_m, 0.0, meso)
+        if dz_f > 0.5:
+            fine = np.where(np.abs(fine) < dz_f, 0.0, fine)
+        y_raw = np.concatenate((meso, fine), axis=0)
         yq = np.clip(np.round(y_raw), -32767, 32767).astype(np.int16)
         return zq, yq
 
@@ -599,6 +763,7 @@ class MaterialLatentField(nn.Module):
             "material": self.material,
             "owner": self.owner,
             "native_shape": self.native_shape,
+            "z16_interp": self.z16_interp,
             "const_mask9": [bool(x) for x in self.mask9.detach().cpu().numpy().tolist()],
             "const_values9": [float(x) for x in self.const_native9.tolist()],
             "ranges_lo7": [float(x) for x in self.lo7.detach().cpu().numpy().tolist()],
@@ -606,12 +771,93 @@ class MaterialLatentField(nn.Module):
             "pcg_seeds_u32": self.pcg_seeds_u32,
             "step_z_fp16": self.step_z_fp16,
             "step_y_fp16": self.step_y_fp16,
+            "pcg_scales_fp16": [
+                float(x) for x in np.asarray(self.pcg_scales_param.detach().clamp(0.0, 2.0).cpu().numpy(), dtype=np.float16)
+            ],
         }
 
 
 # ---------------------------------------------------------------------------
 # 5. Source-Only Bandwidth-Split 8-Light GGX + Gradient + Sharpened Sinkhorn Loss
 # ---------------------------------------------------------------------------
+
+
+@torch.no_grad()
+def lock_cohort_structural_cells_(fields_list: list[MaterialLatentField], top_cell_frac: float) -> float:
+    """Lagrangian global structural /4-cell budget allocation across heterogeneous scene materials.
+
+    Ranks all active candidate /4 cells across `fields_list` by latent SNR energy (preserving MASK alpha
+    silhouette transition boundaries with priority boost) so complex hero materials and cutouts automatically
+    receive higher active cell density while smooth stationary surfaces drop to ~0% Y4 overhead.
+    """
+    if not fields_list:
+        return 0.0
+    total_cells = sum(f.h4 * f.w4 for f in fields_list)
+    if not (0.0 <= top_cell_frac < 1.0):
+        return float(sum(float(f.active_y4.sum().item()) for f in fields_list) / max(total_cells, 1))
+    if top_cell_frac <= 0.0:
+        for f in fields_list:
+            f.active_y4.zero_()
+            f.enforce_support_constraints_()
+        return 0.0
+
+    scores_all: list[torch.Tensor] = []
+    counts: list[int] = []
+    total_avail = 0
+    keep_chunks: list[torch.Tensor] = []
+    rem_scores: list[torch.Tensor] = []
+    already_kept = 0
+
+    for f in fields_list:
+        act_mask = (f.active_y4 > 0.5)
+        n_cell = f.h4 * f.w4
+        counts.append(n_cell)
+        avail_f = int(act_mask.sum().item())
+        total_avail += avail_f
+        uy = (f.y4.data / f.step_y) * f.active_y4
+        energy = (uy * uy).mean(dim=1, keepdim=True) * (1.0 + 3.0 * f.edge_priority_y4)
+        score = torch.where(act_mask, energy, torch.full_like(energy, -1.0)).view(-1).cpu()
+        scores_all.append(score)
+
+        # Guarantee minimum fair floor (0.35x target) and cap (2.0x target) per active material
+        k_floor = min(avail_f, max(1, int(round(0.35 * top_cell_frac * n_cell)))) if avail_f > 0 else 0
+        k_cap = min(avail_f, max(k_floor, int(round(2.00 * top_cell_frac * n_cell)))) if avail_f > 0 else 0
+        k_mat = torch.zeros_like(score)
+        r_score = torch.full_like(score, -1.0)
+        if k_cap > 0:
+            top_cap_idx = torch.topk(score, k=k_cap, largest=True).indices
+            if k_floor > 0:
+                k_mat[top_cap_idx[:k_floor]] = 1.0
+                already_kept += k_floor
+            if k_cap > k_floor:
+                rem_idx = top_cap_idx[k_floor:]
+                r_score[rem_idx] = score[rem_idx]
+        keep_chunks.append(k_mat)
+        rem_scores.append(r_score)
+
+    k_tot = max(1, min(int(round(top_cell_frac * total_cells)), total_avail))
+    if k_tot >= total_avail:
+        return float(total_avail / max(total_cells, 1))
+
+    keep_flat = torch.cat(keep_chunks, dim=0)
+    rem_need = k_tot - already_kept
+    if rem_need > 0:
+        cat_rem = torch.cat(rem_scores, dim=0)
+        n_pos = int((cat_rem >= 0.0).sum().item())
+        take = min(rem_need, n_pos)
+        if take > 0:
+            extra_idx = torch.topk(cat_rem, k=take, largest=True).indices
+            keep_flat[extra_idx] = 1.0
+
+    pos = 0
+    kept_sum = 0.0
+    for f, n_cell in zip(fields_list, counts):
+        sub_mask = keep_flat[pos:pos + n_cell].view(1, 1, f.h4, f.w4).to(f.active_y4.device)
+        pos += n_cell
+        f.active_y4.mul_(sub_mask)
+        f.enforce_support_constraints_()
+        kept_sum += float(f.active_y4.sum().item())
+    return float(kept_sum / max(total_cells, 1))
 
 def physical10_torch(unorm9_bchw: torch.Tensor) -> torch.Tensor:
     """Convert UNORM9 [sRGB3, unormNx, unormNy, AO, Rough, Metal, Aux] -> Physical10 [linRGB3, Nx, Ny, Nz, AO, Rough, Metal, Aux]."""
@@ -736,10 +982,13 @@ class SCVRPSourceLoss(nn.Module):
         grad_phys = self._grad_l1(p10_c[:, :6], p10_t[:, :6], w_fg)
         grad_ggx = self._grad_l1(ggx_c, ggx_t, w_fg)
 
-        # 2. Multi-scale 2x2 & 4x4 box conservation (zero macro drift, no phase ambiguity penalty)
+        # 2. Multi-scale 2x2, 4x4 & 16x16 Mip-moment conservation (locks far-view Mip3/Mip4 frame 0..2 DISTS at 0 bytes!)
         w_fg4 = F.avg_pool2d(w_fg, 4, 4)
+        w_fg16 = F.avg_pool2d(w_fg, 16, 16)
         box4_phys = ((F.avg_pool2d(p10_c, 4, 4) - F.avg_pool2d(p10_t, 4, 4)).abs() * w_fg4).mean()
         box4_ggx = ((F.avg_pool2d(ggx_c, 4, 4) - F.avg_pool2d(ggx_t, 4, 4)).abs() * w_fg4).mean()
+        box16_phys = ((F.avg_pool2d(p10_c, 16, 16) - F.avg_pool2d(p10_t, 16, 16)).abs() * w_fg16).mean()
+        box16_ggx = ((F.avg_pool2d(ggx_c, 16, 16) - F.avg_pool2d(ggx_t, 16, 16)).abs() * w_fg16).mean()
         box2_phys = (F.avg_pool2d(p10_c, 2, 2) - F.avg_pool2d(p10_t, 2, 2)).abs().mean()
 
         # 3. MASK silhouette exactness (full canvas BCE + L1 on Aux channel)
@@ -772,10 +1021,11 @@ class SCVRPSourceLoss(nn.Module):
                 t_batches.append(F.pad(tp, (0, 160 - 10 * s * s)))
             ot_loss = self.ot_solver(torch.cat(c_batches, dim=0), torch.cat(t_batches, dim=0)).mean()
 
-        # 5. Variable-rate Laplace sparsity proxy on normalized (Y4, Z16)
+        # 5. Variable-rate Group-Lasso (L2,1) + Laplace sparsity proxy on normalized (Y4, Z16)
         y_win = feat24_win[:, :Y4_CHANNELS] / step_y_batch
         z_win = feat24_win[:, Y4_CHANNELS:] / step_z_batch
-        rate_proxy = (y_win.abs() * self.y_rate_weights).mean() + 0.25 * z_win.abs().mean()
+        group_l21 = torch.sqrt((y_win * y_win).mean(dim=1) + 1e-6).mean()
+        rate_proxy = 0.55 * (y_win.abs() * self.y_rate_weights).mean() + 0.45 * group_l21 + 0.20 * z_win.abs().mean()
         rate_term = float(rate_lambda) * rate_proxy
 
         total = (
@@ -785,6 +1035,8 @@ class SCVRPSourceLoss(nn.Module):
             + 1.4 * grad_ggx
             + 2.0 * box4_phys
             + 1.5 * box4_ggx
+            + 2.5 * box16_phys
+            + 1.5 * box16_ggx
             + 0.8 * box2_phys
             + alpha_loss
             + 0.12 * ot_loss
